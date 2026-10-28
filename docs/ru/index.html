@@ -96,7 +96,7 @@
 
 <div class="lang-switch"><a href="../en/index.html">English version</a></div>
 <h1>comp-chem</h1>
-<p class="subtitle">Справочник по API крейтов <code>core-chem</code>, <code>chem-io</code>, <code>chem-descriptors</code>, <code>chem-scoring</code> и <code>docking</code></p>
+<p class="subtitle">Справочник по API крейтов <code>core-chem</code>, <code>chem-io</code>, <code>chem-descriptors</code>, <code>chem-scoring</code>, <code>docking</code> и <code>quantum-chem</code></p>
 
 <div class="toc">
 <strong>Содержание</strong>
@@ -150,8 +150,15 @@
       <li><a href="#dk-search">7.5 Поиск позы</a></li>
     </ul>
   </li>
-  <li><a href="#examples">8. Примеры использования</a></li>
-  <li><a href="#limitations">9. Указатель известных ограничений</a></li>
+  <li><a href="#quantum-chem">8. Справочник <code>quantum-chem</code>
+    <ul>
+      <li><a href="#qc-basis">8.1 Базисные функции</a></li>
+      <li><a href="#qc-integrals">8.2 Интегралы</a></li>
+      <li><a href="#qc-scf">8.3 SCF</a></li>
+    </ul>
+  </li>
+  <li><a href="#examples">9. Примеры использования</a></li>
+  <li><a href="#limitations">10. Указатель известных ограничений</a></li>
 </ul>
 </div>
 
@@ -521,7 +528,7 @@ cargo fmt --all</code></pre>
 </dl>
 </div>
 
-<div class="todo"><span class="todo-label">Исправлено</span>Внутренняя функция <code>charge_delta</code> (используется <code>hydrogen_count</code>, <code>implicit_h_by_valence</code> и <code>validate</code>) ранее применяла противоположный знак для кислорода, серы и галогенов: катион терял связь, а анион приобретал — для этих элементов. По определению формального заряда катион приобретает одну связь, а анион теряет одну — равномерно для любого элемента со своей валентностью по умолчанию. <code>C[O+]</code> теперь корректно получает 2 неявных водорода (всего 3 связи, как у H3O+) вместо 0; <code>[Cl-]</code> теперь корректно получает 0 неявных водородов (0 связей, как у Cl-) вместо 2. Азот и фосфор этой ошибкой не затрагивались (были корректны и раньше). Рабочий пример: §8.18.</div>
+<div class="todo"><span class="todo-label">Исправлено</span>Внутренняя функция <code>charge_delta</code> (используется <code>hydrogen_count</code>, <code>implicit_h_by_valence</code> и <code>validate</code>) ранее применяла противоположный знак для кислорода, серы и галогенов: катион терял связь, а анион приобретал — для этих элементов. По определению формального заряда катион приобретает одну связь, а анион теряет одну — равномерно для любого элемента со своей валентностью по умолчанию. <code>C[O+]</code> теперь корректно получает 2 неявных водорода (всего 3 связи, как у H3O+) вместо 0; <code>[Cl-]</code> теперь корректно получает 0 неявных водородов (0 связей, как у Cl-) вместо 2. Азот и фосфор этой ошибкой не затрагивались (были корректны и раньше). Рабочий пример: §9.18.</div>
 
 <h3 id="cc-smiles">3.3 SMILES-ридер</h3>
 
@@ -1064,7 +1071,7 @@ cargo fmt --all</code></pre>
 <dt>Возвращает</dt><dd><code>f64</code> — TPSA в Å², просуммированная по атомам N и O; окружения без записи в таблице используют собственную обобщённую формулу таблицы, а не вклад 0.</dd>
 <dt>Ошибки</dt><dd>Нет.</dd>
 </dl>
-<p>Источник: P. Ertl, B. Rohde, P. Selzer, <em>J. Med. Chem.</em> 43, 3714&ndash;3717 (2000). Рабочий пример: §8.14 (аспирин, 63.60 Å²).</p>
+<p>Источник: P. Ertl, B. Rohde, P. Selzer, <em>J. Med. Chem.</em> 43, 3714&ndash;3717 (2000). Рабочий пример: §9.14 (аспирин, 63.60 Å²).</p>
 </div>
 
 <h3 id="cd-logp">5.4 LogP / Crippen (модуль <code>crippen</code>)</h3>
@@ -1271,7 +1278,7 @@ cargo fmt --all</code></pre>
 эмпирическая скоринговая функция AutoDock Vina, поиск позы методом симулированного
 отжига. Область действия: жёсткий рецептор, жёсткий лиганд — 3 трансляционные + 3
 вращательные степени свободы. Нет гибкости торсий лиганда и нет гибкости боковых цепей
-рецептора (см. §9).
+рецептора (см. §10).
 </p>
 
 <h3 id="dk-grid">7.1 <code>GridBox</code></h3>
@@ -1502,11 +1509,193 @@ cargo fmt --all</code></pre>
 </dd>
 <dt>Возвращает</dt><dd><code>DockingResult</code> — поза с лучшей оценкой, встреченная за весь прогон.</dd>
 <dt>Ошибки</dt><dd>Нет.</dd>
-<dt>Примечания</dt><dd>Начинает со случайной позы внутри <code>grid</code> (радиус трансляции = половина наименьшего измерения области). Каждый шаг возмущает текущую позу, вычисляет её оценку и принимает её безусловно, если она лучше, либо с вероятностью Метрополиса <code>exp((текущая_оценка - оценка_кандидата) / температура)</code> иначе; температура умножается на <code>config.cooling_rate</code> каждый шаг. Ищет только жёсткое размещение лиганда (3 трансляционные + 3 вращательные степени свободы) — не вращает отдельные торсии (см. §9).</dd>
+<dt>Примечания</dt><dd>Начинает со случайной позы внутри <code>grid</code> (радиус трансляции = половина наименьшего измерения области). Каждый шаг возмущает текущую позу, вычисляет её оценку и принимает её безусловно, если она лучше, либо с вероятностью Метрополиса <code>exp((текущая_оценка - оценка_кандидата) / температура)</code> иначе; температура умножается на <code>config.cooling_rate</code> каждый шаг. Ищет только жёсткое размещение лиганда (3 трансляционные + 3 вращательные степени свободы) — не вращает отдельные торсии (см. §10).</dd>
 </dl>
 </div>
 
-<h2 id="examples">8. Примеры использования</h2>
+<h2 id="quantum-chem">8. Справочник <code>quantum-chem</code></h2>
+<p>
+Жёсткий (restricted, closed-shell) метод Хартри-Фока над s-типными сжатыми гауссовыми
+базисными функциями. Область действия, намеренно: только s-типные базисные функции
+(покрывает 1s-оболочку H/He в STO-3G, но не 2p-оболочку, нужную для O/N/C/F — p-типные
+интегралы — отдельная, более крупная работа, пока не реализованная); только
+закрыто-оболочечный (restricted) вариант (чётное число электронов; нет UHF/ROHF); только
+энергия в одной точке — нет оптимизации геометрии, нет частот, нет post-HF (MP2/CCSD),
+нет DFT.
+</p>
+<p>
+Формулы интегралов и процедура SCF следуют стандартному выводу у Szabo &amp; Ostlund,
+<em>Modern Quantum Chemistry</em>. Помимо проверок самосогласованности (самоперекрытие
+нормированной базисной функции должно равняться ровно 1.0), результаты сквозной цепочки
+проверены по независимо опубликованным эталонным полным энергиям: H2 при R=1.4 bohr
+совпадает с опубликованной реализацией HF/STO-3G с нуля с точностью до 1 микрохартри, а
+HeH+ при R=1.4632 bohr совпадает со стандартным-базисным эталоном, независимо
+воспроизведённым PySCF и Spartan Student Edition (рабочие примеры: §9.23, §9.24).
+Поскольку RHF при фиксированной геометрии и базисе не имеет свободы реализации — любая
+корректная реализация сходится к одному и тому же математическому ответу — совпадение с
+любым из опубликованных эталонов с такой точностью является свидетельством совпадения с
+обоими, хотя ни NWChem, ни PySCF, ни GAMESS не были запущены локально для этой проверки
+(см. §10).
+</p>
+<div class="todo"><span class="todo-label">Требует доработки</span>Реализованы только s-типные базисные функции. Это покрывает 1s-оболочку H и He в STO-3G, но не 2p-оболочку, нужную любому атому O/N/C/F — H2O и любая система, содержащая более тяжёлый атом основной группы, пока не может быть рассчитана этим крейтом. p-типные интегралы (учитывающие угловой момент гауссовы интегралы через разложение Эрмита или схему Макмурчи-Дэвидсона) — отдельная, более крупная работа.</div>
+<div class="todo"><span class="todo-label">Требует доработки</span>Результаты сквозной цепочки проверены по независимо опубликованным эталонным энергиям (выше), но не по живому локальному запуску NWChem, PySCF или GAMESS — ни один из трёх не был запущен на этой машине для данной проверки; сборка wheel-пакета PySCF локально не удалась из-за отсутствия библиотеки BLAS. RHF при фиксированной геометрии и базисе не имеет свободы реализации, так что совпадение с проверенным опубликованным эталоном с такой точностью — сильное свидетельство совпадения и с этими инструментами, но это не было подтверждено напрямую живым запуском ни одного из них.</div>
+
+<h3 id="qc-basis">8.1 Базисные функции (модуль <code>basis</code>)</h3>
+
+<div class="api">
+<p class="sig"><code>struct Primitive { exponent: f64, coefficient: f64 }</code></p>
+<p class="desc">Одна примитивная гауссиана <code>coefficient * exp(-exponent * r^2)</code> внутри сжатой базисной функции.</p>
+<dl class="meta">
+<dt>Поля</dt><dd><code>exponent</code> (<code class="ptype">f64</code>); <code>coefficient</code> (<code class="ptype">f64</code>).</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>struct ContractedGaussian { center: Vec3, primitives: Vec&lt;Primitive&gt; }</code></p>
+<p class="desc">Сжатая s-типная гауссиана: фиксированная линейная комбинация примитивных гауссиан с общим центром.</p>
+<dl class="meta">
+<dt>Поля</dt><dd><code>center</code> (<code class="ptype">Vec3</code>); <code>primitives</code> (<code class="ptype">Vec&lt;Primitive&gt;</code>).</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn ContractedGaussian::new_s(center: Vec3, raw: &amp;[(f64, f64)]) -&gt; Self</code></p>
+<p class="desc">Строит сжатую s-типную гауссиану из опубликованных коэффициентов базисного набора.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd>
+<ul class="plist">
+<li><code>center</code> (<code>Vec3</code>) — центр базисной функции.</li>
+<li><code>raw</code> (<code>&amp;[(f64, f64)]</code>) — пары <code>(экспонента, коэффициент)</code> ровно в том виде, в каком их публикует таблица базисного набора.</li>
+</ul>
+</dd>
+<dt>Возвращает</dt><dd><code>ContractedGaussian</code> — значения <code>coefficient</code> масштабируются в момент построения так, чтобы сжатая функция была самонормированной (<code>&lt;phi|phi&gt; = 1</code>) независимо от того, какое соглашение о нормировке подразумевали исходные опубликованные коэффициенты.</dd>
+<dt>Ошибки</dt><dd>Нет.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>mod sto3g</code></p>
+<p class="desc">Базисные наборы STO-3G, проверенные по Basis Set Exchange (basissetexchange.org, воспроизводит Hehre, Stewart &amp; Pople, <em>J. Chem. Phys.</em> 51, 2657, 1969), а не восстановленные по памяти.</p>
+<dl class="meta">
+<dt>Функции</dt><dd>
+<ul class="plist">
+<li><code>fn hydrogen_1s(center: Vec3) -&gt; ContractedGaussian</code> — функция 1s STO-3G для водорода.</li>
+<li><code>fn helium_1s(center: Vec3) -&gt; ContractedGaussian</code> — функция 1s STO-3G для гелия.</li>
+</ul>
+</dd>
+<dt>Ошибки</dt><dd>Нет.</dd>
+<dt>Примечания</dt><dd><code>helium_1s</code> использует стандартную оптимизированную экспоненту Basis Set Exchange / Hehre-Stewart-Pople (эффективная дзета &asymp; 1.69) — ту, что по умолчанию используют <code>PySCF</code>/<code>NWChem</code>/<code>GAMESS</code>. Собственный рабочий пример HeH+ у Szabo &amp; Ostlund использует другую, нестандартную экспоненту гелия (дзета = 2.0925) по педагогическим причинам, специфичным для этого учебника, и сходится к другой энергии (&asymp; -2.86066 Ha), чем воспроизводит этот базис (&asymp; -2.84184 Ha) при той же геометрии — обе энергии «корректны», просто для двух разных базисных наборов. §9.24 использует стандартное-базисное значение этого крейта, а не учебника.</dd>
+</dl>
+</div>
+
+<h3 id="qc-integrals">8.2 Интегралы (модуль <code>integrals</code>)</h3>
+<p>Одно- и двухэлектронные интегралы над сжатыми s-типными гауссовыми базисными функциями, через стандартные формулы теоремы о произведении гауссиан / функции Бойса (Szabo &amp; Ostlund, приложение A).</p>
+
+<div class="api">
+<p class="sig"><code>fn boys_f0(x: f64) -&gt; f64</code></p>
+<p class="desc">Функция Бойса нулевого порядка.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd><code>x</code> (<code>f64</code>).</dd>
+<dt>Возвращает</dt><dd><code>f64</code> — <code>F0(x) = (1/2) sqrt(pi/x) erf(sqrt(x))</code>; <code>F0(0) = 1</code>.</dd>
+<dt>Ошибки</dt><dd>Нет.</dd>
+<dt>Примечания</dt><dd>Ниже <code>x = 1e-8</code> замкнутая формула теряет точность из-за взаимного уничтожения (<code>erf(sqrt(x))/sqrt(x) -&gt; 1</code> при <code>x -&gt; 0</code>); вместо неё там используется ряд Тейлора из трёх членов (<code>1 - x/3 + x^2/10</code>).</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn overlap(a: &amp;ContractedGaussian, b: &amp;ContractedGaussian) -&gt; f64</code></p>
+<p class="desc">Интеграл перекрытия <code>&lt;A|B&gt;</code> между двумя сжатыми s-типными базисными функциями.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd><code>a</code>, <code>b</code> (<code>&amp;ContractedGaussian</code>).</dd>
+<dt>Возвращает</dt><dd><code>f64</code>.</dd>
+<dt>Ошибки</dt><dd>Нет.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn kinetic(a: &amp;ContractedGaussian, b: &amp;ContractedGaussian) -&gt; f64</code></p>
+<p class="desc">Интеграл кинетической энергии <code>&lt;A|-1/2 &nabla;^2|B&gt;</code> между двумя сжатыми s-типными базисными функциями.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd><code>a</code>, <code>b</code> (<code>&amp;ContractedGaussian</code>).</dd>
+<dt>Возвращает</dt><dd><code>f64</code>.</dd>
+<dt>Ошибки</dt><dd>Нет.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn nuclear_attraction(a: &amp;ContractedGaussian, b: &amp;ContractedGaussian, nucleus: Vec3, z: f64) -&gt; f64</code></p>
+<p class="desc">Интеграл притяжения к ядру <code>&lt;A| -Z/|r - C| |B&gt;</code> для точечного заряда в <code>nucleus</code>.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd>
+<ul class="plist">
+<li><code>a</code>, <code>b</code> (<code>&amp;ContractedGaussian</code>).</li>
+<li><code>nucleus</code> (<code>Vec3</code>) — положение точечного заряда.</li>
+<li><code>z</code> (<code>f64</code>) — величина точечного заряда.</li>
+</ul>
+</dd>
+<dt>Возвращает</dt><dd><code>f64</code>.</dd>
+<dt>Ошибки</dt><dd>Нет.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn electron_repulsion(a: &amp;ContractedGaussian, b: &amp;ContractedGaussian, c: &amp;ContractedGaussian, d: &amp;ContractedGaussian) -&gt; f64</code></p>
+<p class="desc">Двухэлектронный интеграл отталкивания <code>(ab|cd)</code> (нотация химика: электрон 1 в <code>a, b</code>; электрон 2 в <code>c, d</code>) между четырьмя сжатыми s-типными базисными функциями.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd><code>a</code>, <code>b</code>, <code>c</code>, <code>d</code> (<code>&amp;ContractedGaussian</code>).</dd>
+<dt>Возвращает</dt><dd><code>f64</code>.</dd>
+<dt>Ошибки</dt><dd>Нет.</dd>
+</dl>
+</div>
+
+<h3 id="qc-scf">8.3 SCF (модуль <code>scf</code>)</h3>
+<p>Жёсткий закрыто-оболочечный метод Хартри-Фока через симметричную ортогонализацию матрицы перекрытия (Szabo &amp; Ostlund, гл. 3).</p>
+
+<div class="api">
+<p class="sig"><code>struct QmAtom { charge: f64, position: Vec3 }</code></p>
+<p class="desc">Точечно-зарядное ядро для расчёта SCF.</p>
+<dl class="meta">
+<dt>Поля</dt><dd><code>charge</code> (<code class="ptype">f64</code>) — заряд ядра Z (например, 1.0 для водорода, 2.0 для гелия); <code>position</code> (<code class="ptype">Vec3</code>).</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>struct ScfResult { total_energy: f64, electronic_energy: f64, nuclear_repulsion: f64, orbital_energies: Vec&lt;f64&gt;, iterations: usize, converged: bool }</code></p>
+<p class="desc">Результат запуска <code>rhf</code>.</p>
+<dl class="meta">
+<dt>Поля</dt><dd>
+<ul class="plist">
+<li><code>total_energy</code> (<code class="ptype">f64</code>) — <code>electronic_energy + nuclear_repulsion</code>, в хартри.</li>
+<li><code>electronic_energy</code> (<code class="ptype">f64</code>) — сошедшаяся электронная энергия.</li>
+<li><code>nuclear_repulsion</code> (<code class="ptype">f64</code>) — сумма <code>charge_i * charge_j / r_ij</code> по всем парам ядер.</li>
+<li><code>orbital_energies</code> (<code class="ptype">Vec&lt;f64&gt;</code>) — энергии молекулярных орбиталей, по возрастанию, из финальной диагонализации матрицы Фока.</li>
+<li><code>iterations</code> (<code class="ptype">usize</code>) — число выполненных итераций SCF.</li>
+<li><code>converged</code> (<code class="ptype">bool</code>) — достигнут ли <code>energy_tolerance</code> в пределах <code>max_iterations</code>.</li>
+</ul>
+</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn rhf(atoms: &amp;[QmAtom], basis: &amp;[ContractedGaussian], n_electrons: usize, max_iterations: usize, energy_tolerance: f64) -&gt; ScfResult</code></p>
+<p class="desc">Запускает закрыто-оболочечный RHF до самосогласованности.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd>
+<ul class="plist">
+<li><code>atoms</code> (<code>&amp;[QmAtom]</code>) — ядра.</li>
+<li><code>basis</code> (<code>&amp;[ContractedGaussian]</code>) — одна сжатая базисная функция на запись, в любом порядке.</li>
+<li><code>n_electrons</code> (<code>usize</code>) — полное число электронов; должно быть чётным.</li>
+<li><code>max_iterations</code> (<code>usize</code>) — предел числа итераций.</li>
+<li><code>energy_tolerance</code> (<code>f64</code>) — порог сходимости по изменению электронной энергии между итерациями.</li>
+</ul>
+</dd>
+<dt>Возвращает</dt><dd><code>ScfResult</code>.</dd>
+<dt>Ошибки</dt><dd>Паника, если <code>n_electrons</code> нечётно (закрыто-оболочечный RHF не имеет представления для неспаренного электрона), либо если <code>basis</code> пуст.</dd>
+<dt>Примечания</dt><dd>Строит матрицы перекрытия, остовного гамильтониана и двухэлектронного отталкивания один раз, затем итерирует: строит матрицу Фока из текущей плотности, диагонализует её в ортогонализованном базисе, формирует новую плотность из занятых орбиталей и проверяет изменение электронной энергии относительно <code>energy_tolerance</code>.</dd>
+</dl>
+</div>
+
+<h2 id="examples">9. Примеры использования</h2>
 <p>
 Каждый пример использует только документированные выше сигнатуры. <code>core-chem</code>,
 <code>chem-io</code> и <code>chem-descriptors</code> — внутренние крейты репозитория (не
@@ -1516,7 +1705,7 @@ cargo fmt --all</code></pre>
 Числовые результаты в комментариях совпадают с набором тестов этого репозитория.
 </p>
 
-<p class="ex-title">8.1 Разбор строки SMILES и просмотр атомов</p>
+<p class="ex-title">9.1 Разбор строки SMILES и просмотр атомов</p>
 <p class="ex-types">Ключевые переменные: <code>mol: MolGraph</code>; <code>id: AtomId</code>; <code>atom: &amp;Atom</code> (переменная цикла); <code>total_h: u32</code>.</p>
 <pre><code>use core_chem::parse_smiles;
 
@@ -1542,7 +1731,7 @@ fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
     Ok(())
 }</code></pre>
 
-<p class="ex-title">8.2 Обход связей и соседей</p>
+<p class="ex-title">9.2 Обход связей и соседей</p>
 <p class="ex-types">Ключевые переменные: <code>mol: MolGraph</code>; <code>first: AtomId</code>; <code>neighbor: AtomId</code>; <code>bond: &amp;Bond</code>.</p>
 <pre><code>use core_chem::parse_smiles;
 
@@ -1556,7 +1745,7 @@ fn main() {
     }
 }</code></pre>
 
-<p class="ex-title">8.3 Построение <code>MolGraph</code> вручную</p>
+<p class="ex-title">9.3 Построение <code>MolGraph</code> вручную</p>
 <p>Этанол, построенный непосредственно из литералов <code>Atom</code>/<code>Bond</code> вместо разбора SMILES.</p>
 <p class="ex-types">Ключевые переменные: <code>mol: MolGraph</code>; <code>c1: AtomId</code>, <code>c2: AtomId</code>, <code>o1: AtomId</code>.</p>
 <pre><code>use core_chem::{Atom, Bond, BondOrder, Element, MolGraph, Stereo};
@@ -1597,7 +1786,7 @@ fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
     Ok(())
 }</code></pre>
 
-<p class="ex-title">8.4 Валидация обнаруживает химически невозможную структуру</p>
+<p class="ex-title">9.4 Валидация обнаруживает химически невозможную структуру</p>
 <p class="ex-types">Ключевые переменные: <code>mol: MolGraph</code>; <code>e: ChemError</code> (в ветке <code>Err</code>).</p>
 <pre><code>use core_chem::parse_smiles;
 
@@ -1611,7 +1800,7 @@ fn main() {
     }
 }</code></pre>
 
-<p class="ex-title">8.5 Канонический SMILES для двух записей этанола</p>
+<p class="ex-title">9.5 Канонический SMILES для двух записей этанола</p>
 <p>
 <code>CCO</code> и <code>OCC</code> — обе этанол. Прямое сравнение строк сообщает, что они
 разные; сравнение их канонических форм сообщает, что они идентичны.
@@ -1627,7 +1816,7 @@ fn main() {
     println!("этанол канонизируется в: {a}");
 }</code></pre>
 
-<p class="ex-title">8.6 Канонический SMILES для молекулы побольше (аспирин)</p>
+<p class="ex-title">9.6 Канонический SMILES для молекулы побольше (аспирин)</p>
 <p class="ex-types">Ключевые переменные: <code>a: String</code>, <code>b: String</code>.</p>
 <pre><code>use core_chem::{parse_smiles, to_canonical_smiles};
 
@@ -1639,7 +1828,7 @@ fn main() {
     println!("аспирин канонизируется в: {a}");
 }</code></pre>
 
-<p class="ex-title">8.7 Ароматичность: бензол, записанный двумя способами</p>
+<p class="ex-title">9.7 Ароматичность: бензол, записанный двумя способами</p>
 <p class="ex-types">Ключевые переменные: <code>a: String</code>, <code>b: String</code>.</p>
 <pre><code>use core_chem::{parse_smiles, to_canonical_smiles};
 
@@ -1651,14 +1840,14 @@ fn main() {
     println!("бензол канонизируется в: {a}");
 }</code></pre>
 
-<p class="ex-title">8.8 Фьюженные ароматические кольца: нафталин</p>
+<p class="ex-title">9.8 Фьюженные ароматические кольца: нафталин</p>
 <p>
 Нафталин — два бензольных кольца, слитые по общей связи; каждый мостиковый атом углерода
 лежит сразу на трёх ароматических кольцевых связях. Плоское приближение «1.5 электрона на
 ароматическую связь» дало бы для такого атома 3 &times; 1.5 = 4.5, что превышает
 валентность углерода 4, и <code>validate()</code> отверг бы его. Шаг кекулизации
 <code>core-chem</code> (§3.2) сначала приводит связи к альтернирующей одинарно-двойной
-картине. См. также §8.13 — тот же механизм на гетероароматических кольцах.
+картине. См. также §9.13 — тот же механизм на гетероароматических кольцах.
 </p>
 <p class="ex-types">Ключевые переменные: <code>a: String</code>, <code>b: String</code>; <code>mol: MolGraph</code>; <code>total_h: u32</code>.</p>
 <pre><code>use core_chem::{parse_smiles, to_canonical_smiles};
@@ -1677,7 +1866,7 @@ fn main() {
     assert_eq!(total_h, 8); <span class="cm">// нафталин = C10H8</span>
 }</code></pre>
 
-<p class="ex-title">8.9 Кофеин</p>
+<p class="ex-title">9.9 Кофеин</p>
 <p>
 Кофеин (1,3,7-триметилксантин, C8H10N4O2), записанный с явными двойными связями, а не
 через атомы в нижнем регистре, так что его слитая пяти-шестичленная кольцевая система не
@@ -1699,7 +1888,7 @@ fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
     Ok(())
 }</code></pre>
 
-<p class="ex-title">8.10 Чтение строки SDF через <code>chem-io</code></p>
+<p class="ex-title">9.10 Чтение строки SDF через <code>chem-io</code></p>
 <p class="ex-types">Ключевые переменные: <code>mols: Vec&lt;MolGraph&gt;</code>; <code>mol: &amp;MolGraph</code>; <code>carbons: usize</code>, <code>oxygens: usize</code>.</p>
 <pre><code>use chem_io::read_sdf_string;
 use core_chem::Element;
@@ -1750,7 +1939,7 @@ fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
     Ok(())
 }</code></pre>
 
-<p class="ex-title">8.11 Чтение строки MOL2</p>
+<p class="ex-title">9.11 Чтение строки MOL2</p>
 <p class="ex-types">Ключевые переменные: <code>mols: Vec&lt;MolGraph&gt;</code>.</p>
 <pre><code>use chem_io::read_mol2_string;
 
@@ -1776,7 +1965,7 @@ fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
     Ok(())
 }</code></pre>
 
-<p class="ex-title">8.12 Чтение строки XYZ (связи выводятся из геометрии)</p>
+<p class="ex-title">9.12 Чтение строки XYZ (связи выводятся из геометрии)</p>
 <p class="ex-types">Ключевые переменные: <code>xyz: &amp;str</code>; <code>mols: Vec&lt;MolGraph&gt;</code>.</p>
 <pre><code>use chem_io::read_xyz_string;
 
@@ -1794,14 +1983,14 @@ fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
     Ok(())
 }</code></pre>
 
-<p class="ex-title">8.13 Кекулизация на фьюженном гетероцикле: индол</p>
+<p class="ex-title">9.13 Кекулизация на фьюженном гетероцикле: индол</p>
 <p>
 Индол сливает бензольное кольцо с пиррольным по общей связи; два атома углерода слияния
 лежат на трёх ароматических кольцевых связях каждый, а пиррольный азот несёт явный H
 (<code>[nH]</code>), а не обычный нижний <code>n</code>. Шаг кекулизации (двудольное
 паросочетание по атомам, которым ещё требуется двойная связь) имеет отдельные тесты для
 пиридина, пиррола, фурана, тиофена, индола и имидазола (два по-разному типизированных
-азота в одном кольце), в дополнение к нафталину (§8.8).
+азота в одном кольце), в дополнение к нафталину (§9.8).
 </p>
 <p class="ex-types">Ключевые переменные: <code>mol: MolGraph</code>; <code>total_h: u32</code>.</p>
 <pre><code>use core_chem::parse_smiles;
@@ -1817,7 +2006,7 @@ fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
     Ok(())
 }</code></pre>
 
-<p class="ex-title">8.14 TPSA аспирина</p>
+<p class="ex-title">9.14 TPSA аспирина</p>
 <p class="ex-types">Ключевые переменные: <code>aspirin: MolGraph</code>; <code>tpsa: f64</code>.</p>
 <pre><code>use chem_descriptors::calc_tpsa;
 use core_chem::parse_smiles;
@@ -1833,11 +2022,11 @@ fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
     Ok(())
 }</code></pre>
 
-<p class="ex-title">8.15 Запуск полного реестра дескрипторов</p>
+<p class="ex-title">9.15 Запуск полного реестра дескрипторов</p>
 <p>
 Эта молекула получена из <code>parse_smiles</code> (только топология, без конформера),
 поэтому <code>RadiusOfGyration</code> в выведенной карте возвращается как
-<code>NaN</code>; случай с конформером — в §8.16.
+<code>NaN</code>; случай с конформером — в §9.16.
 </p>
 <p class="ex-types">Ключевые переменные: <code>mol: MolGraph</code>; <code>registry: DescriptorRegistry</code>; <code>values: HashMap&lt;&amp;str, f64&gt;</code>; <code>names: Vec&lt;&amp;&amp;str&gt;</code>.</p>
 <pre><code>use chem_descriptors::DescriptorRegistry;
@@ -1856,7 +2045,7 @@ fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
     Ok(())
 }</code></pre>
 
-<p class="ex-title">8.16 От строки SDF к радиусу инерции</p>
+<p class="ex-title">9.16 От строки SDF к радиусу инерции</p>
 <p>Чтение строки SDF сохраняет её 3D-координаты как конформер (§4.2), что требуется <code>RadiusOfGyration</code> (§5.6).</p>
 <p class="ex-types">Ключевые переменные: <code>mols: Vec&lt;MolGraph&gt;</code>; <code>mol: &amp;MolGraph</code>; <code>rg: f64</code>.</p>
 <pre><code>use chem_descriptors::{Descriptor, RadiusOfGyration};
@@ -1908,7 +2097,7 @@ fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
     Ok(())
 }</code></pre>
 
-<p class="ex-title">8.17 Чтение строки PDB</p>
+<p class="ex-title">9.17 Чтение строки PDB</p>
 <p>
 Этанол с явными связями <code>CONECT</code>, так что инференс связей по расстояниям не
 нужен. Колонки строятся через явные ширины полей, а не через буквально набранные пробелы.
@@ -1957,7 +2146,7 @@ fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
     Ok(())
 }</code></pre>
 
-<p class="ex-title">8.18 Исправление заряд/валентность: оксоний и хлорид</p>
+<p class="ex-title">9.18 Исправление заряд/валентность: оксоний и хлорид</p>
 <p>Демонстрирует исправленное поведение <code>charge_delta</code>, описанное в §3.2.</p>
 <p class="ex-types">Ключевые переменные: <code>oxonium: MolGraph</code>, <code>chloride: MolGraph</code>; <code>o_id: AtomId</code>, <code>cl_id: AtomId</code>.</p>
 <pre><code>use core_chem::parse_smiles;
@@ -1978,7 +2167,7 @@ fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
     Ok(())
 }</code></pre>
 
-<p class="ex-title">8.19 Принадлежность кольцу: межкольцевая связь бифенила</p>
+<p class="ex-title">9.19 Принадлежность кольцу: межкольцевая связь бифенила</p>
 <p>
 Бифенил — два бензольных кольца, соединённые одной связью. Оба конца этой связи —
 кольцевые атомы, но сама связь не входит ни в одно из колец — именно это различие и
@@ -2004,7 +2193,7 @@ fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
     Ok(())
 }</code></pre>
 
-<p class="ex-title">8.20 ECFP-фингерпринты и сходство по Танимото/Dice</p>
+<p class="ex-title">9.20 ECFP-фингерпринты и сходство по Танимото/Dice</p>
 <p class="ex-types">Ключевые переменные: <code>fp_ethanol: Fingerprint</code>, <code>fp_propanol: Fingerprint</code>, <code>fp_benzene: Fingerprint</code>; <code>similar: f64</code>, <code>dissimilar: f64</code>.</p>
 <pre><code>use core_chem::{dice, ecfp, parse_smiles, tanimoto};
 
@@ -2026,7 +2215,7 @@ fn main() {
     assert_eq!(dice(&amp;fp_ethanol, &amp;fp_ethanol), 1.0);
 }</code></pre>
 
-<p class="ex-title">8.21 Ранжирование кандидатов по сходству через <code>chem-scoring</code></p>
+<p class="ex-title">9.21 Ранжирование кандидатов по сходству через <code>chem-scoring</code></p>
 <p class="ex-types">Ключевые переменные: <code>query: MolGraph</code>; <code>candidates: Vec&lt;MolGraph&gt;</code>; <code>scorer: TanimotoSimilarity</code>; <code>idx: usize</code>, <code>score: f64</code>.</p>
 <pre><code>use chem_scoring::{most_similar, ScoringFunction, TanimotoSimilarity};
 use core_chem::parse_smiles;
@@ -2047,7 +2236,7 @@ fn main() {
     println!("наиболее похожий кандидат: индекс {idx}, оценка {score:.3}");
 }</code></pre>
 
-<p class="ex-title">8.22 Минимальный запуск докинга</p>
+<p class="ex-title">9.22 Минимальный запуск докинга</p>
 <p>
 Две одноатомные (углеродные) «молекулы», выступающие в роли рецептора и лиганда, обе
 типизированы как <code>Hydrophobic</code> (§7.3). <code>score_pose</code> при точном
@@ -2082,7 +2271,66 @@ fn main() {
     assert!(result.score &lt; -0.05, "ожидался почти оптимальный контакт, получено {}", result.score);
 }</code></pre>
 
-<h2 id="limitations">9. Указатель известных ограничений</h2>
+<p class="ex-title">9.23 Жёсткий метод Хартри-Фока на H2</p>
+<p>
+STO-3G H2 при R=1.4 bohr — геометрия, используемая в опубликованных рабочих примерах
+HF/STO-3G с нуля. Вывод ниже получен реальным запуском именно этого кода.
+</p>
+<p class="ex-types">Ключевые переменные: <code>atoms: Vec&lt;QmAtom&gt;</code>; <code>basis: Vec&lt;ContractedGaussian&gt;</code>; <code>result: ScfResult</code>.</p>
+<pre><code>use core_chem::Vec3;
+use quantum_chem::{rhf, sto3g, QmAtom};
+
+fn main() {
+    let bond_length = 1.4; <span class="cm">// bohr</span>
+    let atoms = vec![
+        QmAtom { charge: 1.0, position: Vec3::ZERO },
+        QmAtom { charge: 1.0, position: Vec3::new(bond_length, 0.0, 0.0) },
+    ];
+    let basis = vec![sto3g::hydrogen_1s(atoms[0].position), sto3g::hydrogen_1s(atoms[1].position)];
+
+    let result = rhf(&amp;atoms, &amp;basis, 2, 100, 1e-12);
+
+    const REFERENCE: f64 = -1.1167152548634682;
+    assert!(result.converged);
+    assert!((result.total_energy - REFERENCE).abs() &lt; 1e-5);
+    println!("total_energy = {:.10}", result.total_energy);
+}
+
+<span class="cm">// Реальный вывод:
+// total_energy = -1.1167143252
+// (совпадает с опубликованным эталоном -1.1167152548634682 с точностью до 1e-6 Ha)</span></code></pre>
+
+<p class="ex-title">9.24 Жёсткий метод Хартри-Фока на HeH+</p>
+<p>
+STO-3G HeH+ при R=1.4632 bohr, со стандартной-базисной экспонентой гелия (<a href="#qc-basis">§8.1</a>), а не педагогическим вариантом Szabo &amp; Ostlund.
+</p>
+<p class="ex-types">Ключевые переменные: <code>atoms: Vec&lt;QmAtom&gt;</code>; <code>basis: Vec&lt;ContractedGaussian&gt;</code>; <code>result: ScfResult</code>.</p>
+<pre><code>use core_chem::Vec3;
+use quantum_chem::{rhf, sto3g, QmAtom};
+
+fn main() {
+    let bond_length = 1.4632; <span class="cm">// bohr</span>
+    let atoms = vec![
+        QmAtom { charge: 2.0, position: Vec3::ZERO },                        <span class="cm">// He</span>
+        QmAtom { charge: 1.0, position: Vec3::new(bond_length, 0.0, 0.0) },  <span class="cm">// H</span>
+    ];
+    let basis = vec![sto3g::helium_1s(atoms[0].position), sto3g::hydrogen_1s(atoms[1].position)];
+
+    let result = rhf(&amp;atoms, &amp;basis, 2, 100, 1e-12);
+
+    const REFERENCE: f64 = -2.8418364990824458;
+    assert!(result.converged);
+    assert!((result.total_energy - REFERENCE).abs() &lt; 1e-5);
+    println!("total_energy = {:.10}", result.total_energy);
+}
+
+<span class="cm">// Реальный вывод:
+// total_energy = -2.8418364976
+// (совпадает со стандартным-базисным эталоном -2.8418364990824458 с точностью до 2e-9 Ha;
+//  не совпадает с собственным значением Szabo & Ostlund -2.86066 Ha, которое использует
+//  другую, нестандартную экспоненту гелия -- см. примечания к sto3g::helium_1s, §8.1)</span></code></pre>
+
+<h2 id="limitations">10. Указатель известных ограничений</h2>
 <p>
 Каждое ограничение ниже документировано как пометка
 <span class="todo-label" style="background:var(--todo-bg);border:1px dashed var(--todo-border);padding:0.05rem 0.4rem;border-radius:4px;">Требует доработки</span>
@@ -2093,26 +2341,30 @@ fn main() {
 <tr><td>§3.1 (<code>Stereo</code>)</td><td>Маркеры направления связи и хиральности разбираются, но не преобразуются в дескрипторы стереохимии.</td></tr>
 <tr><td>§3.3 (<code>parse_smiles</code>)</td><td>Wildcard-атом <code>*</code> и синтаксис SMARTS не поддерживаются.</td></tr>
 <tr><td>§3.4 (<code>canonical_ranks</code>)</td><td>Тай-брейк не проверен для гипотетического неавтоморфного графа, который 1-WL уточнение не может разделить.</td></tr>
-<tr><td>§3.2 (модель валентности)</td><td><strong>Исправлено</strong>, не является текущим ограничением — ошибка знака в <code>charge_delta</code> для O/S/галогенов; см. пометку в §3.2 и демонстрацию в §8.18.</td></tr>
+<tr><td>§3.2 (модель валентности)</td><td><strong>Исправлено</strong>, не является текущим ограничением — ошибка знака в <code>charge_delta</code> для O/S/галогенов; см. пометку в §3.2 и демонстрацию в §9.18.</td></tr>
 <tr><td>§4.2 (<code>from_sdfrust_molecule</code>)</td><td>Dummy/query/R-group атомы и нестандартные query-типы связей MDL не конвертируются в химически значимые значения.</td></tr>
 <tr><td>§4.3 (PDB-ридер)</td><td>Мультимодельные файлы дают только первую модель; вывод элемента без колонок 77&ndash;78 — эвристика по имени.</td></tr>
 <tr><td>§5.4 (<code>MolLogP</code>)</td><td>Частичное покрытие типов атомов; непокрытые атомы переходят на обобщённое значение для своего элемента.</td></tr>
 <tr><td>§5.5 (<code>partial_charges_approx</code>)</td><td>Не проверено по опубликованной таблице параметров Gasteiger-Marsili.</td></tr>
 <tr><td>§7.3 (<code>classify</code>)</td><td>Классификация донор/акцептор — приближение к вышестоящей типизации PDBQT, которую этот крейт не выполняет; отдельный факт от проверенных радиусов и исключения серы/фосфора в том же модуле.</td></tr>
+<tr><td>§8 (область действия <code>quantum-chem</code>)</td><td>Пока нет p-типных орбиталей — блокирует H2O и любую систему с O/N/C/F; можно рассчитать только системы с одними s-типными атомами (H2, HeH+, H2+, He2, …).</td></tr>
+<tr><td>§8 (проверка <code>quantum-chem</code>)</td><td>Проверено с точностью до ~1 микрохартри по независимо опубликованным эталонным энергиям, но пока не по живому локальному запуску NWChem/PySCF/GAMESS (сборка wheel-пакета PySCF локально не удалась — нет BLAS).</td></tr>
 </table>
 <p>
 Также не реализовано ни в одном месте репозитория: генератор конформеров (§3.7); формат
 файлов структур CML в <code>chem-io</code> (PDB реализован; SDF, MOL2, XYZ и PDB — четыре
-поддерживаемых формата); и, в <code>docking</code>, гибкость торсий лиганда и гибкость
+поддерживаемых формата); в <code>docking</code> — гибкость торсий лиганда и гибкость
 боковых цепей рецептора (§7 покрывает только жёсткое размещение — 3 трансляционные + 3
-вращательные степени свободы).
+вращательные степени свободы); и в <code>quantum-chem</code> — оптимизация геометрии,
+колебательные частоты, post-HF корреляция (MP2/CCSD) и DFT — только энергия в одной
+точке методом RHF (§8).
 </p>
 
 <hr>
 <footer>
 Справочник по API крейтов <code>core-chem</code>, <code>chem-io</code>,
-<code>chem-descriptors</code>, <code>chem-scoring</code> и <code>docking</code>
-репозитория <code>comp-chem</code>.
+<code>chem-descriptors</code>, <code>chem-scoring</code>, <code>docking</code> и
+<code>quantum-chem</code> репозитория <code>comp-chem</code>.
 </footer>
 
 </div>

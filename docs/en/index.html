@@ -96,7 +96,7 @@
 
 <div class="lang-switch"><a href="../ru/index.html">Русская версия</a></div>
 <h1>comp-chem</h1>
-<p class="subtitle">API reference for <code>core-chem</code>, <code>chem-io</code>, <code>chem-descriptors</code>, <code>chem-scoring</code>, and <code>docking</code></p>
+<p class="subtitle">API reference for <code>core-chem</code>, <code>chem-io</code>, <code>chem-descriptors</code>, <code>chem-scoring</code>, <code>docking</code>, and <code>quantum-chem</code></p>
 
 <div class="toc">
 <strong>Contents</strong>
@@ -150,8 +150,15 @@
       <li><a href="#dk-search">7.5 Pose search</a></li>
     </ul>
   </li>
-  <li><a href="#examples">8. Worked examples</a></li>
-  <li><a href="#limitations">9. Known limitations index</a></li>
+  <li><a href="#quantum-chem">8. <code>quantum-chem</code> reference
+    <ul>
+      <li><a href="#qc-basis">8.1 Basis functions</a></li>
+      <li><a href="#qc-integrals">8.2 Integrals</a></li>
+      <li><a href="#qc-scf">8.3 SCF</a></li>
+    </ul>
+  </li>
+  <li><a href="#examples">9. Worked examples</a></li>
+  <li><a href="#limitations">10. Known limitations index</a></li>
 </ul>
 </div>
 
@@ -519,7 +526,7 @@ at least one conformer.
 </dl>
 </div>
 
-<div class="todo"><span class="todo-label">Fixed</span>The internal <code>charge_delta</code> function (used by <code>hydrogen_count</code>, <code>implicit_h_by_valence</code>, and <code>validate</code>) previously applied the opposite sign for oxygen, sulfur, and the halogens: a cation lost a bond and an anion gained one for those elements. Per the definition of formal charge, a cation gains one bond and an anion loses one, uniformly across every element with a default valence. <code>C[O+]</code> now correctly gets 2 implicit hydrogens (3 bonds total, as in H3O+) rather than 0; <code>[Cl-]</code> now correctly gets 0 implicit hydrogens (0 bonds, as in Cl-) rather than 2. Nitrogen and phosphorus were unaffected by the bug (already correct). Runnable demonstration: §8.18.</div>
+<div class="todo"><span class="todo-label">Fixed</span>The internal <code>charge_delta</code> function (used by <code>hydrogen_count</code>, <code>implicit_h_by_valence</code>, and <code>validate</code>) previously applied the opposite sign for oxygen, sulfur, and the halogens: a cation lost a bond and an anion gained one for those elements. Per the definition of formal charge, a cation gains one bond and an anion loses one, uniformly across every element with a default valence. <code>C[O+]</code> now correctly gets 2 implicit hydrogens (3 bonds total, as in H3O+) rather than 0; <code>[Cl-]</code> now correctly gets 0 implicit hydrogens (0 bonds, as in Cl-) rather than 2. Nitrogen and phosphorus were unaffected by the bug (already correct). Runnable demonstration: §9.18.</div>
 
 <h3 id="cc-smiles">3.3 SMILES reader</h3>
 
@@ -1058,7 +1065,7 @@ contribution table was transcribed from RDKit's reference implementation
 <dt>Returns</dt><dd><code>f64</code> — TPSA in Å², summed over N and O atoms; environments with no table entry use the table's generic fallback formula rather than contributing 0.</dd>
 <dt>Raises</dt><dd>None.</dd>
 </dl>
-<p>Reference: P. Ertl, B. Rohde, P. Selzer, <em>J. Med. Chem.</em> 43, 3714&ndash;3717 (2000). Worked example: §8.14 (aspirin, 63.60 Å²).</p>
+<p>Reference: P. Ertl, B. Rohde, P. Selzer, <em>J. Med. Chem.</em> 43, 3714&ndash;3717 (2000). Worked example: §9.14 (aspirin, 63.60 Å²).</p>
 </div>
 
 <h3 id="cd-logp">5.4 LogP / Crippen (<code>crippen</code> module)</h3>
@@ -1261,7 +1268,7 @@ first converts each method's scores to within-method ranks, then combines the ra
 Rigid-body molecular docking: a binding-site grid box, AutoDock Vina's atom typing and
 empirical pairwise scoring function, and a simulated-annealing pose search. Scope: rigid
 receptor, rigid ligand — 3 translational + 3 rotational degrees of freedom. No ligand
-torsion flexibility and no receptor side-chain flexibility (see §9).
+torsion flexibility and no receptor side-chain flexibility (see §10).
 </p>
 
 <h3 id="dk-grid">7.1 <code>GridBox</code></h3>
@@ -1492,11 +1499,190 @@ feature.
 </dd>
 <dt>Returns</dt><dd><code>DockingResult</code> — the best-scoring pose encountered over the run.</dd>
 <dt>Raises</dt><dd>None.</dd>
-<dt>Notes</dt><dd>Starts from a random pose within <code>grid</code> (translation radius = half the grid's smallest dimension). Each step perturbs the current pose, computes its score, and accepts it outright if it is better, or with Metropolis probability <code>exp((current_score - candidate_score) / temperature)</code> otherwise; temperature is multiplied by <code>config.cooling_rate</code> every step. Searches only the ligand's rigid-body placement (3 translational + 3 rotational degrees of freedom) — does not rotate individual torsions (see §9).</dd>
+<dt>Notes</dt><dd>Starts from a random pose within <code>grid</code> (translation radius = half the grid's smallest dimension). Each step perturbs the current pose, computes its score, and accepts it outright if it is better, or with Metropolis probability <code>exp((current_score - candidate_score) / temperature)</code> otherwise; temperature is multiplied by <code>config.cooling_rate</code> every step. Searches only the ligand's rigid-body placement (3 translational + 3 rotational degrees of freedom) — does not rotate individual torsions (see §10).</dd>
 </dl>
 </div>
 
-<h2 id="examples">8. Worked examples</h2>
+<h2 id="quantum-chem">8. <code>quantum-chem</code> reference</h2>
+<p>
+Restricted (closed-shell) Hartree-Fock over s-type contracted Gaussian basis functions.
+Scope, by design: s-type basis functions only (covers H/He's STO-3G 1s shell, not the 2p
+shell needed for O/N/C/F — p-type integrals are a separate, larger piece of work, not yet
+implemented); restricted closed-shell only (even electron count; no UHF/ROHF); single-point
+energy only — no geometry optimization, no frequencies, no post-HF (MP2/CCSD), no DFT.
+</p>
+<p>
+The integral formulas and SCF procedure follow the standard derivation in Szabo &amp;
+Ostlund, <em>Modern Quantum Chemistry</em>. Beyond self-consistency checks (a normalized
+basis function's self-overlap must equal exactly 1.0), end-to-end results are checked
+against independently-published reference total energies: H2 at R=1.4 bohr matches a
+published from-scratch HF/STO-3G implementation to within 1 microHartree, and HeH+ at
+R=1.4632 bohr matches the standard-basis reference independently reproduced by PySCF and
+Spartan Student Edition (worked examples: §9.23, §9.24). Because RHF over a fixed geometry
+and basis has no implementation freedom — every correct implementation converges to the
+same mathematical answer — matching either published reference to this precision is
+evidence for matching both, even though neither NWChem, PySCF, nor GAMESS was run locally
+for this check (see §10).
+</p>
+<div class="todo"><span class="todo-label">Needs work</span>Only s-type basis functions are implemented. This covers H and He's STO-3G 1s shell but not the 2p shell any O/N/C/F atom needs — H2O and any system containing a heavier main-group atom cannot be run with this crate yet. p-type integrals (angular-momentum-aware Gaussian integrals via Hermite expansion or the McMurchie-Davidson scheme) are a separate, larger piece of work.</div>
+<div class="todo"><span class="todo-label">Needs work</span>End-to-end results are checked against independently-published reference energies (above), not against a live local run of NWChem, PySCF, or GAMESS — none of the three was run on this machine for this check; PySCF's wheel failed to build locally for lack of a BLAS library. RHF over a fixed geometry and basis has no implementation freedom, so matching a verified published reference to this precision is strong evidence of matching those tools too, but it has not been directly confirmed against a live run of any of them.</div>
+
+<h3 id="qc-basis">8.1 Basis functions (<code>basis</code> module)</h3>
+
+<div class="api">
+<p class="sig"><code>struct Primitive { exponent: f64, coefficient: f64 }</code></p>
+<p class="desc">One primitive Gaussian <code>coefficient * exp(-exponent * r^2)</code> inside a contracted basis function.</p>
+<dl class="meta">
+<dt>Fields</dt><dd><code>exponent</code> (<code class="ptype">f64</code>); <code>coefficient</code> (<code class="ptype">f64</code>).</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>struct ContractedGaussian { center: Vec3, primitives: Vec&lt;Primitive&gt; }</code></p>
+<p class="desc">A contracted s-type Gaussian: a fixed linear combination of primitive Gaussians sharing one center.</p>
+<dl class="meta">
+<dt>Fields</dt><dd><code>center</code> (<code class="ptype">Vec3</code>); <code>primitives</code> (<code class="ptype">Vec&lt;Primitive&gt;</code>).</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn ContractedGaussian::new_s(center: Vec3, raw: &amp;[(f64, f64)]) -&gt; Self</code></p>
+<p class="desc">Constructs a contracted s-type Gaussian from published basis-set coefficients.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd>
+<ul class="plist">
+<li><code>center</code> (<code>Vec3</code>) — basis function center.</li>
+<li><code>raw</code> (<code>&amp;[(f64, f64)]</code>) — <code>(exponent, coefficient)</code> pairs exactly as published by a basis-set table.</li>
+</ul>
+</dd>
+<dt>Returns</dt><dd><code>ContractedGaussian</code> — <code>coefficient</code> values are rescaled at construction time so the contracted function is self-normalized (<code>&lt;phi|phi&gt; = 1</code>) regardless of what normalization convention the raw published coefficients assumed.</dd>
+<dt>Raises</dt><dd>None.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>mod sto3g</code></p>
+<p class="desc">STO-3G basis sets, verified against the Basis Set Exchange (basissetexchange.org, mirroring Hehre, Stewart &amp; Pople, <em>J. Chem. Phys.</em> 51, 2657, 1969) rather than reconstructed from memory.</p>
+<dl class="meta">
+<dt>Functions</dt><dd>
+<ul class="plist">
+<li><code>fn hydrogen_1s(center: Vec3) -&gt; ContractedGaussian</code> — STO-3G 1s function for hydrogen.</li>
+<li><code>fn helium_1s(center: Vec3) -&gt; ContractedGaussian</code> — STO-3G 1s function for helium.</li>
+</ul>
+</dd>
+<dt>Raises</dt><dd>None.</dd>
+<dt>Notes</dt><dd><code>helium_1s</code> uses the standard Basis Set Exchange / Hehre-Stewart-Pople optimized exponent (effective zeta &asymp; 1.69) — the default <code>PySCF</code>/<code>NWChem</code>/<code>GAMESS</code> use. Szabo &amp; Ostlund's own HeH+ worked example uses a different, non-standard helium exponent (zeta = 2.0925) for pedagogical reasons specific to that textbook, and converges to a different energy (&asymp; -2.86066 Ha) than this basis reproduces (&asymp; -2.84184 Ha) at the same geometry — both are correct RHF/STO-3G energies, just for two different basis sets. §9.24 uses this crate's standard-basis value, not the textbook's.</dd>
+</dl>
+</div>
+
+<h3 id="qc-integrals">8.2 Integrals (<code>integrals</code> module)</h3>
+<p>One- and two-electron integrals over contracted s-type Gaussian basis functions, via the standard Gaussian-product-theorem / Boys-function formulas (Szabo &amp; Ostlund, Appendix A).</p>
+
+<div class="api">
+<p class="sig"><code>fn boys_f0(x: f64) -&gt; f64</code></p>
+<p class="desc">Boys function of order 0.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd><code>x</code> (<code>f64</code>).</dd>
+<dt>Returns</dt><dd><code>f64</code> — <code>F0(x) = (1/2) sqrt(pi/x) erf(sqrt(x))</code>; <code>F0(0) = 1</code>.</dd>
+<dt>Raises</dt><dd>None.</dd>
+<dt>Notes</dt><dd>Below <code>x = 1e-8</code>, the closed-form expression loses precision to cancellation (<code>erf(sqrt(x))/sqrt(x) -&gt; 1</code> as <code>x -&gt; 0</code>); a three-term Taylor series (<code>1 - x/3 + x^2/10</code>) is used there instead.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn overlap(a: &amp;ContractedGaussian, b: &amp;ContractedGaussian) -&gt; f64</code></p>
+<p class="desc">Overlap integral <code>&lt;A|B&gt;</code> between two contracted s-type basis functions.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd><code>a</code>, <code>b</code> (<code>&amp;ContractedGaussian</code>).</dd>
+<dt>Returns</dt><dd><code>f64</code>.</dd>
+<dt>Raises</dt><dd>None.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn kinetic(a: &amp;ContractedGaussian, b: &amp;ContractedGaussian) -&gt; f64</code></p>
+<p class="desc">Kinetic-energy integral <code>&lt;A|-1/2 &nabla;^2|B&gt;</code> between two contracted s-type basis functions.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd><code>a</code>, <code>b</code> (<code>&amp;ContractedGaussian</code>).</dd>
+<dt>Returns</dt><dd><code>f64</code>.</dd>
+<dt>Raises</dt><dd>None.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn nuclear_attraction(a: &amp;ContractedGaussian, b: &amp;ContractedGaussian, nucleus: Vec3, z: f64) -&gt; f64</code></p>
+<p class="desc">Nuclear attraction integral <code>&lt;A| -Z/|r - C| |B&gt;</code> for a point charge at <code>nucleus</code>.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd>
+<ul class="plist">
+<li><code>a</code>, <code>b</code> (<code>&amp;ContractedGaussian</code>).</li>
+<li><code>nucleus</code> (<code>Vec3</code>) — position of the point charge.</li>
+<li><code>z</code> (<code>f64</code>) — magnitude of the point charge.</li>
+</ul>
+</dd>
+<dt>Returns</dt><dd><code>f64</code>.</dd>
+<dt>Raises</dt><dd>None.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn electron_repulsion(a: &amp;ContractedGaussian, b: &amp;ContractedGaussian, c: &amp;ContractedGaussian, d: &amp;ContractedGaussian) -&gt; f64</code></p>
+<p class="desc">Two-electron repulsion integral <code>(ab|cd)</code> (chemist's notation: electron 1 in <code>a, b</code>; electron 2 in <code>c, d</code>) between four contracted s-type basis functions.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd><code>a</code>, <code>b</code>, <code>c</code>, <code>d</code> (<code>&amp;ContractedGaussian</code>).</dd>
+<dt>Returns</dt><dd><code>f64</code>.</dd>
+<dt>Raises</dt><dd>None.</dd>
+</dl>
+</div>
+
+<h3 id="qc-scf">8.3 SCF (<code>scf</code> module)</h3>
+<p>Restricted closed-shell Hartree-Fock via symmetric orthogonalization of the overlap matrix (Szabo &amp; Ostlund, ch. 3).</p>
+
+<div class="api">
+<p class="sig"><code>struct QmAtom { charge: f64, position: Vec3 }</code></p>
+<p class="desc">A point-charge nucleus for the SCF calculation.</p>
+<dl class="meta">
+<dt>Fields</dt><dd><code>charge</code> (<code class="ptype">f64</code>) — nuclear charge Z (e.g. 1.0 for hydrogen, 2.0 for helium); <code>position</code> (<code class="ptype">Vec3</code>).</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>struct ScfResult { total_energy: f64, electronic_energy: f64, nuclear_repulsion: f64, orbital_energies: Vec&lt;f64&gt;, iterations: usize, converged: bool }</code></p>
+<p class="desc">Outcome of an <code>rhf</code> run.</p>
+<dl class="meta">
+<dt>Fields</dt><dd>
+<ul class="plist">
+<li><code>total_energy</code> (<code class="ptype">f64</code>) — <code>electronic_energy + nuclear_repulsion</code>, in Hartree.</li>
+<li><code>electronic_energy</code> (<code class="ptype">f64</code>) — converged electronic energy.</li>
+<li><code>nuclear_repulsion</code> (<code class="ptype">f64</code>) — sum of <code>charge_i * charge_j / r_ij</code> over all nucleus pairs.</li>
+<li><code>orbital_energies</code> (<code class="ptype">Vec&lt;f64&gt;</code>) — molecular orbital energies, ascending, from the final Fock diagonalization.</li>
+<li><code>iterations</code> (<code class="ptype">usize</code>) — number of SCF iterations performed.</li>
+<li><code>converged</code> (<code class="ptype">bool</code>) — whether <code>energy_tolerance</code> was reached within <code>max_iterations</code>.</li>
+</ul>
+</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn rhf(atoms: &amp;[QmAtom], basis: &amp;[ContractedGaussian], n_electrons: usize, max_iterations: usize, energy_tolerance: f64) -&gt; ScfResult</code></p>
+<p class="desc">Runs closed-shell RHF to self-consistency.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd>
+<ul class="plist">
+<li><code>atoms</code> (<code>&amp;[QmAtom]</code>) — nuclei.</li>
+<li><code>basis</code> (<code>&amp;[ContractedGaussian]</code>) — one contracted basis function per entry, any order.</li>
+<li><code>n_electrons</code> (<code>usize</code>) — total electron count; must be even.</li>
+<li><code>max_iterations</code> (<code>usize</code>) — iteration cap.</li>
+<li><code>energy_tolerance</code> (<code>f64</code>) — convergence threshold on the change in electronic energy between iterations.</li>
+</ul>
+</dd>
+<dt>Returns</dt><dd><code>ScfResult</code>.</dd>
+<dt>Raises</dt><dd>Panics if <code>n_electrons</code> is odd (restricted closed-shell HF has no representation for an unpaired electron), or if <code>basis</code> is empty.</dd>
+<dt>Notes</dt><dd>Builds the overlap, core-Hamiltonian, and two-electron-repulsion arrays once, then iterates: build the Fock matrix from the current density, diagonalize it in the orthogonalized basis, form a new density from the occupied orbitals, and check the electronic-energy change against <code>energy_tolerance</code>.</dd>
+</dl>
+</div>
+
+<h2 id="examples">9. Worked examples</h2>
 <p>
 Each example uses only the signatures documented above. <code>core-chem</code>,
 <code>chem-io</code>, and <code>chem-descriptors</code> are internal workspace crates (not
@@ -1506,7 +1692,7 @@ workspace (e.g. <code>crates/core-chem/examples/demo.rs</code>, run with
 Numeric outputs quoted in comments match this workspace's test suite.
 </p>
 
-<p class="ex-title">8.1 Parsing a SMILES string and inspecting atoms</p>
+<p class="ex-title">9.1 Parsing a SMILES string and inspecting atoms</p>
 <p class="ex-types">Key bindings: <code>mol: MolGraph</code>; <code>id: AtomId</code>; <code>atom: &amp;Atom</code> (loop variable); <code>total_h: u32</code>.</p>
 <pre><code>use core_chem::parse_smiles;
 
@@ -1532,7 +1718,7 @@ fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
     Ok(())
 }</code></pre>
 
-<p class="ex-title">8.2 Walking bonds and neighbors</p>
+<p class="ex-title">9.2 Walking bonds and neighbors</p>
 <p class="ex-types">Key bindings: <code>mol: MolGraph</code>; <code>first: AtomId</code>; <code>neighbor: AtomId</code>; <code>bond: &amp;Bond</code>.</p>
 <pre><code>use core_chem::parse_smiles;
 
@@ -1546,7 +1732,7 @@ fn main() {
     }
 }</code></pre>
 
-<p class="ex-title">8.3 Building a <code>MolGraph</code> by hand</p>
+<p class="ex-title">9.3 Building a <code>MolGraph</code> by hand</p>
 <p>Ethanol constructed directly from <code>Atom</code>/<code>Bond</code> literals instead of parsing SMILES.</p>
 <p class="ex-types">Key bindings: <code>mol: MolGraph</code>; <code>c1: AtomId</code>, <code>c2: AtomId</code>, <code>o1: AtomId</code>.</p>
 <pre><code>use core_chem::{Atom, Bond, BondOrder, Element, MolGraph, Stereo};
@@ -1587,7 +1773,7 @@ fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
     Ok(())
 }</code></pre>
 
-<p class="ex-title">8.4 Validation catching a chemically impossible structure</p>
+<p class="ex-title">9.4 Validation catching a chemically impossible structure</p>
 <p class="ex-types">Key bindings: <code>mol: MolGraph</code>; <code>e: ChemError</code> (in the <code>Err</code> arm).</p>
 <pre><code>use core_chem::parse_smiles;
 
@@ -1601,7 +1787,7 @@ fn main() {
     }
 }</code></pre>
 
-<p class="ex-title">8.5 Canonical SMILES for two spellings of ethanol</p>
+<p class="ex-title">9.5 Canonical SMILES for two spellings of ethanol</p>
 <p>
 <code>CCO</code> and <code>OCC</code> are both ethanol. Comparing the two strings directly
 reports them as different; comparing their canonical forms reports them as identical.
@@ -1617,7 +1803,7 @@ fn main() {
     println!("ethanol canonicalizes to: {a}");
 }</code></pre>
 
-<p class="ex-title">8.6 Canonical SMILES for a larger molecule (aspirin)</p>
+<p class="ex-title">9.6 Canonical SMILES for a larger molecule (aspirin)</p>
 <p class="ex-types">Key bindings: <code>a: String</code>, <code>b: String</code>.</p>
 <pre><code>use core_chem::{parse_smiles, to_canonical_smiles};
 
@@ -1629,7 +1815,7 @@ fn main() {
     println!("aspirin canonicalizes to: {a}");
 }</code></pre>
 
-<p class="ex-title">8.7 Aromaticity: benzene written two ways</p>
+<p class="ex-title">9.7 Aromaticity: benzene written two ways</p>
 <p class="ex-types">Key bindings: <code>a: String</code>, <code>b: String</code>.</p>
 <pre><code>use core_chem::{parse_smiles, to_canonical_smiles};
 
@@ -1641,13 +1827,13 @@ fn main() {
     println!("benzene canonicalizes to: {a}");
 }</code></pre>
 
-<p class="ex-title">8.8 Fused aromatic rings: naphthalene</p>
+<p class="ex-title">9.8 Fused aromatic rings: naphthalene</p>
 <p>
 Naphthalene is two fused benzene rings sharing one bond; each bridgehead carbon sits on
 three aromatic ring bonds at once. A flat "1.5 electrons per aromatic bond" approximation
 would compute 3 &times; 1.5 = 4.5 for such an atom, exceeding carbon's valence of 4, and
 <code>validate()</code> would reject it. <code>core-chem</code>'s Kekulization step (§3.2)
-resolves the bonds to an alternating single/double pattern first. See also §8.13 for the
+resolves the bonds to an alternating single/double pattern first. See also §9.13 for the
 same mechanism on heteroaromatic rings.
 </p>
 <p class="ex-types">Key bindings: <code>a: String</code>, <code>b: String</code>; <code>mol: MolGraph</code>; <code>total_h: u32</code>.</p>
@@ -1667,7 +1853,7 @@ fn main() {
     assert_eq!(total_h, 8); <span class="cm">// naphthalene = C10H8</span>
 }</code></pre>
 
-<p class="ex-title">8.9 Caffeine</p>
+<p class="ex-title">9.9 Caffeine</p>
 <p>
 Caffeine (1,3,7-trimethylxanthine, C8H10N4O2), written with explicit double bonds rather
 than lowercase aromatic atoms, so its fused five/six-membered ring system does not depend
@@ -1689,7 +1875,7 @@ fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
     Ok(())
 }</code></pre>
 
-<p class="ex-title">8.10 Reading an SDF string with <code>chem-io</code></p>
+<p class="ex-title">9.10 Reading an SDF string with <code>chem-io</code></p>
 <p class="ex-types">Key bindings: <code>mols: Vec&lt;MolGraph&gt;</code>; <code>mol: &amp;MolGraph</code>; <code>carbons: usize</code>, <code>oxygens: usize</code>.</p>
 <pre><code>use chem_io::read_sdf_string;
 use core_chem::Element;
@@ -1740,7 +1926,7 @@ fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
     Ok(())
 }</code></pre>
 
-<p class="ex-title">8.11 Reading a MOL2 string</p>
+<p class="ex-title">9.11 Reading a MOL2 string</p>
 <p class="ex-types">Key bindings: <code>mols: Vec&lt;MolGraph&gt;</code>.</p>
 <pre><code>use chem_io::read_mol2_string;
 
@@ -1766,7 +1952,7 @@ fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
     Ok(())
 }</code></pre>
 
-<p class="ex-title">8.12 Reading an XYZ string (bonds inferred from geometry)</p>
+<p class="ex-title">9.12 Reading an XYZ string (bonds inferred from geometry)</p>
 <p class="ex-types">Key bindings: <code>xyz: &amp;str</code>; <code>mols: Vec&lt;MolGraph&gt;</code>.</p>
 <pre><code>use chem_io::read_xyz_string;
 
@@ -1784,14 +1970,14 @@ fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
     Ok(())
 }</code></pre>
 
-<p class="ex-title">8.13 Kekulization on a fused heterocycle: indole</p>
+<p class="ex-title">9.13 Kekulization on a fused heterocycle: indole</p>
 <p>
 Indole fuses a benzo ring to a pyrrole ring, sharing one bond; the two fusion carbons sit
 on three aromatic ring bonds each, and the pyrrole nitrogen carries an explicit H
 (<code>[nH]</code>) rather than a bare lowercase <code>n</code>. The Kekulization step
 (bipartite matching over atoms that still require a double bond) has dedicated test cases
 for pyridine, pyrrole, furan, thiophene, indole, and imidazole (two differently-typed
-nitrogens in one ring), in addition to naphthalene (§8.8).
+nitrogens in one ring), in addition to naphthalene (§9.8).
 </p>
 <p class="ex-types">Key bindings: <code>mol: MolGraph</code>; <code>total_h: u32</code>.</p>
 <pre><code>use core_chem::parse_smiles;
@@ -1807,7 +1993,7 @@ fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
     Ok(())
 }</code></pre>
 
-<p class="ex-title">8.14 TPSA for aspirin</p>
+<p class="ex-title">9.14 TPSA for aspirin</p>
 <p class="ex-types">Key bindings: <code>aspirin: MolGraph</code>; <code>tpsa: f64</code>.</p>
 <pre><code>use chem_descriptors::calc_tpsa;
 use core_chem::parse_smiles;
@@ -1823,10 +2009,10 @@ fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
     Ok(())
 }</code></pre>
 
-<p class="ex-title">8.15 Running the full descriptor registry</p>
+<p class="ex-title">9.15 Running the full descriptor registry</p>
 <p>
 This molecule comes from <code>parse_smiles</code> (topology only, no conformer), so
-<code>RadiusOfGyration</code> returns <code>NaN</code> in the printed map; see §8.16 for
+<code>RadiusOfGyration</code> returns <code>NaN</code> in the printed map; see §9.16 for
 the conformer-bearing case.
 </p>
 <p class="ex-types">Key bindings: <code>mol: MolGraph</code>; <code>registry: DescriptorRegistry</code>; <code>values: HashMap&lt;&amp;str, f64&gt;</code>; <code>names: Vec&lt;&amp;&amp;str&gt;</code>.</p>
@@ -1846,7 +2032,7 @@ fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
     Ok(())
 }</code></pre>
 
-<p class="ex-title">8.16 From an SDF string to a radius of gyration</p>
+<p class="ex-title">9.16 From an SDF string to a radius of gyration</p>
 <p>Reading an SDF string preserves its 3D coordinates as a conformer (§4.2), which <code>RadiusOfGyration</code> (§5.6) requires.</p>
 <p class="ex-types">Key bindings: <code>mols: Vec&lt;MolGraph&gt;</code>; <code>mol: &amp;MolGraph</code>; <code>rg: f64</code>.</p>
 <pre><code>use chem_descriptors::{Descriptor, RadiusOfGyration};
@@ -1898,7 +2084,7 @@ fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
     Ok(())
 }</code></pre>
 
-<p class="ex-title">8.17 Reading a PDB string</p>
+<p class="ex-title">9.17 Reading a PDB string</p>
 <p>
 Ethanol with explicit <code>CONECT</code> bonds, so no distance-based bond inference is
 needed. Columns are built with explicit field widths rather than literal padded spaces.
@@ -1947,7 +2133,7 @@ fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
     Ok(())
 }</code></pre>
 
-<p class="ex-title">8.18 The charge/valence fix: oxonium and chloride</p>
+<p class="ex-title">9.18 The charge/valence fix: oxonium and chloride</p>
 <p>Demonstrates the corrected <code>charge_delta</code> behavior described in §3.2.</p>
 <p class="ex-types">Key bindings: <code>oxonium: MolGraph</code>, <code>chloride: MolGraph</code>; <code>o_id: AtomId</code>, <code>cl_id: AtomId</code>.</p>
 <pre><code>use core_chem::parse_smiles;
@@ -1968,7 +2154,7 @@ fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
     Ok(())
 }</code></pre>
 
-<p class="ex-title">8.19 Ring membership: biphenyl's inter-ring bond</p>
+<p class="ex-title">9.19 Ring membership: biphenyl's inter-ring bond</p>
 <p>
 Biphenyl is two benzene rings joined by a single connecting bond. Both endpoints of that
 bond are ring atoms, but the bond itself is not part of either ring — the distinction
@@ -1994,7 +2180,7 @@ fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
     Ok(())
 }</code></pre>
 
-<p class="ex-title">8.20 ECFP fingerprints and Tanimoto/Dice similarity</p>
+<p class="ex-title">9.20 ECFP fingerprints and Tanimoto/Dice similarity</p>
 <p class="ex-types">Key bindings: <code>fp_ethanol: Fingerprint</code>, <code>fp_propanol: Fingerprint</code>, <code>fp_benzene: Fingerprint</code>; <code>similar: f64</code>, <code>dissimilar: f64</code>.</p>
 <pre><code>use core_chem::{dice, ecfp, parse_smiles, tanimoto};
 
@@ -2016,7 +2202,7 @@ fn main() {
     assert_eq!(dice(&amp;fp_ethanol, &amp;fp_ethanol), 1.0);
 }</code></pre>
 
-<p class="ex-title">8.21 Ranking candidates by similarity with <code>chem-scoring</code></p>
+<p class="ex-title">9.21 Ranking candidates by similarity with <code>chem-scoring</code></p>
 <p class="ex-types">Key bindings: <code>query: MolGraph</code>; <code>candidates: Vec&lt;MolGraph&gt;</code>; <code>scorer: TanimotoSimilarity</code>; <code>idx: usize</code>, <code>score: f64</code>.</p>
 <pre><code>use chem_scoring::{most_similar, ScoringFunction, TanimotoSimilarity};
 use core_chem::parse_smiles;
@@ -2037,7 +2223,7 @@ fn main() {
     println!("most similar candidate: index {idx}, score {score:.3}");
 }</code></pre>
 
-<p class="ex-title">8.22 A minimal docking run</p>
+<p class="ex-title">9.22 A minimal docking run</p>
 <p>
 Two single-carbon molecules standing in for a receptor and a ligand, both
 <code>Hydrophobic</code>-typed (§7.3). <code>score_pose</code> at exact surface contact
@@ -2071,7 +2257,66 @@ fn main() {
     assert!(result.score &lt; -0.05, "expected a near-optimal contact, got {}", result.score);
 }</code></pre>
 
-<h2 id="limitations">9. Known limitations index</h2>
+<p class="ex-title">9.23 Restricted Hartree-Fock on H2</p>
+<p>
+STO-3G H2 at R=1.4 bohr, the geometry used across published from-scratch HF/STO-3G
+worked examples. Output below is from an actual run of this exact code.
+</p>
+<p class="ex-types">Key bindings: <code>atoms: Vec&lt;QmAtom&gt;</code>; <code>basis: Vec&lt;ContractedGaussian&gt;</code>; <code>result: ScfResult</code>.</p>
+<pre><code>use core_chem::Vec3;
+use quantum_chem::{rhf, sto3g, QmAtom};
+
+fn main() {
+    let bond_length = 1.4; <span class="cm">// bohr</span>
+    let atoms = vec![
+        QmAtom { charge: 1.0, position: Vec3::ZERO },
+        QmAtom { charge: 1.0, position: Vec3::new(bond_length, 0.0, 0.0) },
+    ];
+    let basis = vec![sto3g::hydrogen_1s(atoms[0].position), sto3g::hydrogen_1s(atoms[1].position)];
+
+    let result = rhf(&amp;atoms, &amp;basis, 2, 100, 1e-12);
+
+    const REFERENCE: f64 = -1.1167152548634682;
+    assert!(result.converged);
+    assert!((result.total_energy - REFERENCE).abs() &lt; 1e-5);
+    println!("total_energy = {:.10}", result.total_energy);
+}
+
+<span class="cm">// Actual output:
+// total_energy = -1.1167143252
+// (matches the published reference -1.1167152548634682 to within 1e-6 Ha)</span></code></pre>
+
+<p class="ex-title">9.24 Restricted Hartree-Fock on HeH+</p>
+<p>
+STO-3G HeH+ at R=1.4632 bohr, using the standard-basis helium exponent (<a href="#qc-basis">§8.1</a>), not Szabo &amp; Ostlund's pedagogical variant.
+</p>
+<p class="ex-types">Key bindings: <code>atoms: Vec&lt;QmAtom&gt;</code>; <code>basis: Vec&lt;ContractedGaussian&gt;</code>; <code>result: ScfResult</code>.</p>
+<pre><code>use core_chem::Vec3;
+use quantum_chem::{rhf, sto3g, QmAtom};
+
+fn main() {
+    let bond_length = 1.4632; <span class="cm">// bohr</span>
+    let atoms = vec![
+        QmAtom { charge: 2.0, position: Vec3::ZERO },                        <span class="cm">// He</span>
+        QmAtom { charge: 1.0, position: Vec3::new(bond_length, 0.0, 0.0) },  <span class="cm">// H</span>
+    ];
+    let basis = vec![sto3g::helium_1s(atoms[0].position), sto3g::hydrogen_1s(atoms[1].position)];
+
+    let result = rhf(&amp;atoms, &amp;basis, 2, 100, 1e-12);
+
+    const REFERENCE: f64 = -2.8418364990824458;
+    assert!(result.converged);
+    assert!((result.total_energy - REFERENCE).abs() &lt; 1e-5);
+    println!("total_energy = {:.10}", result.total_energy);
+}
+
+<span class="cm">// Actual output:
+// total_energy = -2.8418364976
+// (matches the standard-basis reference -2.8418364990824458 to within 2e-9 Ha;
+//  does not match Szabo & Ostlund's own -2.86066 Ha, which uses a different
+//  non-standard helium exponent -- see the Notes on sto3g::helium_1s, §8.1)</span></code></pre>
+
+<h2 id="limitations">10. Known limitations index</h2>
 <p>
 Each limitation below is documented as a <span class="todo-label" style="background:var(--todo-bg);border:1px dashed var(--todo-border);padding:0.05rem 0.4rem;border-radius:4px;">Needs work</span> callout at its corresponding reference entry. This section indexes all of them in one place.
 </p>
@@ -2080,26 +2325,30 @@ Each limitation below is documented as a <span class="todo-label" style="backgro
 <tr><td>§3.1 (<code>Stereo</code>)</td><td>Bond-direction and chirality markers are parsed but not resolved into stereo descriptors.</td></tr>
 <tr><td>§3.3 (<code>parse_smiles</code>)</td><td>Wildcard atom <code>*</code> and SMARTS syntax are not supported.</td></tr>
 <tr><td>§3.4 (<code>canonical_ranks</code>)</td><td>Tie-breaking is unverified for a hypothetical non-automorphic graph that 1-WL refinement cannot separate.</td></tr>
-<tr><td>§3.2 (valence model)</td><td><strong>Fixed</strong>, not outstanding — the <code>charge_delta</code> sign bug for O/S/halogens; see the callout at §3.2 and the demonstration at §8.18.</td></tr>
+<tr><td>§3.2 (valence model)</td><td><strong>Fixed</strong>, not outstanding — the <code>charge_delta</code> sign bug for O/S/halogens; see the callout at §3.2 and the demonstration at §9.18.</td></tr>
 <tr><td>§4.2 (<code>from_sdfrust_molecule</code>)</td><td>Dummy/query/R-group atoms and exotic MDL query bond types are not convertible to chemically meaningful values.</td></tr>
 <tr><td>§4.3 (PDB reader)</td><td>Multi-<code>MODEL</code> files yield only the first model; element inference without columns 77&ndash;78 is a naming heuristic.</td></tr>
 <tr><td>§5.4 (<code>MolLogP</code>)</td><td>Partial atom-type coverage; uncovered atoms fall back to a generic per-element value.</td></tr>
 <tr><td>§5.5 (<code>partial_charges_approx</code>)</td><td>Not checked against Gasteiger-Marsili's published parameter table.</td></tr>
 <tr><td>§7.3 (<code>classify</code>)</td><td>Donor/acceptor classification is an approximation of upstream PDBQT typing this crate does not perform; distinct from the verified radii and sulfur/phosphorus exclusion in the same module.</td></tr>
+<tr><td>§8 (<code>quantum-chem</code> scope)</td><td>No p-type orbitals yet — blocks H2O and any O/N/C/F-containing system; only s-type-only systems (H2, HeH+, H2+, He2, …) can be run.</td></tr>
+<tr><td>§8 (<code>quantum-chem</code> verification)</td><td>Checked to ~1 microHartree against independently-published reference energies, not yet against a live local NWChem/PySCF/GAMESS run (PySCF's wheel failed to build locally — missing BLAS).</td></tr>
 </table>
 <p>
 Also not implemented anywhere in the workspace: a conformer generator (§3.7); the CML
 structure-file format in <code>chem-io</code> (PDB is implemented; SDF, MOL2, XYZ, and PDB
-are the four supported formats); and, in <code>docking</code>, ligand torsion flexibility
-and receptor side-chain flexibility (§7 covers rigid-body placement only — 3 translational
-+ 3 rotational degrees of freedom).
+are the four supported formats); in <code>docking</code>, ligand torsion flexibility and
+receptor side-chain flexibility (§7 covers rigid-body placement only — 3 translational + 3
+rotational degrees of freedom); and in <code>quantum-chem</code>, geometry optimization,
+vibrational frequencies, post-HF correlation (MP2/CCSD), and DFT — single-point RHF energy
+only (§8).
 </p>
 
 <hr>
 <footer>
 API reference for the <code>core-chem</code>, <code>chem-io</code>,
-<code>chem-descriptors</code>, <code>chem-scoring</code>, and <code>docking</code> crates
-of the <code>comp-chem</code> workspace.
+<code>chem-descriptors</code>, <code>chem-scoring</code>, <code>docking</code>, and
+<code>quantum-chem</code> crates of the <code>comp-chem</code> workspace.
 </footer>
 
 </div>

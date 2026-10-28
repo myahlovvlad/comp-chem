@@ -73,13 +73,13 @@ MCP-инструмента, алгоритм толерантного парсе
 [docs/en/index.html](docs/en/index.html) и `docs/ru/index.html` (+ PDF) — PubChemPy-style
 API-референс (signature → Parameters/Returns/Raises → Notes, карточки на каждую
 функцию/структуру, отдельные "Needs work" callout'ы на известные ограничения) с
-22 проверенными рабочими примерами, покрывает `core-chem` (включая §3.8
-Fingerprints/ECFP/Tanimoto/Dice), `chem-io`, `chem-descriptors`, §6 `chem-scoring`
-(`ScoringFunction`, `most_similar`, `consensus_rank`) и §7 `docking` (`GridBox`, `Pose`,
-атом-тайпинг, верифицированный `score_pose`, `search_pose`) — обновлено 2026-10-28.
-**Устарела относительно кода**: `crates/quantum-chem` появился позже и в документацию
-ещё не вошёл — нужен отдельный проход перед тем, как полагаться на неё как на
-актуальный источник API для этого крейта.
+24 проверенными рабочими примерами, покрывает все шесть крейтов: `core-chem` (включая
+§3.8 Fingerprints/ECFP/Tanimoto/Dice), `chem-io`, `chem-descriptors`, §6 `chem-scoring`
+(`ScoringFunction`, `most_similar`, `consensus_rank`), §7 `docking` (`GridBox`, `Pose`,
+атом-тайпинг, верифицированный `score_pose`, `search_pose`) и §8 `quantum-chem`
+(`basis`/`integrals`/`scf`, с RHF-примерами на H2/HeH+ и реальным выводом) — обновлено
+2026-10-28. Документационный долг закрыт полностью; следующий проход понадобится
+только когда появится новый крейт/модуль (например, force fields или p-орбитали).
 
 ## Привычки для этого репозитория
 
