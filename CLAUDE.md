@@ -40,10 +40,15 @@ MCP-инструмента, алгоритм толерантного парсе
   термов gauss1/gauss2/repulsion/hydrophobic/hbond, веса и XS-атом-тайпинг вытащены прямым
   чтением исходников `forlilab/AutoDock-Vina`, не по памяти), `search::search_pose`
   (simulated annealing). Без torsion-гибкости лиганда — осознанный объём MVP, не баг.
-- `crates/quantum-chem` — restricted HF SCF на s-type гауссовых базисах (STO-3G H/He
-  только, нет p-орбиталей → нет H2O пока). **Верифицирован** до ~1 микрохартри против
-  опубликованных референсов (H2 R=1.4 bohr, HeH+ R=1.4632 bohr); живая сверка с
-  NWChem/PySCF/GAMESS на этой машине ещё не сделана (PySCF не собрался — нет BLAS).
+- `crates/quantum-chem` — restricted HF SCF на s- и p-type гауссовых базисах (STO-3G
+  H/He/O → H2O теперь считается, не только чистые s-системы). Общая схема
+  McMurchie-Davidson для p-интегралов и обобщённая функция Бойса — в `integrals.rs`,
+  источники (Helgaker & Taylor 1995 / Helgaker-Jørgensen-Olsen 2000, через туториал и
+  код Джошуа Гоинга) процитированы там же. **Верифицирован**: H2 (R=1.4 bohr) и HeH+
+  (R=1.4632 bohr) — живым PySCF 2.14.0 на этой машине (conda-forge/Miniforge, MKL),
+  H2 до ~2e-11 Ha, HeH+ до ~2e-10 Ha; H2O/STO-3G (геометрия Crawford Group Project #3)
+  против опубликованного референса -74.942079928192 Ha до 1e-5 Ha — живая сверка H2O
+  с NWChem/PySCF/GAMESS на этой машине ещё не сделана (отдельный открытый пункт).
 
 `cargo test --workspace` — 91 тест, все зелёные. Всё остальное из ARCHITECTURE.md —
 план, крейтов физически не существует (не добавляй их в workspace members, пока не

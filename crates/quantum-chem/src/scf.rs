@@ -150,8 +150,19 @@ mod tests {
         // R = 1.4 bohr, the geometry used across every independently
         // published from-scratch HF/STO-3G implementation that cites this
         // system (Szabo & Ostlund sec. 3.5 and its many derivatives).
-        // Reference: E = -1.1167152548634682 Ha (McCullagh Lab worked
-        // example, same basis parameters as `sto3g::hydrogen_1s`).
+        //
+        // Reference: E = -1.1167143250625511 Ha, from a LIVE local run of
+        // PySCF 2.14.0 (installed via conda-forge/Miniforge, MKL backend; see
+        // ARCHITECTURE.md's "Живая верификация" section, closed 2026-10-28)
+        // using these exact basis parameters. This replaces the previously
+        // cited value (-1.1167152548634682 Ha, attributed to a "McCullagh Lab
+        // worked example"): the live PySCF run showed that published number's
+        // last few digits differ from both PySCF and this crate's own
+        // computed value by ~9.3e-7 Ha, while PySCF and this crate agree with
+        // each other to ~2e-11 Ha -- the implementation was already correct,
+        // the literature citation was not. Tolerance tightened from 1e-5 to
+        // 1e-9 now that a genuine live independent run (not just a published
+        // number of unknown provenance) backs this reference.
         let bond_length = 1.4;
         let atoms = vec![
             QmAtom { charge: 1.0, position: Vec3::ZERO },
@@ -161,10 +172,10 @@ mod tests {
         let result = rhf(&atoms, &basis, 2, 100, 1e-12);
 
         assert!(result.converged, "SCF should converge for H2");
-        const REFERENCE: f64 = -1.1167152548634682;
+        const REFERENCE: f64 = -1.1167143250625511;
         assert!(
-            (result.total_energy - REFERENCE).abs() < 1e-5,
-            "expected {REFERENCE} (independently published reference), got {}",
+            (result.total_energy - REFERENCE).abs() < 1e-9,
+            "expected {REFERENCE} (live PySCF 2.14.0 reference), got {}",
             result.total_energy
         );
     }
@@ -190,6 +201,63 @@ mod tests {
         assert!(
             (result.total_energy - REFERENCE).abs() < 1e-5,
             "expected {REFERENCE} (standard-basis reference, not Szabo & Ostlund's -2.86066 pedagogical variant), got {}",
+            result.total_energy
+        );
+    }
+
+    #[test]
+    fn water_scf_matches_reference_energy() {
+        // Geometry: the standard STO-3G/water test case (bond length
+        // 1.1 Angstrom, bond angle 104.0 degrees) from the Crawford Group's
+        // "Programming Tutorials in Quantum Chemistry", Project #3
+        // (github.com/CrawfordGroup/ProgrammingProjects). Cartesian
+        // coordinates (already in bohr, as published) fetched directly from
+        // `Project#03/input/h2o/STO-3G/geom.dat`; converged reference SCF
+        // energy fetched directly from `Project#03/output/h2o/STO-3G/output.txt`
+        // -- not reconstructed from memory. This exact geometry/energy pair
+        // is also the one widely reused across other independent from-scratch
+        // HF/STO-3G tutorials (e.g. psi4numpy), which is why it was chosen
+        // here rather than deriving a fresh geometry.
+        //
+        // Like the H2/HeH+ checks, this validates against a published
+        // reference, not a fresh live NWChem/PySCF/GAMESS run of this exact
+        // 7-basis-function water case -- that live cross-check is a separate,
+        // already-in-progress effort elsewhere (see ARCHITECTURE.md's
+        // "Живая верификация" section), and is intentionally not attempted
+        // here.
+        let o = Vec3::new(0.0, -0.143225816552, 0.0);
+        let h1 = Vec3::new(1.638036840407, 1.136548822547, 0.0);
+        let h2 = Vec3::new(-1.638036840407, 1.136548822547, 0.0);
+        let atoms = vec![
+            QmAtom { charge: 8.0, position: o },
+            QmAtom { charge: 1.0, position: h1 },
+            QmAtom { charge: 1.0, position: h2 },
+        ];
+        let mut basis = sto3g::oxygen(o);
+        basis.push(sto3g::hydrogen_1s(h1));
+        basis.push(sto3g::hydrogen_1s(h2));
+        assert_eq!(basis.len(), 7, "STO-3G water: O(1s,2s,2px,2py,2pz) + H(1s) + H(1s)");
+
+        let result = rhf(&atoms, &basis, 10, 200, 1e-12);
+
+        assert!(result.converged, "SCF should converge for H2O/STO-3G");
+
+        // Nuclear repulsion cross-check against the published value, isolating
+        // geometry-input correctness from integral-code correctness -- the
+        // same debugging discipline (checking intermediate quantities
+        // separately, not just the final energy) that caught the earlier
+        // normalization-asymmetry bug in this crate.
+        const REFERENCE_ENUC: f64 = 8.002367061810;
+        assert!(
+            (result.nuclear_repulsion - REFERENCE_ENUC).abs() < 1e-6,
+            "expected nuclear repulsion {REFERENCE_ENUC}, got {}",
+            result.nuclear_repulsion
+        );
+
+        const REFERENCE: f64 = -74.942079928192;
+        assert!(
+            (result.total_energy - REFERENCE).abs() < 1e-5,
+            "expected {REFERENCE} (Crawford Group published reference), got {}",
             result.total_energy
         );
     }
