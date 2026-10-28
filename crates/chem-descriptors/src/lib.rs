@@ -122,6 +122,19 @@ impl Descriptor for NumHAcceptors {
     }
 }
 
+/// Shared rotatable-bond predicate: a single, non-ring bond between two
+/// atoms that each have more than one neighbor (excludes bonds to terminal
+/// groups like a lone methyl). This is the exact definition [`NumRotatableBonds`]
+/// counts; `docking::torsion::TorsionTree` (in the `docking` crate) reuses this
+/// same function so the flexible-docking torsion count and this descriptor
+/// never silently diverge.
+pub fn is_rotatable_bond(mol: &MolGraph, bond: &core_chem::Bond, in_ring: &[bool]) -> bool {
+    bond.order == BondOrder::Single
+        && mol.neighbors(bond.source).count() > 1
+        && mol.neighbors(bond.target).count() > 1
+        && !core_chem::rings::bond_in_ring(mol, bond.source, bond.target, in_ring)
+}
+
 /// Single, non-ring bonds between two atoms that each have more than one
 /// neighbor (excludes bonds to terminal groups like a lone methyl).
 pub struct NumRotatableBonds;
@@ -131,14 +144,7 @@ impl Descriptor for NumRotatableBonds {
     }
     fn compute(&self, mol: &MolGraph) -> f64 {
         let in_ring = core_chem::rings::atom_in_ring(mol);
-        mol.bonds()
-            .filter(|(_, b)| {
-                b.order == BondOrder::Single
-                    && mol.neighbors(b.source).count() > 1
-                    && mol.neighbors(b.target).count() > 1
-                    && !core_chem::rings::bond_in_ring(mol, b.source, b.target, &in_ring)
-            })
-            .count() as f64
+        mol.bonds().filter(|(_, b)| is_rotatable_bond(mol, b, &in_ring)).count() as f64
     }
 }
 

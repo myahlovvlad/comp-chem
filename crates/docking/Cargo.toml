@@ -6,6 +6,8 @@ license.workspace = true
 
 [dependencies]
 core-chem = { path = "../core-chem" }
+chem-descriptors = { path = "../chem-descriptors" }
+force-field = { path = "../force-field" }
 nalgebra = "0.35.0"
 rand = "0.10.3"
 rand_distr = "0.6.0"

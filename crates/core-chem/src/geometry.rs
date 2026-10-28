@@ -36,6 +36,17 @@ impl Vec3 {
         self.x * other.x + self.y * other.y + self.z * other.z
     }
 
+    /// Cross product, needed by angle-bend/torsion geometry (force-field,
+    /// docking torsion-tree rotation) in addition to the dot-product-based
+    /// operations already used by descriptors.
+    pub fn cross(self, other: Self) -> Self {
+        Self::new(
+            self.y * other.z - self.z * other.y,
+            self.z * other.x - self.x * other.z,
+            self.x * other.y - self.y * other.x,
+        )
+    }
+
     pub fn norm(self) -> f64 {
         self.dot(self).sqrt()
     }
@@ -71,5 +82,40 @@ pub struct Conformer {
 impl Conformer {
     pub fn new(coords: Vec<Vec3>, source: ConformerSource) -> Self {
         Self { coords, energy_kcal: None, source }
+    }
+}
+
+#[cfg(test)]
+mod cross_product_tests {
+    use super::Vec3;
+
+    #[test]
+    fn unit_x_cross_unit_y_is_unit_z() {
+        let x = Vec3::new(1.0, 0.0, 0.0);
+        let y = Vec3::new(0.0, 1.0, 0.0);
+        let z = x.cross(y);
+        assert!((z.x - 0.0).abs() < 1e-12);
+        assert!((z.y - 0.0).abs() < 1e-12);
+        assert!((z.z - 1.0).abs() < 1e-12);
+    }
+
+    #[test]
+    fn cross_product_is_orthogonal_to_both_inputs() {
+        let a = Vec3::new(1.0, 2.0, 3.0);
+        let b = Vec3::new(-3.0, 0.5, 2.0);
+        let c = a.cross(b);
+        assert!(c.dot(a).abs() < 1e-9);
+        assert!(c.dot(b).abs() < 1e-9);
+    }
+
+    #[test]
+    fn cross_product_is_anticommutative() {
+        let a = Vec3::new(1.0, 2.0, 3.0);
+        let b = Vec3::new(4.0, -1.0, 2.0);
+        let ab = a.cross(b);
+        let ba = b.cross(a);
+        assert!((ab.x + ba.x).abs() < 1e-12);
+        assert!((ab.y + ba.y).abs() < 1e-12);
+        assert!((ab.z + ba.z).abs() < 1e-12);
     }
 }

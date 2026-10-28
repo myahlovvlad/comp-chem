@@ -17,7 +17,7 @@ MCP-инструмента, алгоритм толерантного парсе
 
 ## Текущее состояние
 
-Реализованы шесть крейтов (workspace `Cargo.toml` в корне):
+Реализованы семь крейтов (workspace `Cargo.toml` в корне):
 - `crates/core-chem` — `Atom`/`Bond`/`Element`/`MolGraph`, `ChemError`, SMILES-ридер,
   канонический SMILES-writer (`canonical.rs`), Кекулизация ароматики (`aromaticity.rs`),
   детекция колец (`rings.rs`, публичный), геометрия — `Vec3`/`Conformer` (`geometry.rs`,
@@ -35,11 +35,28 @@ MCP-инструмента, алгоритм толерантного парсе
   `most_similar`, `consensus_rank` (AverageRank/Borda); проводка на реальных данных —
   `tests/consensus_with_docking.rs` комбинирует настоящий Vina-докинг-скор с настоящим
   Tanimoto-сходством (dev-dependency на `docking`).
-- `crates/docking` — rigid-body докинг: `GridBox`, `Pose` (на `nalgebra::Isometry3`),
+- `crates/docking` — докинг: `GridBox`, `Pose` (на `nalgebra::Isometry3`),
   **полностью верифицированный** скоринг AutoDock Vina (`scoring::score_pose` — все 5
   термов gauss1/gauss2/repulsion/hydrophobic/hbond, веса и XS-атом-тайпинг вытащены прямым
   чтением исходников `forlilab/AutoDock-Vina`, не по памяти), `search::search_pose`
-  (simulated annealing). Без torsion-гибкости лиганда — осознанный объём MVP, не баг.
+  (simulated annealing, жёсткий лиганд). **Гибкий докинг** (добавлено 2026-10-28):
+  `torsion::TorsionTree` (вращаемые связи + поддерево за каждой, вложенные связи
+  утаскиваются автоматически), `search::search_flexible_pose` (поза + торсионные углы в
+  одном SA-поиске), `scoring::nrot_correction` (поправка Vina `Nrot`, теперь реально
+  ненулевая — константа `0.05846` и формула деления верифицированы по
+  `forlilab/AutoDock-Vina` `src/lib/vina.h`/`conf_independent.cpp`). Внутримолекулярный
+  член гибкого скоринга берётся из `force-field::intramolecular_energy`, не из
+  Vina-термов на внутренних парах лиганда (архитектурное отличие от настоящего Vina,
+  задокументированное в doc-комментарии `nrot_correction`).
+- `crates/force-field` (добавлен 2026-10-28) — минимальный, но настоящий UFF (Rappé et
+  al. 1992, J. Am. Chem. Soc. 114, 10024): растяжение связи, изгиб угла, торсия,
+  van der Waals; `intramolecular_energy(mol, conformer)` — точка входа для гибкого
+  докинга. Параметры и формулы **верифицированы** прямым чтением RDKit
+  `Code/ForceField/UFF/Params.cpp`+`BondStretch.cpp`+`AngleBend.cpp`+`TorsionAngle.cpp`+
+  `Nonbonded.cpp` (не по памяти), таблица параметров дополнительно сверена построчно с
+  OpenBabel `data/UFF.prm`. Атом-тайпинг (SP/SP2/SP3 из уже имеющихся на `MolGraph`
+  порядков связей/`aromatic`-флага) — упрощение в том же духе, что
+  `docking::atom_type`'s донор/акцептор-прокси, не полный RDKit-перцепшен.
 - `crates/quantum-chem` — restricted HF SCF на s- и p-type гауссовых базисах (STO-3G
   H/He/O → H2O теперь считается, не только чистые s-системы). Общая схема
   McMurchie-Davidson для p-интегралов и обобщённая функция Бойса — в `integrals.rs`,
@@ -50,7 +67,8 @@ MCP-инструмента, алгоритм толерантного парсе
   против опубликованного референса -74.942079928192 Ha до 1e-5 Ha — живая сверка H2O
   с NWChem/PySCF/GAMESS на этой машине ещё не сделана (отдельный открытый пункт).
 
-`cargo test --workspace` — 91 тест, все зелёные. Всё остальное из ARCHITECTURE.md —
+`cargo test --workspace` — 152 теста, все зелёные (точная разбивка по крейтам — в
+ARCHITECTURE.md, "Что реализовано сейчас"). Всё остальное из ARCHITECTURE.md —
 план, крейтов физически не существует (не добавляй их в workspace members, пока не
 начата реализация).
 
@@ -67,8 +85,25 @@ MCP-инструмента, алгоритм толерантного парсе
   `NA`/`OA`, которые в реальном Vina приходят из PDBQT-препарации AutoDockTools/Meeko,
   которой у нас нет). Скоринг-ФОРМУЛА и веса при этом полностью верифицированы — ограничение
   только в атом-тайпинге, не в термах/константах.
-- `docking::scoring` не включает поправку `Nrot` и macrocycle glue-терм — оба не нужны
-  при нулевой torsion-гибкости (текущий объём), но нужно будет вернуть при её добавлении.
+- `docking::scoring` — macrocycle glue-терм всё ещё не включён (неприменим вне
+  macrocycle ring-opening). Поправка `Nrot` теперь реализована (`nrot_correction`) и
+  реально используется в `search_flexible_pose`, но применяется только к
+  межмолекулярной сумме `score_pose`, не к составной `inter+intra-baseline` величине,
+  которую использует настоящий Vina — у этого крейта просто нет аналога такой
+  композитной величины, т.к. внутримолекулярный член идёт из `force-field` (UFF), а не
+  из переиспользованных XS-термов, как у настоящего Vina. Осознанное архитектурное
+  упрощение, не ошибка в месте применения формулы.
+- `force-field::atom_type` — SP/SP2/SP3 из порядка связей/`aromatic`-флага, уже
+  имеющихся на `MolGraph`, не полное RDKit-подобное перцепшение (циклы, валентная
+  геометрия, координация металлов). Покрывает корректно все UFF-типы, которые таблица
+  `params.rs` определяет для H/B/C/N/O/F/Si/P/S/Cl/Se/Br/I в их обычных для
+  drug-like молекул вариантах.
+- `force-field::intramolecular_energy` не включает improper-торсию ("inversion"-терм,
+  eq. 19 статьи UFF) и угловые частные случаи для `SP3D`/`SP3D2`-центров — оба опущены
+  осознанно (первый не входил в требуемый список термов этого прохода, второй
+  недостижим с текущим атом-тайпером). Electrostatics доступен отдельно
+  (`electrostatics::electrostatic_energy`), но НЕ входит в `intramolecular_energy` по
+  умолчанию — архитектурное решение, не недосмотр.
 - **Важный исправленный баг**: `charge_delta` в `mol.rs` имел неверный знак для
   O/S/галогенов (считал заряд наоборот) до этой сессии — см. ARCHITECTURE.md
   "Найденный и исправленный баг" за объяснением и регрессионными тестами
@@ -80,13 +115,17 @@ MCP-инструмента, алгоритм толерантного парсе
 [docs/en/index.html](docs/en/index.html) и `docs/ru/index.html` (+ PDF) — PubChemPy-style
 API-референс (signature → Parameters/Returns/Raises → Notes, карточки на каждую
 функцию/структуру, отдельные "Needs work" callout'ы на известные ограничения) с
-24 проверенными рабочими примерами, покрывает все шесть крейтов: `core-chem` (включая
-§3.8 Fingerprints/ECFP/Tanimoto/Dice), `chem-io`, `chem-descriptors`, §6 `chem-scoring`
-(`ScoringFunction`, `most_similar`, `consensus_rank`), §7 `docking` (`GridBox`, `Pose`,
-атом-тайпинг, верифицированный `score_pose`, `search_pose`) и §8 `quantum-chem`
-(`basis`/`integrals`/`scf`, с RHF-примерами на H2/HeH+ и реальным выводом) — обновлено
-2026-10-28. Документационный долг закрыт полностью; следующий проход понадобится
-только когда появится новый крейт/модуль (например, force fields или p-орбитали).
+24 проверенными рабочими примерами, покрывает `core-chem` (включая §3.8 Fingerprints/
+ECFP/Tanimoto/Dice), `chem-io`, `chem-descriptors`, §6 `chem-scoring` (`ScoringFunction`,
+`most_similar`, `consensus_rank`), §7 `docking` (`GridBox`, `Pose`, атом-тайпинг,
+верифицированный `score_pose`, `search_pose` — **только rigid-body часть**) и §8
+`quantum-chem` (`basis`/`integrals`/`scf`, с RHF-примерами на H2/HeH+ и реальным выводом).
+**Документационный долг снова открыт** (2026-10-28): новый крейт `force-field` и
+гибкий докинг (`torsion::TorsionTree`, `search_flexible_pose`, `nrot_correction`) не
+отражены ни в HTML, ни в PDF — следующий проход документации должен добавить §9
+`force-field` и расширить §7 `docking` гибкой частью, той же карточной структурой
+signature → Parameters/Returns/Raises → Notes с "Needs work" callout'ами на атом-
+тайпинг-упрощения.
 
 ## Привычки для этого репозитория
 

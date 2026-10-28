@@ -26,13 +26,18 @@ use crate::atom_type::{classify, vdw_radius, DockingAtomType};
 ///
 /// **Scope versus real Vina**: this implements the raw weighted pairwise
 /// sum only — exactly what real Vina itself reduces to for a fully rigid
-/// docking (no rotatable bonds, no flexible receptor side chains): the
-/// "Nrot" conformational-independent correction divides by `1 + 0.05846 *
-/// N_tors`, which is `1` (no-op) when `N_tors = 0`. Re-introduce that
-/// division if/when this crate gains ligand torsion flexibility. The
-/// macrocycle "glue" term (`G0-G3`/`CG0-CG3` pseudo-atom pairs, 20 A
-/// cutoff) is also omitted — irrelevant outside Vina's macrocycle
-/// ring-opening feature.
+/// docking (no rotatable bonds, no flexible receptor side chains). The
+/// "Nrot" conformational-independent correction (divide by `1 + 0.05846 *
+/// N_tors`) is applied separately by [`nrot_correction`], now actually used
+/// with a nonzero `N_tors` by `search::search_flexible_pose` — see that
+/// function's doc comment for exactly how the corrected intermolecular
+/// score combines with `force_field::intramolecular_energy`, and this
+/// module's own `nrot_correction` doc comment for where the `0.05846`
+/// constant and division-of-the-intermolecular-sum placement were
+/// re-confirmed against Vina's actual source (not just carried forward from
+/// this doc comment's earlier claim). The macrocycle "glue" term
+/// (`G0-G3`/`CG0-CG3` pseudo-atom pairs, 20 A cutoff) is still omitted —
+/// irrelevant outside Vina's macrocycle ring-opening feature.
 #[derive(Debug, Clone, Copy)]
 pub struct ScoreWeights {
     pub gauss1_weight: f64,
@@ -136,6 +141,43 @@ fn slope_step(x_bad: f64, x_good: f64, x: f64) -> f64 {
     (x - x_bad) / (x_good - x_bad)
 }
 
+/// Vina's default `weight_rot`, the coefficient in the "Nrot"
+/// conformational-independent correction `score / (1 + NROT_COEFFICIENT *
+/// N_tors)`. **Verified**, not guessed: fetched directly from
+/// `forlilab/AutoDock-Vina`'s `src/lib/vina.h` (`double weight_rot=0.05846`
+/// default parameter) and confirmed against `src/lib/conf_independent.cpp`
+/// (`num_tors_div::eval`, which computes `conf_smooth_div(x, 1 + weight *
+/// in.num_tors / 5.0)` where `weight = 5 * weight_rot` once the default
+/// `vina.cpp` weight-vector construction — `weights.push_back(5 *
+/// weight_rot / 0.1 - 1)` — is unwound through `num_tors_div::eval`'s own
+/// `weight = 0.1 * (param + 1)` rescaling; the two rescalings cancel exactly
+/// to `1 + weight_rot * N_tors` regardless of that algebraic detour).
+///
+/// **Placement is simplified versus real Vina**: real Vina applies this
+/// correction to a composite `inter + intra - intramolecular_energy`
+/// quantity (`vina.cpp`, around the `m_scoring_function->conf_independent`
+/// call) where `intra` is Vina's own ligand-internal score (computed with
+/// the *same* XS pairwise terms as the intermolecular score, not a separate
+/// force field) and `intramolecular_energy` there is a baseline/offset for
+/// reporting a bound-vs-unbound free-energy estimate — neither of those
+/// Vina-specific quantities has a clean analog in this codebase, which uses
+/// `force_field::intramolecular_energy` (a genuinely different, physically
+/// more complete UFF potential) for the ligand-internal term instead of
+/// reusing the XS terms. This crate therefore applies the correction to
+/// just the intermolecular [`score_pose`] sum and adds the force-field
+/// energy on top, uncorrected — a deliberate architectural simplification,
+/// not an oversight.
+pub const NROT_COEFFICIENT: f64 = 0.05846;
+
+/// The "Nrot" correction factor for `n_tors` rotatable bonds: multiply an
+/// intermolecular [`score_pose`] result by this to get the corrected score.
+/// `n_tors = 0` gives exactly `1.0` (the no-op rigid-docking case this crate
+/// used implicitly before flexible docking existed). See [`NROT_COEFFICIENT`]
+/// for the verified source and the documented placement simplification.
+pub fn nrot_correction(n_tors: f64) -> f64 {
+    1.0 / (1.0 + NROT_COEFFICIENT * n_tors)
+}
+
 fn is_donor_acceptor_pair(a: DockingAtomType, b: DockingAtomType) -> bool {
     use DockingAtomType::{Acceptor, Donor, DonorAcceptor};
     matches!(
@@ -223,5 +265,25 @@ mod tests {
         let with_carbon = score_pose(&receptor, &[Vec3::ZERO], &ligand_carbon, &[Vec3::new(3.9, 0.0, 0.0)], &weights);
 
         assert!(with_sulfur > with_carbon, "no hydrophobic bonus should make the S contact score worse than C-C");
+    }
+
+    #[test]
+    fn nrot_correction_is_a_no_op_for_a_rigid_ligand() {
+        assert_eq!(nrot_correction(0.0), 1.0);
+    }
+
+    #[test]
+    fn nrot_correction_matches_source_formula_at_a_known_point() {
+        // 1 / (1 + 0.05846*5) matches the verified constant/formula directly.
+        let expected = 1.0 / (1.0 + 0.05846 * 5.0);
+        assert!((nrot_correction(5.0) - expected).abs() < 1e-12);
+    }
+
+    #[test]
+    fn nrot_correction_shrinks_toward_zero_as_tors_grows() {
+        let few = nrot_correction(1.0);
+        let many = nrot_correction(10.0);
+        assert!(many < few, "more rotatable bonds should shrink the correction factor further");
+        assert!(many > 0.0);
     }
 }
