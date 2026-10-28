@@ -10,13 +10,40 @@
 //!   H2/HeH+ regression tests exercise the exact same arithmetic as always).
 //! - A general **McMurchie-Davidson** path (everything from `double_factorial`
 //!   down to `electron_repulsion_general`) covering arbitrary Cartesian
-//!   angular momentum, used whenever any p-type function is involved (needed
-//!   for O/N/C/F's 2p shell in STO-3G, e.g. H2O). See that section's own doc
-//!   comments for sources.
+//!   angular momentum, used whenever any non-s-type function is involved
+//!   (needed for O/N/C/F's 2p shell in STO-3G, e.g. H2O, and for d/f shells
+//!   -- see below). See that section's own doc comments for sources.
 //!
 //! The four public functions (`overlap`, `kinetic`, `nuclear_attraction`,
 //! `electron_repulsion`) dispatch between the two paths based on the shells
 //! of the basis functions passed in.
+//!
+//! **d/f orbitals (added without new integral math)**: shell is a property of
+//! each individual *primitive* (`basis::Primitive::shell`), not of a whole
+//! contracted function -- this is what lets `basis::ContractedGaussian::
+//! new_spherical` build a real spherical-harmonic basis function (e.g. a
+//! single d_z2 function) as one `ContractedGaussian` whose primitives mix
+//! several different Cartesian shells (`(2,0,0)`, `(0,2,0)`, `(0,0,2)`),
+//! rather than needing a new "linear combination of basis functions" type.
+//! `hermite_e`, `nuclear_attraction_general` and `electron_repulsion_general`
+//! already took arbitrary `(l,m,n)` per function before this was added (they
+//! sum `l1+l2+...` to get the Boys-function order needed, with no upper
+//! bound assumed anywhere) -- extending to per-*primitive* shells instead of
+//! per-*function* shells needed no new recursion, only moving the
+//! `(l,m,n)`/`nmax` extraction from once-per-contracted-pair to
+//! once-per-primitive-pair inside the existing loops (see the comment at the
+//! top of `nuclear_attraction_general`'s primitive loop). This was confirmed
+//! empirically, not just argued: before touching any basis-set code, a d-type
+//! primitive overlap/self-overlap was exercised directly through this exact
+//! path (`primitive_norm_general`/`normalized_primitive_overlap` with
+//! `(2,0,0)`-class shells) and gave the textbook-expected values (self-norm
+//! 1.0; same-exponent same-center cross overlap between two different
+//! "diagonal" d components, e.g. `(2,0,0)` vs `(0,2,0)`, exactly `1/3`, the
+//! well-known fact that makes `xx+yy+zz` a hidden pure-s contaminant inside
+//! the 6-component Cartesian d shell) with zero code changes to this file --
+//! i.e. the engine already worked for d/f, nothing here needed fixing. See
+//! `basis.rs`'s `spherical` module for the actual d/f construction and its
+//! sources.
 
 use core_chem::Vec3;
 
@@ -61,8 +88,15 @@ fn product_center(alpha: f64, a: Vec3, beta: f64, b: Vec3) -> Vec3 {
     Vec3::new((alpha * a.x + beta * b.x) / p, (alpha * a.y + beta * b.y) / p, (alpha * a.z + beta * b.z) / p)
 }
 
-fn all_s(shells: &[(i32, i32, i32)]) -> bool {
-    shells.iter().all(|&s| s == (0, 0, 0))
+/// True iff every primitive of every given contracted function is s-type.
+/// Shell is a per-*primitive* property (see `basis::Primitive::shell`), not a
+/// per-contracted-function one, precisely so a spherical-harmonic combination
+/// (different primitives carrying different Cartesian shells, same contracted
+/// function -- see `basis::ContractedGaussian::new_spherical`) is expressible
+/// at all; a "pure" s/p/d/f Cartesian function just happens to have every
+/// primitive share one shell.
+fn all_s(functions: &[&ContractedGaussian]) -> bool {
+    functions.iter().all(|f| f.primitives.iter().all(|p| p.shell == (0, 0, 0)))
 }
 
 /// Overlap integral `<A|B>` between two contracted basis functions of any
@@ -70,7 +104,7 @@ fn all_s(shells: &[(i32, i32, i32)]) -> bool {
 /// closed-form s-only path when both functions are s-type (bit-identical to
 /// the pre-p-orbital crate), otherwise to the general McMurchie-Davidson path.
 pub fn overlap(a: &ContractedGaussian, b: &ContractedGaussian) -> f64 {
-    if all_s(&[a.shell, b.shell]) {
+    if all_s(&[a, b]) {
         overlap_s_only(a, b)
     } else {
         overlap_general(a, b)
@@ -91,7 +125,7 @@ fn overlap_s_only(a: &ContractedGaussian, b: &ContractedGaussian) -> f64 {
 /// Kinetic-energy integral `<A|-1/2 nabla^2|B>` between two contracted basis
 /// functions of any supported angular momentum. Dispatch rule: see `overlap`.
 pub fn kinetic(a: &ContractedGaussian, b: &ContractedGaussian) -> f64 {
-    if all_s(&[a.shell, b.shell]) {
+    if all_s(&[a, b]) {
         kinetic_s_only(a, b)
     } else {
         kinetic_general(a, b)
@@ -117,7 +151,7 @@ fn kinetic_s_only(a: &ContractedGaussian, b: &ContractedGaussian) -> f64 {
 /// at `nucleus`, between two contracted basis functions of any supported
 /// angular momentum. Dispatch rule: see `overlap`.
 pub fn nuclear_attraction(a: &ContractedGaussian, b: &ContractedGaussian, nucleus: Vec3, z: f64) -> f64 {
-    if all_s(&[a.shell, b.shell]) {
+    if all_s(&[a, b]) {
         nuclear_attraction_s_only(a, b, nucleus, z)
     } else {
         nuclear_attraction_general(a, b, nucleus, z)
@@ -145,7 +179,7 @@ fn nuclear_attraction_s_only(a: &ContractedGaussian, b: &ContractedGaussian, nuc
 /// electron 1 in `a,b`; electron 2 in `c,d`) between four contracted basis
 /// functions of any supported angular momentum. Dispatch rule: see `overlap`.
 pub fn electron_repulsion(a: &ContractedGaussian, b: &ContractedGaussian, c: &ContractedGaussian, d: &ContractedGaussian) -> f64 {
-    if all_s(&[a.shell, b.shell, c.shell, d.shell]) {
+    if all_s(&[a, b, c, d]) {
         electron_repulsion_s_only(a, b, c, d)
     } else {
         electron_repulsion_general(a, b, c, d)
@@ -257,8 +291,15 @@ fn double_factorial(n: i32) -> f64 {
 /// exactly `(2*alpha/pi)^(3/4)`, i.e. the existing s-only `primitive_norm`
 /// above -- confirmed algebraically, and re-confirmed numerically by
 /// `general_primitive_norm_matches_s_only_norm_at_zero_angular_momentum`
-/// below.
-fn primitive_norm_general(alpha: f64, l: i32, m: i32, n: i32) -> f64 {
+/// below. `pub(crate)` (not just a local helper) because `basis.rs`'s
+/// `ContractedGaussian::new_spherical` needs it directly: expressing a real
+/// spherical-harmonic function as a combination of *individually-normalized*
+/// Cartesian primitives requires dividing each published polynomial
+/// coefficient by that specific component's own `(l,m,n)`-dependent
+/// normalization constant before combining (see `new_spherical`'s doc
+/// comment for why this division cannot be skipped for f and above, even
+/// though it happens to cancel out for d).
+pub(crate) fn primitive_norm_general(alpha: f64, l: i32, m: i32, n: i32) -> f64 {
     let total = (l + m + n) as f64;
     (2.0 * alpha / std::f64::consts::PI).powf(0.75) * (4.0 * alpha).powf(0.5 * total)
         / (double_factorial(2 * l - 1) * double_factorial(2 * m - 1) * double_factorial(2 * n - 1)).sqrt()
@@ -307,15 +348,21 @@ fn normalized_primitive_overlap(alpha: f64, a_center: Vec3, shell_a: (i32, i32, 
     primitive_norm_general(alpha, l1, m1, n1) * primitive_norm_general(beta, l2, m2, n2) * raw_overlap_general(alpha, a_center, shell_a, beta, b_center, shell_b)
 }
 
-/// Self-overlap of a contracted Gaussian (all primitives sharing one center
-/// and one shell) -- used by `ContractedGaussian::renormalize` for any
-/// non-s shell. Exposed `pub(crate)` for `basis.rs`.
-pub(crate) fn self_overlap_general(primitives: &[crate::basis::Primitive], shell: (i32, i32, i32)) -> f64 {
+/// Self-overlap of a contracted Gaussian (all primitives sharing one center,
+/// each carrying its own shell) -- used by `ContractedGaussian::renormalize`
+/// for any non-s shell. Each primitive's shell is read from the primitive
+/// itself (not a single shared parameter), so this is already fully general
+/// for a *mixed*-shell contraction -- exactly what a spherical-harmonic
+/// combination (`new_spherical`) is: e.g. a d_z2 function's primitives are
+/// not all `(0,0,2)`, some are `(2,0,0)`/`(0,2,0)` with different
+/// coefficients, and this correctly sums every cross term between them.
+/// Exposed `pub(crate)` for `basis.rs`.
+pub(crate) fn self_overlap_general(primitives: &[crate::basis::Primitive]) -> f64 {
     let zero = Vec3::ZERO;
     let mut acc = 0.0;
     for a in primitives {
         for b in primitives {
-            acc += a.coefficient * b.coefficient * normalized_primitive_overlap(a.exponent, zero, shell, b.exponent, zero, shell);
+            acc += a.coefficient * b.coefficient * normalized_primitive_overlap(a.exponent, zero, a.shell, b.exponent, zero, b.shell);
         }
     }
     acc
@@ -325,7 +372,7 @@ fn overlap_general(a: &ContractedGaussian, b: &ContractedGaussian) -> f64 {
     let mut total = 0.0;
     for pa in &a.primitives {
         for pb in &b.primitives {
-            total += pa.coefficient * pb.coefficient * normalized_primitive_overlap(pa.exponent, a.center, a.shell, pb.exponent, b.center, b.shell);
+            total += pa.coefficient * pb.coefficient * normalized_primitive_overlap(pa.exponent, a.center, pa.shell, pb.exponent, b.center, pb.shell);
         }
     }
     total
@@ -366,7 +413,7 @@ fn kinetic_general(a: &ContractedGaussian, b: &ContractedGaussian) -> f64 {
     let mut total = 0.0;
     for pa in &a.primitives {
         for pb in &b.primitives {
-            total += pa.coefficient * pb.coefficient * kinetic_primitive(pa.exponent, a.center, a.shell, pb.exponent, b.center, b.shell);
+            total += pa.coefficient * pb.coefficient * kinetic_primitive(pa.exponent, a.center, pa.shell, pb.exponent, b.center, pb.shell);
         }
     }
     total
@@ -508,13 +555,23 @@ fn hermite_r(t: i32, u: i32, v: i32, n: i32, p: f64, pc: Vec3, rpc: f64, boys_ta
 }
 
 fn nuclear_attraction_general(a: &ContractedGaussian, b: &ContractedGaussian, nucleus: Vec3, z: f64) -> f64 {
-    let (l1, m1, n1) = a.shell;
-    let (l2, m2, n2) = b.shell;
-    let nmax = (l1 + l2 + m1 + m2 + n1 + n2) as usize;
-
     let mut total = 0.0;
     for pa in &a.primitives {
         for pb in &b.primitives {
+            // Shell and nmax are read per primitive PAIR, not once for the
+            // whole contracted function: a spherical-harmonic combination
+            // (`ContractedGaussian::new_spherical`) has primitives with
+            // genuinely different (l,m,n) within the same function (e.g. a
+            // d_z2's primitives span shells (0,0,2), (0,2,0) and (2,0,0)), so
+            // there is no single shell to hoist out of this loop in general.
+            // For a "pure" Cartesian function (every primitive sharing one
+            // shell -- s/p/d/f built via `new_s`/`new_shell`), this just
+            // recomputes the same (l1,m1,n1)/(l2,m2,n2)/nmax on every
+            // iteration, which is correct but not hoisted; negligible cost
+            // next to the Boys-function/Hermite work already done per pair.
+            let (l1, m1, n1) = pa.shell;
+            let (l2, m2, n2) = pb.shell;
+            let nmax = (l1 + l2 + m1 + m2 + n1 + n2) as usize;
             let (alpha, beta) = (pa.exponent, pb.exponent);
             let p = alpha + beta;
             let center_p = product_center(alpha, a.center, beta, b.center);
@@ -542,12 +599,6 @@ fn nuclear_attraction_general(a: &ContractedGaussian, b: &ContractedGaussian, nu
 }
 
 fn electron_repulsion_general(a: &ContractedGaussian, b: &ContractedGaussian, c: &ContractedGaussian, d: &ContractedGaussian) -> f64 {
-    let (l1, m1, n1) = a.shell;
-    let (l2, m2, n2) = b.shell;
-    let (l3, m3, n3) = c.shell;
-    let (l4, m4, n4) = d.shell;
-    let nmax = (l1 + l2 + m1 + m2 + n1 + n2 + l3 + l4 + m3 + m4 + n3 + n4) as usize;
-
     let mut total = 0.0;
     for pa in &a.primitives {
         for pb in &b.primitives {
@@ -555,6 +606,15 @@ fn electron_repulsion_general(a: &ContractedGaussian, b: &ContractedGaussian, c:
             let center_p = product_center(pa.exponent, a.center, pb.exponent, b.center);
             for pc_prim in &c.primitives {
                 for pd in &d.primitives {
+                    // Per-primitive-quartet shell/nmax -- see
+                    // `nuclear_attraction_general`'s identical comment for
+                    // why this can't be hoisted once a spherical-harmonic
+                    // (mixed-shell) combination is in play.
+                    let (l1, m1, n1) = pa.shell;
+                    let (l2, m2, n2) = pb.shell;
+                    let (l3, m3, n3) = pc_prim.shell;
+                    let (l4, m4, n4) = pd.shell;
+                    let nmax = (l1 + l2 + m1 + m2 + n1 + n2 + l3 + l4 + m3 + m4 + n3 + n4) as usize;
                     let q = pc_prim.exponent + pd.exponent;
                     let center_q = product_center(pc_prim.exponent, c.center, pd.exponent, d.center);
                     let alpha_pq = p * q / (p + q);
@@ -705,5 +765,96 @@ mod tests {
         let alpha = 0.3;
         let cross = normalized_primitive_overlap(alpha, Vec3::ZERO, (1, 0, 0), alpha, Vec3::ZERO, (0, 1, 0));
         assert!(cross.abs() < 1e-12, "expected 0.0, got {cross}");
+    }
+
+    // ---- Empirical d-orbital checks, run BEFORE writing any d/f
+    // basis-construction code (see module doc comment above): these exercise
+    // `primitive_norm_general`/`normalized_primitive_overlap` directly at
+    // l+m+n=2 (and nmax=4 territory for the self-overlap, since the overlap
+    // Hermite expansion for two l=2 functions runs t up to 2+2=4) with ZERO
+    // changes needed to the McMurchie-Davidson machinery itself -- confirming
+    // the task's premise that this engine is not p-specific before relying on
+    // it for the spherical-harmonic layer in `basis.rs`.
+
+    #[test]
+    fn d_shell_primitive_is_self_normalized() {
+        // A single xx (shell (2,0,0)) primitive's self-overlap via the
+        // general path must be exactly 1.0 -- same check as the p-orbital
+        // one above, now at l=2.
+        let alpha = 0.4;
+        let self_overlap = normalized_primitive_overlap(alpha, Vec3::ZERO, (2, 0, 0), alpha, Vec3::ZERO, (2, 0, 0));
+        assert!((self_overlap - 1.0).abs() < 1e-12, "expected 1.0, got {self_overlap}");
+    }
+
+    #[test]
+    fn d_shell_diagonal_components_cross_overlap_is_one_third() {
+        // The textbook fact that makes the 6-component Cartesian d shell
+        // linearly dependent on 5 real spherical d's: for two *different*
+        // "diagonal" components (xx vs yy, or xx vs zz, or yy vs zz) at the
+        // same center with the same exponent, the overlap of the
+        // individually-normalized primitives is exactly 1/3 (not 0) --
+        // because x^2, y^2, z^2 are not mutually orthogonal the way xy/xz/yz
+        // are (those vanish by odd-function parity; x^2 vs y^2 does not).
+        // This is exactly why `xx+yy+zz` (normalized) hides a pure s-type
+        // function inside the 6d set, and why the spherical transform must
+        // explicitly cancel that combination (see `basis::spherical`'s
+        // d_z2/d_x2-y2 doc comments). Checked here, independent of any
+        // basis-construction code, as the empirical confirmation this
+        // session's task asked for before trusting the integral engine at
+        // l=2.
+        let alpha = 0.4;
+        for (shell_a, shell_b) in [((2, 0, 0), (0, 2, 0)), ((2, 0, 0), (0, 0, 2)), ((0, 2, 0), (0, 0, 2))] {
+            let cross = normalized_primitive_overlap(alpha, Vec3::ZERO, shell_a, alpha, Vec3::ZERO, shell_b);
+            assert!((cross - 1.0 / 3.0).abs() < 1e-12, "{shell_a:?} vs {shell_b:?}: expected 1/3, got {cross}");
+        }
+    }
+
+    #[test]
+    fn d_shell_off_diagonal_components_are_orthogonal_to_everything_by_parity() {
+        // xy/xz/yz, unlike xx/yy/zz, vanish against every other d component
+        // at a shared center by simple odd-function parity (e.g. xy is odd
+        // in x, so xy*xx integrates to zero over all space regardless of
+        // exponent) -- the "trivial" half of the d-shell Gram matrix, cross-
+        // checked here the same way `px_and_py_primitives_are_orthogonal_...`
+        // already checks it at l=1.
+        let alpha = 0.4;
+        let z = Vec3::ZERO;
+        for (shell_a, shell_b) in [
+            ((1, 1, 0), (2, 0, 0)),
+            ((1, 1, 0), (0, 2, 0)),
+            ((1, 1, 0), (0, 0, 2)),
+            ((1, 1, 0), (1, 0, 1)),
+            ((1, 1, 0), (0, 1, 1)),
+            ((1, 0, 1), (0, 1, 1)),
+        ] {
+            let cross = normalized_primitive_overlap(alpha, z, shell_a, alpha, z, shell_b);
+            assert!(cross.abs() < 1e-12, "{shell_a:?} vs {shell_b:?}: expected 0.0, got {cross}");
+        }
+    }
+
+    #[test]
+    fn boys_values_matches_numerical_quadrature_at_higher_order() {
+        // Same discipline as `boys_values_matches_numerical_quadrature`
+        // above, but at nmax=8 -- the order actually needed by a d-d
+        // electron-repulsion integral (l1+l2+l3+l4 up to 2+2+2+2=8). The
+        // existing quadrature test only went to n=2; this is the task's
+        // explicit "confirm nmax>=4 empirically, don't just assume it" check
+        // extended to the actual order the d/f work exercises.
+        fn simpson_f8(x: f64) -> f64 {
+            let n = 20_000; // even
+            let h = 1.0 / n as f64;
+            let g = |t: f64| t.powi(16) * (-x * t * t).exp();
+            let mut sum = g(0.0) + g(1.0);
+            for i in 1..n {
+                let t = i as f64 * h;
+                sum += g(t) * if i % 2 == 0 { 2.0 } else { 4.0 };
+            }
+            sum * h / 3.0
+        }
+        for &x in &[0.5, 5.0, 29.5, 30.5, 50.0] {
+            let quadrature = simpson_f8(x);
+            let analytic = boys_values(8, x)[8];
+            assert!((quadrature - analytic).abs() < 1e-9, "x={x}: quadrature={quadrature}, analytic={analytic}");
+        }
     }
 }

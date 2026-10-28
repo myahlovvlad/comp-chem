@@ -143,7 +143,7 @@ pub fn rhf(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::basis::sto3g;
+    use crate::basis::{g631gstar, sto3g};
 
     #[test]
     fn h2_scf_matches_reference_energy() {
@@ -260,5 +260,145 @@ mod tests {
             "expected {REFERENCE} (Crawford Group published reference), got {}",
             result.total_energy
         );
+    }
+
+    /// CODATA 2022 recommended Bohr radius: a0 = 5.291 772 105 44(82) x
+    /// 10^-11 m. Source: NIST CODATA (physics.nist.gov/cgi-bin/cuu/Value?bohrrada0),
+    /// fetched directly for this conversion -- not reconstructed from memory.
+    /// Needed because the `water_6_31gstar...` test's reference geometry
+    /// (below) is published in Angstrom/degrees, unlike the H2/HeH+/H2O-STO-3G
+    /// tests above, which all use geometries published directly in bohr.
+    const BOHR_RADIUS_M: f64 = 5.29177210544e-11;
+    const ANGSTROM_IN_M: f64 = 1e-10;
+    const ANGSTROM_TO_BOHR: f64 = ANGSTROM_IN_M / BOHR_RADIUS_M;
+
+    /// Shared water/6-31G* geometry builder for the two tests below.
+    ///
+    /// Geometry: NIST CCCBDB (Computational Chemistry Comparison and
+    /// Benchmark Database, cccbdb.nist.gov, Release 22), the HF/6-31G*
+    /// *optimized* geometry for water, fetched directly (not from memory):
+    /// r(O-H) = 0.9473 Angstrom, angle(H-O-H) = 105.488 degrees
+    /// (cccbdb.nist.gov/energy3x.asp?method=1&basis=1&casno=7732185, basis
+    /// index 1 confirmed to be "6-31G*" and casno 7732185 confirmed to be
+    /// H2O by independently re-fetching the same page and checking the
+    /// molecule name echoed back).
+    fn water_631gstar_geometry() -> (Vec<QmAtom>, Vec3, Vec3, Vec3) {
+        let r_bohr = 0.9473 * ANGSTROM_TO_BOHR;
+        let half_angle = 105.488_f64.to_radians() / 2.0;
+        let o = Vec3::ZERO;
+        let h1 = Vec3::new(r_bohr * half_angle.sin(), r_bohr * half_angle.cos(), 0.0);
+        let h2 = Vec3::new(-r_bohr * half_angle.sin(), r_bohr * half_angle.cos(), 0.0);
+        let atoms = vec![
+            QmAtom { charge: 8.0, position: o },
+            QmAtom { charge: 1.0, position: h1 },
+            QmAtom { charge: 1.0, position: h2 },
+        ];
+        (atoms, o, h1, h2)
+    }
+
+    #[test]
+    fn water_6_31gstar_6d_cartesian_matches_cccbdb_reference() {
+        // d-orbital validation path: STO-3G has no d-shell for any
+        // main-group element (minimal basis = only the neutral atom's
+        // occupied orbitals; O/C/N/F have no occupied 3d), so it cannot
+        // exercise the new d-orbital machinery at all. 6-31G* adds one d
+        // polarization shell on oxygen -- the minimal real basis set that
+        // makes this matter for a converged energy, not just isolated
+        // self-overlap/orthogonality unit tests.
+        //
+        // This test deliberately uses `oxygen_6d` (6 plain Cartesian d
+        // components, including the linearly-redundant pure-s "xx+yy+zz"
+        // direction), NOT the crate's recommended 5-spherical-d
+        // `oxygen`/`oxygen_3d` -- because NIST's CCCBDB (the source of the
+        // reference energy below) computed it with Gaussian, which defaults
+        // Pople-style basis sets to this 6D convention unless the `5D`
+        // keyword is given (confirmed: CCCBDB's own "Input and Output Files
+        // in Gaussian format" page, cccbdb.nist.gov/gaufiles1x.asp, and its
+        // documented use of "Gaussian 98"; the 6-31G*-defaults-to-6D fact
+        // itself is standard, independently well-documented Gaussian-program
+        // behavior). This test therefore validates the d-shell integral/SCF
+        // machinery end-to-end against a real published number; the
+        // *spherical-transform* correctness (the actual new work in this
+        // session, i.e. "did the 6->5 reduction keep the right subspace") is
+        // what `basis.rs`'s d_shell self-normalization/orthogonality tests
+        // and `water_6_31gstar_5d_spherical_is_variationally_consistent`
+        // below check instead.
+        //
+        // Tolerance (1e-4 Ha) is looser than the STO-3G/H2O test above
+        // (1e-5): CCCBDB's web display truncates the geometry to 4 decimal
+        // digits (Angstrom) / 3 decimal digits (degrees), unlike the
+        // Crawford Group's STO-3G test, which publishes full-precision
+        // Cartesian coordinates directly. Reconstructing coordinates from
+        // this truncated r/angle and comparing nuclear repulsion against
+        // CCCBDB's own reported value already shows a ~5e-5 Ha discrepancy
+        // from truncation alone (checked by hand before writing this test);
+        // since CCCBDB's geometry is itself the HF/6-31G* energy-*minimum*
+        // geometry, small coordinate errors have only a second-order effect
+        // on the total energy (the first-order term vanishes at a stationary
+        // point), so the total-energy tolerance is kept at the same order as
+        // the nuclear-repulsion discrepancy rather than tightened
+        // arbitrarily.
+        let (atoms, o, h1, h2) = water_631gstar_geometry();
+
+        let mut basis = g631gstar::oxygen_6d(o);
+        basis.extend(g631gstar::hydrogen(h1));
+        basis.extend(g631gstar::hydrogen(h2));
+        assert_eq!(basis.len(), 19, "6-31G*/6D water: O(15, incl. 6 Cartesian d) + H(2) + H(2)");
+
+        let result = rhf(&atoms, &basis, 10, 200, 1e-12);
+        assert!(result.converged, "SCF should converge for H2O/6-31G*(6D)");
+
+        const REFERENCE_ENUC: f64 = 9.288830;
+        assert!(
+            (result.nuclear_repulsion - REFERENCE_ENUC).abs() < 1e-4,
+            "expected nuclear repulsion {REFERENCE_ENUC} (NIST CCCBDB), got {}",
+            result.nuclear_repulsion
+        );
+
+        const REFERENCE: f64 = -76.010747;
+        assert!(
+            (result.total_energy - REFERENCE).abs() < 1e-4,
+            "expected {REFERENCE} (NIST CCCBDB HF/6-31G* water, Gaussian's default 6D convention), got {}",
+            result.total_energy
+        );
+    }
+
+    #[test]
+    fn water_6_31gstar_5d_spherical_is_variationally_consistent() {
+        // The crate's *recommended* representation (5 real spherical d
+        // functions, via `g631gstar::oxygen`/`spherical::new_d_shell`) on
+        // the exact same molecule/geometry as the 6D test above. There is no
+        // independently-published reference energy for this specific 5D
+        // convention to compare against directly (see that test's doc
+        // comment for why: CCCBDB/Gaussian's default is 6D) -- so this test
+        // instead checks the one thing that IS independently predictable
+        // from first principles, the variational principle: removing one
+        // basis function (the pure-s-contaminant direction that
+        // `spherical::new_d_shell` deliberately excludes) can only raise
+        // (worsen) the HF energy or leave it unchanged, never lower it,
+        // because the 6D space is a strict superset of what the 5D space can
+        // represent. The observed gap (5D minus 6D) should therefore be
+        // small and positive -- "small" because the excluded direction is a
+        // single, specific, physically-spurious combination out of 18 total
+        // basis functions, not a large chunk of the variational space.
+        let (atoms, o, h1, h2) = water_631gstar_geometry();
+
+        let mut basis_5d = g631gstar::oxygen(o);
+        basis_5d.extend(g631gstar::hydrogen(h1));
+        basis_5d.extend(g631gstar::hydrogen(h2));
+        assert_eq!(basis_5d.len(), 18, "6-31G*/5D water: O(14, incl. 5 spherical d) + H(2) + H(2)");
+
+        let result_5d = rhf(&atoms, &basis_5d, 10, 200, 1e-12);
+        assert!(result_5d.converged, "SCF should converge for H2O/6-31G*(5D)");
+
+        let mut basis_6d = g631gstar::oxygen_6d(o);
+        basis_6d.extend(g631gstar::hydrogen(h1));
+        basis_6d.extend(g631gstar::hydrogen(h2));
+        let result_6d = rhf(&atoms, &basis_6d, 10, 200, 1e-12);
+        assert!(result_6d.converged, "SCF should converge for H2O/6-31G*(6D)");
+
+        let gap = result_5d.total_energy - result_6d.total_energy;
+        assert!(gap > 0.0, "5D must not be lower than 6D (6D is a strict superset of the 5D variational space); gap={gap}");
+        assert!(gap < 5e-3, "5D vs 6D gap should be a small polarization-space effect, not a gross basis error; gap={gap}");
     }
 }
