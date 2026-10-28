@@ -1,0 +1,731 @@
+Отличное дополнение — это ещё три операционные оси, которые замыкают экосистему: **доступ к данным**, **отчуждение результата** (отчёты/логи/экспорт) и **сравнение/скоринг**. Нумерую их как `X4`, `X5`, `X6` (продолжая `X1–X3`), с той же логикой: сквозные слои, которые не описывают химию, а управляют данными и результатом.
+
+## X4. Базы данных: поиск, парсинг, кросс-референсинг
+
+🔴 **Проблема.** Химические данные фрагментированы по десяткам баз с разными API, форматами, лицензиями и идентификаторами. Нужен единый слой: поиск по идентификатору/структуре/свойству, кэширование, нормализация ID, кросс-референсинг между базами, локальный индекс.
+
+🎯 **Слои, которые закрывает:** `M1–M4` (получение структуры/свойств), `R1–R4` (реакции, кинетика, термодинамика), `X1` (обучающие данные для суррогатов).
+
+⚙️ **Функциональная карта по базам**
+
+| База | Что даёт | API / протокол | Rust-ориентир |
+|---|---|---|---|
+| **PubChem** | Структуры, свойства, биоактивность, патенты, ~120M соединений | PUG REST, PUG View, FTP | `reqwest` + `serde` + `sqlx` (кэш) |
+| **ChemSpider** | Структуры, спектры, синтетические пути, ~120M | REST (API key), WSDL | `reqwest` + `quick-xml` |
+| **ChEMBL** | Биоактивность, лекарства, мишени, ADMET, ~2.4M | REST (EBI), FTP (SQL dump) | `reqwest` + `sqlx` (локальный Postgres) |
+| **Protein Data Bank (PDB)** | 3D-структуры биомакромолекул, ~220K | RCSB REST, mmCIF, FTP | `reqwest` + `nom`/`mmcif-parser` |
+| **ExPASy** | UniProt, PROSITE, ENZYME, SWISS-MODEL, MyHits | REST, FTP | `reqwest` + `serde` |
+| **KEGG** | Пути, гены, соединения, реакции, ~30 баз | KEGG REST, SOAP (устар.) | `reqwest` + `quick-xml` |
+| **UniProt** | Белковые последовательности, функции | REST (EBI), FTP | `reqwest` + `serde` |
+| **DrugBank** | Лекарства, мишени, взаимодействия (академическая лицензия) | XML dump | `quick-xml` |
+| **ZINC** | Коммерчески доступные соединения для докинга | REST, FTP | `reqwest` |
+| **BindingDB** | Белок–лиганд аффинности | REST, FTP | `reqwest` |
+| **BRENDA** | Энзимологическая кинетика (kcat, Km) | SOAP/REST, dump | `quick-xml` |
+| **Reactome** | Биохимические пути | REST, Neo4j | `reqwest` + `neo4j-rs` |
+| **HMDB** | Метаболом | REST, dump | `reqwest` |
+| **ChEBI** | Онтология химических сущностей | REST, OBO | `reqwest` + `quick-xml` |
+| **NIST** | Термохимия, спектры | WebBook (scraping), TDE | `scraper` + `reqwest` |
+| **Materials Project** | Неорганические материалы, DFT-свойства | REST (MPRester) | `reqwest` + `serde` |
+| **COD** | Кристаллографические структуры | REST | `reqwest` |
+
+⚙️ **Функциональные блоки слоя X4**
+
+| Функция | Реализация | Rust-ориентир |
+|---|---|---|
+| Поиск по ID (CID, CHEMBL_ID, PDB_ID, UniProt) | единый `resolve_identifier` | `reqwest`, `sqlx` |
+| Поиск по структуре (SMILES/InChI/InChIKey) | PubChem PUG, ChemSpider, ChEMBL | `core_chem::io` + `reqwest` |
+| Поиск по подструктуре | PubChem substructure search, ChEMBL | `reqwest` + `core_chem::substructure` |
+| Поиск по свойству (диапазон) | ChEMBL (activity), PubChem (property) | `sqlx` (локальный индекс) |
+| Кросс-референсинг | маппинг PubChem ↔ ChEMBL ↔ DrugBank ↔ KEGG ↔ UniProt | собственный `xref`-движок |
+| Нормализация ID | InChIKey (первый блок), SMILES-каноникализация | `core_chem::canonical` |
+| Кэширование | локальный SQLite/Postgres + TTL + провенанс | `sqlx`, `sled` |
+| Батч-загрузка | FTP dumps, SDF-парсинг, инкрементальное обновление | `nom`, `flate2`, `rayon` |
+| Лицензионный контроль | флаги `academic`/`commercial`, audit trail | `serde` + `provenance` |
+
+📦 **Сквозные сущности**
+
+```text
+DatabaseQuery {
+    by_id: Option<Identifier>,
+    by_structure: Option<MolGraph>,
+    by_property: Option<PropertyFilter>,
+    by_substructure: Option<MolGraph>,
+}
+
+DatabaseRecord {
+    source: DatabaseId,          // PubChem | ChEMBL | ...
+    id: String,
+    xrefs: HashMap<DatabaseId, String>,
+    mol: MolGraph,
+    properties: HashMap<String, Value>,
+    provenance: Provenance,
+}
+
+LocalIndex {
+    molecules: Table<InChIKey, DatabaseRecord>,
+    activities: Table<ActivityKey, ActivityRecord>,
+    structures: FpIndex,          // ECFP для substructure search
+}
+```
+
+🛠 **MCP-инструменты**
+
+```text
+db.search.by_id            -> DatabaseRecord
+db.search.by_structure     -> Vec<DatabaseRecord>
+db.search.by_substructure  -> Vec<DatabaseRecord>
+db.search.by_property      -> Vec<DatabaseRecord>
+db.xref.resolve            -> HashMap<DatabaseId, String>
+db.cache.get / put         -> DatabaseRecord
+db.bulk.sync               -> SyncReport (FTP dump → local index)
+db.license.check           -> LicenseStatus
+```
+
+💡 **Ключевое архитектурное решение.** Все базы приводятся к **одной структуре `DatabaseRecord`**, а различия API инкапсулируются в адаптерах. Это тот же паттерн, что в §6 предыдущего ответа: `dyn DatabaseAdapter`. Локальный `LocalIndex` (SQLite/Postgres + fingerprint-индекс) критичен: без него поиск по подструктуре в PubChem через REST — это минуты на запрос.
+
+## X5. Отчётность, логирование, экспорт
+
+🔴 **Проблема.** Результат вычислений должен быть отчуждён: человекочитаемый отчёт (PDF/DOCX/HTML), машиночитаемый экспорт (CSV/Parquet/JSON/HDF5/XLSX), структурированные логи (для аудита и отладки), воспроизводимый provenance-манифест.
+
+🎯 **Слои, которые закрывает:** все `M*`, `R*`, `X1–X4` — это их «выходной интерфейс».
+
+⚙️ **Функциональная карта**
+
+| Функция | Инструменты | Rust-ориентир |
+|---|---|---|
+| **Шаблонизация отчётов** | Jinja2, Tera, Handlebars, Mustache | `tera`, `handlebars`, `askama` (compile-time) |
+| **PDF-генерация** | ReportLab, WeasyPrint, LaTeX, Typst, Pandoc | `printpdf`, `lopdf`, `typst` (CLI), `weasyprint` (sidecar) |
+| **DOCX** | python-docx, Pandoc | `docx-rs` |
+| **HTML/Markdown** | Jinja2 + Markdown, Quarto, Sphinx | `pulldown-cmark`, `comrak`, `tera` |
+| **XLSX** | openpyxl, xlsxwriter, Pandas | `rust_xlsxwriter`, `calamine` (чтение) |
+| **CSV/TSV** | pandas, csvkit | `csv` crate |
+| **Parquet/Arrow** | pandas, pyarrow, DuckDB | `arrow-rs`, `parquet` |
+| **JSON/YAML/TOML** | `json`, `serde` | `serde_json`, `serde_yaml`, `toml` |
+| **HDF5** | h5py, PyTables | `hdf5-rust`, `hdf5-metno` |
+| **NetCDF** | netCDF4-python | `netcdf` crate |
+| **XML** | lxml, ElementTree | `quick-xml` |
+| **Zarr** | zarr-python | `zarrs` |
+| **Логи (структурированные)** | structlog, loguru, `logging` | `tracing`, `log`, `slog` |
+| **Логи (аудит/провенанс)** | OpenTelemetry logs, ELK, Loki | `opentelemetry`, `tracing-subscriber` |
+| **Метрики** | Prometheus client, StatsD | `metrics`, `prometheus` |
+| **Визуализация в отчёте** | matplotlib, Plotly, Vega-Lite | `plotters`, `charming`, `egui_plot`, `vega-lite` (JSON-эмиссия) |
+| **Видео/анимация (из X3)** | FFmpeg, GStreamer | `ffmpeg-next`, `gstreamer-rs` |
+| **Notebook-экспорт** | nbconvert, Jupyter, Quarto | `nbformat` (парсинг), sidecar-вызов |
+| **Архивация результата** | zip, tar, RO-Crate | `zip`, `tar`, `ro-crate` (JSON-LD) |
+
+📦 **Сквозные сущности**
+
+```text
+Report {
+    template: TemplateId,
+    data: ReportData,            // агрегирует MoleculeRecord, ReactionRecord, ...
+    format: ReportFormat,        // Pdf | Docx | Html | Markdown
+    figures: Vec<Figure>,        // ссылки на Frame/Movie/Spectrum
+}
+
+ReportData {
+    molecule: Option<MoleculeRecord>,
+    reaction: Option<ReactionRecord>,
+    optimization: Option<OptimizationResult>,
+    provenance: Provenance,
+    logs: Vec<LogEntry>,
+}
+
+LogEntry {
+    timestamp, level, module, message,
+    context: HashMap<String, Value>,
+    trace_id, span_id,
+}
+
+ExportBundle {
+    tables: HashMap<String, Table>,   // CSV/Parquet
+    blobs: HashMap<String, Bytes>,     // HDF5/XLSX/PDF
+    manifest: Manifest,                // хеши, версии, провенанс
+}
+```
+
+🛠 **MCP-инструменты**
+
+```text
+report.render.pdf          -> Pdf
+report.render.docx         -> Docx
+report.render.html         -> Html
+report.render.markdown     -> Markdown
+export.csv                 -> Csv
+export.parquet             -> Parquet
+export.xlsx                -> Xlsx
+export.hdf5                -> Hdf5
+export.bundle              -> ExportBundle (zip/RO-Crate)
+log.structured.emit        -> LogEntry
+log.audit.record           -> Provenance
+log.trace.span             -> SpanId
+metrics.emit               -> Metric
+```
+
+💡 **Ключевое архитектурное решение.** Один `ReportData` → много форматов. Шаблоны (`tera`) получают `ReportData` и генерируют HTML/Markdown; HTML → PDF через `weasyprint` (sidecar) или `printpdf` (нативный). Логи — через `tracing` с двумя subscriber'ами: human-readable (stderr) и JSON (файл/OTLP). Экспорт — через единый `ExportBundle`, который умеет сериализоваться в zip/RO-Crate с манифестом.
+
+## X6. Скоринг и сравнение
+
+🔴 **Проблема.** Химические вычисления дают десятки/тысячи результатов, которые нужно ранжировать, сравнивать и отбирать: сходство молекул, качество поз докинга, консенсусный скоринг, метрики QSAR, сравнение траекторий, сравнение структур, сравнение механизмов.
+
+🎯 **Слои, которые закрывает:** `M1–M4` (сходство молекул/структур), `R3–R4` (скоринг поз, механизмов), `X1` (метрики суррогатов), `X4` (сравнение с базами).
+
+⚙️ **Функциональная карта**
+
+| Функция | Методы | Инструменты | Rust-ориентир |
+|---|---|---|---|
+| **Молекулярное сходство** | Tanimoto, Dice, Cosine, Tversky, Russell-Rao | RDKit, CDK, Open Babel | `core_chem::similarity` |
+| **Сходство по фингерпринтам** | ECFP/Morgan, MACCS, Atom Pairs, Topological Torsions | RDKit, Open Babel | `core_chem::fingerprints` + Tanimoto |
+| **Сходство по графам** | Maximum Common Subgraph (MCS), graph edit distance | RDKit, CDK, NetworkX | `petgraph` + VF2 |
+| **Сходство по 3D** | Shape Tanimoto, Gaussian shape overlap, USR/USRCAT | RDKit, Open3D, ROCS (проприетарный) | `nalgebra` + собственные |
+| **Структурное выравнивание** | Kabsch, TM-score, RMSD, GDT, Foldseek 3Di | Foldseek, TM-align, PyMOL | `struct_bio::align` |
+| **Скоринг докинга** | Vina score, AutoDock4, X-Score, ChemScore, PLP | AutoDock Vina, Open Babel | `docking::scoring` |
+| **Консенсусный скоринг** | Z-score, rank-by-rank, median rank, Pareto | собственные реализации | `scoring::consensus` |
+| **Rescoring** | MM/GBSA, MM/PBSA, QM/MM | OpenMM, AMBER, GROMACS | `scoring::mmgbsa` |
+| **Метрики QSAR** | R², RMSE, MAE, ROC-AUC, PR-AUC, enrichment factor | scikit-learn, scipy | `linfa`, `smartcore` |
+| **Ранжирование** | Borda, TOPSIS, VIKOR, PROMETHEE, ELECTRE | scikit-criteria, pyDecision | `scoring::mcdm` |
+| **Сравнение спектров** | cosine similarity, peak matching, Wasserstein | matchms, ms_entropy | `analysis::spectra` |
+| **Сравнение траекторий** | RMSD-матрица, кластеризация, Wasserstein | MDAnalysis, MDTraj | `mol_dynamics::analysis` |
+| **Сравнение механизмов** | graph isomorphism, path comparison | RMG, собственные | `petgraph` + VF2 |
+| **Статистическая значимость** | bootstrap, permutation test, Wilcoxon | scipy, statsmodels | `statrs`, `linfa` |
+| **Неопределённость скоринга** | bootstrap CI, Bayesian posterior | PyMC, scikit-learn | `argmin` + `nalgebra` |
+
+📦 **Сквозные сущности**
+
+```text
+SimilarityResult {
+    metric: SimilarityMetric,   // Tanimoto | Dice | Cosine | ...
+    value: f64,
+    pair: (MolId, MolId),
+    fingerprint: FingerprintKind,
+}
+
+PoseScore {
+    pose_id: PoseId,
+    scoring_fn: ScoringFunctionId,
+    score: f64,
+    terms: HashMap<String, f64>,   // разложение по термам
+    uncertainty: Option<f64>,
+}
+
+ConsensusRanking {
+    items: Vec<(ItemId, f64)>,
+    method: RankingMethod,
+    weights: Option<Vec<f64>>,
+    pareto_front: Option<Vec<ItemId>>,
+}
+
+ComparisonReport {
+    reference: ItemId,
+    candidates: Vec<ItemId>,
+    metrics: HashMap<MetricId, Vec<f64>>,
+    ranking: ConsensusRanking,
+}
+```
+
+🛠 **MCP-инструменты**
+
+```text
+score.similarity.tanimoto      -> SimilarityResult
+score.similarity.mcs           -> SimilarityResult
+score.similarity.shape         -> SimilarityResult
+score.structure.align          -> AlignmentResult (RMSD, TM-score)
+score.docking.vina             -> PoseScore
+score.docking.consensus        -> ConsensusRanking
+score.rescoring.mmgbsa         -> PoseScore
+score.qsar.metrics             -> QsarMetrics
+score.rank.topsis              -> ConsensusRanking
+score.rank.pareto              -> ParetoFront
+score.spectra.compare          -> SimilarityResult
+score.trajectory.compare       -> TrajectoryComparison
+score.mechanism.compare        -> MechanismComparison
+score.uncertainty.bootstrap    -> ConfidenceInterval
+```
+
+💡 **Ключевое архитектурное решение.** Все скоринговые функции реализуют единый trait:
+
+```rust
+pub trait ScoringFunction: Send + Sync {
+    type Input;
+    type Output;
+    fn score(&self, input: &Self::Input) -> Result<Self::Output>;
+    fn name(&self) -> &str;
+    fn uncertainty(&self, input: &Self::Input) -> Option<f64> { None }
+}
+```
+
+Это позволяет строить консенсусный скоринг как композицию: `Vec<Box<dyn ScoringFunction>>` → агрегация (mean/median/rank) → `ConsensusRanking`. Тот же паттерн, что `dyn PhysicsEngine` в X2: библиотека не знает, какая конкретно функция используется.
+
+## Обновлённая матрица «слой × ось»
+
+| Ось | `M1` | `M2` | `M3` | `M4` | `R1` | `R2` | `R3` | `R4` |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **X1** Хемометрика / оптимизация | ○ | ○ | ● | ○ |  | ○ | ○ | ● |
+| **X2** Оркестрация / железо | ● | ● | ● | ● | ● | ● | ● | ● |
+| **X3** Анимация / видео | ● | ● | ● | ● | ○ | ○ | ● | ○ |
+| **X4** Базы данных | ● | ○ | ● | ● | ● | ● | ● | ○ |
+| **X5** Отчёты / логи / экспорт | ● | ● | ● | ● | ● | ● | ● | ● |
+| **X6** Скоринг / сравнение | ● | ● | ● | ● | ○ | ○ | ● | ● |
+
+`X5` стоит `●` везде — это выходной интерфейс для всех слоёв; `X2` — входной (среда исполнения).
+
+## Обновлённая DAG-архитектура
+
+```text
+L9  MCP-ЭКСПОРТ ──────────────────────────────────────────┐
+    chem-mcp: все инструменты X1–X6 + M*/R*                │
+    ▲                                                      │
+L8  ВИЗУАЛИЗАЦИЯ (X3) ─ ОТЧЁТЫ (X5) ─ СКОРИНГ (X6) ───────┤
+    wgpu · egui · ffmpeg · tera · printpdf · rust_xlsxwriter│
+    ▲                                                      │
+L7  ОРКЕСТРАЦИЯ (X2) ─ ОПТИМИЗАЦИЯ (X1) ─ ДАННЫЕ (X4) ────┤
+    SLURM · K8s · BoTorch · Optuna · PubChem · ChEMBL      │
+    ▲                                                      │
+L6  ПРИКЛАДНЫЕ WORKFLOW ───────────────────────────────────┤
+    Vina · Foldseek · RMG · CatMAP · OpenMKM · PyMOL · VMD │
+    ▲                                                      │
+L5  АНАЛИЗ ────────────────────────────────────────────────┤
+    MDAnalysis · MDTraj · Mordred · cclib · matchms        │
+    ▲                                                      │
+L4  ФИЗИЧЕСКИЕ ДВИЖКИ ─────────────────────────────────────┤
+    QM: PySCF · Psi4 · GAMESS · ORCA                      │
+    MD: OpenMM · GROMACS · NAMD · LAMMPS                  │
+    Thermo: Cantera · COSMO-RS                             │
+    ▲                                                      │
+L3  ПРЕДСТАВЛЕНИЯ ─────────────────────────────────────────┤
+    MolGraph · Topology · Coordinates · Trajectory         │
+    RDKit · Open Babel · CDK · ParmEd                      │
+    ▲                                                      │
+L2  ФОРМАТЫ И I/O ─────────────────────────────────────────┤
+    nom · serde · hdf5-rust · arrow-rs · zarrs             │
+    ▲                                                      │
+L1  ЧИСЛОВЫЕ ПРИМИТИВЫ ────────────────────────────────────┤
+    ndarray · faer · nalgebra · rayon                      │
+    ▲                                                      │
+L0  ЖЕЛЕЗО / ОС / ДРАЙВЕРЫ ────────────────────────────────┘
+    CUDA · ROCm · OpenCL · MPI · BLAS/LAPACK
+```
+
+## Обновлённая онтология сквозных сущностей
+
+| Сущность | Где используется | Слой |
+|---|---|---|
+| `MolGraph` | `M1–M4`, `R1`, `X3`, `X4`, `X6` | L3 |
+| `DescriptorVector` | `M1–M4`, `X1`, `X6` | L3 |
+| `Trajectory` | `M2`, `X3`, `X6` | L3 |
+| `Spectrum` | `M1`, `M3`, `X3`, `X6` | L3 |
+| `ScoreResult` / `PoseScore` | `R3`, `R4`, `X1`, `X6` | L5 |
+| `DesignMatrix` | `X1` | L5 |
+| `SurrogateModel` | `X1` | L5 |
+| `Job` / `Workflow` | `X2` | L7 |
+| `Environment` | `X2` | L7 |
+| `Artifact` / `Provenance` | `X2`, `X4`, `X5` | L7 |
+| `Scene` / `Timeline` / `Movie` | `X3` | L8 |
+| `DatabaseRecord` / `LocalIndex` | `X4` | L7 |
+| `Report` / `ReportData` / `LogEntry` / `ExportBundle` | `X5` | L8 |
+| `SimilarityResult` / `ConsensusRanking` / `ComparisonReport` | `X6` | L8 |
+
+## Обновлённый сквозной сценарий
+
+`SMILES → X4 (PubChem/ChEMBL: получить аналоги, активности) → M4/M1 → M3 → X1 (BO по 5 параметрам) → R1 → R2 → R3 → R4 → X2 (200 задач DFT/MD/докинг на кластере с провенансом) → X6 (скоринг поз + консенсус + Pareto) → X3 (анимация «молекула → путь → кинетика») → X5 (PDF-отчёт + Parquet-экспорт + JSON-логи + RO-Crate) → MCP-ответ`.
+
+В этом сценарии:
+- `X4` даёт **данные**,
+- `X1` решает **что вычислять**,
+- `X2` — **где и как**,
+- `X6` — **что лучше**,
+- `X3` — **как показать**,
+- `X5` — **как отчудить**.
+
+## Что добавить в `Cargo.toml` workspace
+
+```toml
+[workspace]
+members = [
+    "crates/chem-core",
+    "crates/chem-qc",
+    "crates/chem-md",
+    "crates/chem-thermo",
+    "crates/chem-analysis",
+    "crates/chem-workflow",
+    "crates/chem-opt",           # X1
+    "crates/chem-orchestration", # X2
+    "crates/chem-viz",           # X3
+    "crates/chem-db",            # X4 (новый)
+    "crates/chem-report",        # X5 (новый)
+    "crates/chem-scoring",       # X6 (новый)
+    "crates/chem-mcp",
+]
+
+[workspace.dependencies]
+# X4
+reqwest = { version = "0.12", features = ["json", "rustls-tls"] }
+sqlx = { version = "0.8", features = ["sqlite", "postgres", "runtime-tokio"] }
+quick-xml = "0.36"
+# X5
+tera = "1.20"
+handlebars = "6"
+printpdf = "0.7"
+rust_xlsxwriter = "0.79"
+csv = "1.3"
+arrow = "53"
+parquet = "53"
+hdf5 = "0.8"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["json", "env-filter"] }
+opentelemetry = "0.27"
+metrics = "0.24"
+# X6
+statrs = "0.17"
+```
+
+## Итог: что даёт расширение
+
+| Ось | Закрывает разрыв | Ключевая сущность |
+|---|---|---|
+| **X4** | «откуда брать данные» | `DatabaseRecord` + `LocalIndex` |
+| **X5** | «как отчудить результат» | `Report` + `ExportBundle` + `LogEntry` |
+| **X6** | «что лучше и насколько» | `SimilarityResult` + `ConsensusRanking` |
+
+Все три оси следуют той же архитектуре, что `X1–X3`: **единый trait-контракт + sidecar-адаптеры для внешних стеков + MCP-экспорт**. Вместе `X1–X6` образуют полную операционную оболочку вокруг химических слоёв `M1–M4` / `R1–R4`, и ваша карта становится не «списком библиотек», а **исполняемой спецификацией экосистемы**.
+
+Если хотите, следующим шагом можно детализировать **формат `LocalIndex`** для X4 (схема SQLite/Postgres + fingerprint-индекс для substructure search) или **шаблон `Report`** для X5 (что именно попадает в PDF-отчёт по сквозному сценарию).
+
+Да, это логичное завершение `X4`: отдельные адаптеры баз — это «источники истины», а метапоисковик — слой **федерации запросов**, который превращает десяток разнородных API в один унифицированный поиск. Ввожу как `X7` — «Метапоиск и федерация химических данных».
+
+## X7. Метапоиск соединений и федерация данных
+
+🔴 **Проблема.** Пользователь (человек или ИИ-агент) не должен знать, в какой базе искать: «найди всё про кофеин» — это PubChem, ChEMBL, ChemSpider, DrugBank, KEGG, HMDB, BindingDB, SureChEMBL, EPA CompTox, Wikidata. Нужен единый запрос → параллельный опрос источников → дедупликация по InChIKey → кросс-референсинг → ранжирование → единый ответ с провенансом. Плюс: частичные отказы источников, разные rate limits, разные возможности (не все умеют substructure search), лицензионные ограничения.
+
+🎯 **Слои, которые закрывает:** `M1–M4` (идентификация и свойства), `R1–R4` (биоактивность, мишени, метаболизм), `X1` (данные для суррогатов), `X6` (сходство как критерий поиска).
+
+⚙️ **Архитектура федеративного поиска**
+
+```text
+                    ┌──────────────────────────────────┐
+                    │  X7: FederatedQueryEngine         │
+                    │  ┌────────────────────────────┐   │
+                    │  │  QueryPlanner              │   │
+                    │  │  (какие источники, в каком │   │
+                    │  │   порядке, с какими        │   │
+                    │  │   параметрами)             │   │
+                    │  └────────────┬───────────────┘   │
+                    │               ▼                   │
+                    │  ┌────────────────────────────┐   │
+                    │  │  SourceRouter              │   │
+                    │  │  (fan-out, rate limit,     │   │
+                    │  │   timeout, retry, circuit  │   │
+                    │  │   breaker)                 │   │
+                    │  └────────────┬───────────────┘   │
+                    │               ▼                   │
+                    │  ┌────────────────────────────┐   │
+                    │  │  ResultNormalizer          │   │
+                    │  │  (→ DatabaseRecord)        │   │
+                    │  └────────────┬───────────────┘   │
+                    │               ▼                   │
+                    │  ┌────────────────────────────┐   │
+                    │  │  Deduplicator (InChIKey)   │   │
+                    │  └────────────┬───────────────┘   │
+                    │               ▼                   │
+                    │  ┌────────────────────────────┐   │
+                    │  │  XrefResolver              │   │
+                    │  │  (PubChem↔ChEMBL↔...↔KEGG) │   │
+                    │  └────────────┬───────────────┘   │
+                    │               ▼                   │
+                    │  ┌────────────────────────────┐   │
+                    │  │  Ranker (X6 similarity +   │   │
+                    │  │   source trust + recency)  │   │
+                    │  └────────────┬───────────────┘   │
+                    │               ▼                   │
+                    │  ┌────────────────────────────┐   │
+                    │  │  Aggregator                │   │
+                    │  │  (UnifiedSearchResult)     │   │
+                    │  └────────────────────────────┘   │
+                    └──────────────────────────────────┘
+                               ▲
+                               │ (адаптеры X4)
+        ┌──────┬──────┬───────┼───────┬──────┬──────┬──────┐
+        ▼      ▼      ▼       ▼       ▼      ▼      ▼      ▼
+     PubChem ChEMBL ChemSpider PDB  KEGG  UniProt DrugBank ZINC
+        │      │      │       │      │      │      │      │
+        └──────┴──────┴───────┴──────┴──────┴──────┴──────┘
+                               ▼
+                          LocalIndex (X4)
+                          + Cache (X7)
+```
+
+⚙️ **Типы запросов и карта источников**
+
+| Тип запроса | Пример | Источники (приоритет) |
+|---|---|---|
+| **По имени** | «кофеин», «aspirin» | OPSIN/NCI Cactus → PubChem → ChEMBL → ChemSpider → Wikidata |
+| **По ID** | `CID:2519`, `CHEMBL:113`, `DB00945` | источник по префиксу → xref-резолвер |
+| **По структуре (exact)** | SMILES/InChIKey | PubChem → ChEMBL → ChemSpider → ZINC → BindingDB |
+| **По подструктуре** | SMARTS | PubChem (substructure) → ChEMBL → ZINC |
+| **По сходству** | ECFP + Tanimoto > 0.7 | PubChem (similarity) → ChEMBL → ZINC → ChemSpider |
+| **По свойству** | `logP ∈ [2,4]`, `MW < 500` | ChEMBL (activity) → PubChem (property) → DrugBank |
+| **По мишени** | `target = EGFR` | ChEMBL → BindingDB → DrugBank → KEGG |
+| **По пути** | `pathway = glycolysis` | KEGG → Reactome → ChEBI |
+| **По белку** | `UniProt:P00533` | UniProt → PDB → AlphaFold DB → ExPASy |
+| **По патенту/литературе** | `patent = US...` | SureChEMBL → PubChem patents |
+| **По метаболиту** | `metabolite = ...` | HMDB → KEGG → ChEBI |
+| **По безопасности** | `tox = ...` | EPA CompTox → PubChem → DrugBank |
+
+⚙️ **Функциональная карта X7**
+
+| Функция | Реализация | Rust-ориентир |
+|---|---|---|
+| **Query planning** | выбор источников по типу запроса и capabilities | `petgraph` + rule engine |
+| **Fan-out** | параллельный опрос через `FuturesUnordered` | `futures`, `tokio` |
+| **Rate limiting** | token bucket на источник | `governor`, `leaky-bucket` |
+| **Retry / backoff** | экспоненциальный backoff, jitter | `backoff`, `tower::retry` |
+| **Circuit breaker** | отключение «упавшего» источника | `tower`, `failsafe` |
+| **Timeout** | per-source deadline | `tokio::time::timeout` |
+| **Partial failure** | возврат частичных результатов с пометкой | `Result` + `SearchMeta` |
+| **Нормализация** | маппинг в `DatabaseRecord` | `serde` + собственные адаптеры |
+| **Дедупликация** | группировка по InChIKey (первый блок) | `HashMap<InChIKey, Vec<Record>>` |
+| **Кросс-референсинг** | PubChem↔ChEMBL↔DrugBank↔KEGG↔UniProt | `UniChem`, `BridgeDb` (sidecar) + локальный xref-граф |
+| **Ранжирование** | X6 (Tanimoto) + source trust + recency + completeness | `chem-scoring` |
+| **Кэширование** | per-query + per-record, TTL | `moka`, `cached`, `sqlx` |
+| **Провенанс** | какой источник, когда, с какими параметрами | `Provenance` (X2) |
+| **Лицензионный фильтр** | academic/commercial флаги | `serde` + `LicenseStatus` |
+| **Имя → структура** | OPSIN (sidecar), NCI Cactus | `reqwest` + sidecar |
+
+⚙️ **Ключевые инструменты федерации**
+
+| Инструмент | Что даёт | Роль в X7 |
+|---|---|---|
+| **UniChem** (EBI) | кросс-референсинг соединений между ChEMBL, PubChem, DrugBank, ChEBI, ZINC | XrefResolver |
+| **BridgeDb** | маппинг идентификаторов (HGNC, UniProt, Ensembl, ChEBI) | XrefResolver (белки/гены) |
+| **OPSIN** | имя → структура (IUPAC, тривиальные) | QueryNormalizer |
+| **NCI Cactus** | имя → SMILES/InChI | QueryNormalizer |
+| **Wikidata SPARQL** | общие сведения, лицензии, внешние ID | дополнительный источник |
+| **PubChem PUG View** | агрегированные аннотации (патенты, литература, безопасность) | источник |
+| **SureChEMBL** | соединения из патентов | источник (patents) |
+| **EPA CompTox** | токсикология, эндокринные эффекты | источник (tox) |
+
+📦 **Сквозные сущности**
+
+```text
+FederatedQuery {
+    kind: QueryKind,                    // ByName | ById | ByStructure | ...
+    payload: QueryPayload,
+    options: QueryOptions {
+        sources: Option<Vec<DatabaseId>>,   // None = auto
+        max_results: usize,
+        timeout_per_source: Duration,
+        license: LicenseFilter,             // AcademicOnly | Commercial | Any
+        rank_by: RankCriterion,             // Relevance | Recency | Completeness
+    },
+}
+
+QueryPlan {
+    steps: Vec<SourceQuery {
+        source: DatabaseId,
+        query: SourceSpecificQuery,
+        priority: u8,
+        required: bool,                 // если true — без него ответ неполный
+    }>,
+    merge_strategy: MergeStrategy,      // Union | Intersection | Weighted
+}
+
+UnifiedSearchResult {
+    hits: Vec<UnifiedHit>,
+    meta: SearchMeta {
+        sources_queried: Vec<DatabaseId>,
+        sources_failed: Vec<(DatabaseId, Error)>,
+        sources_timed_out: Vec<DatabaseId>,
+        total_raw: usize,
+        total_deduped: usize,
+        elapsed: Duration,
+    },
+    provenance: Provenance,
+}
+
+UnifiedHit {
+    inchikey: String,                   // первичный ключ дедупликации
+    canonical_smiles: String,
+    names: Vec<String>,
+    xrefs: HashMap<DatabaseId, Vec<String>>,   // все ID во всех базах
+    records: Vec<DatabaseRecord>,       // исходные записи из X4
+    merged_properties: HashMap<String, MergedValue>,
+    relevance: f64,
+    source_trust: HashMap<DatabaseId, f64>,
+}
+
+MergedValue {
+    value: Value,
+    sources: Vec<DatabaseId>,           // кто сообщил
+    confidence: Confidence,             // High | Medium | Low | Conflicting
+    conflict: Option<Vec<(DatabaseId, Value)>>,
+}
+```
+
+🛠 **MCP-инструменты**
+
+```text
+meta.search.by_name           -> UnifiedSearchResult
+meta.search.by_id             -> UnifiedSearchResult
+meta.search.by_structure      -> UnifiedSearchResult
+meta.search.by_substructure   -> UnifiedSearchResult
+meta.search.by_similarity     -> UnifiedSearchResult
+meta.search.by_property       -> UnifiedSearchResult
+meta.search.by_target         -> UnifiedSearchResult
+meta.search.by_pathway        -> UnifiedSearchResult
+meta.search.by_protein        -> UnifiedSearchResult
+meta.search.by_patent         -> UnifiedSearchResult
+meta.search.by_tox            -> UnifiedSearchResult
+
+meta.xref.expand              -> HashMap<DatabaseId, Vec<String>>
+meta.resolve.name             -> MolGraph (через OPSIN/Cactus)
+meta.resolve.inchikey         -> MolGraph
+
+meta.plan.explain             -> QueryPlan        (для отладки/аудита)
+meta.sources.list             -> Vec<SourceInfo>  (capabilities, rate limits, license)
+meta.sources.health           -> HashMap<DatabaseId, HealthStatus>
+meta.cache.invalidate         -> ()               (по ключу/источнику)
+```
+
+💡 **Ключевые архитектурные решения**
+
+1. **InChIKey как первичный ключ дедупликации.** Первый блок (14 символов) — скелет, второй — стерео/изотопы. X7 группирует по полному InChIKey, но при необходимости «схлопывает» по скелету для поиска аналогов. Это то, что делает UniChem.
+
+2. **`required` vs `optional` источники.** PubChem и ChEMBL — `required` (без них ответ неполный). ZINC, SureChEMBL, EPA CompTox — `optional` (для расширения). Если `required` упал — `SearchMeta.sources_failed` явно об этом сообщает, а не молча возвращает пустоту.
+
+3. **`MergedValue` с `confidence`.** Если PubChem и ChEMBL дают разные logP — это не баг, а сигнал. `Conflicting` — важная информация для X6 (скоринг) и X1 (UQ). Не усреднять молча.
+
+4. **Кэш двух уровней:**
+   - **Per-record** (в `LocalIndex` X4) — надолго (TTL 7–30 дней);
+   - **Per-query** (в X7) — коротко (TTL 1–24 часа), потому что федеративный запрос дорог.
+
+5. **Circuit breaker на источник.** Если PubChem отвечает 5xx три раза подряд — источник отключается на N минут, X7 отдаёт частичный результат с пометкой. Это критично для UX: «поиск идёт 3 секунды, а не 30, потому что один источник лежит».
+
+6. **Лицензионный фильтр на уровне планировщика.** Если `license = CommercialOnly` — DrugBank и ChEMBL (некоторые данные) исключаются из плана **до** запроса, а не после. Это экономит квоты и соблюдает ToS.
+
+## Обновлённая DAG-архитектура
+
+```text
+L9  MCP-ЭКСПОРТ ──────────────────────────────────────────┐
+    chem-mcp: X1–X7 + M*/R*                                │
+    ▲                                                      │
+L8  ВИЗУАЛИЗАЦИЯ (X3) ─ ОТЧЁТЫ (X5) ─ СКОРИНГ (X6) ───────┤
+    ▲                                                      │
+L7  МЕТАПОИСК (X7) ─ БАЗЫ ДАННЫХ (X4) ────────────────────┤
+    FederatedQueryEngine · LocalIndex · XrefResolver      │
+    ▲                                                      │
+L6  ОРКЕСТРАЦИЯ (X2) ─ ОПТИМИЗАЦИЯ (X1) ──────────────────┤
+    ▲                                                      │
+L5  ПРИКЛАДНЫЕ WORKFLOW ───────────────────────────────────┤
+    Vina · Foldseek · RMG · CatMAP · OpenMKM · PyMOL · VMD │
+    ▲                                                      │
+L4  АНАЛИЗ ────────────────────────────────────────────────┤
+    MDAnalysis · MDTraj · Mordred · cclib · matchms        │
+    ▲                                                      │
+L3  ФИЗИЧЕСКИЕ ДВИЖКИ ─────────────────────────────────────┤
+    QM · MD · Thermo                                       │
+    ▲                                                      │
+L2  ПРЕДСТАВЛЕНИЯ ─────────────────────────────────────────┤
+    MolGraph · Topology · Coordinates · Trajectory         │
+    ▲                                                      │
+L1  ФОРМАТЫ И I/O ─────────────────────────────────────────┤
+    ▲                                                      │
+L0  ЧИСЛОВЫЕ ПРИМИТИВЫ / ЖЕЛЕЗО ───────────────────────────┘
+```
+
+## Обновлённая матрица «слой × ось»
+
+| Ось | `M1` | `M2` | `M3` | `M4` | `R1` | `R2` | `R3` | `R4` |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **X1** Хемометрика / оптимизация | ○ | ○ | ● | ○ |  | ○ | ○ | ● |
+| **X2** Оркестрация / железо | ● | ● | ● | ● | ● | ● | ● | ● |
+| **X3** Анимация / видео | ● | ● | ● | ● | ○ | ○ | ● | ○ |
+| **X4** Базы данных (адаптеры) | ● | ○ | ● | ● | ● | ● | ● | ○ |
+| **X5** Отчёты / логи / экспорт | ● | ● | ● | ● | ● | ● | ● | ● |
+| **X6** Скоринг / сравнение | ● | ● | ● | ● | ○ | ○ | ● | ● |
+| **X7** Метапоиск / федерация | ● | ○ | ● | ● | ● | ● | ● | ○ |
+
+`X7` не заменяет `X4`, а **надстраивается** над ним: `X4` — это `dyn DatabaseAdapter`, `X7` — это `dyn FederatedSource`, который использует несколько `X4`-адаптеров + `XrefResolver` + `Ranker` из `X6` + `Cache` из `X4`/`X2`.
+
+## Обновлённая онтология сквозных сущностей
+
+| Сущность | Где используется | Слой |
+|---|---|---|
+| `MolGraph` | `M1–M4`, `R1`, `X3`, `X4`, `X6`, `X7` | L2 |
+| `DatabaseRecord` | `X4` | L7 |
+| `LocalIndex` | `X4` | L7 |
+| `FederatedQuery` / `QueryPlan` / `UnifiedSearchResult` / `UnifiedHit` | `X7` (новое) | L7 |
+| `MergedValue` / `Confidence` | `X7`, `X6`, `X1` | L7 |
+| `SimilarityResult` / `ConsensusRanking` | `X6` | L8 |
+| `Report` / `ExportBundle` / `LogEntry` | `X5` | L8 |
+| `Scene` / `Movie` | `X3` | L8 |
+| `Job` / `Workflow` / `Provenance` | `X2`, `X7` | L6 |
+
+## Обновлённый сквозной сценарий
+
+`Запрос: «найди аналоги кофеина с активностью на adenosine receptor A2A»`
+`→ X7 (meta.search.by_name + by_target): PubChem + ChEMBL + DrugBank + BindingDB + KEGG параллельно`
+`→ дедупликация по InChIKey, xref-резолвинг через UniChem`
+`→ X6 (Tanimoto к кофеину, консенсусный скоринг)`
+`→ X1 (BO по 5 параметрам для top-20)`
+`→ X2 (200 задач докинга + MD на кластере)`
+`→ X6 (скоринг поз + Pareto)`
+`→ X3 (анимация top-3 комплексов)`
+`→ X5 (PDF-отчёт + Parquet + RO-Crate с провенансом)`
+`→ MCP-ответ`
+
+## Rust-реализация X7
+
+```toml
+# crates/chem-metasearch/Cargo.toml
+[dependencies]
+chem-db = { path = "../chem-db" }          # X4 адаптеры
+chem-scoring = { path = "../chem-scoring" } # X6 ранкер
+chem-orchestration = { path = "../chem-orchestration" }
+tokio = { workspace = true }
+futures = "0.3"
+tower = "0.5"
+governor = "0.7"
+backoff = "0.4"
+moka = { version = "0.12", features = ["future"] }
+reqwest = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+```
+
+Ключевые трейты:
+
+```rust
+pub trait FederatedSource: Send + Sync {
+    fn id(&self) -> DatabaseId;
+    fn capabilities(&self) -> SourceCapabilities;   // какие query kinds поддерживает
+    fn rate_limit(&self) -> RateLimit;
+    fn license(&self) -> License;
+    fn execute(&self, q: &SourceSpecificQuery) -> Result<Vec<DatabaseRecord>>;
+}
+
+pub trait XrefResolver: Send + Sync {
+    fn resolve(&self, id: &DatabaseId, value: &str) -> Result<HashMap<DatabaseId, Vec<String>>>;
+    fn bulk_resolve(&self, pairs: &[(DatabaseId, String)]) -> Result<Vec<HashMap<DatabaseId, Vec<String>>>>;
+}
+
+pub trait QueryPlanner: Send + Sync {
+    fn plan(&self, q: &FederatedQuery) -> Result<QueryPlan>;
+}
+```
+
+## Итог: что даёт X7
+
+| Свойство | Что решает |
+|---|---|
+| **Единый поиск** | «найди всё про X» вместо «знать, в какой базе искать» |
+| **Дедупликация по InChIKey** | одна сущность = один хит, независимо от числа источников |
+| **Xref-граф** | PubChem↔ChEMBL↔DrugBank↔KEGG↔UniProt в одном ответе |
+| **Partial failure** | честный отчёт, какие источники ответили, какие — нет |
+| **Rate limiting + circuit breaker** | не «положить» PubChem и не зависнуть на 30 секунд |
+| **`MergedValue` + `Confidence`** | конфликты источников видны, а не усреднены молча |
+| **Лицензионный фильтр** | соблюдение ToS на уровне плана |
+| **Провенанс** | каждый хит знает, откуда он и когда получен |
+
+X7 замыкает `X4` в полноценный **федеративный слой**: `X4` — «как говорить с базой», `X7` — «как задать вопрос всем базам сразу и получить осмысленный ответ». Вместе `X1–X7` образуют полную операционную оболочку вокруг химических слоёв `M1–M4` / `R1–R4`, а ваша карта становится **исполняемой спецификацией федеративной химической экосистемы**.
+
+Если хотите, следующим шагом можно детализировать **формат `UnifiedHit`** (какие поля и как мержатся конфликты) или **алгоритм ранжирования** в X7 (как комбинируются Tanimoto, source trust и completeness).

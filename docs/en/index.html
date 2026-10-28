@@ -1,0 +1,2105 @@
+<title>comp-chem: core-chem &amp; chem-io</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --bg: #ffffff;
+    --text: #24292f;
+    --muted: #57606a;
+    --accent: #2b6cb0;
+    --accent-dark: #1a4971;
+    --code-bg: #f6f8fa;
+    --code-border: #d0d7de;
+    --comment: #6a737d;
+    --todo-bg: #fff4ea;
+    --todo-border: #d97b29;
+    --todo-label: #a85a1a;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+  }
+  .page { max-width: 880px; margin: 0 auto; padding: 2.5rem 1.5rem 5rem; }
+  h1 { font-size: 2rem; margin-bottom: 0.2rem; }
+  .subtitle { color: var(--muted); font-size: 1.1rem; margin-top: 0; margin-bottom: 2rem; }
+  h2 { font-size: 1.5rem; border-bottom: 2px solid var(--code-border); padding-bottom: 0.4rem; margin-top: 3rem; }
+  h3 { font-size: 1.2rem; color: var(--accent-dark); margin-top: 2rem; }
+  p { margin: 0.6rem 0; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code, pre { font-family: "Consolas", "SF Mono", "Menlo", "Cascadia Code", monospace; font-size: 0.88rem; }
+  code { background: var(--code-bg); padding: 0.1rem 0.35rem; border-radius: 4px; }
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    border-left: 4px solid var(--accent);
+    border-radius: 6px;
+    padding: 1rem 1.1rem;
+    overflow-x: auto;
+    margin: 0.8rem 0 1.4rem;
+  }
+  pre code { background: none; padding: 0; white-space: pre; }
+  .cm { color: var(--comment); }
+  .toc { background: var(--code-bg); border: 1px solid var(--code-border); border-radius: 8px; padding: 1rem 1.4rem; margin: 1.5rem 0; }
+  .toc ul { margin: 0.3rem 0; padding-left: 1.2rem; }
+  .toc li { margin: 0.15rem 0; }
+
+  /* API reference entry */
+  .api { border-top: 1px solid var(--code-border); padding-top: 0.9rem; margin: 1.3rem 0 1.5rem; }
+  .api:first-of-type { border-top: none; padding-top: 0; }
+  .api .sig code { font-size: 0.95rem; background: var(--code-bg); padding: 0.3rem 0.55rem; border-radius: 4px; display: inline-block; }
+  .api .desc { margin: 0.4rem 0 0.5rem; }
+  .meta { margin: 0.3rem 0 0; display: grid; grid-template-columns: 7.5rem 1fr; gap: 0.25rem 0.8rem; }
+  .meta dt { font-weight: 700; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); padding-top: 0.15rem; }
+  .meta dd { margin: 0; }
+  .meta dd ul { margin: 0; padding-left: 1.1rem; }
+  .meta dd li { margin: 0.1rem 0; }
+  .plist { list-style: none; margin: 0; padding: 0; }
+  .plist li { margin: 0.15rem 0; }
+  .ptype { color: var(--accent-dark); }
+
+  /* dev-note / "Needs work" callout */
+  .todo {
+    background: var(--todo-bg);
+    border: 1px dashed var(--todo-border);
+    border-radius: 6px;
+    padding: 0.7rem 1rem;
+    margin: 0.8rem 0;
+    font-size: 0.95rem;
+  }
+  .todo-label {
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    color: var(--todo-label);
+    margin-right: 0.5rem;
+  }
+
+  .ex-title { font-weight: 600; color: var(--accent-dark); margin-top: 2rem; margin-bottom: 0.2rem; }
+  .ex-types { font-size: 0.88rem; color: var(--muted); margin: 0.1rem 0 0.6rem; }
+  .ex-types code { background: none; padding: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 0.8rem 0; }
+  th, td { text-align: left; padding: 0.4rem 0.7rem; border-bottom: 1px solid var(--code-border); font-size: 0.92rem; }
+  th { color: var(--muted); font-weight: 600; }
+  .lang-switch { float: right; font-size: 0.95rem; }
+  hr { border: none; border-top: 1px solid var(--code-border); margin: 3rem 0 1rem; }
+  footer { color: var(--muted); font-size: 0.85rem; }
+</style>
+
+<div class="page">
+
+<div class="lang-switch"><a href="../ru/index.html">Русская версия</a></div>
+<h1>comp-chem</h1>
+<p class="subtitle">API reference for <code>core-chem</code>, <code>chem-io</code>, <code>chem-descriptors</code>, <code>chem-scoring</code>, and <code>docking</code></p>
+
+<div class="toc">
+<strong>Contents</strong>
+<ul>
+  <li><a href="#overview">1. Overview</a></li>
+  <li><a href="#build">2. Building and testing</a></li>
+  <li><a href="#core-chem">3. <code>core-chem</code> reference
+    <ul>
+      <li><a href="#cc-types">3.1 Core types</a></li>
+      <li><a href="#cc-molgraph">3.2 <code>MolGraph</code></a></li>
+      <li><a href="#cc-smiles">3.3 SMILES reader</a></li>
+      <li><a href="#cc-canonical">3.4 Canonical SMILES</a></li>
+      <li><a href="#cc-errors">3.5 Errors</a></li>
+      <li><a href="#cc-rings">3.6 Ring membership</a></li>
+      <li><a href="#cc-geometry">3.7 3D geometry and conformers</a></li>
+      <li><a href="#cc-fingerprint">3.8 Fingerprints and similarity</a></li>
+    </ul>
+  </li>
+  <li><a href="#chem-io">4. <code>chem-io</code> reference
+    <ul>
+      <li><a href="#io-reading">4.1 Reading structure files</a></li>
+      <li><a href="#io-convert">4.2 Conversion, geometry, and errors</a></li>
+      <li><a href="#io-pdb">4.3 Reading PDB files</a></li>
+    </ul>
+  </li>
+  <li><a href="#chem-descriptors">5. <code>chem-descriptors</code> reference
+    <ul>
+      <li><a href="#cd-registry">5.1 The <code>Descriptor</code> trait and <code>DescriptorRegistry</code></a></li>
+      <li><a href="#cd-structural">5.2 Exact structural descriptors</a></li>
+      <li><a href="#cd-tpsa">5.3 TPSA</a></li>
+      <li><a href="#cd-logp">5.4 LogP / Crippen</a></li>
+      <li><a href="#cd-charges">5.5 Partial charges</a></li>
+      <li><a href="#cd-rog">5.6 Radius of gyration</a></li>
+      <li><a href="#cd-lipinski">5.7 Lipinski's Rule of Five</a></li>
+    </ul>
+  </li>
+  <li><a href="#chem-scoring">6. <code>chem-scoring</code> reference
+    <ul>
+      <li><a href="#cs-trait">6.1 The <code>ScoringFunction</code> trait</a></li>
+      <li><a href="#cs-similarity">6.2 <code>TanimotoSimilarity</code> and <code>DiceSimilarity</code></a></li>
+      <li><a href="#cs-most-similar">6.3 <code>most_similar</code></a></li>
+      <li><a href="#cs-consensus">6.4 <code>consensus_rank</code></a></li>
+    </ul>
+  </li>
+  <li><a href="#docking">7. <code>docking</code> reference
+    <ul>
+      <li><a href="#dk-grid">7.1 <code>GridBox</code></a></li>
+      <li><a href="#dk-pose">7.2 <code>Pose</code></a></li>
+      <li><a href="#dk-atomtype">7.3 Atom typing</a></li>
+      <li><a href="#dk-scoring">7.4 Scoring</a></li>
+      <li><a href="#dk-search">7.5 Pose search</a></li>
+    </ul>
+  </li>
+  <li><a href="#examples">8. Worked examples</a></li>
+  <li><a href="#limitations">9. Known limitations index</a></li>
+</ul>
+</div>
+
+<h2 id="overview">1. Overview</h2>
+<p>
+<code>comp-chem</code> is a cross-platform (Windows/Linux) Rust workspace for computational
+chemistry and drug design. It is built incrementally: each sub-problem (cheminformatics,
+quantum chemistry, molecular dynamics, docking, AI-assisted scoring) gets its own crate,
+added once an implementation exists for it. Three crates exist today and are the subject
+of this document:
+</p>
+<ul>
+  <li><code>core-chem</code> — cheminformatics types and algorithms: a periodic table, an
+    atom/bond graph (<code>MolGraph</code>), a SMILES reader, a canonical-SMILES writer,
+    and 3D-coordinate storage.</li>
+  <li><code>chem-io</code> — structure-file I/O: reads SDF, MOL2, XYZ, and PDB into the
+    same <code>MolGraph</code> representation.</li>
+  <li><code>chem-descriptors</code> — molecular descriptors computed on
+    <code>MolGraph</code>: structural counts, TPSA, LogP, partial charges, radius of
+    gyration, Lipinski's Rule of Five.</li>
+</ul>
+
+<h3>Strategy: reuse mature crates, write what is missing</h3>
+<p>
+The design rule for this workspace: reuse an existing, mature Rust crate where the
+ecosystem already covers the problem, and write an implementation from scratch where a
+gap exists. The two lowest-level crates differ in which side of that rule they fall on:
+</p>
+<ul>
+  <li>
+    <code>chem-io</code> does not reimplement SDF/MOL2/XYZ parsing. The <code>sdfrust</code>
+    crate (v0.7.0) provides readers and writers for MDL SDF (V2000/V3000), MOL2, and XYZ,
+    including bond inference from 3D coordinates. <code>chem-io</code> is an adapter on
+    top of it: <code>sdfrust</code> parses, and <code>chem-io</code> converts its
+    <code>Molecule</code> type into <code>core_chem::MolGraph</code>, the one molecule
+    representation the rest of the workspace uses. PDB is the exception: no surveyed
+    crate covers it, so <code>chem_io::pdb</code> is a from-scratch reader (§4.3).
+  </li>
+  <li>
+    <code>core-chem</code>'s canonical-SMILES writer (<code>canonical.rs</code>) is a
+    from-scratch implementation. No existing Rust crate was found that solves SMILES
+    canonicalization — producing one identical string for every valid SMILES spelling of
+    the same molecule — so <code>core-chem</code> implements its own: 1-dimensional
+    Weisfeiler-Leman color refinement for atom ranking, followed by a deterministic
+    depth-first-search writer.
+  </li>
+</ul>
+<p>
+The SMILES <em>reader</em> is also written from scratch (organic subset, bracket atoms,
+branches, ring closures) rather than taken from a dependency, since it must produce
+exactly the <code>MolGraph</code> representation the rest of the workspace shares.
+<code>chem-descriptors</code> depends only on <code>core-chem</code>; each descriptor
+module states its own verification status against a cited reference (§5).
+</p>
+
+<h2 id="build">2. Building and testing</h2>
+<p>From the repository root, with the workspace <code>Cargo.toml</code> listing all three
+crates as members:</p>
+<pre><code>cargo build --workspace
+cargo test --workspace</code></pre>
+<p>Variants used during development:</p>
+<pre><code><span class="cm"># type-check without producing binaries</span>
+cargo check --workspace
+
+<span class="cm"># build/test a single crate</span>
+cargo test -p core-chem
+cargo test -p chem-io
+cargo test -p chem-descriptors
+
+<span class="cm"># lint and format</span>
+cargo clippy --workspace
+cargo fmt --all</code></pre>
+<p>
+All three crates are pure Rust. The only non-workspace dependencies are
+<code>sdfrust</code> and <code>thiserror</code> (both pulled in by <code>chem-io</code>
+and <code>core-chem</code> respectively); these commands behave identically on Windows
+and Linux.
+</p>
+
+<h2 id="core-chem">3. <code>core-chem</code> reference</h2>
+<p>
+Items below are re-exported from the crate root and reachable as <code>core_chem::Name</code>
+(a Rust crate named <code>core-chem</code> is referenced as <code>core_chem</code> in code).
+</p>
+
+<h3 id="cc-types">3.1 Core types</h3>
+
+<div class="api">
+<p class="sig"><code>struct AtomId(pub u32)</code></p>
+<p class="desc">Identifier of an atom inside a specific <code>MolGraph</code>. An index into that graph's internal atom array; not meaningful across different <code>MolGraph</code> instances.</p>
+<dl class="meta">
+<dt>Fields</dt><dd><code>.0</code> (<code>u32</code>) — dense index.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>struct BondId(pub u32)</code></p>
+<p class="desc">Identifier of a bond inside a specific <code>MolGraph</code>. An index into that graph's internal bond array; not meaningful across different <code>MolGraph</code> instances.</p>
+<dl class="meta">
+<dt>Fields</dt><dd><code>.0</code> (<code>u32</code>) — dense index.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>struct Element(u8)</code></p>
+<p class="desc">A chemical element, stored as its atomic number. Covers atomic numbers 1&ndash;118, each with a standard symbol and atomic weight.</p>
+<dl class="meta">
+<dt>Constants</dt><dd><code>H</code>, <code>B</code>, <code>C</code>, <code>N</code>, <code>O</code>, <code>F</code>, <code>SI</code>, <code>P</code>, <code>S</code>, <code>CL</code>, <code>SE</code>, <code>BR</code>, <code>I</code> (<code>Element</code>) — named constants for the SMILES organic subset and common bracket atoms. Other elements: use <code>from_atomic_number</code>/<code>from_symbol</code>.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn Element::from_atomic_number(z: u8) -&gt; Option&lt;Self&gt;</code></p>
+<p class="desc">Builds an <code>Element</code> from an atomic number.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd><code>z</code> (<code>u8</code>) — atomic number.</dd>
+<dt>Returns</dt><dd><code>Option&lt;Element&gt;</code> — <code>Some</code> for <code>z</code> in 1&ndash;118, <code>None</code> otherwise.</dd>
+<dt>Raises</dt><dd>None.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn Element::from_symbol(symbol: &amp;str) -&gt; Option&lt;Self&gt;</code></p>
+<p class="desc">Builds an <code>Element</code> from its standard symbol.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd><code>symbol</code> (<code>&amp;str</code>) — standard element symbol, e.g. <code>"Cl"</code>, <code>"Fe"</code>.</dd>
+<dt>Returns</dt><dd><code>Option&lt;Element&gt;</code> — <code>Some</code> if <code>symbol</code> matches a known element, <code>None</code> otherwise.</dd>
+<dt>Raises</dt><dd>None.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn Element::atomic_number(self) -&gt; u8</code> &middot; <code>fn symbol(self) -&gt; &amp;'static str</code> &middot; <code>fn atomic_weight(self) -&gt; f64</code></p>
+<p class="desc">Accessors: atomic number, standard one- or two-letter symbol, and standard atomic weight, respectively.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd>None (methods take only <code>self</code>).</dd>
+<dt>Returns</dt><dd><code>u8</code> / <code>&amp;'static str</code> / <code>f64</code> as named above.</dd>
+<dt>Raises</dt><dd>None.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn Element::default_valences(self) -&gt; &amp;'static [u8]</code></p>
+<p class="desc">Valid valences for the element under the OpenSMILES organic-subset default-valence model, in ascending order.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd>None.</dd>
+<dt>Returns</dt><dd><code>&amp;'static [u8]</code> — e.g. <code>&amp;[4]</code> for carbon, <code>&amp;[3, 5]</code> for nitrogen/phosphorus, <code>&amp;[]</code> for elements with no conventional valence (metals). <code>MolGraph::hydrogen_count</code>, <code>implicit_h_by_valence</code>, and <code>validate</code> treat an empty slice as "skip this atom".</dd>
+<dt>Raises</dt><dd>None.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>enum BondOrder { Single, Double, Triple, Aromatic, Other(u8) }</code></p>
+<p class="desc">Bond order. <code>Other(u8)</code> holds an MDL bond code that does not map to a simple order, produced when converting unusual bond types in <code>chem-io</code>.</p>
+<dl class="meta">
+<dt>Variants</dt><dd><code>Single</code>, <code>Double</code>, <code>Triple</code>, <code>Aromatic</code>, <code>Other(u8)</code>.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn BondOrder::electrons(self) -&gt; f64</code></p>
+<p class="desc">Electron-pair count used in valence bookkeeping.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd>None.</dd>
+<dt>Returns</dt><dd><code>f64</code> — <code>1.0</code>/<code>2.0</code>/<code>3.0</code> for <code>Single</code>/<code>Double</code>/<code>Triple</code>; <code>1.5</code> for <code>Aromatic</code>; <code>n as f64</code> for <code>Other(n)</code>.</dd>
+<dt>Raises</dt><dd>None.</dd>
+<dt>Notes</dt><dd>For <code>Other</code>, the returned value does not correspond to a real chemical bond order (see <a href="#io-convert">§4.2</a>).</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>enum Stereo { None, Up, Down, Unspecified }</code></p>
+<p class="desc">Bond- or atom-level stereo marker.</p>
+<dl class="meta">
+<dt>Variants</dt><dd><code>None</code>, <code>Up</code>, <code>Down</code>, <code>Unspecified</code>.</dd>
+</dl>
+<div class="todo"><span class="todo-label">Needs work</span>SMILES bond-direction symbols (<code>/</code> <code>\</code>) and the chirality flag (<code>@</code>/<code>@@</code>) are parsed and stored positionally by <code>parse_smiles</code> but not resolved into E/Z or tetrahedral stereo descriptors. <code>Stereo</code> records the raw marker only.</div>
+</div>
+
+<div class="api">
+<p class="sig"><code>struct Atom { element: Element, formal_charge: i8, isotope: Option&lt;u16&gt;, aromatic: bool, stereo: Stereo, explicit_h: Option&lt;u8&gt; }</code></p>
+<p class="desc">An atom's chemistry. Carries no 3D coordinates; those live in a <code>Conformer</code> attached to the owning <code>MolGraph</code> (§3.7).</p>
+<dl class="meta">
+<dt>Fields</dt><dd>
+<ul class="plist">
+<li><code>element</code> (<code class="ptype">Element</code>) — the atom's element.</li>
+<li><code>formal_charge</code> (<code class="ptype">i8</code>) — formal charge.</li>
+<li><code>isotope</code> (<code class="ptype">Option&lt;u16&gt;</code>) — mass number, if specified.</li>
+<li><code>aromatic</code> (<code class="ptype">bool</code>) — aromaticity flag.</li>
+<li><code>stereo</code> (<code class="ptype">Stereo</code>) — stereo marker.</li>
+<li><code>explicit_h</code> (<code class="ptype">Option&lt;u8&gt;</code>) — hydrogen count from a bracket atom such as <code>[NH2+]</code>; <code>None</code> means "derive from the valence model".</li>
+</ul>
+</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>struct Bond { source: AtomId, target: AtomId, order: BondOrder, stereo: Stereo }</code></p>
+<p class="desc">A bond between two atoms.</p>
+<dl class="meta">
+<dt>Fields</dt><dd>
+<ul class="plist">
+<li><code>source</code> (<code class="ptype">AtomId</code>) — one endpoint.</li>
+<li><code>target</code> (<code class="ptype">AtomId</code>) — the other endpoint.</li>
+<li><code>order</code> (<code class="ptype">BondOrder</code>) — bond order.</li>
+<li><code>stereo</code> (<code class="ptype">Stereo</code>) — stereo marker.</li>
+</ul>
+</dd>
+</dl>
+</div>
+
+<h3 id="cc-molgraph">3.2 <code>MolGraph</code></h3>
+<p>
+The topology representation: atoms and bonds stored in <code>Vec</code>s, referenced by
+index (<code>AtomId</code>/<code>BondId</code>). Topology is always present; zero or more
+<a href="#cc-geometry"><code>Conformer</code></a>s may be attached, each giving one set of
+3D coordinates for the same atoms. Canonicalization, descriptors, and substructure search
+operate on topology alone; geometric descriptors (e.g. radius of gyration, §5.6) require
+at least one conformer.
+</p>
+
+<div class="api">
+<p class="sig"><code>fn MolGraph::new() -&gt; Self</code></p>
+<p class="desc">Constructs an empty molecule graph.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd>None.</dd>
+<dt>Returns</dt><dd><code>MolGraph</code> — graph with 0 atoms, 0 bonds, 0 conformers.</dd>
+<dt>Raises</dt><dd>None.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn add_atom(&amp;mut self, atom: Atom) -&gt; AtomId</code></p>
+<p class="desc">Appends an atom to the graph.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd><code>atom</code> (<code>Atom</code>) — the atom to add.</dd>
+<dt>Returns</dt><dd><code>AtomId</code> — id of the newly added atom.</dd>
+<dt>Raises</dt><dd>None.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn add_bond(&amp;mut self, bond: Bond) -&gt; ChemResult&lt;BondId&gt;</code></p>
+<p class="desc">Appends a bond to the graph. Does not check valence; call <code>validate</code> separately once construction is complete.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd><code>bond</code> (<code>Bond</code>) — the bond to add.</dd>
+<dt>Returns</dt><dd><code>ChemResult&lt;BondId&gt;</code> — <code>Ok</code> with the new bond's id on success.</dd>
+<dt>Raises</dt><dd>
+<ul class="plist">
+<li><code>ChemError::InvalidAtomId</code> — <code>bond.source</code> or <code>bond.target</code> is outside the graph's current atom count.</li>
+<li><code>ChemError::Graph</code> — <code>bond.source == bond.target</code> (self-bond), or a bond already exists between the same pair of atoms.</li>
+</ul>
+</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn atom(&amp;self, id: AtomId) -&gt; &amp;Atom</code> &middot; <code>fn bond(&amp;self, id: BondId) -&gt; &amp;Bond</code></p>
+<p class="desc">Look up an atom or bond by id.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd><code>id</code> (<code>AtomId</code> or <code>BondId</code>) — id to look up.</dd>
+<dt>Returns</dt><dd><code>&amp;Atom</code> / <code>&amp;Bond</code> — reference to the stored value.</dd>
+<dt>Raises</dt><dd>Panics (array index out of bounds) if <code>id</code> was not produced by this <code>MolGraph</code>.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn atoms(&amp;self) -&gt; impl Iterator&lt;Item = (AtomId, &amp;Atom)&gt;</code> &middot; <code>fn bonds(&amp;self) -&gt; impl Iterator&lt;Item = (BondId, &amp;Bond)&gt;</code></p>
+<p class="desc">Iterate every atom, or every bond, together with its id.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd>None.</dd>
+<dt>Returns</dt><dd><code>impl Iterator&lt;Item = (AtomId, &amp;Atom)&gt;</code> / <code>impl Iterator&lt;Item = (BondId, &amp;Bond)&gt;</code> — in insertion order.</dd>
+<dt>Raises</dt><dd>None.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn n_atoms(&amp;self) -&gt; usize</code> &middot; <code>fn n_bonds(&amp;self) -&gt; usize</code></p>
+<p class="desc">Atom count or bond count.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd>None.</dd>
+<dt>Returns</dt><dd><code>usize</code>.</dd>
+<dt>Raises</dt><dd>None.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn bond_between(&amp;self, a: AtomId, b: AtomId) -&gt; Option&lt;&amp;Bond&gt;</code></p>
+<p class="desc">Looks up the bond connecting two atoms.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd><code>a</code>, <code>b</code> (<code>AtomId</code>) — the two atoms.</dd>
+<dt>Returns</dt><dd><code>Option&lt;&amp;Bond&gt;</code> — <code>Some</code> if a bond exists between <code>a</code> and <code>b</code>, <code>None</code> otherwise.</dd>
+<dt>Raises</dt><dd>None.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn neighbors(&amp;self, id: AtomId) -&gt; impl Iterator&lt;Item = AtomId&gt;</code></p>
+<p class="desc">Atom ids directly bonded to <code>id</code>.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd><code>id</code> (<code>AtomId</code>) — atom whose neighbors to list.</dd>
+<dt>Returns</dt><dd><code>impl Iterator&lt;Item = AtomId&gt;</code>.</dd>
+<dt>Raises</dt><dd>None.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn set_metadata(&amp;mut self, key: impl Into&lt;String&gt;, value: impl Into&lt;String&gt;)</code> &middot; <code>fn metadata(&amp;self, key: &amp;str) -&gt; Option&lt;&amp;str&gt;</code></p>
+<p class="desc">Attach or read an arbitrary string property on the graph. Used by <code>chem-io</code> to carry a structure's name and SDF data-block fields.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd><code>key</code>, <code>value</code> (<code>impl Into&lt;String&gt;</code>) — for <code>set_metadata</code>; <code>key</code> (<code>&amp;str</code>) — for <code>metadata</code>.</dd>
+<dt>Returns</dt><dd><code>()</code> for <code>set_metadata</code>; <code>Option&lt;&amp;str&gt;</code> for <code>metadata</code>.</dd>
+<dt>Raises</dt><dd>None.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn hydrogen_count(&amp;self, id: AtomId) -&gt; u8</code></p>
+<p class="desc">Hydrogen count on an atom.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd><code>id</code> (<code>AtomId</code>) — atom to query.</dd>
+<dt>Returns</dt><dd><code>u8</code> — the atom's <code>explicit_h</code> if set, otherwise the value from <code>implicit_h_by_valence</code>.</dd>
+<dt>Raises</dt><dd>None.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn implicit_h_by_valence(&amp;self, id: AtomId) -&gt; u8</code></p>
+<p class="desc">Hydrogen count the default valence model alone would assign, ignoring <code>explicit_h</code>.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd><code>id</code> (<code>AtomId</code>) — atom to query.</dd>
+<dt>Returns</dt><dd><code>u8</code> — 0 if the element has no default valence (<code>default_valences</code> empty); otherwise the smallest charge-adjusted valence meeting or exceeding the atom's current bond-order sum, minus that sum.</dd>
+<dt>Raises</dt><dd>None.</dd>
+<dt>Notes</dt><dd>Used internally by the canonical writer to decide whether an atom round-trips from its bare (unbracketed) SMILES form.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn validate(&amp;self) -&gt; ChemResult&lt;()&gt;</code></p>
+<p class="desc">Checks that every atom's total bond order, including hydrogens, does not exceed its charge-adjusted maximum valence.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd>None.</dd>
+<dt>Returns</dt><dd><code>ChemResult&lt;()&gt;</code> — <code>Ok(())</code> if every atom with a default valence model satisfies it. Atoms with no default valence (metals) are skipped.</dd>
+<dt>Raises</dt><dd><code>ChemError::Valence</code> — the first atom (in iteration order) whose bond-order sum plus hydrogens exceeds its charge-adjusted maximum valence.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn add_conformer(&amp;mut self, conformer: Conformer) -&gt; ChemResult&lt;usize&gt;</code></p>
+<p class="desc">Attaches a conformer to the graph.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd><code>conformer</code> (<code>Conformer</code>) — coordinate set to attach.</dd>
+<dt>Returns</dt><dd><code>ChemResult&lt;usize&gt;</code> — index of the newly attached conformer.</dd>
+<dt>Raises</dt><dd><code>ChemError::Graph</code> — <code>conformer.coords.len()</code> does not equal <code>self.n_atoms()</code>.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn conformer(&amp;self, idx: usize) -&gt; Option&lt;&amp;Conformer&gt;</code> &middot; <code>fn conformers(&amp;self) -&gt; &amp;[Conformer]</code> &middot; <code>fn n_conformers(&amp;self) -&gt; usize</code></p>
+<p class="desc">Read access to attached conformers.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd><code>idx</code> (<code>usize</code>) — for <code>conformer</code> only.</dd>
+<dt>Returns</dt><dd><code>Option&lt;&amp;Conformer&gt;</code> / <code>&amp;[Conformer]</code> / <code>usize</code> respectively. <code>n_conformers()</code> is 0 for a graph built from <code>parse_smiles</code> alone.</dd>
+<dt>Raises</dt><dd>None.</dd>
+</dl>
+</div>
+
+<div class="todo"><span class="todo-label">Fixed</span>The internal <code>charge_delta</code> function (used by <code>hydrogen_count</code>, <code>implicit_h_by_valence</code>, and <code>validate</code>) previously applied the opposite sign for oxygen, sulfur, and the halogens: a cation lost a bond and an anion gained one for those elements. Per the definition of formal charge, a cation gains one bond and an anion loses one, uniformly across every element with a default valence. <code>C[O+]</code> now correctly gets 2 implicit hydrogens (3 bonds total, as in H3O+) rather than 0; <code>[Cl-]</code> now correctly gets 0 implicit hydrogens (0 bonds, as in Cl-) rather than 2. Nitrogen and phosphorus were unaffected by the bug (already correct). Runnable demonstration: §8.18.</div>
+
+<h3 id="cc-smiles">3.3 SMILES reader</h3>
+
+<div class="api">
+<p class="sig"><code>fn parse_smiles(input: &amp;str) -&gt; ChemResult&lt;MolGraph&gt;</code></p>
+<p class="desc">Parses a SMILES string into a <code>MolGraph</code>.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd><code>input</code> (<code>&amp;str</code>) — SMILES string.</dd>
+<dt>Returns</dt><dd><code>ChemResult&lt;MolGraph&gt;</code> — graph with implicit hydrogens computed from each atom's valence model as atoms and bonds are added.</dd>
+<dt>Raises</dt><dd><code>ChemError::Parse</code> — unbalanced <code>(</code>/<code>)</code>, unclosed ring bond, unknown element symbol, invalid isotope/charge/H-count digits, a bond symbol with no preceding atom, or an empty input string.</dd>
+<dt>Notes</dt><dd>Supports the organic subset (<code>B C N O P S F Cl Br I</code> aliphatic, <code>b c n o p s</code> aromatic), bracket atoms (isotope, charge, explicit H count), branches, and ring closures (single digit and two-digit <code>%nn</code>).</dd>
+</dl>
+<div class="todo"><span class="todo-label">Needs work</span>Wildcard SMILES atom <code>*</code> and SMARTS pattern syntax are not supported. Bond-direction markers (<code>/</code> <code>\</code>) and the chirality flag (<code>@</code>/<code>@@</code>) are consumed but produce no stereo descriptor (see <code>Stereo</code>, §3.1).</div>
+</div>
+
+<h3 id="cc-canonical">3.4 Canonical SMILES</h3>
+<p>
+A canonical form maps every valid SMILES spelling of a given molecule to one identical
+output string, so two SMILES strings can be tested for molecular equivalence by comparing
+their canonical forms (e.g. <code>CCO</code> and <code>OCC</code>, both ethanol).
+</p>
+
+<div class="api">
+<p class="sig"><code>fn to_canonical_smiles(mol: &amp;MolGraph) -&gt; String</code></p>
+<p class="desc">Produces the canonical SMILES string for a molecule graph.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd><code>mol</code> (<code>&amp;MolGraph</code>) — molecule to serialize.</dd>
+<dt>Returns</dt><dd><code>String</code> — canonical SMILES. Empty string if <code>mol.n_atoms() == 0</code>.</dd>
+<dt>Raises</dt><dd>None (infallible; does not call <code>validate</code>).</dd>
+<dt>Notes</dt><dd>Ranks atoms via edge-aware 1-dimensional Weisfeiler-Leman color refinement (initial colors from degree, element, charge, aromaticity, hydrogen count, ring membership), individualizing and re-refining to break remaining ties, then writes a canonical depth-first traversal. Bracket notation is emitted only where the bare organic-subset token would not round-trip.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn canonical_ranks(mol: &amp;MolGraph) -&gt; Vec&lt;u32&gt;</code></p>
+<p class="desc">Computes the atom ranking <code>to_canonical_smiles</code> writes from, without the string-writing step.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd><code>mol</code> (<code>&amp;MolGraph</code>) — molecule to rank.</dd>
+<dt>Returns</dt><dd><code>Vec&lt;u32&gt;</code> — a bijection from atom index onto <code>0..mol.n_atoms()</code>; lower rank is visited earlier by the writer.</dd>
+<dt>Raises</dt><dd>None.</dd>
+</dl>
+<div class="todo"><span class="todo-label">Needs work</span>Tie-breaking is correct when the atoms 1-WL refinement cannot distinguish are genuine graph automorphisms of each other (true for benzene and for every molecule exercised by the current test suite). A graph where 1-WL fails to separate atoms that are <em>not</em> automorphic would canonicalize inconsistently between runs; no such case is handled, and none has been identified in this workspace's test inputs.</div>
+</div>
+
+<h3 id="cc-errors">3.5 Errors</h3>
+
+<div class="api">
+<p class="sig"><code>enum ChemError</code></p>
+<p class="desc">Error type for <code>core-chem</code>. Implements <code>std::error::Error</code> via <code>thiserror</code>.</p>
+<dl class="meta">
+<dt>Variants</dt><dd>
+<ul class="plist">
+<li><code>Parse { format: &amp;'static str, detail: String }</code> — malformed input in the named format (currently always <code>"smiles"</code>). Raised by <code>parse_smiles</code>.</li>
+<li><code>Graph(String)</code> — invalid graph operation: self-bond, duplicate bond, or mismatched conformer coordinate count. Raised by <code>add_bond</code>, <code>add_conformer</code>.</li>
+<li><code>Valence { atom: AtomId, element: Element, expected: u8, got: u8 }</code> — an atom's bond-order sum plus hydrogens exceeds its charge-adjusted maximum valence. Raised by <code>validate</code>.</li>
+<li><code>InvalidAtomId(AtomId)</code> — a bond referenced an atom id outside the graph's current atom count. Raised by <code>add_bond</code>.</li>
+<li><code>Io(std::io::Error)</code> — wrapped I/O error, via <code>#[from]</code>.</li>
+</ul>
+</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>type ChemResult&lt;T&gt; = Result&lt;T, ChemError&gt;</code></p>
+<p class="desc">Standard result alias for the crate.</p>
+</div>
+
+<h3 id="cc-rings">3.6 Ring membership (<code>core_chem::rings</code>)</h3>
+<p>
+Determines whether an atom or bond lies on a cycle, without computing a full
+smallest-set-of-smallest-rings (SSSR) decomposition. Used by the canonicalizer (atom-color
+initialization) and by <code>chem-descriptors</code> (rotatable-bond and ring counts).
+</p>
+
+<div class="api">
+<p class="sig"><code>fn atom_in_ring(mol: &amp;MolGraph) -&gt; Vec&lt;bool&gt;</code></p>
+<p class="desc">Flags every atom that lies on at least one cycle.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd><code>mol</code> (<code>&amp;MolGraph</code>) — molecule to analyze.</dd>
+<dt>Returns</dt><dd><code>Vec&lt;bool&gt;</code> — indexed the same way as <code>AtomId</code>; <code>true</code> if the atom is on a cycle. Computed via bridge-finding (Tarjan low-link): a non-bridge edge is exactly an edge on some cycle.</dd>
+<dt>Raises</dt><dd>None.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn bond_in_ring(mol: &amp;MolGraph, a: AtomId, b: AtomId, atom_in_ring: &amp;[bool]) -&gt; bool</code></p>
+<p class="desc">Determines whether the bond between two atoms is itself on a ring, as opposed to merely connecting two ring atoms (e.g. biphenyl's inter-ring bond).</p>
+<dl class="meta">
+<dt>Parameters</dt><dd>
+<ul class="plist">
+<li><code>mol</code> (<code>&amp;MolGraph</code>) — molecule containing the bond.</li>
+<li><code>a</code>, <code>b</code> (<code>AtomId</code>) — the bond's endpoints.</li>
+<li><code>atom_in_ring</code> (<code>&amp;[bool]</code>) — precomputed result of <code>atom_in_ring(mol)</code>, used as a fast reject.</li>
+</ul>
+</dd>
+<dt>Returns</dt><dd><code>bool</code> — <code>false</code> immediately if either endpoint is not a ring atom; otherwise the exact result of removing the edge and testing connectivity between <code>a</code> and <code>b</code>.</dd>
+<dt>Raises</dt><dd>None.</dd>
+</dl>
+</div>
+
+<h3 id="cc-geometry">3.7 3D geometry and conformers</h3>
+<p>
+Storage for 3D coordinates layered on top of <code>MolGraph</code>'s topology. No
+conformer-generating function exists in this workspace; every conformer currently
+originates from a structure file read via <code>chem-io</code>.
+</p>
+
+<div class="api">
+<p class="sig"><code>struct Vec3 { x: f64, y: f64, z: f64 }</code></p>
+<p class="desc">A point or displacement in 3D space. Units are not encoded in the type; callers are responsible for using a consistent unit (Angstrom, by convention, for every conformer <code>chem-io</code> produces).</p>
+<dl class="meta">
+<dt>Fields</dt><dd><code>x</code>, <code>y</code>, <code>z</code> (<code class="ptype">f64</code>).</dd>
+<dt>Constants</dt><dd><code>ZERO</code> (<code>Vec3</code>) — the origin.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn Vec3::new(x: f64, y: f64, z: f64) -&gt; Self</code></p>
+<p class="desc">Constructs a vector from components.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code> (<code>f64</code>).</dd>
+<dt>Returns</dt><dd><code>Vec3</code>.</dd>
+<dt>Raises</dt><dd>None.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn add(self, other: Self) -&gt; Self</code> &middot; <code>fn sub(self, other: Self) -&gt; Self</code></p>
+<p class="desc">Component-wise addition or subtraction.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd><code>other</code> (<code>Vec3</code>) — operand.</dd>
+<dt>Returns</dt><dd><code>Vec3</code>.</dd>
+<dt>Raises</dt><dd>None.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn scale(self, s: f64) -&gt; Self</code></p>
+<p class="desc">Multiplies every component by <code>s</code>.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd><code>s</code> (<code>f64</code>) — scale factor.</dd>
+<dt>Returns</dt><dd><code>Vec3</code>.</dd>
+<dt>Raises</dt><dd>None.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn dot(self, other: Self) -&gt; f64</code> &middot; <code>fn norm(self) -&gt; f64</code> &middot; <code>fn distance(self, other: Self) -&gt; f64</code></p>
+<p class="desc">Dot product; Euclidean length; Euclidean distance to another point.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd><code>other</code> (<code>Vec3</code>) — for <code>dot</code> and <code>distance</code>; none for <code>norm</code>.</dd>
+<dt>Returns</dt><dd><code>f64</code>.</dd>
+<dt>Raises</dt><dd>None.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>enum ConformerSource { Generated, Docked, MdSnapshot, Experiment, QuantumOptimized, FromFile }</code></p>
+<p class="desc">Provenance of a conformer's coordinates. Informational only; not enforced by any method.</p>
+<dl class="meta">
+<dt>Variants</dt><dd><code>Generated</code>, <code>Docked</code>, <code>MdSnapshot</code>, <code>Experiment</code>, <code>QuantumOptimized</code>, <code>FromFile</code> (set by every <code>chem-io</code> reader: SDF, MOL2, XYZ, PDB).</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>struct Conformer { coords: Vec&lt;Vec3&gt;, energy_kcal: Option&lt;f64&gt;, source: ConformerSource }</code></p>
+<p class="desc">One set of 3D coordinates for a molecule.</p>
+<dl class="meta">
+<dt>Fields</dt><dd>
+<ul class="plist">
+<li><code>coords</code> (<code class="ptype">Vec&lt;Vec3&gt;</code>) — one entry per atom; <code>coords[i]</code> corresponds to the owning <code>MolGraph</code>'s atom <code>i</code>, enforced at insertion by <code>MolGraph::add_conformer</code>.</li>
+<li><code>energy_kcal</code> (<code class="ptype">Option&lt;f64&gt;</code>) — optional energy.</li>
+<li><code>source</code> (<code class="ptype">ConformerSource</code>) — provenance.</li>
+</ul>
+</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn Conformer::new(coords: Vec&lt;Vec3&gt;, source: ConformerSource) -&gt; Self</code></p>
+<p class="desc">Constructs a conformer with <code>energy_kcal</code> set to <code>None</code>.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd>
+<ul class="plist">
+<li><code>coords</code> (<code>Vec&lt;Vec3&gt;</code>) — one coordinate per atom, in atom-index order.</li>
+<li><code>source</code> (<code>ConformerSource</code>) — provenance.</li>
+</ul>
+</dd>
+<dt>Returns</dt><dd><code>Conformer</code>.</dd>
+<dt>Raises</dt><dd>None (the coordinate-count check happens later, in <code>MolGraph::add_conformer</code>).</dd>
+</dl>
+</div>
+
+<h3 id="cc-fingerprint">3.8 Fingerprints and similarity</h3>
+<p>
+Extended-connectivity (Morgan-style circular) fingerprints and two set-similarity
+coefficients computed from them. There is no single canonical ECFP implementation to
+validate against: every toolkit chooses its own hash function and atom-invariant
+encoding, so bit patterns are not expected to match across toolkits — only the algorithm
+shape (an initial per-atom invariant, then <code>radius</code> rounds of combining each
+atom's current identifier with its bonded neighbors', folding every identifier seen at
+every round into a fixed-size bit vector) is standardized. This module implements that
+shape.
+</p>
+
+<div class="api">
+<p class="sig"><code>struct Fingerprint</code></p>
+<p class="desc">Fixed-width binary fingerprint, bit-packed into <code>u64</code> words.</p>
+<dl class="meta">
+<dt>Methods</dt><dd>
+<ul class="plist">
+<li><code>get(&amp;self, index: usize) -&gt; bool</code> — bit at <code>index % n_bits()</code>.</li>
+<li><code>count_ones(&amp;self) -&gt; u32</code> — number of set bits.</li>
+<li><code>n_bits(&amp;self) -&gt; usize</code> — fingerprint width.</li>
+</ul>
+</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn ecfp(mol: &amp;MolGraph, radius: u32, n_bits: usize) -&gt; Fingerprint</code></p>
+<p class="desc">Computes an ECFP-style fingerprint.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd>
+<ul class="plist">
+<li><code>mol</code> (<code>&amp;MolGraph</code>) — molecule to fingerprint.</li>
+<li><code>radius</code> (<code>u32</code>) — number of expansion rounds; <code>radius = 2</code> gives the usual "ECFP4" diameter-4 neighborhood.</li>
+<li><code>n_bits</code> (<code>usize</code>) — fingerprint width (clamped to at least 1).</li>
+</ul>
+</dd>
+<dt>Returns</dt><dd><code>Fingerprint</code> — every atom invariant from radius 0 through <code>radius</code>, folded into the bit vector via <code>hash % n_bits</code>. Empty (<code>count_ones() == 0</code>) for a molecule with 0 atoms.</dd>
+<dt>Raises</dt><dd>None.</dd>
+<dt>Notes</dt><dd>The initial per-atom invariant hashes atomic number, degree, hydrogen count, formal charge, isotope, ring membership, and aromaticity. Each round's neighbor contribution is sorted by (bond rank, neighbor identifier) before hashing, so atom order does not affect the result.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn tanimoto(a: &amp;Fingerprint, b: &amp;Fingerprint) -&gt; f64</code></p>
+<p class="desc">Tanimoto (Jaccard) coefficient between two fingerprints.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd><code>a</code>, <code>b</code> (<code>&amp;Fingerprint</code>) — must share the same bit width.</dd>
+<dt>Returns</dt><dd><code>f64</code> — <code>|A &cap; B| / |A &cup; B|</code>; <code>1.0</code> if both fingerprints are all-zero.</dd>
+<dt>Raises</dt><dd>Panics if <code>a.n_bits() != b.n_bits()</code>.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn dice(a: &amp;Fingerprint, b: &amp;Fingerprint) -&gt; f64</code></p>
+<p class="desc">Dice coefficient between two fingerprints.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd><code>a</code>, <code>b</code> (<code>&amp;Fingerprint</code>) — must share the same bit width.</dd>
+<dt>Returns</dt><dd><code>f64</code> — <code>2|A &cap; B| / (|A| + |B|)</code>; <code>1.0</code> if both fingerprints are all-zero.</dd>
+<dt>Raises</dt><dd>Panics if <code>a.n_bits() != b.n_bits()</code>.</dd>
+</dl>
+</div>
+
+<h2 id="chem-io">4. <code>chem-io</code> reference</h2>
+<p>
+Reads molecular structure files and converts them into <code>core_chem::MolGraph</code>.
+SDF/MOL2/XYZ parsing is provided by
+<a href="https://crates.io/crates/sdfrust"><code>sdfrust</code></a> (v0.7.0); PDB parsing
+is implemented directly in this crate (§4.3).
+</p>
+
+<h3 id="io-reading">4.1 Reading structure files</h3>
+
+<div class="api">
+<p class="sig"><code>fn read_sdf_string(content: &amp;str) -&gt; ChemIoResult&lt;Vec&lt;MolGraph&gt;&gt;</code> &middot; <code>fn read_sdf_file(path: impl AsRef&lt;Path&gt;) -&gt; ChemIoResult&lt;Vec&lt;MolGraph&gt;&gt;</code></p>
+<p class="desc">Parses SDF (V2000 or V3000, auto-detected; a file may contain multiple <code>$$$$</code>-separated records).</p>
+<dl class="meta">
+<dt>Parameters</dt><dd><code>content</code> (<code>&amp;str</code>) or <code>path</code> (<code>impl AsRef&lt;Path&gt;</code>) — SDF text or file path.</dd>
+<dt>Returns</dt><dd><code>ChemIoResult&lt;Vec&lt;MolGraph&gt;&gt;</code> — one <code>MolGraph</code> per record.</dd>
+<dt>Raises</dt><dd><code>ChemIoError::Sdf</code> — malformed SDF. <code>ChemIoError::Chem</code> — the converted bonds fail <code>MolGraph::add_bond</code>. <code>ChemIoError::UnsupportedElement</code> — an atom names an element symbol not in <code>core_chem</code>'s periodic table. <code>ChemIoError::Io</code> (file variant only) — the file cannot be read.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn read_mol2_string(content: &amp;str) -&gt; ChemIoResult&lt;Vec&lt;MolGraph&gt;&gt;</code> &middot; <code>fn read_mol2_file(path: impl AsRef&lt;Path&gt;) -&gt; ChemIoResult&lt;Vec&lt;MolGraph&gt;&gt;</code></p>
+<p class="desc">Parses Tripos MOL2.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd><code>content</code> (<code>&amp;str</code>) or <code>path</code> (<code>impl AsRef&lt;Path&gt;</code>).</dd>
+<dt>Returns</dt><dd><code>ChemIoResult&lt;Vec&lt;MolGraph&gt;&gt;</code> — one <code>MolGraph</code> per molecule record.</dd>
+<dt>Raises</dt><dd>Same variants as <code>read_sdf_string</code>/<code>read_sdf_file</code>.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn read_xyz_string(content: &amp;str) -&gt; ChemIoResult&lt;Vec&lt;MolGraph&gt;&gt;</code> &middot; <code>fn read_xyz_file(path: impl AsRef&lt;Path&gt;) -&gt; ChemIoResult&lt;Vec&lt;MolGraph&gt;&gt;</code></p>
+<p class="desc">Parses XYZ and infers bonds from interatomic distances, since XYZ carries coordinates but no connectivity.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd><code>content</code> (<code>&amp;str</code>) or <code>path</code> (<code>impl AsRef&lt;Path&gt;</code>).</dd>
+<dt>Returns</dt><dd><code>ChemIoResult&lt;Vec&lt;MolGraph&gt;&gt;</code>.</dd>
+<dt>Raises</dt><dd>Same variants as <code>read_sdf_string</code>/<code>read_sdf_file</code>.</dd>
+<dt>Notes</dt><dd>Calls <code>sdfrust::infer_bonds</code> (covalent radii plus distance tolerance, matching the xyz2mol/Open Babel approach) before converting.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn read_pdb_string(content: &amp;str) -&gt; ChemIoResult&lt;Vec&lt;MolGraph&gt;&gt;</code> &middot; <code>fn read_pdb_file(path: impl AsRef&lt;Path&gt;) -&gt; ChemIoResult&lt;Vec&lt;MolGraph&gt;&gt;</code></p>
+<p class="desc">Parses PDB <code>ATOM</code>/<code>HETATM</code>/<code>CONECT</code> records (§4.3).</p>
+<dl class="meta">
+<dt>Parameters</dt><dd><code>content</code> (<code>&amp;str</code>) or <code>path</code> (<code>impl AsRef&lt;Path&gt;</code>).</dd>
+<dt>Returns</dt><dd><code>ChemIoResult&lt;Vec&lt;MolGraph&gt;&gt;</code> — always length 1 (see Notes, §4.3).</dd>
+<dt>Raises</dt><dd><code>ChemIoError::Pdb</code> — bad atom serial number, unparsable coordinate, or no <code>ATOM</code>/<code>HETATM</code> records at all. <code>ChemIoError::Chem</code>, <code>ChemIoError::UnsupportedElement</code> — as above. <code>ChemIoError::Io</code> (file variant only).</dd>
+<dt>Notes</dt><dd>Falls back to <code>sdfrust::infer_bonds</code> when the file has no <code>CONECT</code> records.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn read_auto_string(content: &amp;str) -&gt; ChemIoResult&lt;Vec&lt;MolGraph&gt;&gt;</code></p>
+<p class="desc">Detects the structure-file format and dispatches to the matching reader.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd><code>content</code> (<code>&amp;str</code>) — structure-file text, format unspecified.</dd>
+<dt>Returns</dt><dd><code>ChemIoResult&lt;Vec&lt;MolGraph&gt;&gt;</code>.</dd>
+<dt>Raises</dt><dd>The variant corresponding to whichever reader was dispatched to.</dd>
+<dt>Notes</dt><dd>PDB is detected by scanning the first 20 lines for record keywords (<code>HEADER</code>/<code>ATOM</code>/<code>HETATM</code>/<code>CRYST1</code>/<code>REMARK</code>/<code>TITLE</code>); otherwise format is detected via <code>sdfrust::detect_format</code>. XYZ and PDB both receive the same bond-inference fallback as their dedicated readers.</dd>
+</dl>
+</div>
+
+<h3 id="io-convert">4.2 Conversion, geometry, and errors</h3>
+
+<div class="api">
+<p class="sig"><code>fn from_sdfrust_molecule(mol: &amp;sdfrust::Molecule) -&gt; ChemIoResult&lt;MolGraph&gt;</code></p>
+<p class="desc">Converts a parsed <code>sdfrust::Molecule</code> into a <code>MolGraph</code>. Every reader in §4.1 funnels through this function, including <code>chem_io::pdb</code>, which builds an <code>sdfrust::Molecule</code> internally first.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd><code>mol</code> (<code>&amp;sdfrust::Molecule</code>) — parsed structure.</dd>
+<dt>Returns</dt><dd><code>ChemIoResult&lt;MolGraph&gt;</code>.</dd>
+<dt>Raises</dt><dd><code>ChemIoError::UnsupportedElement</code> — an atom's element symbol is not in <code>core_chem</code>'s periodic table. <code>ChemIoError::Chem</code> — a converted bond fails <code>MolGraph::add_bond</code>.</dd>
+<dt>Notes</dt><dd>
+<ul class="plist">
+<li>An atom is marked <code>aromatic</code> if any incident bond is <code>sdfrust::BondOrder::Aromatic</code>.</li>
+<li><code>D</code>/<code>T</code> atom symbols map to <code>Element::H</code> with <code>isotope = Some(2)</code>/<code>Some(3)</code>.</li>
+<li>A "no implicit H" source flag becomes <code>explicit_h: Some(0)</code>; an explicit hydrogen-count field (when present) is translated by subtracting one, per the MDL convention where <code>0</code> means "use the implicit-H model".</li>
+<li>Structure name and SDF data-block key/value properties are copied via <code>set_metadata</code>.</li>
+<li>Atom coordinates are attached as a <code>Conformer</code> with <code>ConformerSource::FromFile</code>, via <code>add_conformer</code>, for every input format.</li>
+</ul>
+</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>enum ChemIoError</code></p>
+<p class="desc">Error type for <code>chem-io</code>. Implements <code>std::error::Error</code> via <code>thiserror</code>.</p>
+<dl class="meta">
+<dt>Variants</dt><dd>
+<ul class="plist">
+<li><code>Sdf(sdfrust::SdfError)</code> — propagated parse error from <code>sdfrust</code>, via <code>#[from]</code>.</li>
+<li><code>Chem(core_chem::ChemError)</code> — propagated error from building the <code>MolGraph</code>, via <code>#[from]</code>.</li>
+<li><code>UnsupportedElement(String)</code> — element symbol not recognized by <code>core_chem::Element</code>; holds the unrecognized symbol. Raised for dummy/query/R-group atoms in template structure files.</li>
+<li><code>Pdb(String)</code> — malformed PDB record; holds a description. Raised only by <code>read_pdb_string</code>/<code>read_pdb_file</code>.</li>
+<li><code>Io(std::io::Error)</code> — wrapped I/O error, via <code>#[from]</code>. Raised only by the <code>*_file</code> variants of each reader.</li>
+</ul>
+</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>type ChemIoResult&lt;T&gt; = Result&lt;T, ChemIoError&gt;</code></p>
+<p class="desc">Standard result alias for the crate.</p>
+</div>
+
+<div class="todo"><span class="todo-label">Needs work</span>Dummy/query/R-group atoms in template structure files are rejected (<code>ChemIoError::UnsupportedElement</code>) rather than converted, since <code>core_chem::MolGraph</code> models only fully specified molecules. MDL query bond types beyond single/double/triple/aromatic are kept as <code>BondOrder::Other(code)</code> rather than dropped, but <code>BondOrder::electrons()</code> on <code>Other</code> does not correspond to a real chemical bond order.</div>
+
+<h3 id="io-pdb">4.3 Reading PDB files</h3>
+<p>
+<code>chem_io::pdb</code> is a fixed-column reader for <code>ATOM</code>/<code>HETATM</code>
+and <code>CONECT</code> records, per the PDB column layout: record 1&ndash;6, serial
+7&ndash;11, atom name 13&ndash;16, residue name 18&ndash;20, chain 22, residue sequence
+number 23&ndash;26, x/y/z 31&ndash;38 / 39&ndash;46 / 47&ndash;54, element symbol
+77&ndash;78. It builds an <code>sdfrust::Molecule</code> internally and converts it via
+<a href="#io-convert"><code>from_sdfrust_molecule</code></a>, the same function every
+other reader in this crate uses.
+</p>
+<p>
+Element inference: if columns 77&ndash;78 are populated, that symbol is used directly.
+Otherwise, for an <code>ATOM</code> record, the second character of the 4-wide name field
+is read as the element (matching the polymer-atom naming convention, e.g.
+<code>" CA "</code> reads as carbon). For a <code>HETATM</code> record, a two-letter match
+against the name's first two characters is tried first (so <code>"ZN"</code>,
+<code>"FE"</code>, <code>"CL"</code> resolve to zinc, iron, chlorine).
+</p>
+<div class="todo"><span class="todo-label">Needs work</span>Files with multiple <code>MODEL</code> records (NMR ensembles) yield one <code>MolGraph</code> from the first model only; parsing stops at the first <code>ENDMDL</code>. There is no way to retrieve a later model through this reader.</div>
+<div class="todo"><span class="todo-label">Needs work</span>The element-inference fallback above (used when columns 77&ndash;78 are blank) is a naming heuristic, not full residue-aware disambiguation. It resolves the "CA" alpha-carbon/calcium-ion ambiguity via the <code>ATOM</code>-vs-<code>HETATM</code> distinction, but non-standard residue or atom names outside that pattern can still be misread. Structure files that populate columns 77&ndash;78 explicitly are not affected by this.</div>
+
+<h2 id="chem-descriptors">5. <code>chem-descriptors</code> reference</h2>
+<p>
+Computes molecular descriptors on <code>core_chem::MolGraph</code>. Each module states
+its verification status against a cited source:
+</p>
+<table>
+<tr><th>Module</th><th>Status</th></tr>
+<tr><td><code>tpsa</code> (§5.3)</td><td>Full contribution table transcribed from RDKit's reference source.</td></tr>
+<tr><td><code>crippen</code> (§5.4)</td><td>Values transcribed from RDKit's reference source; applied to a subset of the reference algorithm's atom types (see §5.4).</td></tr>
+<tr><td><code>charges</code> (§5.5)</td><td>Not checked against a published parameter table (see §5.5).</td></tr>
+</table>
+
+<h3 id="cd-registry">5.1 The <code>Descriptor</code> trait and <code>DescriptorRegistry</code></h3>
+
+<div class="api">
+<p class="sig"><code>trait Descriptor { fn name(&amp;self) -&gt; &amp;'static str; fn compute(&amp;self, mol: &amp;MolGraph) -&gt; f64; }</code></p>
+<p class="desc">Interface implemented by every descriptor in this crate as a unit struct.</p>
+<dl class="meta">
+<dt>Required methods</dt><dd>
+<ul class="plist">
+<li><code>name(&amp;self) -&gt; &amp;'static str</code> — the key used by <code>DescriptorRegistry::compute_all</code>.</li>
+<li><code>compute(&amp;self, mol: &amp;MolGraph) -&gt; f64</code> — the descriptor value for <code>mol</code>.</li>
+</ul>
+</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn DescriptorRegistry::new() -&gt; Self</code></p>
+<p class="desc">Constructs an empty registry.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd>None.</dd>
+<dt>Returns</dt><dd><code>DescriptorRegistry</code> with no registered descriptors.</dd>
+<dt>Raises</dt><dd>None.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn with_defaults() -&gt; Self</code></p>
+<p class="desc">Constructs a registry pre-populated with every descriptor this crate ships.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd>None.</dd>
+<dt>Returns</dt><dd><code>DescriptorRegistry</code> registered with <code>MolWt</code>, <code>HeavyAtomCount</code>, <code>NumHDonors</code>, <code>NumHAcceptors</code>, <code>NumRotatableBonds</code>, <code>NumRings</code>, <code>MolLogP</code>, <code>Tpsa</code>, <code>MaxPartialCharge</code>, <code>MinPartialCharge</code>, <code>RadiusOfGyration</code>.</dd>
+<dt>Raises</dt><dd>None.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn register(&amp;mut self, descriptor: Box&lt;dyn Descriptor&gt;)</code></p>
+<p class="desc">Adds one descriptor to the registry.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd><code>descriptor</code> (<code>Box&lt;dyn Descriptor&gt;</code>) — built-in or user-supplied <code>impl Descriptor</code>.</dd>
+<dt>Returns</dt><dd><code>()</code>.</dd>
+<dt>Raises</dt><dd>None.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn compute_all(&amp;self, mol: &amp;MolGraph) -&gt; HashMap&lt;&amp;'static str, f64&gt;</code></p>
+<p class="desc">Runs every registered descriptor against <code>mol</code>.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd><code>mol</code> (<code>&amp;MolGraph</code>) — molecule to evaluate.</dd>
+<dt>Returns</dt><dd><code>HashMap&lt;&amp;'static str, f64&gt;</code> — keyed by each descriptor's <code>.name()</code>, e.g. <code>"MolWt"</code>, <code>"TPSA"</code>, <code>"MaxPartialCharge_approx"</code>.</dd>
+<dt>Raises</dt><dd>None (individual descriptors that cannot compute a value return <code>f64::NAN</code> rather than an error; see <code>RadiusOfGyration</code>, §5.6).</dd>
+</dl>
+</div>
+
+<h3 id="cd-structural">5.2 Exact structural descriptors</h3>
+<p>These descriptors compute a defined structural quantity with no numerical approximation.</p>
+
+<div class="api">
+<p class="sig"><code>struct MolWt;</code> — name <code>"MolWt"</code></p>
+<p class="desc">Molecular weight.</p>
+<dl class="meta">
+<dt>compute(mol)</dt><dd><code>f64</code> — sum of each atom's <code>atomic_weight()</code> plus <code>hydrogen_count()</code> &times; hydrogen's atomic weight, summed over <code>mol.atoms()</code>.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>struct HeavyAtomCount;</code> — name <code>"HeavyAtomCount"</code></p>
+<p class="desc">Non-hydrogen atom count.</p>
+<dl class="meta">
+<dt>compute(mol)</dt><dd><code>f64</code> — count of atoms with <code>element != Element::H</code>.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>struct NumHDonors;</code> — name <code>"NumHDonors"</code></p>
+<p class="desc">1997 Lipinski H-bond donor count.</p>
+<dl class="meta">
+<dt>compute(mol)</dt><dd><code>f64</code> — sum of <code>hydrogen_count()</code> over atoms where <code>element == N</code> or <code>O</code> (a single <code>-NH2</code> contributes 2, not 1).</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>struct NumHAcceptors;</code> — name <code>"NumHAcceptors"</code></p>
+<p class="desc">1997 Lipinski H-bond acceptor count.</p>
+<dl class="meta">
+<dt>compute(mol)</dt><dd><code>f64</code> — count of atoms with <code>element == N</code> or <code>O</code>, unweighted.</dd>
+<dt>Notes</dt><dd>This is the original "sum of Ns and Os" rule, not a refined definition (e.g. RDKit's <code>Lipinski.NumHAcceptors</code> excludes pyrrole-type N).</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>struct NumRotatableBonds;</code> — name <code>"NumRotatableBonds"</code></p>
+<p class="desc">Rotatable-bond count.</p>
+<dl class="meta">
+<dt>compute(mol)</dt><dd><code>f64</code> — count of bonds with <code>order == Single</code>, not on a ring (<code>core_chem::rings::bond_in_ring</code>), where both endpoints have more than one neighbor (excludes bonds to a terminal group such as a lone methyl).</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>struct NumRings;</code> — name <code>"NumRings"</code></p>
+<p class="desc">Independent ring count.</p>
+<dl class="meta">
+<dt>compute(mol)</dt><dd><code>f64</code> — circuit rank: <code>n_bonds - n_atoms + connected_components</code>, the same Euler-characteristic formula <code>sdfrust</code> uses.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>struct MaxPartialCharge;</code> — name <code>"MaxPartialCharge_approx"</code> &middot; <code>struct MinPartialCharge;</code> — name <code>"MinPartialCharge_approx"</code></p>
+<p class="desc">Highest or lowest value from <code>partial_charges_approx</code> (§5.5).</p>
+<dl class="meta">
+<dt>compute(mol)</dt><dd><code>f64</code> — <code>max</code>/<code>min</code> over <code>partial_charges_approx(mol)</code>.</dd>
+<dt>Notes</dt><dd>The <code>_approx</code> suffix in the registered name reflects §5.5's verification status.</dd>
+</dl>
+</div>
+
+<h3 id="cd-tpsa">5.3 TPSA (<code>tpsa</code> module)</h3>
+<p>
+Ertl Topological Polar Surface Area: a sum of per-atom fragment contributions over N and O
+atoms, keyed by local environment (heavy-atom degree, total H count, formal charge,
+single/double/triple/aromatic bond counts, membership in a 3-membered ring). The
+contribution table was transcribed from RDKit's reference implementation
+(<code>MolSurf.cpp</code>) and matches RDKit's documented default
+(<code>includeSandP = false</code>), the scope of the original 2000 paper.
+</p>
+
+<div class="api">
+<p class="sig"><code>struct Tpsa;</code> — name <code>"TPSA"</code></p>
+<p class="desc"><code>Descriptor</code> wrapper around <code>calc_tpsa</code>.</p>
+<dl class="meta">
+<dt>compute(mol)</dt><dd><code>f64</code> — same value as <code>calc_tpsa(mol)</code>.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn calc_tpsa(mol: &amp;MolGraph) -&gt; f64</code></p>
+<p class="desc">Computes TPSA directly.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd><code>mol</code> (<code>&amp;MolGraph</code>) — molecule to evaluate.</dd>
+<dt>Returns</dt><dd><code>f64</code> — TPSA in Å², summed over N and O atoms; environments with no table entry use the table's generic fallback formula rather than contributing 0.</dd>
+<dt>Raises</dt><dd>None.</dd>
+</dl>
+<p>Reference: P. Ertl, B. Rohde, P. Selzer, <em>J. Med. Chem.</em> 43, 3714&ndash;3717 (2000). Worked example: §8.14 (aspirin, 63.60 Å²).</p>
+</div>
+
+<h3 id="cd-logp">5.4 LogP / Crippen (<code>crippen</code> module)</h3>
+<p>
+The reference Wildman-Crippen method classifies every atom, including hydrogens, via
+roughly 110 ordered SMARTS patterns (first match wins) and sums each atom's contribution.
+This module implements the atom types expressible as local element/bond-order/
+aromaticity/charge checks — amines, alcohols, ethers, carbonyls, aromatics, halogens,
+phosphorus, sulfur — covering roughly half of the reference atom-type table. Atom types
+outside that subset receive the reference table's own catch-all value for their element
+(<code>CS</code>/<code>NS</code>/<code>OS</code>/<code>HS</code> in the reference source),
+the same fallback the reference algorithm's first-match-wins scan reaches when no more
+specific pattern fires. Both the specific values and the catch-all values were transcribed
+from RDKit's reference source (<code>Crippen.cpp</code>).
+</p>
+
+<div class="api">
+<p class="sig"><code>struct MolLogP;</code> — name <code>"MolLogP"</code></p>
+<p class="desc"><code>Descriptor</code> wrapper around <code>calc_logp</code>.</p>
+<dl class="meta">
+<dt>compute(mol)</dt><dd><code>f64</code> — same value as <code>calc_logp(mol)</code>.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn calc_logp(mol: &amp;MolGraph) -&gt; f64</code></p>
+<p class="desc">Computes LogP directly.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd><code>mol</code> (<code>&amp;MolGraph</code>) — molecule to evaluate.</dd>
+<dt>Returns</dt><dd><code>f64</code> — sum of per-atom Wildman-Crippen contributions, including hydrogens.</dd>
+<dt>Raises</dt><dd>None.</dd>
+</dl>
+<p>Reference: S. A. Wildman, G. M. Crippen, <em>J. Chem. Inf. Comput. Sci.</em> 39, 868&ndash;873 (1999).</p>
+<div class="todo"><span class="todo-label">Needs work</span>Atom types outside the local-check subset described above receive the reference table's generic catch-all value for their element rather than the specific value the full 110-pattern algorithm would select. This affects any atom whose correct classification depends on substructure two or more bonds away (e.g. an aromatic-ring substituent's identity, a heteroatom-flanked carbonyl).</div>
+</div>
+
+<h3 id="cd-charges">5.5 Partial charges (<code>charges</code> module)</h3>
+
+<div class="api">
+<p class="sig"><code>fn partial_charges_approx(mol: &amp;MolGraph) -&gt; Vec&lt;f64&gt;</code></p>
+<p class="desc">Approximate atomic partial charges via iterative electronegativity equalization.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd><code>mol</code> (<code>&amp;MolGraph</code>) — molecule to evaluate.</dd>
+<dt>Returns</dt><dd><code>Vec&lt;f64&gt;</code> — one charge per atom, in the same order as <code>mol.atoms()</code>. Six iterations, each transferring charge between bonded atoms in proportion to the Pauling-electronegativity difference, with a halving damping factor per round, starting from each atom's formal charge.</dd>
+<dt>Raises</dt><dd>None.</dd>
+</dl>
+<div class="todo"><span class="todo-label">Needs work</span>This function is not checked against Gasteiger-Marsili's published PEOE parameter table. Gasteiger-Marsili uses per-hybridization-type quadratic coefficients (sp3/sp2/aromatic carbon each have distinct published values); this function uses element-level Pauling electronegativities in a charge-transfer loop shaped like Gasteiger-Marsili's, with a 0.15 transfer constant that is not a published value. Treat output as a relative ranking between atoms in the same molecule, not an absolute charge magnitude.</div>
+</div>
+
+<h3 id="cd-rog">5.6 Radius of gyration (<code>geometric</code> module)</h3>
+
+<div class="api">
+<p class="sig"><code>struct RadiusOfGyration;</code> — name <code>"RadiusOfGyration"</code></p>
+<p class="desc">Mass-weighted radius of gyration over the molecule's first conformer.</p>
+<dl class="meta">
+<dt>compute(mol)</dt><dd><code>f64</code> — <code>sqrt(sum(m_i * |r_i - r_com|^2) / sum(m_i))</code> over <code>mol.conformer(0)</code>, where <code>m_i</code> is each atom's atomic weight and <code>r_com</code> is the mass-weighted centroid.</dd>
+<dt>Notes</dt><dd><code>f64::NAN</code> (not a panic) if <code>mol.conformer(0)</code> is <code>None</code>, if the conformer's coordinate count does not equal <code>mol.n_atoms()</code>, or if total mass is <code>&lt;= 0.0</code>. Only atoms present in the graph are counted; if hydrogens are implicit rather than explicit atoms, their mass and position are excluded, producing a heavy-atom-only value for such structures.</dd>
+</dl>
+</div>
+
+<h3 id="cd-lipinski">5.7 Lipinski's Rule of Five (<code>lipinski</code> module)</h3>
+
+<div class="api">
+<p class="sig"><code>struct RuleOfFive { mol_wt: f64, hbd: f64, hba: f64, log_p: f64, violations: u8 }</code></p>
+<p class="desc">Result of evaluating the Rule of Five against a molecule.</p>
+<dl class="meta">
+<dt>Fields</dt><dd>
+<ul class="plist">
+<li><code>mol_wt</code> (<code class="ptype">f64</code>) — from <code>MolWt</code>.</li>
+<li><code>hbd</code> (<code class="ptype">f64</code>) — from <code>NumHDonors</code>.</li>
+<li><code>hba</code> (<code class="ptype">f64</code>) — from <code>NumHAcceptors</code>.</li>
+<li><code>log_p</code> (<code class="ptype">f64</code>) — from <code>MolLogP</code>.</li>
+<li><code>violations</code> (<code class="ptype">u8</code>) — count of the four thresholds below that are exceeded.</li>
+</ul>
+</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn evaluate(mol: &amp;MolGraph) -&gt; RuleOfFive</code></p>
+<p class="desc">Computes <code>MolWt</code>, <code>NumHDonors</code>, <code>NumHAcceptors</code>, and <code>MolLogP</code>, then counts threshold violations.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd><code>mol</code> (<code>&amp;MolGraph</code>) — molecule to evaluate.</dd>
+<dt>Returns</dt><dd><code>RuleOfFive</code> — <code>violations</code> increments once per threshold exceeded: <code>mol_wt &gt; 500.0</code>, <code>hbd &gt; 5.0</code>, <code>hba &gt; 10.0</code>, <code>log_p &gt; 5.0</code>.</dd>
+<dt>Raises</dt><dd>None.</dd>
+<dt>Notes</dt><dd><code>log_p</code> inherits <code>MolLogP</code>'s partial atom-type coverage (§5.4).</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn RuleOfFive::passes(&amp;self) -&gt; bool</code></p>
+<p class="desc">Whether the Rule of Five is satisfied.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd>None.</dd>
+<dt>Returns</dt><dd><code>bool</code> — <code>true</code> iff <code>self.violations == 0</code>.</dd>
+<dt>Raises</dt><dd>None.</dd>
+</dl>
+</div>
+
+<h2 id="chem-scoring">6. <code>chem-scoring</code> reference</h2>
+<p>
+Molecular similarity (via <code>core_chem</code>'s ECFP-style fingerprints, §3.8) and rank
+aggregation across multiple scoring methods. Stays decoupled from any particular scoring
+origin — <code>consensus_rank</code> combines any per-item <code>Vec&lt;f64&gt;</code>,
+whether from docking energies (<code>docking</code> crate, §7), similarity scores, or any
+other method. Pose-level docking scores live in the <code>docking</code> crate, not here.
+</p>
+
+<h3 id="cs-trait">6.1 The <code>ScoringFunction</code> trait</h3>
+<div class="api">
+<p class="sig"><code>trait ScoringFunction { type Input; type Output; fn name(&amp;self) -&gt; &amp;'static str; fn score(&amp;self, input: &amp;Self::Input) -&gt; Self::Output; }</code></p>
+<p class="desc">A scoring function over some input, producing a comparable output. Implementations register under a stable <code>name()</code> so results from different methods can be combined, e.g. via <code>consensus_rank</code> (§6.4).</p>
+<dl class="meta">
+<dt>Associated types</dt><dd><code>Input</code>, <code>Output</code> — implementation-defined.</dd>
+<dt>Required methods</dt><dd>
+<ul class="plist">
+<li><code>name(&amp;self) -&gt; &amp;'static str</code> — stable method identifier.</li>
+<li><code>score(&amp;self, input: &amp;Self::Input) -&gt; Self::Output</code> — the score for <code>input</code>.</li>
+</ul>
+</dd>
+</dl>
+</div>
+
+<h3 id="cs-similarity">6.2 <code>TanimotoSimilarity</code> and <code>DiceSimilarity</code></h3>
+<div class="api">
+<p class="sig"><code>struct TanimotoSimilarity { radius: u32, n_bits: usize }</code></p>
+<p class="desc"><code>ScoringFunction</code> wrapping <code>core_chem::tanimoto</code> over ECFP fingerprints of two molecules.</p>
+<dl class="meta">
+<dt>Fields</dt><dd><code>radius</code> (<code class="ptype">u32</code>), <code>n_bits</code> (<code class="ptype">usize</code>) — passed to <code>core_chem::ecfp</code>. <code>Default</code>: <code>radius = 2</code>, <code>n_bits = 1024</code>.</dd>
+<dt>Input / Output</dt><dd><code>Input = (MolGraph, MolGraph)</code>; <code>Output = f64</code>.</dd>
+<dt>name()</dt><dd><code>"Tanimoto"</code>.</dd>
+<dt>score((a, b))</dt><dd><code>f64</code> — <code>tanimoto(ecfp(a, radius, n_bits), ecfp(b, radius, n_bits))</code>.</dd>
+</dl>
+</div>
+<div class="api">
+<p class="sig"><code>struct DiceSimilarity { radius: u32, n_bits: usize }</code></p>
+<p class="desc"><code>ScoringFunction</code> wrapping <code>core_chem::dice</code> over ECFP fingerprints of two molecules.</p>
+<dl class="meta">
+<dt>Fields</dt><dd>Same as <code>TanimotoSimilarity</code>; same <code>Default</code>.</dd>
+<dt>Input / Output</dt><dd><code>Input = (MolGraph, MolGraph)</code>; <code>Output = f64</code>.</dd>
+<dt>name()</dt><dd><code>"Dice"</code>.</dd>
+<dt>score((a, b))</dt><dd><code>f64</code> — <code>dice(ecfp(a, radius, n_bits), ecfp(b, radius, n_bits))</code>.</dd>
+</dl>
+</div>
+
+<h3 id="cs-most-similar">6.3 <code>most_similar</code></h3>
+<div class="api">
+<p class="sig"><code>fn most_similar(query: &amp;MolGraph, candidates: &amp;[MolGraph], radius: u32, n_bits: usize) -&gt; Option&lt;(usize, f64)&gt;</code></p>
+<p class="desc">Finds the candidate most similar to <code>query</code> by Tanimoto similarity.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd>
+<ul class="plist">
+<li><code>query</code> (<code>&amp;MolGraph</code>) — molecule to compare against.</li>
+<li><code>candidates</code> (<code>&amp;[MolGraph]</code>) — candidate pool.</li>
+<li><code>radius</code>, <code>n_bits</code> (<code>u32</code>, <code>usize</code>) — passed to <code>core_chem::ecfp</code>.</li>
+</ul>
+</dd>
+<dt>Returns</dt><dd><code>Option&lt;(usize, f64)&gt;</code> — index into <code>candidates</code> and its Tanimoto similarity to <code>query</code>; <code>None</code> if <code>candidates</code> is empty.</dd>
+<dt>Raises</dt><dd>None.</dd>
+</dl>
+</div>
+
+<h3 id="cs-consensus">6.4 <code>consensus_rank</code></h3>
+<p>
+Combines scores from different methods that may run on incompatible numeric scales — a
+docking binding energy (lower is better, in kcal/mol-like units) and a similarity score
+(higher is better, 0&ndash;1) cannot be averaged directly. <code>consensus_rank</code>
+first converts each method's scores to within-method ranks, then combines the ranks.
+</p>
+<div class="api">
+<p class="sig"><code>enum RankMethod { AverageRank, Borda }</code></p>
+<p class="desc">How per-method ranks are combined into one consensus value.</p>
+<dl class="meta">
+<dt>Variants</dt><dd>
+<ul class="plist">
+<li><code>AverageRank</code> — mean of each item's rank (1 = best) across methods; lower output is better.</li>
+<li><code>Borda</code> — Borda count: each method awards <code>n_items - rank</code> points per item, summed across methods; higher output is better.</li>
+</ul>
+</dd>
+</dl>
+</div>
+<div class="api">
+<p class="sig"><code>fn consensus_rank(scores: &amp;[Vec&lt;f64&gt;], higher_is_better: &amp;[bool], method: RankMethod) -&gt; Vec&lt;f64&gt;</code></p>
+<p class="desc">Combines per-method scores for the same set of items into one consensus ranking value per item.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd>
+<ul class="plist">
+<li><code>scores</code> (<code>&amp;[Vec&lt;f64&gt;]</code>) — <code>scores[method][item]</code>; every method must score every item (same length).</li>
+<li><code>higher_is_better</code> (<code>&amp;[bool]</code>) — one flag per method; <code>true</code> if a larger raw score is better for that method (e.g. similarity), <code>false</code> if a smaller raw score is better (e.g. docking energy). Ranking is computed from this direction, not from raw score magnitude, so methods on different scales combine meaningfully.</li>
+<li><code>method</code> (<code>RankMethod</code>) — combination rule.</li>
+</ul>
+</dd>
+<dt>Returns</dt><dd><code>Vec&lt;f64&gt;</code> — one consensus value per item, indexed the same way as each method's score vector. Interpretation (lower-is-better vs. higher-is-better) depends on <code>method</code> (see <code>RankMethod</code>).</dd>
+<dt>Raises</dt><dd>Panics if <code>scores.len() != higher_is_better.len()</code>, or if the methods' score vectors do not all have the same length.</dd>
+</dl>
+</div>
+
+<h2 id="docking">7. <code>docking</code> reference</h2>
+<p>
+Rigid-body molecular docking: a binding-site grid box, AutoDock Vina's atom typing and
+empirical pairwise scoring function, and a simulated-annealing pose search. Scope: rigid
+receptor, rigid ligand — 3 translational + 3 rotational degrees of freedom. No ligand
+torsion flexibility and no receptor side-chain flexibility (see §9).
+</p>
+
+<h3 id="dk-grid">7.1 <code>GridBox</code></h3>
+<div class="api">
+<p class="sig"><code>struct GridBox { center: Vec3, size: Vec3 }</code></p>
+<p class="desc">Axis-aligned docking search box: the binding-site region a ligand pose is confined to, defined by its center and full extents along each axis.</p>
+<dl class="meta">
+<dt>Fields</dt><dd><code>center</code> (<code class="ptype">Vec3</code>) — box center. <code>size</code> (<code class="ptype">Vec3</code>) — full extent along x/y/z (not half-extent).</dd>
+</dl>
+</div>
+<div class="api">
+<p class="sig"><code>fn GridBox::new(center: Vec3, size: Vec3) -&gt; Self</code></p>
+<p class="desc">Constructs a grid box.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd><code>center</code>, <code>size</code> (<code>Vec3</code>).</dd>
+<dt>Returns</dt><dd><code>GridBox</code>.</dd>
+<dt>Raises</dt><dd>None.</dd>
+</dl>
+</div>
+<div class="api">
+<p class="sig"><code>fn contains(&amp;self, point: Vec3) -&gt; bool</code></p>
+<p class="desc">Tests whether a point lies within the box.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd><code>point</code> (<code>Vec3</code>).</dd>
+<dt>Returns</dt><dd><code>bool</code> — <code>true</code> iff <code>point</code>'s distance from <code>center</code> along every axis is at most half that axis's <code>size</code>.</dd>
+<dt>Raises</dt><dd>None.</dd>
+</dl>
+</div>
+<div class="api">
+<p class="sig"><code>fn sample(&amp;self, rng: &amp;mut impl Rng) -&gt; Vec3</code></p>
+<p class="desc">Draws a point uniformly at random within the box.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd><code>rng</code> (<code>&amp;mut impl Rng</code>) — random number generator (<code>rand</code> crate).</dd>
+<dt>Returns</dt><dd><code>Vec3</code> — uniformly distributed within the box; <code>contains()</code> on the result is always <code>true</code>.</dd>
+<dt>Raises</dt><dd>None.</dd>
+</dl>
+</div>
+
+<h3 id="dk-pose">7.2 <code>Pose</code></h3>
+<p>A rigid-body placement of a ligand: translation plus rotation, built on <code>nalgebra::Isometry3</code>/<code>UnitQuaternion</code> rather than hand-rolled rotation matrices.</p>
+<div class="api">
+<p class="sig"><code>struct Pose { isometry: nalgebra::Isometry3&lt;f64&gt; }</code></p>
+<p class="desc">A rigid-body transform applied about the ligand's own coordinate origin.</p>
+<dl class="meta">
+<dt>Fields</dt><dd><code>isometry</code> (<code class="ptype">nalgebra::Isometry3&lt;f64&gt;</code>).</dd>
+</dl>
+</div>
+<div class="api">
+<p class="sig"><code>fn Pose::identity() -&gt; Self</code></p>
+<p class="desc">The identity pose (no translation, no rotation).</p>
+<dl class="meta">
+<dt>Parameters</dt><dd>None.</dd>
+<dt>Returns</dt><dd><code>Pose</code>.</dd>
+<dt>Raises</dt><dd>None.</dd>
+</dl>
+</div>
+<div class="api">
+<p class="sig"><code>fn Pose::new(translation: Vec3, rotation: UnitQuaternion&lt;f64&gt;) -&gt; Self</code></p>
+<p class="desc">Constructs a pose from an explicit translation and rotation.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd><code>translation</code> (<code>Vec3</code>); <code>rotation</code> (<code>UnitQuaternion&lt;f64&gt;</code>).</dd>
+<dt>Returns</dt><dd><code>Pose</code>.</dd>
+<dt>Raises</dt><dd>None.</dd>
+</dl>
+</div>
+<div class="api">
+<p class="sig"><code>fn Pose::random(rng: &amp;mut impl Rng, center: Vec3, radius: f64) -&gt; Self</code></p>
+<p class="desc">A pose with a uniformly random orientation and a translation drawn uniformly from within <code>radius</code> of <code>center</code>.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd><code>rng</code> (<code>&amp;mut impl Rng</code>); <code>center</code> (<code>Vec3</code>); <code>radius</code> (<code>f64</code>).</dd>
+<dt>Returns</dt><dd><code>Pose</code>.</dd>
+<dt>Raises</dt><dd>None.</dd>
+</dl>
+</div>
+<div class="api">
+<p class="sig"><code>fn perturb(&amp;self, rng: &amp;mut impl Rng, translation_step: f64, rotation_step_radians: f64) -&gt; Self</code></p>
+<p class="desc">A nearby pose: rotation perturbed by a small random angle about a random axis, translation perturbed by a small random offset.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd><code>rng</code> (<code>&amp;mut impl Rng</code>); <code>translation_step</code> (<code>f64</code>) — maximum translation offset magnitude; <code>rotation_step_radians</code> (<code>f64</code>) — maximum rotation angle magnitude, in radians.</dd>
+<dt>Returns</dt><dd><code>Pose</code>.</dd>
+<dt>Raises</dt><dd>None.</dd>
+</dl>
+</div>
+<div class="api">
+<p class="sig"><code>fn apply(&amp;self, points: &amp;[Vec3]) -&gt; Vec&lt;Vec3&gt;</code></p>
+<p class="desc">Transforms a set of points by this pose.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd><code>points</code> (<code>&amp;[Vec3]</code>) — points in the ligand's own coordinate frame, typically its conformer coordinates.</dd>
+<dt>Returns</dt><dd><code>Vec&lt;Vec3&gt;</code> — the same points after applying <code>self.isometry</code>; rotation preserves pairwise distances.</dd>
+<dt>Raises</dt><dd>None.</dd>
+</dl>
+</div>
+
+<h3 id="dk-atomtype">7.3 Atom typing (<code>atom_type</code> module)</h3>
+<p>
+AutoDock Vina's XS (X-Score-derived) atom typing, simplified to the coarse category the
+five scoring terms in §7.4 consume. The van der Waals radii and the exclusion of sulfur/
+phosphorus from donor/acceptor/hydrophobic status are verified against Vina's reference
+implementation (<code>forlilab/AutoDock-Vina</code>, <code>model.cpp::assign_types()</code>,
+<code>atom_constants.h</code>); donor/acceptor classification itself is an approximation,
+documented separately below.
+</p>
+<div class="api">
+<p class="sig"><code>enum DockingAtomType { Hydrophobic, Donor, Acceptor, DonorAcceptor, Other }</code></p>
+<p class="desc">Coarse atom category consumed by the scoring terms.</p>
+<dl class="meta">
+<dt>Variants</dt><dd>
+<ul class="plist">
+<li><code>Hydrophobic</code>, <code>Donor</code>, <code>Acceptor</code>, <code>DonorAcceptor</code>.</li>
+<li><code>Other</code> — includes sulfur and phosphorus unconditionally (verified: Vina's XS scheme treats <code>S_P</code>/<code>P_P</code> as neither donor, acceptor, nor hydrophobic regardless of substitution; source comment: "X-Score formulation apparently ignores SA"). Tested: <code>thiol_sulfur_is_neither_donor_nor_acceptor_nor_hydrophobic</code>.</li>
+</ul>
+</dd>
+</dl>
+</div>
+<div class="api">
+<p class="sig"><code>fn classify(mol: &amp;MolGraph, id: AtomId) -&gt; DockingAtomType</code></p>
+<p class="desc">Classifies one atom into a <code>DockingAtomType</code>.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd><code>mol</code> (<code>&amp;MolGraph</code>); <code>id</code> (<code>AtomId</code>) — atom to classify.</dd>
+<dt>Returns</dt><dd><code>DockingAtomType</code> — a metal (Na, Mg, K, Ca, Mn, Fe, Co, Ni, Cu, Zn, Cd, Hg, U) is always <code>Donor</code> (verified: Vina's <code>Met_D</code>). Otherwise: N/O is <code>DonorAcceptor</code> if it has at least one hydrogen, <code>Acceptor</code> if not. A carbon with no N/O/P/S neighbor, or a halogen (F/Cl/Br/I), is <code>Hydrophobic</code>. Everything else, including all S and P, is <code>Other</code>.</dd>
+<dt>Raises</dt><dd>None.</dd>
+</dl>
+<div class="todo"><span class="todo-label">Needs work</span>Donor/acceptor classification is approximated as "any N/O is a potential acceptor" and "any N/O/metal with at least one hydrogen is a donor". Real Vina instead reads this from upstream PDBQT atom types (<code>NA</code>/<code>OA</code> vs. plain <code>N</code>/<code>O</code>, and an explicit polar-hydrogen <code>HD</code> type) assigned by AutoDockTools/Meeko during ligand preparation — a preprocessing step this crate does not have. The approximation is permissive: real Vina excludes some N/O from acceptor status (e.g. certain amide or aromatic nitrogens) that this classifier admits. This is a separate fact from the verified radii and the sulfur/phosphorus exclusion documented above, which are not approximations.</div>
+</div>
+<div class="api">
+<p class="sig"><code>fn vdw_radius(element: Element) -&gt; f64</code></p>
+<p class="desc">Vina's XS van der Waals radius for an element.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd><code>element</code> (<code>Element</code>).</dd>
+<dt>Returns</dt><dd><code>f64</code> — Angstrom, verified from <code>atom_constants.h</code>'s <code>xs_vdw_radii</code> table: C 1.9, N 1.8, O 1.7, S 2.0, P 2.1, F 1.5, Cl 1.8, Br 2.0, I 2.2, metals 1.2; unlisted elements fall back to carbon's 1.9.</dd>
+<dt>Raises</dt><dd>None.</dd>
+<dt>Notes</dt><dd>These are Vina's XS-specific radii, not generic Bondi radii — the §7.4 scoring formula is calibrated to these exact numbers, so substituting a different radius table would change the meaning of every weight in <code>ScoreWeights</code>.</dd>
+</dl>
+</div>
+
+<h3 id="dk-scoring">7.4 Scoring (<code>scoring</code> module)</h3>
+<p>
+AutoDock Vina's empirical pairwise scoring function (O. Trott, A. J. Olson, <em>J. Comput.
+Chem.</em> 31, 455&ndash;461, 2010). Every weight and formula below is verified against
+Vina's reference implementation (<code>forlilab/AutoDock-Vina</code>,
+<code>potentials.h</code>, default weights in <code>main.cpp</code>).
+</p>
+<div class="api">
+<p class="sig"><code>struct ScoreWeights { gauss1_weight: f64, gauss2_weight: f64, repulsion_weight: f64, hydrophobic_weight: f64, hbond_weight: f64, cutoff: f64 }</code></p>
+<p class="desc">The five term weights and the pairwise distance cutoff.</p>
+<dl class="meta">
+<dt>Fields</dt><dd>
+<ul class="plist">
+<li><code>gauss1_weight</code> (<code class="ptype">f64</code>) — default <code>-0.035579</code>.</li>
+<li><code>gauss2_weight</code> (<code class="ptype">f64</code>) — default <code>-0.005156</code>.</li>
+<li><code>repulsion_weight</code> (<code class="ptype">f64</code>) — default <code>0.840245</code>.</li>
+<li><code>hydrophobic_weight</code> (<code class="ptype">f64</code>) — default <code>-0.035069</code>.</li>
+<li><code>hbond_weight</code> (<code class="ptype">f64</code>) — default <code>-0.587439</code>.</li>
+<li><code>cutoff</code> (<code class="ptype">f64</code>) — default <code>8.0</code> (Angstrom); pairs beyond this center-to-center distance contribute nothing.</li>
+</ul>
+</dd>
+<dt>Default</dt><dd>The six values above, matching Vina's published default weights.</dd>
+</dl>
+</div>
+<div class="api">
+<p class="sig"><code>fn score_pose(receptor: &amp;MolGraph, receptor_coords: &amp;[Vec3], ligand: &amp;MolGraph, ligand_coords: &amp;[Vec3], weights: &amp;ScoreWeights) -&gt; f64</code></p>
+<p class="desc">Sums the five Vina terms over every receptor/ligand atom pair within <code>weights.cutoff</code> of each other.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd>
+<ul class="plist">
+<li><code>receptor</code>, <code>ligand</code> (<code>&amp;MolGraph</code>) — the two molecules.</li>
+<li><code>receptor_coords</code>, <code>ligand_coords</code> (<code>&amp;[Vec3]</code>) — coordinates in the same index order as <code>receptor.atoms()</code>/<code>ligand.atoms()</code>; <code>ligand_coords</code> is typically the result of a <code>Pose::apply</code> call (§7.2) — this function applies no transformation itself.</li>
+<li><code>weights</code> (<code>&amp;ScoreWeights</code>) — term weights and cutoff.</li>
+</ul>
+</dd>
+<dt>Returns</dt><dd><code>f64</code> — raw weighted sum, in the units Vina calls kcal/mol, for a fully rigid system (see Notes).</dd>
+<dt>Raises</dt><dd>None.</dd>
+<dt>Notes</dt><dd>
+Per pair, surface distance <code>d = center_distance - vdw_radius(a) - vdw_radius(b)</code>; five weighted terms are summed:
+<ul class="plist">
+<li><code>gauss1(d) = exp(-(d/0.5)^2)</code></li>
+<li><code>gauss2(d) = exp(-((d-3.0)/2.0)^2)</code></li>
+<li><code>repulsion(d) = d^2</code> if <code>d &lt;= 0</code>, else <code>0</code></li>
+<li><code>hydrophobic(d)</code>: <code>1</code> if <code>d &lt;= 0.5</code>, <code>0</code> if <code>d &gt;= 1.5</code>, linear ramp between — only when both atoms are <code>Hydrophobic</code>-typed</li>
+<li><code>hbond(d)</code>: <code>1</code> if <code>d &lt;= -0.7</code>, <code>0</code> if <code>d &gt;= 0.0</code>, linear ramp between — only for a <code>Donor</code>/<code>Acceptor</code> pair</li>
+</ul>
+This implements the raw weighted pairwise sum only — exactly what Vina itself reduces to
+for a fully rigid docking (zero rotatable bonds). Vina's "Nrot" correction divides the
+total by <code>1 + 0.05846 * N_tors</code>, which equals <code>1</code> (a no-op) when
+<code>N_tors = 0</code>; it is omitted here because this crate has no ligand torsions to
+count, not because it was left out. The macrocycle "glue" term (pseudo-atom pairs, 20 Å
+cutoff) is similarly omitted as inapplicable outside Vina's macrocycle ring-opening
+feature.
+</dd>
+</dl>
+</div>
+
+<h3 id="dk-search">7.5 Pose search (<code>search</code> module)</h3>
+<div class="api">
+<p class="sig"><code>struct SearchConfig { n_steps: usize, initial_temperature: f64, cooling_rate: f64, translation_step: f64, rotation_step_radians: f64 }</code></p>
+<p class="desc">Parameters for the simulated-annealing pose search.</p>
+<dl class="meta">
+<dt>Fields</dt><dd>
+<ul class="plist">
+<li><code>n_steps</code> (<code class="ptype">usize</code>) — default <code>2000</code>.</li>
+<li><code>initial_temperature</code> (<code class="ptype">f64</code>) — default <code>2.0</code>.</li>
+<li><code>cooling_rate</code> (<code class="ptype">f64</code>) — multiplies the temperature after every step; must be in <code>(0, 1]</code>. Default <code>0.999</code>.</li>
+<li><code>translation_step</code> (<code class="ptype">f64</code>) — default <code>0.5</code> (Å), passed to <code>Pose::perturb</code>.</li>
+<li><code>rotation_step_radians</code> (<code class="ptype">f64</code>) — default <code>0.3</code>, passed to <code>Pose::perturb</code>.</li>
+</ul>
+</dd>
+</dl>
+</div>
+<div class="api">
+<p class="sig"><code>struct DockingResult { pose: Pose, score: f64 }</code></p>
+<p class="desc">The best pose found by <code>search_pose</code> and its score.</p>
+<dl class="meta">
+<dt>Fields</dt><dd><code>pose</code> (<code class="ptype">Pose</code>); <code>score</code> (<code class="ptype">f64</code>) — from <code>score_pose</code>, lower is better.</dd>
+</dl>
+</div>
+<div class="api">
+<p class="sig"><code>fn search_pose(receptor: &amp;MolGraph, receptor_coords: &amp;[Vec3], ligand: &amp;MolGraph, ligand_coords: &amp;[Vec3], grid: &amp;GridBox, weights: &amp;ScoreWeights, config: &amp;SearchConfig, rng: &amp;mut impl Rng) -&gt; DockingResult</code></p>
+<p class="desc">Rigid-body simulated-annealing pose search.</p>
+<dl class="meta">
+<dt>Parameters</dt><dd>
+<ul class="plist">
+<li><code>receptor</code>, <code>ligand</code> (<code>&amp;MolGraph</code>); <code>receptor_coords</code>, <code>ligand_coords</code> (<code>&amp;[Vec3]</code>) — as in <code>score_pose</code>.</li>
+<li><code>grid</code> (<code>&amp;GridBox</code>) — region the initial random pose is drawn from.</li>
+<li><code>weights</code> (<code>&amp;ScoreWeights</code>).</li>
+<li><code>config</code> (<code>&amp;SearchConfig</code>).</li>
+<li><code>rng</code> (<code>&amp;mut impl Rng</code>).</li>
+</ul>
+</dd>
+<dt>Returns</dt><dd><code>DockingResult</code> — the best-scoring pose encountered over the run.</dd>
+<dt>Raises</dt><dd>None.</dd>
+<dt>Notes</dt><dd>Starts from a random pose within <code>grid</code> (translation radius = half the grid's smallest dimension). Each step perturbs the current pose, computes its score, and accepts it outright if it is better, or with Metropolis probability <code>exp((current_score - candidate_score) / temperature)</code> otherwise; temperature is multiplied by <code>config.cooling_rate</code> every step. Searches only the ligand's rigid-body placement (3 translational + 3 rotational degrees of freedom) — does not rotate individual torsions (see §9).</dd>
+</dl>
+</div>
+
+<h2 id="examples">8. Worked examples</h2>
+<p>
+Each example uses only the signatures documented above. <code>core-chem</code>,
+<code>chem-io</code>, and <code>chem-descriptors</code> are internal workspace crates (not
+published to crates.io); paste each <code>fn main</code> into a scratch binary inside the
+workspace (e.g. <code>crates/core-chem/examples/demo.rs</code>, run with
+<code>cargo run -p core-chem --example demo</code>) or into a <code>#[test]</code>.
+Numeric outputs quoted in comments match this workspace's test suite.
+</p>
+
+<p class="ex-title">8.1 Parsing a SMILES string and inspecting atoms</p>
+<p class="ex-types">Key bindings: <code>mol: MolGraph</code>; <code>id: AtomId</code>; <code>atom: &amp;Atom</code> (loop variable); <code>total_h: u32</code>.</p>
+<pre><code>use core_chem::parse_smiles;
+
+fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
+    <span class="cm">// Ethanol: CH3-CH2-OH</span>
+    let mol = parse_smiles("CCO")?;
+    assert_eq!(mol.n_atoms(), 3);
+    assert_eq!(mol.n_bonds(), 2);
+
+    for (id, atom) in mol.atoms() {
+        println!(
+            "{:?}: {} (implicit H = {})",
+            id,
+            atom.element.symbol(),
+            mol.hydrogen_count(id)
+        );
+    }
+
+    let total_h: u32 = mol.atoms().map(|(id, _)| mol.hydrogen_count(id) as u32).sum();
+    assert_eq!(total_h, 6); <span class="cm">// C2H6O</span>
+
+    mol.validate()?;
+    Ok(())
+}</code></pre>
+
+<p class="ex-title">8.2 Walking bonds and neighbors</p>
+<p class="ex-types">Key bindings: <code>mol: MolGraph</code>; <code>first: AtomId</code>; <code>neighbor: AtomId</code>; <code>bond: &amp;Bond</code>.</p>
+<pre><code>use core_chem::parse_smiles;
+
+fn main() {
+    let mol = parse_smiles("CCO").unwrap();
+    let (first, _) = mol.atoms().next().unwrap(); <span class="cm">// first carbon</span>
+
+    for neighbor in mol.neighbors(first) {
+        let bond = mol.bond_between(first, neighbor).unwrap();
+        println!("{:?} -- {:?} ({:?})", first, neighbor, bond.order);
+    }
+}</code></pre>
+
+<p class="ex-title">8.3 Building a <code>MolGraph</code> by hand</p>
+<p>Ethanol constructed directly from <code>Atom</code>/<code>Bond</code> literals instead of parsing SMILES.</p>
+<p class="ex-types">Key bindings: <code>mol: MolGraph</code>; <code>c1: AtomId</code>, <code>c2: AtomId</code>, <code>o1: AtomId</code>.</p>
+<pre><code>use core_chem::{Atom, Bond, BondOrder, Element, MolGraph, Stereo};
+
+fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
+    let mut mol = MolGraph::new();
+
+    let new_carbon = |mol: &amp;mut MolGraph| {
+        mol.add_atom(Atom {
+            element: Element::C,
+            formal_charge: 0,
+            isotope: None,
+            aromatic: false,
+            stereo: Stereo::None,
+            explicit_h: None,
+        })
+    };
+
+    let c1 = new_carbon(&amp;mut mol);
+    let c2 = new_carbon(&amp;mut mol);
+    let o1 = mol.add_atom(Atom {
+        element: Element::O,
+        formal_charge: 0,
+        isotope: None,
+        aromatic: false,
+        stereo: Stereo::None,
+        explicit_h: None,
+    });
+
+    mol.add_bond(Bond { source: c1, target: c2, order: BondOrder::Single, stereo: Stereo::None })?;
+    mol.add_bond(Bond { source: c2, target: o1, order: BondOrder::Single, stereo: Stereo::None })?;
+
+    assert_eq!(mol.hydrogen_count(c1), 3); <span class="cm">// CH3-</span>
+    assert_eq!(mol.hydrogen_count(c2), 2); <span class="cm">// -CH2-</span>
+    assert_eq!(mol.hydrogen_count(o1), 1); <span class="cm">// -OH</span>
+
+    mol.validate()?;
+    Ok(())
+}</code></pre>
+
+<p class="ex-title">8.4 Validation catching a chemically impossible structure</p>
+<p class="ex-types">Key bindings: <code>mol: MolGraph</code>; <code>e: ChemError</code> (in the <code>Err</code> arm).</p>
+<pre><code>use core_chem::parse_smiles;
+
+fn main() {
+    <span class="cm">// Five single bonds to one carbon: syntactically valid SMILES,</span>
+    <span class="cm">// chemically impossible (carbon's maximum valence is 4).</span>
+    let mol = parse_smiles("CC(C)(C)(C)C").unwrap();
+    match mol.validate() {
+        Ok(()) =&gt; println!("valid"),
+        Err(e) =&gt; println!("rejected: {e}"),
+    }
+}</code></pre>
+
+<p class="ex-title">8.5 Canonical SMILES for two spellings of ethanol</p>
+<p>
+<code>CCO</code> and <code>OCC</code> are both ethanol. Comparing the two strings directly
+reports them as different; comparing their canonical forms reports them as identical.
+</p>
+<p class="ex-types">Key bindings: <code>a: String</code>, <code>b: String</code> — canonical SMILES output.</p>
+<pre><code>use core_chem::{parse_smiles, to_canonical_smiles};
+
+fn main() {
+    let a = to_canonical_smiles(&amp;parse_smiles("CCO").unwrap());
+    let b = to_canonical_smiles(&amp;parse_smiles("OCC").unwrap());
+
+    assert_eq!(a, b); <span class="cm">// identical canonical strings for the same molecule</span>
+    println!("ethanol canonicalizes to: {a}");
+}</code></pre>
+
+<p class="ex-title">8.6 Canonical SMILES for a larger molecule (aspirin)</p>
+<p class="ex-types">Key bindings: <code>a: String</code>, <code>b: String</code>.</p>
+<pre><code>use core_chem::{parse_smiles, to_canonical_smiles};
+
+fn main() {
+    let a = to_canonical_smiles(&amp;parse_smiles("CC(=O)Oc1ccccc1C(=O)O").unwrap());
+    let b = to_canonical_smiles(&amp;parse_smiles("OC(=O)c1ccccc1OC(C)=O").unwrap());
+
+    assert_eq!(a, b, "both spellings of aspirin must canonicalize identically");
+    println!("aspirin canonicalizes to: {a}");
+}</code></pre>
+
+<p class="ex-title">8.7 Aromaticity: benzene written two ways</p>
+<p class="ex-types">Key bindings: <code>a: String</code>, <code>b: String</code>.</p>
+<pre><code>use core_chem::{parse_smiles, to_canonical_smiles};
+
+fn main() {
+    let a = to_canonical_smiles(&amp;parse_smiles("c1ccccc1").unwrap());
+    let b = to_canonical_smiles(&amp;parse_smiles("c1ccc(cc1)").unwrap()); <span class="cm">// same ring, re-parenthesized</span>
+
+    assert_eq!(a, b);
+    println!("benzene canonicalizes to: {a}");
+}</code></pre>
+
+<p class="ex-title">8.8 Fused aromatic rings: naphthalene</p>
+<p>
+Naphthalene is two fused benzene rings sharing one bond; each bridgehead carbon sits on
+three aromatic ring bonds at once. A flat "1.5 electrons per aromatic bond" approximation
+would compute 3 &times; 1.5 = 4.5 for such an atom, exceeding carbon's valence of 4, and
+<code>validate()</code> would reject it. <code>core-chem</code>'s Kekulization step (§3.2)
+resolves the bonds to an alternating single/double pattern first. See also §8.13 for the
+same mechanism on heteroaromatic rings.
+</p>
+<p class="ex-types">Key bindings: <code>a: String</code>, <code>b: String</code>; <code>mol: MolGraph</code>; <code>total_h: u32</code>.</p>
+<pre><code>use core_chem::{parse_smiles, to_canonical_smiles};
+
+fn main() {
+    let a = to_canonical_smiles(&amp;parse_smiles("c1ccc2ccccc2c1").unwrap());
+    let b = to_canonical_smiles(&amp;parse_smiles("c1ccc2c(c1)cccc2").unwrap());
+    assert_eq!(a, b);
+
+    let mol = parse_smiles(&amp;a).unwrap();
+    assert_eq!(mol.n_atoms(), 10);
+    assert_eq!(mol.n_bonds(), 11); <span class="cm">// 10 ring bonds + 1 shared fused bond</span>
+    mol.validate().unwrap();
+
+    let total_h: u32 = mol.atoms().map(|(id, _)| mol.hydrogen_count(id) as u32).sum();
+    assert_eq!(total_h, 8); <span class="cm">// naphthalene = C10H8</span>
+}</code></pre>
+
+<p class="ex-title">8.9 Caffeine</p>
+<p>
+Caffeine (1,3,7-trimethylxanthine, C8H10N4O2), written with explicit double bonds rather
+than lowercase aromatic atoms, so its fused five/six-membered ring system does not depend
+on aromaticity handling.
+</p>
+<p class="ex-types">Key bindings: <code>mol: MolGraph</code>; <code>c: usize</code>, <code>n: usize</code>, <code>o: usize</code>; <code>h: u32</code>.</p>
+<pre><code>use core_chem::{parse_smiles, Element};
+
+fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
+    let mol = parse_smiles("CN1C=NC2=C1C(=O)N(C)C(=O)N2C")?;
+
+    let c = mol.atoms().filter(|(_, a)| a.element == Element::C).count();
+    let n = mol.atoms().filter(|(_, a)| a.element == Element::N).count();
+    let o = mol.atoms().filter(|(_, a)| a.element == Element::O).count();
+    let h: u32 = mol.atoms().map(|(id, _)| mol.hydrogen_count(id) as u32).sum();
+
+    assert_eq!((c, n, o, h), (8, 4, 2, 10)); <span class="cm">// caffeine = C8H10N4O2</span>
+    mol.validate()?;
+    Ok(())
+}</code></pre>
+
+<p class="ex-title">8.10 Reading an SDF string with <code>chem-io</code></p>
+<p class="ex-types">Key bindings: <code>mols: Vec&lt;MolGraph&gt;</code>; <code>mol: &amp;MolGraph</code>; <code>carbons: usize</code>, <code>oxygens: usize</code>.</p>
+<pre><code>use chem_io::read_sdf_string;
+use core_chem::Element;
+
+const ASPIRIN_SDF: &amp;str = r#"aspirin
+
+
+ 13 13  0  0  0  0  0  0  0  0999 V2000
+    0.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    1.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    1.5000    0.8000    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0
+    1.5000   -0.8000    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0
+    2.5000   -0.8000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    3.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    4.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    4.5000   -0.8000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    4.0000   -1.6000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    3.0000   -1.6000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    5.0000    0.8000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    6.0000    0.8000    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0
+    4.5000    1.6000    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0  0  0  0
+  2  3  2  0  0  0  0
+  2  4  1  0  0  0  0
+  4  5  1  0  0  0  0
+  5  6  4  0  0  0  0
+  6  7  4  0  0  0  0
+  7  8  4  0  0  0  0
+  8  9  4  0  0  0  0
+  9 10  4  0  0  0  0
+ 10  5  4  0  0  0  0
+  7 11  1  0  0  0  0
+ 11 12  2  0  0  0  0
+ 11 13  1  0  0  0  0
+M  END
+$$$$
+"#;
+
+fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
+    let mols = read_sdf_string(ASPIRIN_SDF)?;
+    let mol = &amp;mols[0];
+
+    let carbons = mol.atoms().filter(|(_, a)| a.element == Element::C).count();
+    let oxygens = mol.atoms().filter(|(_, a)| a.element == Element::O).count();
+    assert_eq!((mol.n_atoms(), carbons, oxygens), (13, 9, 4));
+
+    mol.validate()?;
+    Ok(())
+}</code></pre>
+
+<p class="ex-title">8.11 Reading a MOL2 string</p>
+<p class="ex-types">Key bindings: <code>mols: Vec&lt;MolGraph&gt;</code>.</p>
+<pre><code>use chem_io::read_mol2_string;
+
+const WATER_MOL2: &amp;str = r#"@&lt;TRIPOS&gt;MOLECULE
+water
+ 3 2 0 0 0
+SMALL
+NO_CHARGES
+
+@&lt;TRIPOS&gt;ATOM
+      1 O1          0.0000    0.0000    0.0000 O.3       1 MOL       0.0000
+      2 H1          0.9572    0.0000    0.0000 H         1 MOL       0.0000
+      3 H2         -0.2400    0.9266    0.0000 H         1 MOL       0.0000
+@&lt;TRIPOS&gt;BOND
+     1     1     2 1
+     2     1     3 1
+"#;
+
+fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
+    let mols = read_mol2_string(WATER_MOL2)?;
+    assert_eq!(mols[0].n_atoms(), 3);
+    assert_eq!(mols[0].n_bonds(), 2);
+    Ok(())
+}</code></pre>
+
+<p class="ex-title">8.12 Reading an XYZ string (bonds inferred from geometry)</p>
+<p class="ex-types">Key bindings: <code>xyz: &amp;str</code>; <code>mols: Vec&lt;MolGraph&gt;</code>.</p>
+<pre><code>use chem_io::read_xyz_string;
+
+fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
+    let xyz = "3\nwater\n\
+               O 0.000000 0.000000 0.117300\n\
+               H 0.756950 0.000000 -0.469200\n\
+               H -0.756950 0.000000 -0.469200\n";
+
+    <span class="cm">// XYZ carries no bond information; chem-io infers bonds from</span>
+    <span class="cm">// interatomic distances and covalent radii before converting.</span>
+    let mols = read_xyz_string(xyz)?;
+    assert_eq!(mols[0].n_atoms(), 3);
+    assert_eq!(mols[0].n_bonds(), 2); <span class="cm">// inferred O-H, O-H</span>
+    Ok(())
+}</code></pre>
+
+<p class="ex-title">8.13 Kekulization on a fused heterocycle: indole</p>
+<p>
+Indole fuses a benzo ring to a pyrrole ring, sharing one bond; the two fusion carbons sit
+on three aromatic ring bonds each, and the pyrrole nitrogen carries an explicit H
+(<code>[nH]</code>) rather than a bare lowercase <code>n</code>. The Kekulization step
+(bipartite matching over atoms that still require a double bond) has dedicated test cases
+for pyridine, pyrrole, furan, thiophene, indole, and imidazole (two differently-typed
+nitrogens in one ring), in addition to naphthalene (§8.8).
+</p>
+<p class="ex-types">Key bindings: <code>mol: MolGraph</code>; <code>total_h: u32</code>.</p>
+<pre><code>use core_chem::parse_smiles;
+
+fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
+    let mol = parse_smiles("c1ccc2[nH]ccc2c1")?;
+    assert_eq!(mol.n_atoms(), 9);
+
+    let total_h: u32 = mol.atoms().map(|(id, _)| mol.hydrogen_count(id) as u32).sum();
+    assert_eq!(total_h, 7); <span class="cm">// indole = C8H7N</span>
+
+    mol.validate()?; <span class="cm">// fails under the flat 1.5-per-bond approximation alone</span>
+    Ok(())
+}</code></pre>
+
+<p class="ex-title">8.14 TPSA for aspirin</p>
+<p class="ex-types">Key bindings: <code>aspirin: MolGraph</code>; <code>tpsa: f64</code>.</p>
+<pre><code>use chem_descriptors::calc_tpsa;
+use core_chem::parse_smiles;
+
+fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
+    let aspirin = parse_smiles("CC(=O)Oc1ccccc1C(=O)O")?;
+    let tpsa = calc_tpsa(&amp;aspirin);
+
+    <span class="cm">// ester C=O (17.07) + ester ether O (9.23) + carboxylic C=O (17.07)</span>
+    <span class="cm">// + carboxylic -OH (20.23) = 63.60, matching PubChem's commonly cited value.</span>
+    assert!((tpsa - 63.60).abs() &lt; 0.01);
+    println!("aspirin TPSA = {tpsa:.2} A^2");
+    Ok(())
+}</code></pre>
+
+<p class="ex-title">8.15 Running the full descriptor registry</p>
+<p>
+This molecule comes from <code>parse_smiles</code> (topology only, no conformer), so
+<code>RadiusOfGyration</code> returns <code>NaN</code> in the printed map; see §8.16 for
+the conformer-bearing case.
+</p>
+<p class="ex-types">Key bindings: <code>mol: MolGraph</code>; <code>registry: DescriptorRegistry</code>; <code>values: HashMap&lt;&amp;str, f64&gt;</code>; <code>names: Vec&lt;&amp;&amp;str&gt;</code>.</p>
+<pre><code>use chem_descriptors::DescriptorRegistry;
+use core_chem::parse_smiles;
+
+fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
+    let mol = parse_smiles("CC(=O)Oc1ccccc1C(=O)O")?; <span class="cm">// aspirin</span>
+    let registry = DescriptorRegistry::with_defaults();
+    let values = registry.compute_all(&amp;mol);
+
+    let mut names: Vec&lt;_&gt; = values.keys().collect();
+    names.sort();
+    for name in names {
+        println!("{name}: {:.3}", values[name]);
+    }
+    Ok(())
+}</code></pre>
+
+<p class="ex-title">8.16 From an SDF string to a radius of gyration</p>
+<p>Reading an SDF string preserves its 3D coordinates as a conformer (§4.2), which <code>RadiusOfGyration</code> (§5.6) requires.</p>
+<p class="ex-types">Key bindings: <code>mols: Vec&lt;MolGraph&gt;</code>; <code>mol: &amp;MolGraph</code>; <code>rg: f64</code>.</p>
+<pre><code>use chem_descriptors::{Descriptor, RadiusOfGyration};
+use chem_io::read_sdf_string;
+
+const ASPIRIN_SDF: &amp;str = r#"aspirin
+
+
+ 13 13  0  0  0  0  0  0  0  0999 V2000
+    0.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    1.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    1.5000    0.8000    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0
+    1.5000   -0.8000    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0
+    2.5000   -0.8000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    3.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    4.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    4.5000   -0.8000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    4.0000   -1.6000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    3.0000   -1.6000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    5.0000    0.8000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    6.0000    0.8000    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0
+    4.5000    1.6000    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0  0  0  0
+  2  3  2  0  0  0  0
+  2  4  1  0  0  0  0
+  4  5  1  0  0  0  0
+  5  6  4  0  0  0  0
+  6  7  4  0  0  0  0
+  7  8  4  0  0  0  0
+  8  9  4  0  0  0  0
+  9 10  4  0  0  0  0
+ 10  5  4  0  0  0  0
+  7 11  1  0  0  0  0
+ 11 12  2  0  0  0  0
+ 11 13  1  0  0  0  0
+M  END
+$$$$
+"#;
+
+fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
+    let mols = read_sdf_string(ASPIRIN_SDF)?;
+    let mol = &amp;mols[0];
+
+    assert_eq!(mol.n_conformers(), 1); <span class="cm">// SDF coordinates survive as a conformer</span>
+
+    let rg = RadiusOfGyration.compute(mol);
+    assert!(!rg.is_nan());
+    println!("aspirin radius of gyration (heavy atoms only) = {rg:.3} A");
+    Ok(())
+}</code></pre>
+
+<p class="ex-title">8.17 Reading a PDB string</p>
+<p>
+Ethanol with explicit <code>CONECT</code> bonds, so no distance-based bond inference is
+needed. Columns are built with explicit field widths rather than literal padded spaces.
+</p>
+<p class="ex-types">Key bindings: <code>mols: Vec&lt;MolGraph&gt;</code>; <code>mol: &amp;MolGraph</code>; <code>conf: &amp;Conformer</code>.</p>
+<pre><code>use chem_io::read_pdb_string;
+
+<span class="cm">/// record 1-6, serial 7-11, name 13-16, x 31-38, y 39-46, z 47-54, element 77-78.</span>
+fn atom_line(serial: i32, name4: &amp;str, x: f64, y: f64, z: f64, element: &amp;str) -&gt; String {
+    format!(
+        "HETATM{serial:&gt;5} {name4} ETH A   1    {x:&gt;8.3}{y:&gt;8.3}{z:&gt;8.3}  1.00  0.00          {element:&gt;2}"
+    )
+}
+
+fn conect_line(center: i32, others: &amp;[i32]) -&gt; String {
+    let mut s = format!("CONECT{center:&gt;5}");
+    for &amp;o in others {
+        s.push_str(&amp;format!("{o:&gt;5}"));
+    }
+    s
+}
+
+fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
+    let pdb = [
+        atom_line(1, " C1 ", 0.0, 0.0, 0.0, "C"),
+        atom_line(2, " C2 ", 1.5, 0.0, 0.0, "C"),
+        atom_line(3, " O1 ", 2.1, 1.3, 0.0, "O"),
+        conect_line(1, &amp;[2]),
+        conect_line(2, &amp;[1, 3]),
+        conect_line(3, &amp;[2]),
+        "END".to_string(),
+    ]
+    .join("\n");
+
+    let mols = read_pdb_string(&amp;pdb)?;
+    let mol = &amp;mols[0];
+    assert_eq!(mol.n_atoms(), 3);
+    assert_eq!(mol.n_bonds(), 2);
+
+    let total_h: u32 = mol.atoms().map(|(id, _)| mol.hydrogen_count(id) as u32).sum();
+    assert_eq!(total_h, 6); <span class="cm">// C2H6O</span>
+
+    <span class="cm">// PDB coordinates survive as a conformer, same as SDF/MOL2/XYZ.</span>
+    let conf = mol.conformer(0).expect("PDB coordinates become a conformer");
+    println!("atom 1 coordinates: ({}, {}, {})", conf.coords[1].x, conf.coords[1].y, conf.coords[1].z);
+    Ok(())
+}</code></pre>
+
+<p class="ex-title">8.18 The charge/valence fix: oxonium and chloride</p>
+<p>Demonstrates the corrected <code>charge_delta</code> behavior described in §3.2.</p>
+<p class="ex-types">Key bindings: <code>oxonium: MolGraph</code>, <code>chloride: MolGraph</code>; <code>o_id: AtomId</code>, <code>cl_id: AtomId</code>.</p>
+<pre><code>use core_chem::parse_smiles;
+
+fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
+    <span class="cm">// Oxonium: a charged O with one real bond (to C) and no explicit H.</span>
+    <span class="cm">// Reaching O's cationic valence of 3 (as in H3O+) takes 2 implicit H.</span>
+    let oxonium = parse_smiles("C[O+]")?;
+    let (o_id, _) = oxonium.atoms().nth(1).unwrap();
+    assert_eq!(oxonium.hydrogen_count(o_id), 2);
+    oxonium.validate()?;
+
+    <span class="cm">// Chloride anion: zero bonding capacity left (Cl- has 0 bonds, not 2).</span>
+    let chloride = parse_smiles("[Cl-]")?;
+    let (cl_id, _) = chloride.atoms().next().unwrap();
+    assert_eq!(chloride.hydrogen_count(cl_id), 0);
+    chloride.validate()?;
+    Ok(())
+}</code></pre>
+
+<p class="ex-title">8.19 Ring membership: biphenyl's inter-ring bond</p>
+<p>
+Biphenyl is two benzene rings joined by a single connecting bond. Both endpoints of that
+bond are ring atoms, but the bond itself is not part of either ring — the distinction
+<code>bond_in_ring</code> (§3.6) is built to make.
+</p>
+<p class="ex-types">Key bindings: <code>mol: MolGraph</code>; <code>in_ring: Vec&lt;bool&gt;</code>; <code>inter_ring: (BondId, &amp;Bond)</code>.</p>
+<pre><code>use core_chem::{parse_smiles, rings};
+
+fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
+    let mol = parse_smiles("c1ccccc1-c1ccccc1")?;
+    let in_ring = rings::atom_in_ring(&amp;mol);
+
+    let inter_ring = mol
+        .bonds()
+        .find(|(_, b)| {
+            in_ring[b.source.0 as usize]
+                &amp;&amp; in_ring[b.target.0 as usize]
+                &amp;&amp; !rings::bond_in_ring(&amp;mol, b.source, b.target, &amp;in_ring)
+        })
+        .expect("biphenyl has exactly one inter-ring bond");
+
+    println!("inter-ring bond: {:?} -- {:?}", inter_ring.1.source, inter_ring.1.target);
+    Ok(())
+}</code></pre>
+
+<p class="ex-title">8.20 ECFP fingerprints and Tanimoto/Dice similarity</p>
+<p class="ex-types">Key bindings: <code>fp_ethanol: Fingerprint</code>, <code>fp_propanol: Fingerprint</code>, <code>fp_benzene: Fingerprint</code>; <code>similar: f64</code>, <code>dissimilar: f64</code>.</p>
+<pre><code>use core_chem::{dice, ecfp, parse_smiles, tanimoto};
+
+fn main() {
+    let ethanol = parse_smiles("CCO").unwrap();
+    let propanol = parse_smiles("CCCO").unwrap();
+    let benzene = parse_smiles("c1ccccc1").unwrap();
+
+    let fp_ethanol = ecfp(&amp;ethanol, 2, 1024);
+    let fp_propanol = ecfp(&amp;propanol, 2, 1024);
+    let fp_benzene = ecfp(&amp;benzene, 2, 1024);
+
+    let similar = tanimoto(&amp;fp_ethanol, &amp;fp_propanol);
+    let dissimilar = tanimoto(&amp;fp_ethanol, &amp;fp_benzene);
+    assert!(similar &gt; dissimilar);
+    println!("ethanol-propanol tanimoto = {similar:.3}"); <span class="cm">// 0.333</span>
+    println!("ethanol-benzene tanimoto = {dissimilar:.3}"); <span class="cm">// 0.000</span>
+
+    assert_eq!(dice(&amp;fp_ethanol, &amp;fp_ethanol), 1.0);
+}</code></pre>
+
+<p class="ex-title">8.21 Ranking candidates by similarity with <code>chem-scoring</code></p>
+<p class="ex-types">Key bindings: <code>query: MolGraph</code>; <code>candidates: Vec&lt;MolGraph&gt;</code>; <code>scorer: TanimotoSimilarity</code>; <code>idx: usize</code>, <code>score: f64</code>.</p>
+<pre><code>use chem_scoring::{most_similar, ScoringFunction, TanimotoSimilarity};
+use core_chem::parse_smiles;
+
+fn main() {
+    let query = parse_smiles("CCO").unwrap(); <span class="cm">// ethanol</span>
+    let candidates = vec![
+        parse_smiles("c1ccccc1").unwrap(), <span class="cm">// benzene, index 0</span>
+        parse_smiles("CCCO").unwrap(),     <span class="cm">// propanol, index 1</span>
+    ];
+
+    let scorer = TanimotoSimilarity::default();
+    let direct = scorer.score(&amp;(query.clone(), candidates[1].clone()));
+    println!("{} (ethanol vs propanol) = {direct:.3}", scorer.name());
+
+    let (idx, score) = most_similar(&amp;query, &amp;candidates, 2, 1024).unwrap();
+    assert_eq!(idx, 1, "propanol (index 1) should be most similar to ethanol");
+    println!("most similar candidate: index {idx}, score {score:.3}");
+}</code></pre>
+
+<p class="ex-title">8.22 A minimal docking run</p>
+<p>
+Two single-carbon molecules standing in for a receptor and a ligand, both
+<code>Hydrophobic</code>-typed (§7.3). <code>score_pose</code> at exact surface contact
+(center distance equal to the sum of the two carbons' XS van der Waals radii, 1.9 + 1.9 =
+3.8 Å) reaches the value the crate's own tests document as the theoretical optimum for
+this pair, about -0.0712. <code>search_pose</code>, started from a random pose anywhere
+in a 10 Å box, finds that same optimum.
+</p>
+<p class="ex-types">Key bindings: <code>receptor: MolGraph</code>, <code>ligand: MolGraph</code>; <code>contact_score: f64</code>; <code>grid: GridBox</code>; <code>result: DockingResult</code>.</p>
+<pre><code>use core_chem::{parse_smiles, Vec3};
+use docking::{score_pose, search_pose, GridBox, ScoreWeights, SearchConfig};
+
+fn main() {
+    let receptor = parse_smiles("C").unwrap();
+    let receptor_coords = vec![Vec3::ZERO];
+    let ligand = parse_smiles("C").unwrap();
+    let ligand_coords = vec![Vec3::ZERO];
+    let weights = ScoreWeights::default();
+
+    <span class="cm">// Surface contact (d=0): center distance equals the sum of the two</span>
+    <span class="cm">// carbons' XS van der Waals radii (1.9 + 1.9 = 3.8 A).</span>
+    let contact_score = score_pose(&amp;receptor, &amp;receptor_coords, &amp;ligand, &amp;[Vec3::new(3.8, 0.0, 0.0)], &amp;weights);
+    println!("surface-contact score = {contact_score:.4}"); <span class="cm">// -0.0712</span>
+
+    let grid = GridBox::new(Vec3::ZERO, Vec3::new(10.0, 10.0, 10.0));
+    let config = SearchConfig { n_steps: 2000, ..SearchConfig::default() };
+    let mut rng = rand::rng();
+
+    let result = search_pose(&amp;receptor, &amp;receptor_coords, &amp;ligand, &amp;ligand_coords, &amp;grid, &amp;weights, &amp;config, &amp;mut rng);
+    println!("search_pose best score = {:.4}", result.score);
+    assert!(result.score &lt; -0.05, "expected a near-optimal contact, got {}", result.score);
+}</code></pre>
+
+<h2 id="limitations">9. Known limitations index</h2>
+<p>
+Each limitation below is documented as a <span class="todo-label" style="background:var(--todo-bg);border:1px dashed var(--todo-border);padding:0.05rem 0.4rem;border-radius:4px;">Needs work</span> callout at its corresponding reference entry. This section indexes all of them in one place.
+</p>
+<table>
+<tr><th>Location</th><th>Summary</th></tr>
+<tr><td>§3.1 (<code>Stereo</code>)</td><td>Bond-direction and chirality markers are parsed but not resolved into stereo descriptors.</td></tr>
+<tr><td>§3.3 (<code>parse_smiles</code>)</td><td>Wildcard atom <code>*</code> and SMARTS syntax are not supported.</td></tr>
+<tr><td>§3.4 (<code>canonical_ranks</code>)</td><td>Tie-breaking is unverified for a hypothetical non-automorphic graph that 1-WL refinement cannot separate.</td></tr>
+<tr><td>§3.2 (valence model)</td><td><strong>Fixed</strong>, not outstanding — the <code>charge_delta</code> sign bug for O/S/halogens; see the callout at §3.2 and the demonstration at §8.18.</td></tr>
+<tr><td>§4.2 (<code>from_sdfrust_molecule</code>)</td><td>Dummy/query/R-group atoms and exotic MDL query bond types are not convertible to chemically meaningful values.</td></tr>
+<tr><td>§4.3 (PDB reader)</td><td>Multi-<code>MODEL</code> files yield only the first model; element inference without columns 77&ndash;78 is a naming heuristic.</td></tr>
+<tr><td>§5.4 (<code>MolLogP</code>)</td><td>Partial atom-type coverage; uncovered atoms fall back to a generic per-element value.</td></tr>
+<tr><td>§5.5 (<code>partial_charges_approx</code>)</td><td>Not checked against Gasteiger-Marsili's published parameter table.</td></tr>
+<tr><td>§7.3 (<code>classify</code>)</td><td>Donor/acceptor classification is an approximation of upstream PDBQT typing this crate does not perform; distinct from the verified radii and sulfur/phosphorus exclusion in the same module.</td></tr>
+</table>
+<p>
+Also not implemented anywhere in the workspace: a conformer generator (§3.7); the CML
+structure-file format in <code>chem-io</code> (PDB is implemented; SDF, MOL2, XYZ, and PDB
+are the four supported formats); and, in <code>docking</code>, ligand torsion flexibility
+and receptor side-chain flexibility (§7 covers rigid-body placement only — 3 translational
++ 3 rotational degrees of freedom).
+</p>
+
+<hr>
+<footer>
+API reference for the <code>core-chem</code>, <code>chem-io</code>,
+<code>chem-descriptors</code>, <code>chem-scoring</code>, and <code>docking</code> crates
+of the <code>comp-chem</code> workspace.
+</footer>
+
+</div>

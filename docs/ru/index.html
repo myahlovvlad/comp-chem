@@ -1,0 +1,2118 @@
+<title>comp-chem: core-chem и chem-io</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --bg: #ffffff;
+    --text: #24292f;
+    --muted: #57606a;
+    --accent: #2b6cb0;
+    --accent-dark: #1a4971;
+    --code-bg: #f6f8fa;
+    --code-border: #d0d7de;
+    --comment: #6a737d;
+    --todo-bg: #fff4ea;
+    --todo-border: #d97b29;
+    --todo-label: #a85a1a;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+  }
+  .page { max-width: 880px; margin: 0 auto; padding: 2.5rem 1.5rem 5rem; }
+  h1 { font-size: 2rem; margin-bottom: 0.2rem; }
+  .subtitle { color: var(--muted); font-size: 1.1rem; margin-top: 0; margin-bottom: 2rem; }
+  h2 { font-size: 1.5rem; border-bottom: 2px solid var(--code-border); padding-bottom: 0.4rem; margin-top: 3rem; }
+  h3 { font-size: 1.2rem; color: var(--accent-dark); margin-top: 2rem; }
+  p { margin: 0.6rem 0; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code, pre { font-family: "Consolas", "SF Mono", "Menlo", "Cascadia Code", monospace; font-size: 0.88rem; }
+  code { background: var(--code-bg); padding: 0.1rem 0.35rem; border-radius: 4px; }
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    border-left: 4px solid var(--accent);
+    border-radius: 6px;
+    padding: 1rem 1.1rem;
+    overflow-x: auto;
+    margin: 0.8rem 0 1.4rem;
+  }
+  pre code { background: none; padding: 0; white-space: pre; }
+  .cm { color: var(--comment); }
+  .toc { background: var(--code-bg); border: 1px solid var(--code-border); border-radius: 8px; padding: 1rem 1.4rem; margin: 1.5rem 0; }
+  .toc ul { margin: 0.3rem 0; padding-left: 1.2rem; }
+  .toc li { margin: 0.15rem 0; }
+
+  /* Карточка справочного элемента API */
+  .api { border-top: 1px solid var(--code-border); padding-top: 0.9rem; margin: 1.3rem 0 1.5rem; }
+  .api:first-of-type { border-top: none; padding-top: 0; }
+  .api .sig code { font-size: 0.95rem; background: var(--code-bg); padding: 0.3rem 0.55rem; border-radius: 4px; display: inline-block; }
+  .api .desc { margin: 0.4rem 0 0.5rem; }
+  .meta { margin: 0.3rem 0 0; display: grid; grid-template-columns: 9rem 1fr; gap: 0.25rem 0.8rem; }
+  .meta dt { font-weight: 700; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); padding-top: 0.15rem; }
+  .meta dd { margin: 0; }
+  .meta dd ul { margin: 0; padding-left: 1.1rem; }
+  .meta dd li { margin: 0.1rem 0; }
+  .plist { list-style: none; margin: 0; padding: 0; }
+  .plist li { margin: 0.15rem 0; }
+  .ptype { color: var(--accent-dark); }
+
+  /* Служебная пометка "Требует доработки" */
+  .todo {
+    background: var(--todo-bg);
+    border: 1px dashed var(--todo-border);
+    border-radius: 6px;
+    padding: 0.7rem 1rem;
+    margin: 0.8rem 0;
+    font-size: 0.95rem;
+  }
+  .todo-label {
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    color: var(--todo-label);
+    margin-right: 0.5rem;
+  }
+
+  .ex-title { font-weight: 600; color: var(--accent-dark); margin-top: 2rem; margin-bottom: 0.2rem; }
+  .ex-types { font-size: 0.88rem; color: var(--muted); margin: 0.1rem 0 0.6rem; }
+  .ex-types code { background: none; padding: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 0.8rem 0; }
+  th, td { text-align: left; padding: 0.4rem 0.7rem; border-bottom: 1px solid var(--code-border); font-size: 0.92rem; }
+  th { color: var(--muted); font-weight: 600; }
+  .lang-switch { float: right; font-size: 0.95rem; }
+  hr { border: none; border-top: 1px solid var(--code-border); margin: 3rem 0 1rem; }
+  footer { color: var(--muted); font-size: 0.85rem; }
+</style>
+
+<div class="page">
+
+<div class="lang-switch"><a href="../en/index.html">English version</a></div>
+<h1>comp-chem</h1>
+<p class="subtitle">Справочник по API крейтов <code>core-chem</code>, <code>chem-io</code>, <code>chem-descriptors</code>, <code>chem-scoring</code> и <code>docking</code></p>
+
+<div class="toc">
+<strong>Содержание</strong>
+<ul>
+  <li><a href="#overview">1. Обзор</a></li>
+  <li><a href="#build">2. Сборка и тесты</a></li>
+  <li><a href="#core-chem">3. Справочник <code>core-chem</code>
+    <ul>
+      <li><a href="#cc-types">3.1 Базовые типы</a></li>
+      <li><a href="#cc-molgraph">3.2 <code>MolGraph</code></a></li>
+      <li><a href="#cc-smiles">3.3 SMILES-ридер</a></li>
+      <li><a href="#cc-canonical">3.4 Канонический SMILES</a></li>
+      <li><a href="#cc-errors">3.5 Ошибки</a></li>
+      <li><a href="#cc-rings">3.6 Принадлежность кольцу</a></li>
+      <li><a href="#cc-geometry">3.7 3D-геометрия и конформеры</a></li>
+      <li><a href="#cc-fingerprint">3.8 Фингерпринты и сходство</a></li>
+    </ul>
+  </li>
+  <li><a href="#chem-io">4. Справочник <code>chem-io</code>
+    <ul>
+      <li><a href="#io-reading">4.1 Чтение файлов структур</a></li>
+      <li><a href="#io-convert">4.2 Конвертация, геометрия и ошибки</a></li>
+      <li><a href="#io-pdb">4.3 Чтение PDB-файлов</a></li>
+    </ul>
+  </li>
+  <li><a href="#chem-descriptors">5. Справочник <code>chem-descriptors</code>
+    <ul>
+      <li><a href="#cd-registry">5.1 Трейт <code>Descriptor</code> и <code>DescriptorRegistry</code></a></li>
+      <li><a href="#cd-structural">5.2 Точные структурные дескрипторы</a></li>
+      <li><a href="#cd-tpsa">5.3 TPSA</a></li>
+      <li><a href="#cd-logp">5.4 LogP / Crippen</a></li>
+      <li><a href="#cd-charges">5.5 Частичные заряды</a></li>
+      <li><a href="#cd-rog">5.6 Радиус инерции</a></li>
+      <li><a href="#cd-lipinski">5.7 Правило пяти Липинского</a></li>
+    </ul>
+  </li>
+  <li><a href="#chem-scoring">6. Справочник <code>chem-scoring</code>
+    <ul>
+      <li><a href="#cs-trait">6.1 Трейт <code>ScoringFunction</code></a></li>
+      <li><a href="#cs-similarity">6.2 <code>TanimotoSimilarity</code> и <code>DiceSimilarity</code></a></li>
+      <li><a href="#cs-most-similar">6.3 <code>most_similar</code></a></li>
+      <li><a href="#cs-consensus">6.4 <code>consensus_rank</code></a></li>
+    </ul>
+  </li>
+  <li><a href="#docking">7. Справочник <code>docking</code>
+    <ul>
+      <li><a href="#dk-grid">7.1 <code>GridBox</code></a></li>
+      <li><a href="#dk-pose">7.2 <code>Pose</code></a></li>
+      <li><a href="#dk-atomtype">7.3 Типизация атомов</a></li>
+      <li><a href="#dk-scoring">7.4 Скоринг</a></li>
+      <li><a href="#dk-search">7.5 Поиск позы</a></li>
+    </ul>
+  </li>
+  <li><a href="#examples">8. Примеры использования</a></li>
+  <li><a href="#limitations">9. Указатель известных ограничений</a></li>
+</ul>
+</div>
+
+<h2 id="overview">1. Обзор</h2>
+<p>
+<code>comp-chem</code> — кроссплатформенный (Windows/Linux) Rust-репозиторий для
+вычислительной химии и drug design. Строится инкрементально: каждая подзадача
+(хемоинформатика, квантовая химия, молекулярная динамика, докинг, AI-скоринг) получает
+собственный крейт по готовности реализации. На сегодня существует три крейта, которым
+посвящён этот документ:
+</p>
+<ul>
+  <li><code>core-chem</code> — хемоинформатические типы и алгоритмы: таблица элементов,
+    граф атомов и связей (<code>MolGraph</code>), SMILES-ридер, writer канонического
+    SMILES и хранение 3D-координат.</li>
+  <li><code>chem-io</code> — чтение файлов структур: SDF, MOL2, XYZ и PDB читаются в то
+    же представление <code>MolGraph</code>.</li>
+  <li><code>chem-descriptors</code> — молекулярные дескрипторы на <code>MolGraph</code>:
+    структурные счётчики, TPSA, LogP, частичные заряды, радиус инерции, правило пяти
+    Липинского.</li>
+</ul>
+
+<h3>Стратегия: использовать зрелые крейты, писать то, чего не хватает</h3>
+<p>
+Правило дизайна для этого репозитория: использовать существующий зрелый Rust-крейт там,
+где экосистема уже покрывает задачу, и писать реализацию с нуля там, где есть пробел.
+Два базовых крейта различаются тем, на какой стороне этого правила они находятся:
+</p>
+<ul>
+  <li>
+    <code>chem-io</code> не реализует парсинг SDF/MOL2/XYZ с нуля. Крейт
+    <code>sdfrust</code> (v0.7.0) предоставляет ридеры и writer'ы для MDL SDF
+    (V2000/V3000), MOL2 и XYZ, включая инференс связей из 3D-координат. <code>chem-io</code>
+    — обёртка над ним: <code>sdfrust</code> выполняет парсинг, а <code>chem-io</code>
+    конвертирует его тип <code>Molecule</code> в <code>core_chem::MolGraph</code> — единое
+    представление молекулы для всего репозитория. PDB — исключение: ни один
+    обследованный крейт его не покрывает, поэтому <code>chem_io::pdb</code> — ридер,
+    написанный с нуля (§4.3).
+  </li>
+  <li>
+    Writer канонического SMILES в <code>core-chem</code> (<code>canonical.rs</code>) —
+    реализация с нуля. Ни одного существующего Rust-крейта, решающего задачу канонизации
+    SMILES — получения одной и той же строки для любой валидной записи одной молекулы, —
+    не нашлось, поэтому <code>core-chem</code> реализует собственный алгоритм: одномерное
+    цветовое уточнение Weisfeiler-Leman для ранжирования атомов, за которым следует
+    детерминированный writer на основе поиска в глубину.
+  </li>
+</ul>
+<p>
+SMILES-<em>ридер</em> также написан с нуля (organic subset, bracket-атомы, ветвления,
+ring closures), а не взят из зависимости — поскольку ему нужно производить ровно то
+представление <code>MolGraph</code>, которое использует весь репозиторий.
+<code>chem-descriptors</code> зависит только от <code>core-chem</code>; каждый модуль
+дескрипторов указывает собственный статус проверки относительно процитированного
+источника (§5).
+</p>
+
+<h2 id="build">2. Сборка и тесты</h2>
+<p>Из корня репозитория, при условии что workspace-файл <code>Cargo.toml</code> содержит
+все три крейта в качестве members:</p>
+<pre><code>cargo build --workspace
+cargo test --workspace</code></pre>
+<p>Варианты, используемые при разработке:</p>
+<pre><code><span class="cm"># проверка типов без сборки бинарников</span>
+cargo check --workspace
+
+<span class="cm"># сборка/тесты одного крейта</span>
+cargo test -p core-chem
+cargo test -p chem-io
+cargo test -p chem-descriptors
+
+<span class="cm"># линтинг и форматирование</span>
+cargo clippy --workspace
+cargo fmt --all</code></pre>
+<p>
+Все три крейта — чистый Rust. Единственные внешние зависимости — <code>sdfrust</code> и
+<code>thiserror</code> (подтягиваются <code>chem-io</code> и <code>core-chem</code>
+соответственно); эти команды ведут себя одинаково на Windows и Linux.
+</p>
+
+<h2 id="core-chem">3. Справочник <code>core-chem</code></h2>
+<p>
+Перечисленные ниже элементы реэкспортируются из корня крейта и доступны как
+<code>core_chem::Имя</code> (крейт с именем <code>core-chem</code> в коде называется
+<code>core_chem</code>).
+</p>
+
+<h3 id="cc-types">3.1 Базовые типы</h3>
+
+<div class="api">
+<p class="sig"><code>struct AtomId(pub u32)</code></p>
+<p class="desc">Идентификатор атома внутри конкретного <code>MolGraph</code>. Индекс во внутреннем массиве атомов графа; не имеет смысла при переносе между разными экземплярами <code>MolGraph</code>.</p>
+<dl class="meta">
+<dt>Поля</dt><dd><code>.0</code> (<code>u32</code>) — плотный индекс.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>struct BondId(pub u32)</code></p>
+<p class="desc">Идентификатор связи внутри конкретного <code>MolGraph</code>. Индекс во внутреннем массиве связей графа; не имеет смысла при переносе между разными экземплярами <code>MolGraph</code>.</p>
+<dl class="meta">
+<dt>Поля</dt><dd><code>.0</code> (<code>u32</code>) — плотный индекс.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>struct Element(u8)</code></p>
+<p class="desc">Химический элемент, хранится как атомный номер. Покрывает атомные номера 1&ndash;118, каждый со стандартным символом и атомной массой.</p>
+<dl class="meta">
+<dt>Константы</dt><dd><code>H</code>, <code>B</code>, <code>C</code>, <code>N</code>, <code>O</code>, <code>F</code>, <code>SI</code>, <code>P</code>, <code>S</code>, <code>CL</code>, <code>SE</code>, <code>BR</code>, <code>I</code> (<code>Element</code>) — именованные константы для organic subset SMILES и часто используемых bracket-атомов. Остальные элементы — через <code>from_atomic_number</code>/<code>from_symbol</code>.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn Element::from_atomic_number(z: u8) -&gt; Option&lt;Self&gt;</code></p>
+<p class="desc">Строит <code>Element</code> по атомному номеру.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd><code>z</code> (<code>u8</code>) — атомный номер.</dd>
+<dt>Возвращает</dt><dd><code>Option&lt;Element&gt;</code> — <code>Some</code> для <code>z</code> от 1 до 118, иначе <code>None</code>.</dd>
+<dt>Ошибки</dt><dd>Нет.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn Element::from_symbol(symbol: &amp;str) -&gt; Option&lt;Self&gt;</code></p>
+<p class="desc">Строит <code>Element</code> по стандартному символу.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd><code>symbol</code> (<code>&amp;str</code>) — стандартный символ элемента, например <code>"Cl"</code>, <code>"Fe"</code>.</dd>
+<dt>Возвращает</dt><dd><code>Option&lt;Element&gt;</code> — <code>Some</code>, если <code>symbol</code> совпадает с известным элементом, иначе <code>None</code>.</dd>
+<dt>Ошибки</dt><dd>Нет.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn Element::atomic_number(self) -&gt; u8</code> &middot; <code>fn symbol(self) -&gt; &amp;'static str</code> &middot; <code>fn atomic_weight(self) -&gt; f64</code></p>
+<p class="desc">Доступ к атомному номеру, стандартному одно- или двухбуквенному символу и стандартной атомной массе соответственно.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd>Нет (методы принимают только <code>self</code>).</dd>
+<dt>Возвращает</dt><dd><code>u8</code> / <code>&amp;'static str</code> / <code>f64</code>, как указано выше.</dd>
+<dt>Ошибки</dt><dd>Нет.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn Element::default_valences(self) -&gt; &amp;'static [u8]</code></p>
+<p class="desc">Допустимые валентности элемента по модели валентности organic subset OpenSMILES, в порядке возрастания.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd>Нет.</dd>
+<dt>Возвращает</dt><dd><code>&amp;'static [u8]</code> — например, <code>&amp;[4]</code> для углерода, <code>&amp;[3, 5]</code> для азота/фосфора, <code>&amp;[]</code> для элементов без общепринятой валентности (металлы). <code>MolGraph::hydrogen_count</code>, <code>implicit_h_by_valence</code> и <code>validate</code> трактуют пустой срез как «пропустить этот атом».</dd>
+<dt>Ошибки</dt><dd>Нет.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>enum BondOrder { Single, Double, Triple, Aromatic, Other(u8) }</code></p>
+<p class="desc">Порядок связи. <code>Other(u8)</code> хранит код связи MDL, не сводящийся к простому порядку; появляется при конвертации нестандартных типов связей в <code>chem-io</code>.</p>
+<dl class="meta">
+<dt>Варианты</dt><dd><code>Single</code>, <code>Double</code>, <code>Triple</code>, <code>Aromatic</code>, <code>Other(u8)</code>.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn BondOrder::electrons(self) -&gt; f64</code></p>
+<p class="desc">Количество электронных пар, используемое в расчёте валентности.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd>Нет.</dd>
+<dt>Возвращает</dt><dd><code>f64</code> — <code>1.0</code>/<code>2.0</code>/<code>3.0</code> для <code>Single</code>/<code>Double</code>/<code>Triple</code>; <code>1.5</code> для <code>Aromatic</code>; <code>n as f64</code> для <code>Other(n)</code>.</dd>
+<dt>Ошибки</dt><dd>Нет.</dd>
+<dt>Примечания</dt><dd>Для <code>Other</code> возвращаемое значение не соответствует реальному химическому порядку связи (см. §4.2).</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>enum Stereo { None, Up, Down, Unspecified }</code></p>
+<p class="desc">Маркер стереохимии на уровне связи или атома.</p>
+<dl class="meta">
+<dt>Варианты</dt><dd><code>None</code>, <code>Up</code>, <code>Down</code>, <code>Unspecified</code>.</dd>
+</dl>
+<div class="todo"><span class="todo-label">Требует доработки</span>Символы направления связи SMILES (<code>/</code> <code>\</code>) и флаг хиральности (<code>@</code>/<code>@@</code>) разбираются и сохраняются позиционно функцией <code>parse_smiles</code>, но не преобразуются в дескрипторы E/Z или тетраэдрической стереохимии. <code>Stereo</code> хранит только исходный маркер.</div>
+</div>
+
+<div class="api">
+<p class="sig"><code>struct Atom { element: Element, formal_charge: i8, isotope: Option&lt;u16&gt;, aromatic: bool, stereo: Stereo, explicit_h: Option&lt;u8&gt; }</code></p>
+<p class="desc">Химические свойства атома. Не несёт 3D-координат; они хранятся в <code>Conformer</code>, прикреплённом к владеющему <code>MolGraph</code> (§3.7).</p>
+<dl class="meta">
+<dt>Поля</dt><dd>
+<ul class="plist">
+<li><code>element</code> (<code class="ptype">Element</code>) — элемент атома.</li>
+<li><code>formal_charge</code> (<code class="ptype">i8</code>) — формальный заряд.</li>
+<li><code>isotope</code> (<code class="ptype">Option&lt;u16&gt;</code>) — массовое число, если указано.</li>
+<li><code>aromatic</code> (<code class="ptype">bool</code>) — флаг ароматичности.</li>
+<li><code>stereo</code> (<code class="ptype">Stereo</code>) — маркер стереохимии.</li>
+<li><code>explicit_h</code> (<code class="ptype">Option&lt;u8&gt;</code>) — число водородов из bracket-атома вида <code>[NH2+]</code>; <code>None</code> означает «вывести из модели валентности».</li>
+</ul>
+</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>struct Bond { source: AtomId, target: AtomId, order: BondOrder, stereo: Stereo }</code></p>
+<p class="desc">Связь между двумя атомами.</p>
+<dl class="meta">
+<dt>Поля</dt><dd>
+<ul class="plist">
+<li><code>source</code> (<code class="ptype">AtomId</code>) — один конец.</li>
+<li><code>target</code> (<code class="ptype">AtomId</code>) — другой конец.</li>
+<li><code>order</code> (<code class="ptype">BondOrder</code>) — порядок связи.</li>
+<li><code>stereo</code> (<code class="ptype">Stereo</code>) — маркер стереохимии.</li>
+</ul>
+</dd>
+</dl>
+</div>
+
+<h3 id="cc-molgraph">3.2 <code>MolGraph</code></h3>
+<p>
+Представление топологии: атомы и связи хранятся в <code>Vec</code>, адресуются по
+индексу (<code>AtomId</code>/<code>BondId</code>). Топология присутствует всегда; поверх
+неё можно прикрепить ноль или более <a href="#cc-geometry"><code>Conformer</code></a> —
+каждый задаёт один набор 3D-координат для тех же атомов. Канонизация, дескрипторы и поиск
+подструктур работают только с топологией; геометрические дескрипторы (например, радиус
+инерции, §5.6) требуют хотя бы одного конформера.
+</p>
+
+<div class="api">
+<p class="sig"><code>fn MolGraph::new() -&gt; Self</code></p>
+<p class="desc">Строит пустой граф молекулы.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd>Нет.</dd>
+<dt>Возвращает</dt><dd><code>MolGraph</code> — граф с 0 атомами, 0 связями, 0 конформерами.</dd>
+<dt>Ошибки</dt><dd>Нет.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn add_atom(&amp;mut self, atom: Atom) -&gt; AtomId</code></p>
+<p class="desc">Добавляет атом в граф.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd><code>atom</code> (<code>Atom</code>) — добавляемый атом.</dd>
+<dt>Возвращает</dt><dd><code>AtomId</code> — id нового атома.</dd>
+<dt>Ошибки</dt><dd>Нет.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn add_bond(&amp;mut self, bond: Bond) -&gt; ChemResult&lt;BondId&gt;</code></p>
+<p class="desc">Добавляет связь в граф. Валентность не проверяется — для этого после завершения построения нужно отдельно вызвать <code>validate</code>.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd><code>bond</code> (<code>Bond</code>) — добавляемая связь.</dd>
+<dt>Возвращает</dt><dd><code>ChemResult&lt;BondId&gt;</code> — <code>Ok</code> с id новой связи при успехе.</dd>
+<dt>Ошибки</dt><dd>
+<ul class="plist">
+<li><code>ChemError::InvalidAtomId</code> — <code>bond.source</code> или <code>bond.target</code> выходит за текущее число атомов графа.</li>
+<li><code>ChemError::Graph</code> — <code>bond.source == bond.target</code> (связь атома с самим собой) либо связь между этой парой атомов уже существует.</li>
+</ul>
+</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn atom(&amp;self, id: AtomId) -&gt; &amp;Atom</code> &middot; <code>fn bond(&amp;self, id: BondId) -&gt; &amp;Bond</code></p>
+<p class="desc">Возвращает атом или связь по id.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd><code>id</code> (<code>AtomId</code> или <code>BondId</code>) — искомый id.</dd>
+<dt>Возвращает</dt><dd><code>&amp;Atom</code> / <code>&amp;Bond</code> — ссылка на сохранённое значение.</dd>
+<dt>Ошибки</dt><dd>Паника (выход индекса массива за границы), если <code>id</code> не был порождён этим <code>MolGraph</code>.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn atoms(&amp;self) -&gt; impl Iterator&lt;Item = (AtomId, &amp;Atom)&gt;</code> &middot; <code>fn bonds(&amp;self) -&gt; impl Iterator&lt;Item = (BondId, &amp;Bond)&gt;</code></p>
+<p class="desc">Итератор по всем атомам или по всем связям вместе с их id.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd>Нет.</dd>
+<dt>Возвращает</dt><dd><code>impl Iterator&lt;Item = (AtomId, &amp;Atom)&gt;</code> / <code>impl Iterator&lt;Item = (BondId, &amp;Bond)&gt;</code> — в порядке добавления.</dd>
+<dt>Ошибки</dt><dd>Нет.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn n_atoms(&amp;self) -&gt; usize</code> &middot; <code>fn n_bonds(&amp;self) -&gt; usize</code></p>
+<p class="desc">Число атомов или число связей.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd>Нет.</dd>
+<dt>Возвращает</dt><dd><code>usize</code>.</dd>
+<dt>Ошибки</dt><dd>Нет.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn bond_between(&amp;self, a: AtomId, b: AtomId) -&gt; Option&lt;&amp;Bond&gt;</code></p>
+<p class="desc">Находит связь между двумя атомами.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd><code>a</code>, <code>b</code> (<code>AtomId</code>) — два атома.</dd>
+<dt>Возвращает</dt><dd><code>Option&lt;&amp;Bond&gt;</code> — <code>Some</code>, если связь между <code>a</code> и <code>b</code> существует, иначе <code>None</code>.</dd>
+<dt>Ошибки</dt><dd>Нет.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn neighbors(&amp;self, id: AtomId) -&gt; impl Iterator&lt;Item = AtomId&gt;</code></p>
+<p class="desc">Id атомов, непосредственно связанных с <code>id</code>.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd><code>id</code> (<code>AtomId</code>) — атом, чьих соседей нужно перечислить.</dd>
+<dt>Возвращает</dt><dd><code>impl Iterator&lt;Item = AtomId&gt;</code>.</dd>
+<dt>Ошибки</dt><dd>Нет.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn set_metadata(&amp;mut self, key: impl Into&lt;String&gt;, value: impl Into&lt;String&gt;)</code> &middot; <code>fn metadata(&amp;self, key: &amp;str) -&gt; Option&lt;&amp;str&gt;</code></p>
+<p class="desc">Прикрепляет или считывает произвольное строковое свойство графа. Используется <code>chem-io</code> для имени структуры и полей данных SDF.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd><code>key</code>, <code>value</code> (<code>impl Into&lt;String&gt;</code>) — для <code>set_metadata</code>; <code>key</code> (<code>&amp;str</code>) — для <code>metadata</code>.</dd>
+<dt>Возвращает</dt><dd><code>()</code> для <code>set_metadata</code>; <code>Option&lt;&amp;str&gt;</code> для <code>metadata</code>.</dd>
+<dt>Ошибки</dt><dd>Нет.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn hydrogen_count(&amp;self, id: AtomId) -&gt; u8</code></p>
+<p class="desc">Число водородов на атоме.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd><code>id</code> (<code>AtomId</code>) — запрашиваемый атом.</dd>
+<dt>Возвращает</dt><dd><code>u8</code> — явно заданное <code>explicit_h</code>, если оно есть, иначе значение из <code>implicit_h_by_valence</code>.</dd>
+<dt>Ошибки</dt><dd>Нет.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn implicit_h_by_valence(&amp;self, id: AtomId) -&gt; u8</code></p>
+<p class="desc">Число водородов, которое присвоила бы одна лишь модель валентности по умолчанию, без учёта <code>explicit_h</code>.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd><code>id</code> (<code>AtomId</code>) — запрашиваемый атом.</dd>
+<dt>Возвращает</dt><dd><code>u8</code> — 0, если у элемента нет валентности по умолчанию (<code>default_valences</code> пуст); иначе наименьшая скорректированная на заряд валентность, не меньшая текущей суммы порядков связей атома, минус эта сумма.</dd>
+<dt>Ошибки</dt><dd>Нет.</dd>
+<dt>Примечания</dt><dd>Используется внутри writer'а канонического SMILES, чтобы решить, восстанавливается ли атом из своей обычной (без скобок) записи SMILES.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn validate(&amp;self) -&gt; ChemResult&lt;()&gt;</code></p>
+<p class="desc">Проверяет, что суммарный порядок связей каждого атома, включая водороды, не превышает его максимальную валентность с учётом заряда.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd>Нет.</dd>
+<dt>Возвращает</dt><dd><code>ChemResult&lt;()&gt;</code> — <code>Ok(())</code>, если каждый атом с моделью валентности по умолчанию удовлетворяет ей. Атомы без валентности по умолчанию (металлы) пропускаются.</dd>
+<dt>Ошибки</dt><dd><code>ChemError::Valence</code> — первый по порядку обхода атом, у которого сумма порядков связей плюс водороды превышает максимальную валентность с учётом заряда.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn add_conformer(&amp;mut self, conformer: Conformer) -&gt; ChemResult&lt;usize&gt;</code></p>
+<p class="desc">Прикрепляет конформер к графу.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd><code>conformer</code> (<code>Conformer</code>) — набор координат для прикрепления.</dd>
+<dt>Возвращает</dt><dd><code>ChemResult&lt;usize&gt;</code> — индекс нового прикреплённого конформера.</dd>
+<dt>Ошибки</dt><dd><code>ChemError::Graph</code> — <code>conformer.coords.len()</code> не равно <code>self.n_atoms()</code>.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn conformer(&amp;self, idx: usize) -&gt; Option&lt;&amp;Conformer&gt;</code> &middot; <code>fn conformers(&amp;self) -&gt; &amp;[Conformer]</code> &middot; <code>fn n_conformers(&amp;self) -&gt; usize</code></p>
+<p class="desc">Доступ на чтение к прикреплённым конформерам.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd><code>idx</code> (<code>usize</code>) — только для <code>conformer</code>.</dd>
+<dt>Возвращает</dt><dd><code>Option&lt;&amp;Conformer&gt;</code> / <code>&amp;[Conformer]</code> / <code>usize</code> соответственно. <code>n_conformers()</code> равно 0 для графа, построенного только из <code>parse_smiles</code>.</dd>
+<dt>Ошибки</dt><dd>Нет.</dd>
+</dl>
+</div>
+
+<div class="todo"><span class="todo-label">Исправлено</span>Внутренняя функция <code>charge_delta</code> (используется <code>hydrogen_count</code>, <code>implicit_h_by_valence</code> и <code>validate</code>) ранее применяла противоположный знак для кислорода, серы и галогенов: катион терял связь, а анион приобретал — для этих элементов. По определению формального заряда катион приобретает одну связь, а анион теряет одну — равномерно для любого элемента со своей валентностью по умолчанию. <code>C[O+]</code> теперь корректно получает 2 неявных водорода (всего 3 связи, как у H3O+) вместо 0; <code>[Cl-]</code> теперь корректно получает 0 неявных водородов (0 связей, как у Cl-) вместо 2. Азот и фосфор этой ошибкой не затрагивались (были корректны и раньше). Рабочий пример: §8.18.</div>
+
+<h3 id="cc-smiles">3.3 SMILES-ридер</h3>
+
+<div class="api">
+<p class="sig"><code>fn parse_smiles(input: &amp;str) -&gt; ChemResult&lt;MolGraph&gt;</code></p>
+<p class="desc">Разбирает строку SMILES в <code>MolGraph</code>.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd><code>input</code> (<code>&amp;str</code>) — строка SMILES.</dd>
+<dt>Возвращает</dt><dd><code>ChemResult&lt;MolGraph&gt;</code> — граф с неявными водородами, вычисленными по модели валентности каждого атома по мере добавления атомов и связей.</dd>
+<dt>Ошибки</dt><dd><code>ChemError::Parse</code> — несбалансированные <code>(</code>/<code>)</code>, незакрытая ring-связь, неизвестный символ элемента, некорректные цифры изотопа/заряда/числа H, символ связи без предшествующего атома либо пустая входная строка.</dd>
+<dt>Примечания</dt><dd>Поддерживает organic subset (<code>B C N O P S F Cl Br I</code> алифатические, <code>b c n o p s</code> ароматические), bracket-атомы (изотоп, заряд, явное число H), ветвления и ring closures (однозначные цифры и двухзначные <code>%nn</code>).</dd>
+</dl>
+<div class="todo"><span class="todo-label">Требует доработки</span>Wildcard-атом SMILES <code>*</code> и синтаксис SMARTS не поддерживаются. Символы направления связи (<code>/</code> <code>\</code>) и флаг хиральности (<code>@</code>/<code>@@</code>) считываются, но не порождают дескриптор стереохимии (см. <code>Stereo</code>, §3.1).</div>
+</div>
+
+<h3 id="cc-canonical">3.4 Канонический SMILES</h3>
+<p>
+Канонический вид отображает любую валидную запись SMILES данной молекулы в одну и ту же
+выходную строку, поэтому две записи SMILES можно проверить на молекулярную
+эквивалентность, сравнив их канонические формы (например, <code>CCO</code> и
+<code>OCC</code> — обе этанол).
+</p>
+
+<div class="api">
+<p class="sig"><code>fn to_canonical_smiles(mol: &amp;MolGraph) -&gt; String</code></p>
+<p class="desc">Строит каноническую строку SMILES для графа молекулы.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd><code>mol</code> (<code>&amp;MolGraph</code>) — молекула для сериализации.</dd>
+<dt>Возвращает</dt><dd><code>String</code> — канонический SMILES. Пустая строка, если <code>mol.n_atoms() == 0</code>.</dd>
+<dt>Ошибки</dt><dd>Нет (безошибочна; <code>validate</code> не вызывается).</dd>
+<dt>Примечания</dt><dd>Ранжирует атомы через учитывающее тип связи одномерное цветовое уточнение Weisfeiler-Leman (начальные цвета — из степени, элемента, заряда, ароматичности, числа водородов, принадлежности к кольцу), индивидуализируя и повторно уточняя для разрешения оставшихся тай-брейков, затем записывает молекулу через канонический обход в глубину. Bracket-нотация используется только там, где обычная (без скобок) запись в organic subset не восстановилась бы обратно корректно.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn canonical_ranks(mol: &amp;MolGraph) -&gt; Vec&lt;u32&gt;</code></p>
+<p class="desc">Вычисляет ранжирование атомов, на основе которого <code>to_canonical_smiles</code> выполняет запись, без этапа записи строки.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd><code>mol</code> (<code>&amp;MolGraph</code>) — молекула для ранжирования.</dd>
+<dt>Возвращает</dt><dd><code>Vec&lt;u32&gt;</code> — биекция из индекса атома в <code>0..mol.n_atoms()</code>; меньший ранг посещается writer'ом раньше.</dd>
+<dt>Ошибки</dt><dd>Нет.</dd>
+</dl>
+<div class="todo"><span class="todo-label">Требует доработки</span>Тай-брейк корректен, когда атомы, которые 1-WL уточнение не может различить, являются настоящими автоморфизмами графа друг относительно друга (верно для бензола и для каждой молекулы, проверяемой текущим набором тестов). Граф, в котором 1-WL не разделяет атомы, <em>не</em> являющиеся автоморфными, канонизировался бы непоследовательно между запусками; такой случай не обрабатывается и ни один подобный случай не выявлен среди тестовых входных данных этого репозитория.</div>
+</div>
+
+<h3 id="cc-errors">3.5 Ошибки</h3>
+
+<div class="api">
+<p class="sig"><code>enum ChemError</code></p>
+<p class="desc">Тип ошибки для <code>core-chem</code>. Реализует <code>std::error::Error</code> через <code>thiserror</code>.</p>
+<dl class="meta">
+<dt>Варианты</dt><dd>
+<ul class="plist">
+<li><code>Parse { format: &amp;'static str, detail: String }</code> — некорректный ввод в указанном формате (сейчас всегда <code>"smiles"</code>). Порождается <code>parse_smiles</code>.</li>
+<li><code>Graph(String)</code> — некорректная операция над графом: связь атома с самим собой, дублирующаяся связь либо несовпадение числа координат конформера. Порождается <code>add_bond</code>, <code>add_conformer</code>.</li>
+<li><code>Valence { atom: AtomId, element: Element, expected: u8, got: u8 }</code> — сумма порядков связей атома плюс водороды превышает его максимальную валентность с учётом заряда. Порождается <code>validate</code>.</li>
+<li><code>InvalidAtomId(AtomId)</code> — связь ссылается на id атома, выходящий за текущее число атомов графа. Порождается <code>add_bond</code>.</li>
+<li><code>Io(std::io::Error)</code> — оборачивает ошибку ввода-вывода, через <code>#[from]</code>.</li>
+</ul>
+</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>type ChemResult&lt;T&gt; = Result&lt;T, ChemError&gt;</code></p>
+<p class="desc">Стандартный для крейта алиас результата.</p>
+</div>
+
+<h3 id="cc-rings">3.6 Принадлежность кольцу (<code>core_chem::rings</code>)</h3>
+<p>
+Определяет, лежит ли атом или связь на цикле, без вычисления полного наименьшего набора
+наименьших колец (SSSR). Используется канонизатором (инициализация цветов атомов) и
+<code>chem-descriptors</code> (счётчики вращаемых связей и колец).
+</p>
+
+<div class="api">
+<p class="sig"><code>fn atom_in_ring(mol: &amp;MolGraph) -&gt; Vec&lt;bool&gt;</code></p>
+<p class="desc">Отмечает каждый атом, лежащий хотя бы на одном цикле.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd><code>mol</code> (<code>&amp;MolGraph</code>) — анализируемая молекула.</dd>
+<dt>Возвращает</dt><dd><code>Vec&lt;bool&gt;</code> — индексация та же, что у <code>AtomId</code>; <code>true</code>, если атом на цикле. Вычисляется через поиск мостов (low-link Тарьяна): немостовое ребро — это ровно ребро на каком-то цикле.</dd>
+<dt>Ошибки</dt><dd>Нет.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn bond_in_ring(mol: &amp;MolGraph, a: AtomId, b: AtomId, atom_in_ring: &amp;[bool]) -&gt; bool</code></p>
+<p class="desc">Определяет, лежит ли сама связь между двумя атомами на кольце, в отличие от простого соединения двух кольцевых атомов (например, межкольцевая связь бифенила).</p>
+<dl class="meta">
+<dt>Параметры</dt><dd>
+<ul class="plist">
+<li><code>mol</code> (<code>&amp;MolGraph</code>) — молекула, содержащая связь.</li>
+<li><code>a</code>, <code>b</code> (<code>AtomId</code>) — концы связи.</li>
+<li><code>atom_in_ring</code> (<code>&amp;[bool]</code>) — заранее вычисленный результат <code>atom_in_ring(mol)</code>, используется как быстрый отказ.</li>
+</ul>
+</dd>
+<dt>Возвращает</dt><dd><code>bool</code> — немедленно <code>false</code>, если хотя бы один конец не кольцевой атом; иначе точный результат удаления ребра и проверки связности между <code>a</code> и <code>b</code>.</dd>
+<dt>Ошибки</dt><dd>Нет.</dd>
+</dl>
+</div>
+
+<h3 id="cc-geometry">3.7 3D-геометрия и конформеры</h3>
+<p>
+Хранение 3D-координат, размещённое поверх топологии <code>MolGraph</code>. В этом
+репозитории нет функции, порождающей конформеры; каждый конформер сейчас происходит из
+файла структуры, прочитанного через <code>chem-io</code>.
+</p>
+
+<div class="api">
+<p class="sig"><code>struct Vec3 { x: f64, y: f64, z: f64 }</code></p>
+<p class="desc">Точка или смещение в 3D-пространстве. Единицы измерения не кодируются типом; вызывающий код отвечает за согласованность единиц (ангстремы по соглашению для каждого конформера, который производит <code>chem-io</code>).</p>
+<dl class="meta">
+<dt>Поля</dt><dd><code>x</code>, <code>y</code>, <code>z</code> (<code class="ptype">f64</code>).</dd>
+<dt>Константы</dt><dd><code>ZERO</code> (<code>Vec3</code>) — начало координат.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn Vec3::new(x: f64, y: f64, z: f64) -&gt; Self</code></p>
+<p class="desc">Строит вектор из компонентов.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd><code>x</code>, <code>y</code>, <code>z</code> (<code>f64</code>).</dd>
+<dt>Возвращает</dt><dd><code>Vec3</code>.</dd>
+<dt>Ошибки</dt><dd>Нет.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn add(self, other: Self) -&gt; Self</code> &middot; <code>fn sub(self, other: Self) -&gt; Self</code></p>
+<p class="desc">Покомпонентное сложение или вычитание.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd><code>other</code> (<code>Vec3</code>) — операнд.</dd>
+<dt>Возвращает</dt><dd><code>Vec3</code>.</dd>
+<dt>Ошибки</dt><dd>Нет.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn scale(self, s: f64) -&gt; Self</code></p>
+<p class="desc">Умножает каждую компоненту на <code>s</code>.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd><code>s</code> (<code>f64</code>) — коэффициент масштабирования.</dd>
+<dt>Возвращает</dt><dd><code>Vec3</code>.</dd>
+<dt>Ошибки</dt><dd>Нет.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn dot(self, other: Self) -&gt; f64</code> &middot; <code>fn norm(self) -&gt; f64</code> &middot; <code>fn distance(self, other: Self) -&gt; f64</code></p>
+<p class="desc">Скалярное произведение; евклидова длина; евклидово расстояние до другой точки.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd><code>other</code> (<code>Vec3</code>) — для <code>dot</code> и <code>distance</code>; отсутствует для <code>norm</code>.</dd>
+<dt>Возвращает</dt><dd><code>f64</code>.</dd>
+<dt>Ошибки</dt><dd>Нет.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>enum ConformerSource { Generated, Docked, MdSnapshot, Experiment, QuantumOptimized, FromFile }</code></p>
+<p class="desc">Происхождение координат конформера. Только информационно; не навязывается ни одним методом.</p>
+<dl class="meta">
+<dt>Варианты</dt><dd><code>Generated</code>, <code>Docked</code>, <code>MdSnapshot</code>, <code>Experiment</code>, <code>QuantumOptimized</code>, <code>FromFile</code> (устанавливается каждым ридером <code>chem-io</code>: SDF, MOL2, XYZ, PDB).</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>struct Conformer { coords: Vec&lt;Vec3&gt;, energy_kcal: Option&lt;f64&gt;, source: ConformerSource }</code></p>
+<p class="desc">Один набор 3D-координат молекулы.</p>
+<dl class="meta">
+<dt>Поля</dt><dd>
+<ul class="plist">
+<li><code>coords</code> (<code class="ptype">Vec&lt;Vec3&gt;</code>) — одна запись на атом; <code>coords[i]</code> соответствует атому <code>i</code> владеющего <code>MolGraph</code>, проверяется при добавлении функцией <code>MolGraph::add_conformer</code>.</li>
+<li><code>energy_kcal</code> (<code class="ptype">Option&lt;f64&gt;</code>) — опциональная энергия.</li>
+<li><code>source</code> (<code class="ptype">ConformerSource</code>) — происхождение.</li>
+</ul>
+</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn Conformer::new(coords: Vec&lt;Vec3&gt;, source: ConformerSource) -&gt; Self</code></p>
+<p class="desc">Строит конформер с <code>energy_kcal</code>, равным <code>None</code>.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd>
+<ul class="plist">
+<li><code>coords</code> (<code>Vec&lt;Vec3&gt;</code>) — одна координата на атом, в порядке индекса атома.</li>
+<li><code>source</code> (<code>ConformerSource</code>) — происхождение.</li>
+</ul>
+</dd>
+<dt>Возвращает</dt><dd><code>Conformer</code>.</dd>
+<dt>Ошибки</dt><dd>Нет (проверка числа координат происходит позже, в <code>MolGraph::add_conformer</code>).</dd>
+</dl>
+</div>
+
+<h3 id="cc-fingerprint">3.8 Фингерпринты и сходство</h3>
+<p>
+Фингерпринты расширенной связности (circular, в стиле Morgan) и два коэффициента
+сходства множеств, вычисляемых на их основе. Нет единого канонического ECFP, по
+которому можно было бы проверить реализацию: каждый инструмент выбирает собственную
+хеш-функцию и кодировку инварианта атома, поэтому битовые паттерны не обязаны совпадать
+между инструментами — стандартизована только форма алгоритма (начальный инвариант на
+атом, затем <code>radius</code> раундов объединения текущего идентификатора каждого
+атома с идентификаторами его связанных соседей, с укладкой каждого идентификатора,
+встреченного на каждом раунде, в битовый вектор фиксированного размера). Этот модуль
+реализует именно эту форму.
+</p>
+
+<div class="api">
+<p class="sig"><code>struct Fingerprint</code></p>
+<p class="desc">Битовый фингерпринт фиксированной ширины, упакованный в слова <code>u64</code>.</p>
+<dl class="meta">
+<dt>Методы</dt><dd>
+<ul class="plist">
+<li><code>get(&amp;self, index: usize) -&gt; bool</code> — бит по адресу <code>index % n_bits()</code>.</li>
+<li><code>count_ones(&amp;self) -&gt; u32</code> — число установленных битов.</li>
+<li><code>n_bits(&amp;self) -&gt; usize</code> — ширина фингерпринта.</li>
+</ul>
+</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn ecfp(mol: &amp;MolGraph, radius: u32, n_bits: usize) -&gt; Fingerprint</code></p>
+<p class="desc">Вычисляет фингерпринт в стиле ECFP.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd>
+<ul class="plist">
+<li><code>mol</code> (<code>&amp;MolGraph</code>) — молекула для фингерпринтинга.</li>
+<li><code>radius</code> (<code>u32</code>) — число раундов расширения; <code>radius = 2</code> даёт обычную окрестность диаметра 4 («ECFP4»).</li>
+<li><code>n_bits</code> (<code>usize</code>) — ширина фингерпринта (не менее 1).</li>
+</ul>
+</dd>
+<dt>Возвращает</dt><dd><code>Fingerprint</code> — каждый инвариант атома от радиуса 0 до <code>radius</code>, уложенный в битовый вектор через <code>hash % n_bits</code>. Пуст (<code>count_ones() == 0</code>) для молекулы с 0 атомами.</dd>
+<dt>Ошибки</dt><dd>Нет.</dd>
+<dt>Примечания</dt><dd>Начальный инвариант атома хеширует атомный номер, степень, число водородов, формальный заряд, изотоп, принадлежность кольцу и ароматичность. Вклад соседей на каждом раунде сортируется по (ранг связи, идентификатор соседа) перед хешированием, так что порядок атомов не влияет на результат.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn tanimoto(a: &amp;Fingerprint, b: &amp;Fingerprint) -&gt; f64</code></p>
+<p class="desc">Коэффициент Танимото (Jaccard) между двумя фингерпринтами.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd><code>a</code>, <code>b</code> (<code>&amp;Fingerprint</code>) — должны иметь одинаковую битовую ширину.</dd>
+<dt>Возвращает</dt><dd><code>f64</code> — <code>|A &cap; B| / |A &cup; B|</code>; <code>1.0</code>, если оба фингерпринта целиком нулевые.</dd>
+<dt>Ошибки</dt><dd>Паника, если <code>a.n_bits() != b.n_bits()</code>.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn dice(a: &amp;Fingerprint, b: &amp;Fingerprint) -&gt; f64</code></p>
+<p class="desc">Коэффициент Dice между двумя фингерпринтами.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd><code>a</code>, <code>b</code> (<code>&amp;Fingerprint</code>) — должны иметь одинаковую битовую ширину.</dd>
+<dt>Возвращает</dt><dd><code>f64</code> — <code>2|A &cap; B| / (|A| + |B|)</code>; <code>1.0</code>, если оба фингерпринта целиком нулевые.</dd>
+<dt>Ошибки</dt><dd>Паника, если <code>a.n_bits() != b.n_bits()</code>.</dd>
+</dl>
+</div>
+
+<h2 id="chem-io">4. Справочник <code>chem-io</code></h2>
+<p>
+Читает файлы структур молекул и конвертирует их в <code>core_chem::MolGraph</code>.
+Парсинг SDF/MOL2/XYZ предоставляется крейтом
+<a href="https://crates.io/crates/sdfrust"><code>sdfrust</code></a> (v0.7.0); парсинг PDB
+реализован непосредственно в этом крейте (§4.3).
+</p>
+
+<h3 id="io-reading">4.1 Чтение файлов структур</h3>
+
+<div class="api">
+<p class="sig"><code>fn read_sdf_string(content: &amp;str) -&gt; ChemIoResult&lt;Vec&lt;MolGraph&gt;&gt;</code> &middot; <code>fn read_sdf_file(path: impl AsRef&lt;Path&gt;) -&gt; ChemIoResult&lt;Vec&lt;MolGraph&gt;&gt;</code></p>
+<p class="desc">Разбирает SDF (V2000 или V3000, определяется автоматически; файл может содержать несколько записей, разделённых <code>$$$$</code>).</p>
+<dl class="meta">
+<dt>Параметры</dt><dd><code>content</code> (<code>&amp;str</code>) либо <code>path</code> (<code>impl AsRef&lt;Path&gt;</code>) — текст SDF или путь к файлу.</dd>
+<dt>Возвращает</dt><dd><code>ChemIoResult&lt;Vec&lt;MolGraph&gt;&gt;</code> — один <code>MolGraph</code> на запись.</dd>
+<dt>Ошибки</dt><dd><code>ChemIoError::Sdf</code> — некорректный SDF. <code>ChemIoError::Chem</code> — сконвертированные связи не проходят <code>MolGraph::add_bond</code>. <code>ChemIoError::UnsupportedElement</code> — атом называет символ элемента, отсутствующий в таблице элементов <code>core_chem</code>. <code>ChemIoError::Io</code> (только файловый вариант) — файл не читается.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn read_mol2_string(content: &amp;str) -&gt; ChemIoResult&lt;Vec&lt;MolGraph&gt;&gt;</code> &middot; <code>fn read_mol2_file(path: impl AsRef&lt;Path&gt;) -&gt; ChemIoResult&lt;Vec&lt;MolGraph&gt;&gt;</code></p>
+<p class="desc">Разбирает Tripos MOL2.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd><code>content</code> (<code>&amp;str</code>) либо <code>path</code> (<code>impl AsRef&lt;Path&gt;</code>).</dd>
+<dt>Возвращает</dt><dd><code>ChemIoResult&lt;Vec&lt;MolGraph&gt;&gt;</code> — один <code>MolGraph</code> на запись молекулы.</dd>
+<dt>Ошибки</dt><dd>Те же варианты, что у <code>read_sdf_string</code>/<code>read_sdf_file</code>.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn read_xyz_string(content: &amp;str) -&gt; ChemIoResult&lt;Vec&lt;MolGraph&gt;&gt;</code> &middot; <code>fn read_xyz_file(path: impl AsRef&lt;Path&gt;) -&gt; ChemIoResult&lt;Vec&lt;MolGraph&gt;&gt;</code></p>
+<p class="desc">Разбирает XYZ и выводит связи из межатомных расстояний, поскольку XYZ содержит координаты, но не связность.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd><code>content</code> (<code>&amp;str</code>) либо <code>path</code> (<code>impl AsRef&lt;Path&gt;</code>).</dd>
+<dt>Возвращает</dt><dd><code>ChemIoResult&lt;Vec&lt;MolGraph&gt;&gt;</code>.</dd>
+<dt>Ошибки</dt><dd>Те же варианты, что у <code>read_sdf_string</code>/<code>read_sdf_file</code>.</dd>
+<dt>Примечания</dt><dd>Перед конвертацией вызывает <code>sdfrust::infer_bonds</code> (ковалентные радиусы плюс допуск по расстоянию, как в xyz2mol/Open Babel).</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn read_pdb_string(content: &amp;str) -&gt; ChemIoResult&lt;Vec&lt;MolGraph&gt;&gt;</code> &middot; <code>fn read_pdb_file(path: impl AsRef&lt;Path&gt;) -&gt; ChemIoResult&lt;Vec&lt;MolGraph&gt;&gt;</code></p>
+<p class="desc">Разбирает записи PDB <code>ATOM</code>/<code>HETATM</code>/<code>CONECT</code> (§4.3).</p>
+<dl class="meta">
+<dt>Параметры</dt><dd><code>content</code> (<code>&amp;str</code>) либо <code>path</code> (<code>impl AsRef&lt;Path&gt;</code>).</dd>
+<dt>Возвращает</dt><dd><code>ChemIoResult&lt;Vec&lt;MolGraph&gt;&gt;</code> — всегда длины 1 (см. примечания в §4.3).</dd>
+<dt>Ошибки</dt><dd><code>ChemIoError::Pdb</code> — плохой серийный номер атома, неразбираемая координата либо вообще отсутствие записей <code>ATOM</code>/<code>HETATM</code>. <code>ChemIoError::Chem</code>, <code>ChemIoError::UnsupportedElement</code> — как выше. <code>ChemIoError::Io</code> (только файловый вариант).</dd>
+<dt>Примечания</dt><dd>Переходит на <code>sdfrust::infer_bonds</code>, если в файле нет записей <code>CONECT</code>.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn read_auto_string(content: &amp;str) -&gt; ChemIoResult&lt;Vec&lt;MolGraph&gt;&gt;</code></p>
+<p class="desc">Определяет формат файла структуры и вызывает соответствующий ридер.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd><code>content</code> (<code>&amp;str</code>) — текст файла структуры, формат не указан.</dd>
+<dt>Возвращает</dt><dd><code>ChemIoResult&lt;Vec&lt;MolGraph&gt;&gt;</code>.</dd>
+<dt>Ошибки</dt><dd>Вариант, соответствующий тому ридеру, который был вызван.</dd>
+<dt>Примечания</dt><dd>PDB определяется просмотром первых 20 строк на предмет ключевых слов записей (<code>HEADER</code>/<code>ATOM</code>/<code>HETATM</code>/<code>CRYST1</code>/<code>REMARK</code>/<code>TITLE</code>); иначе формат определяется через <code>sdfrust::detect_format</code>. Для XYZ и PDB применяется тот же запасной инференс связей, что и в их отдельных ридерах.</dd>
+</dl>
+</div>
+
+<h3 id="io-convert">4.2 Конвертация, геометрия и ошибки</h3>
+
+<div class="api">
+<p class="sig"><code>fn from_sdfrust_molecule(mol: &amp;sdfrust::Molecule) -&gt; ChemIoResult&lt;MolGraph&gt;</code></p>
+<p class="desc">Конвертирует разобранный <code>sdfrust::Molecule</code> в <code>MolGraph</code>. Каждый ридер из §4.1 проходит через эту функцию, включая <code>chem_io::pdb</code>, который сначала сам строит <code>sdfrust::Molecule</code>.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd><code>mol</code> (<code>&amp;sdfrust::Molecule</code>) — разобранная структура.</dd>
+<dt>Возвращает</dt><dd><code>ChemIoResult&lt;MolGraph&gt;</code>.</dd>
+<dt>Ошибки</dt><dd><code>ChemIoError::UnsupportedElement</code> — символ элемента атома отсутствует в таблице элементов <code>core_chem</code>. <code>ChemIoError::Chem</code> — сконвертированная связь не проходит <code>MolGraph::add_bond</code>.</dd>
+<dt>Примечания</dt><dd>
+<ul class="plist">
+<li>Атом помечается как <code>aromatic</code>, если хотя бы одна инцидентная связь имеет тип <code>sdfrust::BondOrder::Aromatic</code>.</li>
+<li>Символы атомов <code>D</code>/<code>T</code> отображаются в <code>Element::H</code> с <code>isotope = Some(2)</code>/<code>Some(3)</code>.</li>
+<li>Флаг «без неявных H» исходного атома превращается в <code>explicit_h: Some(0)</code>; поле явного числа водородов (если есть) переводится вычитанием единицы — по соглашению MDL, где <code>0</code> означает «использовать модель неявных водородов».</li>
+<li>Имя структуры и свойства из блока данных SDF (ключ/значение) копируются через <code>set_metadata</code>.</li>
+<li>Координаты атомов прикрепляются как <code>Conformer</code> с <code>ConformerSource::FromFile</code>, через <code>add_conformer</code>, для любого входного формата.</li>
+</ul>
+</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>enum ChemIoError</code></p>
+<p class="desc">Тип ошибки для <code>chem-io</code>. Реализует <code>std::error::Error</code> через <code>thiserror</code>.</p>
+<dl class="meta">
+<dt>Варианты</dt><dd>
+<ul class="plist">
+<li><code>Sdf(sdfrust::SdfError)</code> — переданная ошибка парсинга из <code>sdfrust</code>, через <code>#[from]</code>.</li>
+<li><code>Chem(core_chem::ChemError)</code> — переданная ошибка построения <code>MolGraph</code>, через <code>#[from]</code>.</li>
+<li><code>UnsupportedElement(String)</code> — символ элемента не распознан <code>core_chem::Element</code>; хранит нераспознанный символ. Порождается для dummy/query/R-group атомов в шаблонных файлах структур.</li>
+<li><code>Pdb(String)</code> — некорректная запись PDB; хранит описание. Порождается только <code>read_pdb_string</code>/<code>read_pdb_file</code>.</li>
+<li><code>Io(std::io::Error)</code> — оборачивает ошибку ввода-вывода, через <code>#[from]</code>. Порождается только файловыми (<code>*_file</code>) вариантами каждого ридера.</li>
+</ul>
+</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>type ChemIoResult&lt;T&gt; = Result&lt;T, ChemIoError&gt;</code></p>
+<p class="desc">Стандартный для крейта алиас результата.</p>
+</div>
+
+<div class="todo"><span class="todo-label">Требует доработки</span>Dummy-, query- и R-group-атомы в шаблонных файлах структур отклоняются (<code>ChemIoError::UnsupportedElement</code>) вместо конвертации, поскольку <code>core_chem::MolGraph</code> моделирует только полностью заданные молекулы. Query-типы связей MDL за пределами одинарной/двойной/тройной/ароматической сохраняются как <code>BondOrder::Other(code)</code> вместо отбрасывания, но <code>BondOrder::electrons()</code> на <code>Other</code> не соответствует реальному химическому порядку связи.</div>
+
+<h3 id="io-pdb">4.3 Чтение PDB-файлов</h3>
+<p>
+<code>chem_io::pdb</code> — ридер с фиксированными колонками для записей
+<code>ATOM</code>/<code>HETATM</code> и <code>CONECT</code>, по раскладке колонок PDB:
+запись 1&ndash;6, серийный номер 7&ndash;11, имя атома 13&ndash;16, имя остатка
+18&ndash;20, цепь 22, номер остатка 23&ndash;26, x/y/z 31&ndash;38 / 39&ndash;46 /
+47&ndash;54, символ элемента 77&ndash;78. Внутри строится <code>sdfrust::Molecule</code>,
+который конвертируется через <a href="#io-convert"><code>from_sdfrust_molecule</code></a>
+— ту же функцию, что использует любой другой ридер этого крейта.
+</p>
+<p>
+Вывод элемента: если колонки 77&ndash;78 заполнены, этот символ используется напрямую.
+Иначе для записи <code>ATOM</code> вторым символом 4-значного поля имени считается
+элемент (соответствует соглашению наименования атомов полимера — например,
+<code>" CA "</code> читается как углерод). Для записи <code>HETATM</code> первым
+проверяется двухбуквенное совпадение по первым двум символам имени (так
+<code>"ZN"</code>, <code>"FE"</code>, <code>"CL"</code> распознаются как цинк, железо,
+хлор).
+</p>
+<div class="todo"><span class="todo-label">Требует доработки</span>Файлы с несколькими записями <code>MODEL</code> (ЯМР-ансамбли) дают один <code>MolGraph</code> только по первой модели; разбор останавливается на первом <code>ENDMDL</code>. Получить через этот ридер более позднюю модель невозможно.</div>
+<div class="todo"><span class="todo-label">Требует доработки</span>Описанная выше эвристика вывода элемента (используется, когда колонки 77&ndash;78 пустые) — это эвристика по имени, а не полная дизамбигуация с учётом остатка. Она разрешает двусмысленность «CA» между альфа-углеродом и ионом кальция через различие <code>ATOM</code>/<code>HETATM</code>, но нестандартные имена остатков или атомов за пределами этого паттерна всё ещё могут быть прочитаны неверно. Файлы структур, явно заполняющие колонки 77&ndash;78, этим не затрагиваются.</div>
+
+<h2 id="chem-descriptors">5. Справочник <code>chem-descriptors</code></h2>
+<p>
+Вычисляет молекулярные дескрипторы на <code>core_chem::MolGraph</code>. Каждый модуль
+указывает статус проверки относительно процитированного источника:
+</p>
+<table>
+<tr><th>Модуль</th><th>Статус</th></tr>
+<tr><td><code>tpsa</code> (§5.3)</td><td>Полная таблица вкладов переписана из эталонного исходника RDKit.</td></tr>
+<tr><td><code>crippen</code> (§5.4)</td><td>Значения переписаны из эталонного исходника RDKit; применены к подмножеству типов атомов эталонного алгоритма (см. §5.4).</td></tr>
+<tr><td><code>charges</code> (§5.5)</td><td>Не проверено по опубликованной таблице параметров (см. §5.5).</td></tr>
+</table>
+
+<h3 id="cd-registry">5.1 Трейт <code>Descriptor</code> и <code>DescriptorRegistry</code></h3>
+
+<div class="api">
+<p class="sig"><code>trait Descriptor { fn name(&amp;self) -&gt; &amp;'static str; fn compute(&amp;self, mol: &amp;MolGraph) -&gt; f64; }</code></p>
+<p class="desc">Интерфейс, реализуемый каждым дескриптором этого крейта как unit-структура.</p>
+<dl class="meta">
+<dt>Обязательные методы</dt><dd>
+<ul class="plist">
+<li><code>name(&amp;self) -&gt; &amp;'static str</code> — ключ, используемый <code>DescriptorRegistry::compute_all</code>.</li>
+<li><code>compute(&amp;self, mol: &amp;MolGraph) -&gt; f64</code> — значение дескриптора для <code>mol</code>.</li>
+</ul>
+</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn DescriptorRegistry::new() -&gt; Self</code></p>
+<p class="desc">Строит пустой реестр.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd>Нет.</dd>
+<dt>Возвращает</dt><dd><code>DescriptorRegistry</code> без зарегистрированных дескрипторов.</dd>
+<dt>Ошибки</dt><dd>Нет.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn with_defaults() -&gt; Self</code></p>
+<p class="desc">Строит реестр, предварительно заполненный всеми дескрипторами, которые поставляет крейт.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd>Нет.</dd>
+<dt>Возвращает</dt><dd><code>DescriptorRegistry</code> с зарегистрированными <code>MolWt</code>, <code>HeavyAtomCount</code>, <code>NumHDonors</code>, <code>NumHAcceptors</code>, <code>NumRotatableBonds</code>, <code>NumRings</code>, <code>MolLogP</code>, <code>Tpsa</code>, <code>MaxPartialCharge</code>, <code>MinPartialCharge</code>, <code>RadiusOfGyration</code>.</dd>
+<dt>Ошибки</dt><dd>Нет.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn register(&amp;mut self, descriptor: Box&lt;dyn Descriptor&gt;)</code></p>
+<p class="desc">Добавляет один дескриптор в реестр.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd><code>descriptor</code> (<code>Box&lt;dyn Descriptor&gt;</code>) — встроенный или собственный <code>impl Descriptor</code>.</dd>
+<dt>Возвращает</dt><dd><code>()</code>.</dd>
+<dt>Ошибки</dt><dd>Нет.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn compute_all(&amp;self, mol: &amp;MolGraph) -&gt; HashMap&lt;&amp;'static str, f64&gt;</code></p>
+<p class="desc">Запускает все зарегистрированные дескрипторы на <code>mol</code>.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd><code>mol</code> (<code>&amp;MolGraph</code>) — молекула для вычисления.</dd>
+<dt>Возвращает</dt><dd><code>HashMap&lt;&amp;'static str, f64&gt;</code> — с ключом по <code>.name()</code> каждого дескриптора, например <code>"MolWt"</code>, <code>"TPSA"</code>, <code>"MaxPartialCharge_approx"</code>.</dd>
+<dt>Ошибки</dt><dd>Нет (отдельные дескрипторы, не способные вычислить значение, возвращают <code>f64::NAN</code> вместо ошибки; см. <code>RadiusOfGyration</code>, §5.6).</dd>
+</dl>
+</div>
+
+<h3 id="cd-structural">5.2 Точные структурные дескрипторы</h3>
+<p>Эти дескрипторы вычисляют строго определённую структурную величину без численного приближения.</p>
+
+<div class="api">
+<p class="sig"><code>struct MolWt;</code> — имя <code>"MolWt"</code></p>
+<p class="desc">Молекулярная масса.</p>
+<dl class="meta">
+<dt>compute(mol)</dt><dd><code>f64</code> — сумма <code>atomic_weight()</code> каждого атома плюс <code>hydrogen_count()</code> &times; атомная масса водорода, просуммированная по <code>mol.atoms()</code>.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>struct HeavyAtomCount;</code> — имя <code>"HeavyAtomCount"</code></p>
+<p class="desc">Число неводородных атомов.</p>
+<dl class="meta">
+<dt>compute(mol)</dt><dd><code>f64</code> — число атомов с <code>element != Element::H</code>.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>struct NumHDonors;</code> — имя <code>"NumHDonors"</code></p>
+<p class="desc">Донорский счёт Липинского 1997 года.</p>
+<dl class="meta">
+<dt>compute(mol)</dt><dd><code>f64</code> — сумма <code>hydrogen_count()</code> по атомам с <code>element == N</code> или <code>O</code> (одна группа <code>-NH2</code> даёт вклад 2, а не 1).</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>struct NumHAcceptors;</code> — имя <code>"NumHAcceptors"</code></p>
+<p class="desc">Акцепторный счёт Липинского 1997 года.</p>
+<dl class="meta">
+<dt>compute(mol)</dt><dd><code>f64</code> — число атомов с <code>element == N</code> или <code>O</code>, без весов.</dd>
+<dt>Примечания</dt><dd>Это оригинальное правило «сумма N и O», а не уточнённое определение (например, <code>Lipinski.NumHAcceptors</code> в RDKit исключает пиррол-тип N).</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>struct NumRotatableBonds;</code> — имя <code>"NumRotatableBonds"</code></p>
+<p class="desc">Число вращаемых связей.</p>
+<dl class="meta">
+<dt>compute(mol)</dt><dd><code>f64</code> — число связей с <code>order == Single</code>, не лежащих на кольце (<code>core_chem::rings::bond_in_ring</code>), у которых оба конца имеют более одного соседа (исключает связи к концевым группам вроде одиночного метила).</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>struct NumRings;</code> — имя <code>"NumRings"</code></p>
+<p class="desc">Число независимых колец.</p>
+<dl class="meta">
+<dt>compute(mol)</dt><dd><code>f64</code> — цикломатическое число: <code>n_bonds - n_atoms + число_компонент_связности</code>, та же формула через характеристику Эйлера, что использует <code>sdfrust</code>.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>struct MaxPartialCharge;</code> — имя <code>"MaxPartialCharge_approx"</code> &middot; <code>struct MinPartialCharge;</code> — имя <code>"MinPartialCharge_approx"</code></p>
+<p class="desc">Наибольшее или наименьшее значение из <code>partial_charges_approx</code> (§5.5).</p>
+<dl class="meta">
+<dt>compute(mol)</dt><dd><code>f64</code> — <code>max</code>/<code>min</code> по <code>partial_charges_approx(mol)</code>.</dd>
+<dt>Примечания</dt><dd>Окончание <code>_approx</code> в зарегистрированном имени отражает статус проверки из §5.5.</dd>
+</dl>
+</div>
+
+<h3 id="cd-tpsa">5.3 TPSA (модуль <code>tpsa</code>)</h3>
+<p>
+Топологическая полярная площадь поверхности (TPSA) по Эртлю: сумма вкладов отдельных
+фрагментов по атомам N и O, определяемых локальным окружением (степень по тяжёлым
+атомам, суммарное число H, формальный заряд, число одинарных/двойных/тройных/
+ароматических связей, принадлежность к 3-членному кольцу). Таблица вкладов переписана из
+эталонной реализации RDKit (<code>MolSurf.cpp</code>) и совпадает с документированным
+значением по умолчанию в RDKit (<code>includeSandP = false</code>) — область действия
+оригинальной статьи 2000 года.
+</p>
+
+<div class="api">
+<p class="sig"><code>struct Tpsa;</code> — имя <code>"TPSA"</code></p>
+<p class="desc">Обёртка <code>Descriptor</code> над <code>calc_tpsa</code>.</p>
+<dl class="meta">
+<dt>compute(mol)</dt><dd><code>f64</code> — то же значение, что <code>calc_tpsa(mol)</code>.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn calc_tpsa(mol: &amp;MolGraph) -&gt; f64</code></p>
+<p class="desc">Непосредственно вычисляет TPSA.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd><code>mol</code> (<code>&amp;MolGraph</code>) — молекула для вычисления.</dd>
+<dt>Возвращает</dt><dd><code>f64</code> — TPSA в Å², просуммированная по атомам N и O; окружения без записи в таблице используют собственную обобщённую формулу таблицы, а не вклад 0.</dd>
+<dt>Ошибки</dt><dd>Нет.</dd>
+</dl>
+<p>Источник: P. Ertl, B. Rohde, P. Selzer, <em>J. Med. Chem.</em> 43, 3714&ndash;3717 (2000). Рабочий пример: §8.14 (аспирин, 63.60 Å²).</p>
+</div>
+
+<h3 id="cd-logp">5.4 LogP / Crippen (модуль <code>crippen</code>)</h3>
+<p>
+Эталонный метод Wildman-Crippen классифицирует каждый атом, включая водороды, через
+примерно 110 упорядоченных SMARTS-шаблонов (первое совпадение выигрывает) и суммирует
+вклады. Этот модуль реализует типы атомов, выражаемые через локальные проверки
+элемента/порядка связи/ароматичности/заряда — амины, спирты, эфиры, карбонилы,
+ароматика, галогены, фосфор, сера — покрывая примерно половину эталонной таблицы типов
+атомов. Типы атомов за пределами этого подмножества получают собственное
+значение-заглушку эталонной таблицы для своего элемента (<code>CS</code>/<code>NS</code>/
+<code>OS</code>/<code>HS</code> в эталонном исходнике) — тот же запасной вариант, к
+которому приходит собственный проход эталонного алгоритма по принципу «первое
+совпадение», если не сработал более специфичный шаблон. И специфичные значения, и
+значения-заглушки переписаны из эталонного исходника RDKit (<code>Crippen.cpp</code>).
+</p>
+
+<div class="api">
+<p class="sig"><code>struct MolLogP;</code> — имя <code>"MolLogP"</code></p>
+<p class="desc">Обёртка <code>Descriptor</code> над <code>calc_logp</code>.</p>
+<dl class="meta">
+<dt>compute(mol)</dt><dd><code>f64</code> — то же значение, что <code>calc_logp(mol)</code>.</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn calc_logp(mol: &amp;MolGraph) -&gt; f64</code></p>
+<p class="desc">Непосредственно вычисляет LogP.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd><code>mol</code> (<code>&amp;MolGraph</code>) — молекула для вычисления.</dd>
+<dt>Возвращает</dt><dd><code>f64</code> — сумма вкладов Wildman-Crippen по каждому атому, включая водороды.</dd>
+<dt>Ошибки</dt><dd>Нет.</dd>
+</dl>
+<p>Источник: S. A. Wildman, G. M. Crippen, <em>J. Chem. Inf. Comput. Sci.</em> 39, 868&ndash;873 (1999).</p>
+<div class="todo"><span class="todo-label">Требует доработки</span>Типы атомов за пределами описанного выше подмножества локальных проверок получают обобщённое значение-заглушку эталонной таблицы для своего элемента, а не специфичное значение, которое выбрал бы полный алгоритм из 110 шаблонов. Это касается любого атома, чья корректная классификация зависит от подструктуры на расстоянии двух и более связей (например, личность заместителя в ароматическом кольце, карбонил, фланкированный гетероатомом).</div>
+</div>
+
+<h3 id="cd-charges">5.5 Частичные заряды (модуль <code>charges</code>)</h3>
+
+<div class="api">
+<p class="sig"><code>fn partial_charges_approx(mol: &amp;MolGraph) -&gt; Vec&lt;f64&gt;</code></p>
+<p class="desc">Приближённые частичные заряды атомов через итеративное уравнивание электроотрицательности.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd><code>mol</code> (<code>&amp;MolGraph</code>) — молекула для вычисления.</dd>
+<dt>Возвращает</dt><dd><code>Vec&lt;f64&gt;</code> — один заряд на атом, в том же порядке, что <code>mol.atoms()</code>. Шесть итераций, каждая переносит заряд между связанными атомами пропорционально разности электроотрицательностей Полинга, с коэффициентом затухания, уменьшающимся вдвое каждый круг, начиная с формального заряда каждого атома.</dd>
+<dt>Ошибки</dt><dd>Нет.</dd>
+</dl>
+<div class="todo"><span class="todo-label">Требует доработки</span>Эта функция не проверена по опубликованной таблице параметров PEOE Gasteiger-Marsili. Метод Gasteiger-Marsili использует квадратичные коэффициенты по типу гибридизации (sp3-, sp2- и ароматический углерод имеют разные опубликованные значения); эта функция использует электроотрицательности Полинга на уровне элемента в цикле переноса заряда, по форме похожем на Gasteiger-Marsili, с константой переноса 0.15, не являющейся опубликованным значением. Относитесь к результату как к относительному ранжированию атомов внутри одной молекулы, а не как к абсолютной величине заряда.</div>
+</div>
+
+<h3 id="cd-rog">5.6 Радиус инерции (модуль <code>geometric</code>)</h3>
+
+<div class="api">
+<p class="sig"><code>struct RadiusOfGyration;</code> — имя <code>"RadiusOfGyration"</code></p>
+<p class="desc">Массово-взвешенный радиус инерции по первому конформеру молекулы.</p>
+<dl class="meta">
+<dt>compute(mol)</dt><dd><code>f64</code> — <code>sqrt(sum(m_i * |r_i - r_com|^2) / sum(m_i))</code> по <code>mol.conformer(0)</code>, где <code>m_i</code> — атомная масса каждого атома, а <code>r_com</code> — массово-взвешенный центроид.</dd>
+<dt>Примечания</dt><dd><code>f64::NAN</code> (не паника), если <code>mol.conformer(0)</code> равно <code>None</code>, если число координат конформера не равно <code>mol.n_atoms()</code>, либо если суммарная масса <code>&lt;= 0.0</code>. Учитываются только атомы, присутствующие в графе; если водороды неявные, а не явные атомы, их масса и положение исключаются, что даёт значение только по тяжёлым атомам для таких структур.</dd>
+</dl>
+</div>
+
+<h3 id="cd-lipinski">5.7 Правило пяти Липинского (модуль <code>lipinski</code>)</h3>
+
+<div class="api">
+<p class="sig"><code>struct RuleOfFive { mol_wt: f64, hbd: f64, hba: f64, log_p: f64, violations: u8 }</code></p>
+<p class="desc">Результат проверки правила пяти для молекулы.</p>
+<dl class="meta">
+<dt>Поля</dt><dd>
+<ul class="plist">
+<li><code>mol_wt</code> (<code class="ptype">f64</code>) — из <code>MolWt</code>.</li>
+<li><code>hbd</code> (<code class="ptype">f64</code>) — из <code>NumHDonors</code>.</li>
+<li><code>hba</code> (<code class="ptype">f64</code>) — из <code>NumHAcceptors</code>.</li>
+<li><code>log_p</code> (<code class="ptype">f64</code>) — из <code>MolLogP</code>.</li>
+<li><code>violations</code> (<code class="ptype">u8</code>) — число превышенных из четырёх порогов ниже.</li>
+</ul>
+</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn evaluate(mol: &amp;MolGraph) -&gt; RuleOfFive</code></p>
+<p class="desc">Вычисляет <code>MolWt</code>, <code>NumHDonors</code>, <code>NumHAcceptors</code> и <code>MolLogP</code>, затем считает число нарушений порогов.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd><code>mol</code> (<code>&amp;MolGraph</code>) — молекула для вычисления.</dd>
+<dt>Возвращает</dt><dd><code>RuleOfFive</code> — <code>violations</code> увеличивается на 1 за каждый превышенный порог: <code>mol_wt &gt; 500.0</code>, <code>hbd &gt; 5.0</code>, <code>hba &gt; 10.0</code>, <code>log_p &gt; 5.0</code>.</dd>
+<dt>Ошибки</dt><dd>Нет.</dd>
+<dt>Примечания</dt><dd><code>log_p</code> наследует частичное покрытие типов атомов <code>MolLogP</code> (§5.4).</dd>
+</dl>
+</div>
+
+<div class="api">
+<p class="sig"><code>fn RuleOfFive::passes(&amp;self) -&gt; bool</code></p>
+<p class="desc">Соблюдено ли правило пяти.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd>Нет.</dd>
+<dt>Возвращает</dt><dd><code>bool</code> — <code>true</code> тогда и только тогда, когда <code>self.violations == 0</code>.</dd>
+<dt>Ошибки</dt><dd>Нет.</dd>
+</dl>
+</div>
+
+<h2 id="chem-scoring">6. Справочник <code>chem-scoring</code></h2>
+<p>
+Молекулярное сходство (через ECFP-подобные фингерпринты <code>core_chem</code>, §3.8) и
+агрегация рангов по нескольким методам скоринга. Не привязан к конкретному источнику
+скоринга — <code>consensus_rank</code> комбинирует любой <code>Vec&lt;f64&gt;</code> по
+элементам, будь то энергии докинга (крейт <code>docking</code>, §7), оценки сходства или
+любой другой метод. Поскоринговые оценки докинга живут в крейте <code>docking</code>, не
+здесь.
+</p>
+
+<h3 id="cs-trait">6.1 Трейт <code>ScoringFunction</code></h3>
+<div class="api">
+<p class="sig"><code>trait ScoringFunction { type Input; type Output; fn name(&amp;self) -&gt; &amp;'static str; fn score(&amp;self, input: &amp;Self::Input) -&gt; Self::Output; }</code></p>
+<p class="desc">Функция скоринга над некоторым входом, производящая сравнимый выход. Реализации регистрируются под устойчивым <code>name()</code>, чтобы результаты разных методов можно было комбинировать, например через <code>consensus_rank</code> (§6.4).</p>
+<dl class="meta">
+<dt>Ассоциированные типы</dt><dd><code>Input</code>, <code>Output</code> — определяются реализацией.</dd>
+<dt>Обязательные методы</dt><dd>
+<ul class="plist">
+<li><code>name(&amp;self) -&gt; &amp;'static str</code> — устойчивый идентификатор метода.</li>
+<li><code>score(&amp;self, input: &amp;Self::Input) -&gt; Self::Output</code> — оценка для <code>input</code>.</li>
+</ul>
+</dd>
+</dl>
+</div>
+
+<h3 id="cs-similarity">6.2 <code>TanimotoSimilarity</code> и <code>DiceSimilarity</code></h3>
+<div class="api">
+<p class="sig"><code>struct TanimotoSimilarity { radius: u32, n_bits: usize }</code></p>
+<p class="desc"><code>ScoringFunction</code>, оборачивающая <code>core_chem::tanimoto</code> над ECFP-фингерпринтами двух молекул.</p>
+<dl class="meta">
+<dt>Поля</dt><dd><code>radius</code> (<code class="ptype">u32</code>), <code>n_bits</code> (<code class="ptype">usize</code>) — передаются в <code>core_chem::ecfp</code>. <code>Default</code>: <code>radius = 2</code>, <code>n_bits = 1024</code>.</dd>
+<dt>Input / Output</dt><dd><code>Input = (MolGraph, MolGraph)</code>; <code>Output = f64</code>.</dd>
+<dt>name()</dt><dd><code>"Tanimoto"</code>.</dd>
+<dt>score((a, b))</dt><dd><code>f64</code> — <code>tanimoto(ecfp(a, radius, n_bits), ecfp(b, radius, n_bits))</code>.</dd>
+</dl>
+</div>
+<div class="api">
+<p class="sig"><code>struct DiceSimilarity { radius: u32, n_bits: usize }</code></p>
+<p class="desc"><code>ScoringFunction</code>, оборачивающая <code>core_chem::dice</code> над ECFP-фингерпринтами двух молекул.</p>
+<dl class="meta">
+<dt>Поля</dt><dd>Те же, что у <code>TanimotoSimilarity</code>; тот же <code>Default</code>.</dd>
+<dt>Input / Output</dt><dd><code>Input = (MolGraph, MolGraph)</code>; <code>Output = f64</code>.</dd>
+<dt>name()</dt><dd><code>"Dice"</code>.</dd>
+<dt>score((a, b))</dt><dd><code>f64</code> — <code>dice(ecfp(a, radius, n_bits), ecfp(b, radius, n_bits))</code>.</dd>
+</dl>
+</div>
+
+<h3 id="cs-most-similar">6.3 <code>most_similar</code></h3>
+<div class="api">
+<p class="sig"><code>fn most_similar(query: &amp;MolGraph, candidates: &amp;[MolGraph], radius: u32, n_bits: usize) -&gt; Option&lt;(usize, f64)&gt;</code></p>
+<p class="desc">Находит кандидата, наиболее похожего на <code>query</code> по сходству Танимото.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd>
+<ul class="plist">
+<li><code>query</code> (<code>&amp;MolGraph</code>) — молекула для сравнения.</li>
+<li><code>candidates</code> (<code>&amp;[MolGraph]</code>) — пул кандидатов.</li>
+<li><code>radius</code>, <code>n_bits</code> (<code>u32</code>, <code>usize</code>) — передаются в <code>core_chem::ecfp</code>.</li>
+</ul>
+</dd>
+<dt>Возвращает</dt><dd><code>Option&lt;(usize, f64)&gt;</code> — индекс в <code>candidates</code> и его сходство Танимото с <code>query</code>; <code>None</code>, если <code>candidates</code> пуст.</dd>
+<dt>Ошибки</dt><dd>Нет.</dd>
+</dl>
+</div>
+
+<h3 id="cs-consensus">6.4 <code>consensus_rank</code></h3>
+<p>
+Комбинирует оценки разных методов, которые могут работать в несовместимых числовых
+шкалах — энергию связывания докинга (чем меньше, тем лучше, в единицах вроде
+ккал/моль) и оценку сходства (чем больше, тем лучше, 0&ndash;1) нельзя усреднять
+напрямую. <code>consensus_rank</code> сначала переводит оценки каждого метода в ранги
+внутри метода, затем комбинирует ранги.
+</p>
+<div class="api">
+<p class="sig"><code>enum RankMethod { AverageRank, Borda }</code></p>
+<p class="desc">Как ранги по методам комбинируются в одно консенсусное значение.</p>
+<dl class="meta">
+<dt>Варианты</dt><dd>
+<ul class="plist">
+<li><code>AverageRank</code> — среднее ранга каждого элемента (1 = лучший) по методам; меньшее значение на выходе лучше.</li>
+<li><code>Borda</code> — счёт Борда: каждый метод присваивает элементу <code>n_items - rank</code> баллов, сумма по методам; большее значение на выходе лучше.</li>
+</ul>
+</dd>
+</dl>
+</div>
+<div class="api">
+<p class="sig"><code>fn consensus_rank(scores: &amp;[Vec&lt;f64&gt;], higher_is_better: &amp;[bool], method: RankMethod) -&gt; Vec&lt;f64&gt;</code></p>
+<p class="desc">Комбинирует оценки по методам для одного набора элементов в одно консенсусное значение на элемент.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd>
+<ul class="plist">
+<li><code>scores</code> (<code>&amp;[Vec&lt;f64&gt;]</code>) — <code>scores[метод][элемент]</code>; каждый метод должен оценить каждый элемент (одинаковая длина).</li>
+<li><code>higher_is_better</code> (<code>&amp;[bool]</code>) — один флаг на метод; <code>true</code>, если для этого метода большая исходная оценка лучше (например, сходство), <code>false</code>, если меньшая исходная оценка лучше (например, энергия докинга). Ранжирование вычисляется из этого направления, а не из величины исходной оценки, так что методы с разными шкалами комбинируются осмысленно.</li>
+<li><code>method</code> (<code>RankMethod</code>) — правило комбинирования.</li>
+</ul>
+</dd>
+<dt>Возвращает</dt><dd><code>Vec&lt;f64&gt;</code> — одно консенсусное значение на элемент, индексация та же, что и в векторах оценок каждого метода. Интерпретация (меньше-лучше или больше-лучше) зависит от <code>method</code> (см. <code>RankMethod</code>).</dd>
+<dt>Ошибки</dt><dd>Паника, если <code>scores.len() != higher_is_better.len()</code>, либо если векторы оценок методов не все одинаковой длины.</dd>
+</dl>
+</div>
+
+<h2 id="docking">7. Справочник <code>docking</code></h2>
+<p>
+Жёсткий (rigid-body) молекулярный докинг: сетка связывающего сайта, типизация атомов и
+эмпирическая скоринговая функция AutoDock Vina, поиск позы методом симулированного
+отжига. Область действия: жёсткий рецептор, жёсткий лиганд — 3 трансляционные + 3
+вращательные степени свободы. Нет гибкости торсий лиганда и нет гибкости боковых цепей
+рецептора (см. §9).
+</p>
+
+<h3 id="dk-grid">7.1 <code>GridBox</code></h3>
+<div class="api">
+<p class="sig"><code>struct GridBox { center: Vec3, size: Vec3 }</code></p>
+<p class="desc">Параллельная осям координат область поиска докинга: регион связывающего сайта, в котором закреплена поза лиганда, заданный центром и полными протяжённостями по каждой оси.</p>
+<dl class="meta">
+<dt>Поля</dt><dd><code>center</code> (<code class="ptype">Vec3</code>) — центр области. <code>size</code> (<code class="ptype">Vec3</code>) — полная протяжённость по x/y/z (не половина).</dd>
+</dl>
+</div>
+<div class="api">
+<p class="sig"><code>fn GridBox::new(center: Vec3, size: Vec3) -&gt; Self</code></p>
+<p class="desc">Строит область поиска.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd><code>center</code>, <code>size</code> (<code>Vec3</code>).</dd>
+<dt>Возвращает</dt><dd><code>GridBox</code>.</dd>
+<dt>Ошибки</dt><dd>Нет.</dd>
+</dl>
+</div>
+<div class="api">
+<p class="sig"><code>fn contains(&amp;self, point: Vec3) -&gt; bool</code></p>
+<p class="desc">Проверяет, лежит ли точка внутри области.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd><code>point</code> (<code>Vec3</code>).</dd>
+<dt>Возвращает</dt><dd><code>bool</code> — <code>true</code> тогда и только тогда, когда расстояние от <code>point</code> до <code>center</code> по каждой оси не превышает половины <code>size</code> по этой оси.</dd>
+<dt>Ошибки</dt><dd>Нет.</dd>
+</dl>
+</div>
+<div class="api">
+<p class="sig"><code>fn sample(&amp;self, rng: &amp;mut impl Rng) -&gt; Vec3</code></p>
+<p class="desc">Выбирает точку равномерно случайно внутри области.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd><code>rng</code> (<code>&amp;mut impl Rng</code>) — генератор случайных чисел (крейт <code>rand</code>).</dd>
+<dt>Возвращает</dt><dd><code>Vec3</code> — равномерно распределена внутри области; <code>contains()</code> на результате всегда <code>true</code>.</dd>
+<dt>Ошибки</dt><dd>Нет.</dd>
+</dl>
+</div>
+
+<h3 id="dk-pose">7.2 <code>Pose</code></h3>
+<p>Жёсткое размещение лиганда: трансляция плюс поворот, построено на <code>nalgebra::Isometry3</code>/<code>UnitQuaternion</code>, а не на матрицах поворота, написанных вручную.</p>
+<div class="api">
+<p class="sig"><code>struct Pose { isometry: nalgebra::Isometry3&lt;f64&gt; }</code></p>
+<p class="desc">Жёсткое преобразование, применяемое относительно собственного начала координат лиганда.</p>
+<dl class="meta">
+<dt>Поля</dt><dd><code>isometry</code> (<code class="ptype">nalgebra::Isometry3&lt;f64&gt;</code>).</dd>
+</dl>
+</div>
+<div class="api">
+<p class="sig"><code>fn Pose::identity() -&gt; Self</code></p>
+<p class="desc">Тождественная поза (без трансляции, без поворота).</p>
+<dl class="meta">
+<dt>Параметры</dt><dd>Нет.</dd>
+<dt>Возвращает</dt><dd><code>Pose</code>.</dd>
+<dt>Ошибки</dt><dd>Нет.</dd>
+</dl>
+</div>
+<div class="api">
+<p class="sig"><code>fn Pose::new(translation: Vec3, rotation: UnitQuaternion&lt;f64&gt;) -&gt; Self</code></p>
+<p class="desc">Строит позу из явной трансляции и поворота.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd><code>translation</code> (<code>Vec3</code>); <code>rotation</code> (<code>UnitQuaternion&lt;f64&gt;</code>).</dd>
+<dt>Возвращает</dt><dd><code>Pose</code>.</dd>
+<dt>Ошибки</dt><dd>Нет.</dd>
+</dl>
+</div>
+<div class="api">
+<p class="sig"><code>fn Pose::random(rng: &amp;mut impl Rng, center: Vec3, radius: f64) -&gt; Self</code></p>
+<p class="desc">Поза со случайной равномерной ориентацией и трансляцией, выбранной равномерно в пределах <code>radius</code> от <code>center</code>.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd><code>rng</code> (<code>&amp;mut impl Rng</code>); <code>center</code> (<code>Vec3</code>); <code>radius</code> (<code>f64</code>).</dd>
+<dt>Возвращает</dt><dd><code>Pose</code>.</dd>
+<dt>Ошибки</dt><dd>Нет.</dd>
+</dl>
+</div>
+<div class="api">
+<p class="sig"><code>fn perturb(&amp;self, rng: &amp;mut impl Rng, translation_step: f64, rotation_step_radians: f64) -&gt; Self</code></p>
+<p class="desc">Близкая поза: поворот, возмущённый на небольшой случайный угол вокруг случайной оси, трансляция, возмущённая небольшим случайным смещением.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd><code>rng</code> (<code>&amp;mut impl Rng</code>); <code>translation_step</code> (<code>f64</code>) — максимальная величина смещения трансляции; <code>rotation_step_radians</code> (<code>f64</code>) — максимальная величина угла поворота, в радианах.</dd>
+<dt>Возвращает</dt><dd><code>Pose</code>.</dd>
+<dt>Ошибки</dt><dd>Нет.</dd>
+</dl>
+</div>
+<div class="api">
+<p class="sig"><code>fn apply(&amp;self, points: &amp;[Vec3]) -&gt; Vec&lt;Vec3&gt;</code></p>
+<p class="desc">Преобразует набор точек этой позой.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd><code>points</code> (<code>&amp;[Vec3]</code>) — точки в собственной системе координат лиганда, как правило — координаты его конформера.</dd>
+<dt>Возвращает</dt><dd><code>Vec&lt;Vec3&gt;</code> — те же точки после применения <code>self.isometry</code>; поворот сохраняет попарные расстояния.</dd>
+<dt>Ошибки</dt><dd>Нет.</dd>
+</dl>
+</div>
+
+<h3 id="dk-atomtype">7.3 Типизация атомов (модуль <code>atom_type</code>)</h3>
+<p>
+Типизация атомов XS (производная от X-Score) AutoDock Vina, упрощённая до грубой
+категории, которую фактически используют пять скоринговых членов из §7.4. Радиусы
+Ван-дер-Ваальса и исключение серы/фосфора из статуса донор/акцептор/гидрофобный
+проверены по эталонной реализации Vina (<code>forlilab/AutoDock-Vina</code>,
+<code>model.cpp::assign_types()</code>, <code>atom_constants.h</code>); сама
+классификация донор/акцептор — приближение, документировано отдельно ниже.
+</p>
+<div class="api">
+<p class="sig"><code>enum DockingAtomType { Hydrophobic, Donor, Acceptor, DonorAcceptor, Other }</code></p>
+<p class="desc">Грубая категория атома, используемая скоринговыми членами.</p>
+<dl class="meta">
+<dt>Варианты</dt><dd>
+<ul class="plist">
+<li><code>Hydrophobic</code>, <code>Donor</code>, <code>Acceptor</code>, <code>DonorAcceptor</code>.</li>
+<li><code>Other</code> — безусловно включает серу и фосфор (проверено: схема XS Vina считает <code>S_P</code>/<code>P_P</code> ни донором, ни акцептором, ни гидрофобным независимо от замещения; комментарий в исходнике: «формулировка X-Score, судя по всему, игнорирует SA»). Проверено тестом: <code>thiol_sulfur_is_neither_donor_nor_acceptor_nor_hydrophobic</code>.</li>
+</ul>
+</dd>
+</dl>
+</div>
+<div class="api">
+<p class="sig"><code>fn classify(mol: &amp;MolGraph, id: AtomId) -&gt; DockingAtomType</code></p>
+<p class="desc">Классифицирует один атом в <code>DockingAtomType</code>.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd><code>mol</code> (<code>&amp;MolGraph</code>); <code>id</code> (<code>AtomId</code>) — классифицируемый атом.</dd>
+<dt>Возвращает</dt><dd><code>DockingAtomType</code> — металл (Na, Mg, K, Ca, Mn, Fe, Co, Ni, Cu, Zn, Cd, Hg, U) всегда <code>Donor</code> (проверено: <code>Met_D</code> у Vina). Иначе: N/O — <code>DonorAcceptor</code>, если у него есть хотя бы один водород, <code>Acceptor</code> — если нет. Углерод без соседей N/O/P/S, либо галоген (F/Cl/Br/I), — <code>Hydrophobic</code>. Всё остальное, включая весь S и P, — <code>Other</code>.</dd>
+<dt>Ошибки</dt><dd>Нет.</dd>
+</dl>
+<div class="todo"><span class="todo-label">Требует доработки</span>Классификация донор/акцептор аппроксимирована как «любой N/O — потенциальный акцептор» и «любой N/O/металл с хотя бы одним водородом — донор». Настоящая Vina вместо этого считывает это из вышестоящих типов атомов PDBQT (<code>NA</code>/<code>OA</code> против обычных <code>N</code>/<code>O</code>, и явного типа полярного водорода <code>HD</code>), назначаемых AutoDockTools/Meeko при подготовке лиганда — этап предобработки, которого у этого крейта нет. Приближение разрешающее: настоящая Vina исключает некоторые N/O из статуса акцептора (например, некоторые амидные или ароматические азоты), которые этот классификатор допускает. Это отдельный факт от проверенных радиусов и исключения серы/фосфора, описанных выше, которые не являются приближениями.</div>
+</div>
+<div class="api">
+<p class="sig"><code>fn vdw_radius(element: Element) -&gt; f64</code></p>
+<p class="desc">Радиус Ван-дер-Ваальса XS Vina для элемента.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd><code>element</code> (<code>Element</code>).</dd>
+<dt>Возвращает</dt><dd><code>f64</code> — в ангстремах, проверено по таблице <code>xs_vdw_radii</code> из <code>atom_constants.h</code>: C 1.9, N 1.8, O 1.7, S 2.0, P 2.1, F 1.5, Cl 1.8, Br 2.0, I 2.2, металлы 1.2; неперечисленные элементы переходят на 1.9 углерода.</dd>
+<dt>Ошибки</dt><dd>Нет.</dd>
+<dt>Примечания</dt><dd>Это специфичные для XS радиусы Vina, а не обычные радиусы Bondi — формула скоринга из §7.4 откалибрована именно под эти числа, так что замена таблицы радиусов изменила бы смысл каждого веса в <code>ScoreWeights</code>.</dd>
+</dl>
+</div>
+
+<h3 id="dk-scoring">7.4 Скоринг (модуль <code>scoring</code>)</h3>
+<p>
+Эмпирическая попарная скоринговая функция AutoDock Vina (O. Trott, A. J. Olson,
+<em>J. Comput. Chem.</em> 31, 455&ndash;461, 2010). Каждый вес и формула ниже проверены
+по эталонной реализации Vina (<code>forlilab/AutoDock-Vina</code>,
+<code>potentials.h</code>, веса по умолчанию в <code>main.cpp</code>).
+</p>
+<div class="api">
+<p class="sig"><code>struct ScoreWeights { gauss1_weight: f64, gauss2_weight: f64, repulsion_weight: f64, hydrophobic_weight: f64, hbond_weight: f64, cutoff: f64 }</code></p>
+<p class="desc">Пять весов членов и попарное расстояние отсечки.</p>
+<dl class="meta">
+<dt>Поля</dt><dd>
+<ul class="plist">
+<li><code>gauss1_weight</code> (<code class="ptype">f64</code>) — по умолчанию <code>-0.035579</code>.</li>
+<li><code>gauss2_weight</code> (<code class="ptype">f64</code>) — по умолчанию <code>-0.005156</code>.</li>
+<li><code>repulsion_weight</code> (<code class="ptype">f64</code>) — по умолчанию <code>0.840245</code>.</li>
+<li><code>hydrophobic_weight</code> (<code class="ptype">f64</code>) — по умолчанию <code>-0.035069</code>.</li>
+<li><code>hbond_weight</code> (<code class="ptype">f64</code>) — по умолчанию <code>-0.587439</code>.</li>
+<li><code>cutoff</code> (<code class="ptype">f64</code>) — по умолчанию <code>8.0</code> (ангстрем); пары за пределами этого расстояния между центрами не вносят вклада.</li>
+</ul>
+</dd>
+<dt>Default</dt><dd>Шесть значений выше, совпадающих с опубликованными весами Vina по умолчанию.</dd>
+</dl>
+</div>
+<div class="api">
+<p class="sig"><code>fn score_pose(receptor: &amp;MolGraph, receptor_coords: &amp;[Vec3], ligand: &amp;MolGraph, ligand_coords: &amp;[Vec3], weights: &amp;ScoreWeights) -&gt; f64</code></p>
+<p class="desc">Суммирует пять членов Vina по каждой паре атомов рецептор/лиганд в пределах <code>weights.cutoff</code> друг от друга.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd>
+<ul class="plist">
+<li><code>receptor</code>, <code>ligand</code> (<code>&amp;MolGraph</code>) — две молекулы.</li>
+<li><code>receptor_coords</code>, <code>ligand_coords</code> (<code>&amp;[Vec3]</code>) — координаты в том же порядке индексов, что <code>receptor.atoms()</code>/<code>ligand.atoms()</code>; <code>ligand_coords</code> обычно результат вызова <code>Pose::apply</code> (§7.2) — сама эта функция не выполняет никакого преобразования.</li>
+<li><code>weights</code> (<code>&amp;ScoreWeights</code>) — веса членов и отсечка.</li>
+</ul>
+</dd>
+<dt>Возвращает</dt><dd><code>f64</code> — необработанная взвешенная сумма, в единицах, которые Vina называет ккал/моль, для полностью жёсткой системы (см. примечания).</dd>
+<dt>Ошибки</dt><dd>Нет.</dd>
+<dt>Примечания</dt><dd>
+Для каждой пары поверхностное расстояние <code>d = расстояние_между_центрами - vdw_radius(a) - vdw_radius(b)</code>; суммируются пять взвешенных членов:
+<ul class="plist">
+<li><code>gauss1(d) = exp(-(d/0.5)^2)</code></li>
+<li><code>gauss2(d) = exp(-((d-3.0)/2.0)^2)</code></li>
+<li><code>repulsion(d) = d^2</code>, если <code>d &lt;= 0</code>, иначе <code>0</code></li>
+<li><code>hydrophobic(d)</code>: <code>1</code>, если <code>d &lt;= 0.5</code>, <code>0</code>, если <code>d &gt;= 1.5</code>, линейная рампа между — только когда оба атома типизированы как <code>Hydrophobic</code></li>
+<li><code>hbond(d)</code>: <code>1</code>, если <code>d &lt;= -0.7</code>, <code>0</code>, если <code>d &gt;= 0.0</code>, линейная рампа между — только для пары <code>Donor</code>/<code>Acceptor</code></li>
+</ul>
+Это реализует только необработанную взвешенную попарную сумму — ровно то, до чего
+сводится сама Vina для полностью жёсткого докинга (ноль вращаемых связей). Поправка
+«Nrot» у Vina делит сумму на <code>1 + 0.05846 * N_tors</code>, что равно <code>1</code>
+(не действует) при <code>N_tors = 0</code>; здесь она опущена, поскольку у этого крейта
+нет торсий лиганда для подсчёта, а не потому, что её забыли добавить. Член-«клей» для
+макроциклов (пары псевдоатомов, отсечка 20 Å) также опущен как неприменимый за пределами
+функции раскрытия макроциклических колец Vina.
+</dd>
+</dl>
+</div>
+
+<h3 id="dk-search">7.5 Поиск позы (модуль <code>search</code>)</h3>
+<div class="api">
+<p class="sig"><code>struct SearchConfig { n_steps: usize, initial_temperature: f64, cooling_rate: f64, translation_step: f64, rotation_step_radians: f64 }</code></p>
+<p class="desc">Параметры поиска позы методом симулированного отжига.</p>
+<dl class="meta">
+<dt>Поля</dt><dd>
+<ul class="plist">
+<li><code>n_steps</code> (<code class="ptype">usize</code>) — по умолчанию <code>2000</code>.</li>
+<li><code>initial_temperature</code> (<code class="ptype">f64</code>) — по умолчанию <code>2.0</code>.</li>
+<li><code>cooling_rate</code> (<code class="ptype">f64</code>) — умножает температуру после каждого шага; должно быть в <code>(0, 1]</code>. По умолчанию <code>0.999</code>.</li>
+<li><code>translation_step</code> (<code class="ptype">f64</code>) — по умолчанию <code>0.5</code> (Å), передаётся в <code>Pose::perturb</code>.</li>
+<li><code>rotation_step_radians</code> (<code class="ptype">f64</code>) — по умолчанию <code>0.3</code>, передаётся в <code>Pose::perturb</code>.</li>
+</ul>
+</dd>
+</dl>
+</div>
+<div class="api">
+<p class="sig"><code>struct DockingResult { pose: Pose, score: f64 }</code></p>
+<p class="desc">Лучшая поза, найденная <code>search_pose</code>, и её оценка.</p>
+<dl class="meta">
+<dt>Поля</dt><dd><code>pose</code> (<code class="ptype">Pose</code>); <code>score</code> (<code class="ptype">f64</code>) — из <code>score_pose</code>, меньше — лучше.</dd>
+</dl>
+</div>
+<div class="api">
+<p class="sig"><code>fn search_pose(receptor: &amp;MolGraph, receptor_coords: &amp;[Vec3], ligand: &amp;MolGraph, ligand_coords: &amp;[Vec3], grid: &amp;GridBox, weights: &amp;ScoreWeights, config: &amp;SearchConfig, rng: &amp;mut impl Rng) -&gt; DockingResult</code></p>
+<p class="desc">Поиск позы методом симулированного отжига для жёсткого тела.</p>
+<dl class="meta">
+<dt>Параметры</dt><dd>
+<ul class="plist">
+<li><code>receptor</code>, <code>ligand</code> (<code>&amp;MolGraph</code>); <code>receptor_coords</code>, <code>ligand_coords</code> (<code>&amp;[Vec3]</code>) — как в <code>score_pose</code>.</li>
+<li><code>grid</code> (<code>&amp;GridBox</code>) — регион, из которого берётся начальная случайная поза.</li>
+<li><code>weights</code> (<code>&amp;ScoreWeights</code>).</li>
+<li><code>config</code> (<code>&amp;SearchConfig</code>).</li>
+<li><code>rng</code> (<code>&amp;mut impl Rng</code>).</li>
+</ul>
+</dd>
+<dt>Возвращает</dt><dd><code>DockingResult</code> — поза с лучшей оценкой, встреченная за весь прогон.</dd>
+<dt>Ошибки</dt><dd>Нет.</dd>
+<dt>Примечания</dt><dd>Начинает со случайной позы внутри <code>grid</code> (радиус трансляции = половина наименьшего измерения области). Каждый шаг возмущает текущую позу, вычисляет её оценку и принимает её безусловно, если она лучше, либо с вероятностью Метрополиса <code>exp((текущая_оценка - оценка_кандидата) / температура)</code> иначе; температура умножается на <code>config.cooling_rate</code> каждый шаг. Ищет только жёсткое размещение лиганда (3 трансляционные + 3 вращательные степени свободы) — не вращает отдельные торсии (см. §9).</dd>
+</dl>
+</div>
+
+<h2 id="examples">8. Примеры использования</h2>
+<p>
+Каждый пример использует только документированные выше сигнатуры. <code>core-chem</code>,
+<code>chem-io</code> и <code>chem-descriptors</code> — внутренние крейты репозитория (не
+опубликованы на crates.io); вставьте каждую функцию <code>fn main</code> в тестовый
+бинарник внутри репозитория (например, <code>crates/core-chem/examples/demo.rs</code>,
+запуск — <code>cargo run -p core-chem --example demo</code>) либо в <code>#[test]</code>.
+Числовые результаты в комментариях совпадают с набором тестов этого репозитория.
+</p>
+
+<p class="ex-title">8.1 Разбор строки SMILES и просмотр атомов</p>
+<p class="ex-types">Ключевые переменные: <code>mol: MolGraph</code>; <code>id: AtomId</code>; <code>atom: &amp;Atom</code> (переменная цикла); <code>total_h: u32</code>.</p>
+<pre><code>use core_chem::parse_smiles;
+
+fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
+    <span class="cm">// Этанол: CH3-CH2-OH</span>
+    let mol = parse_smiles("CCO")?;
+    assert_eq!(mol.n_atoms(), 3);
+    assert_eq!(mol.n_bonds(), 2);
+
+    for (id, atom) in mol.atoms() {
+        println!(
+            "{:?}: {} (неявных H = {})",
+            id,
+            atom.element.symbol(),
+            mol.hydrogen_count(id)
+        );
+    }
+
+    let total_h: u32 = mol.atoms().map(|(id, _)| mol.hydrogen_count(id) as u32).sum();
+    assert_eq!(total_h, 6); <span class="cm">// C2H6O</span>
+
+    mol.validate()?;
+    Ok(())
+}</code></pre>
+
+<p class="ex-title">8.2 Обход связей и соседей</p>
+<p class="ex-types">Ключевые переменные: <code>mol: MolGraph</code>; <code>first: AtomId</code>; <code>neighbor: AtomId</code>; <code>bond: &amp;Bond</code>.</p>
+<pre><code>use core_chem::parse_smiles;
+
+fn main() {
+    let mol = parse_smiles("CCO").unwrap();
+    let (first, _) = mol.atoms().next().unwrap(); <span class="cm">// первый атом углерода</span>
+
+    for neighbor in mol.neighbors(first) {
+        let bond = mol.bond_between(first, neighbor).unwrap();
+        println!("{:?} -- {:?} ({:?})", first, neighbor, bond.order);
+    }
+}</code></pre>
+
+<p class="ex-title">8.3 Построение <code>MolGraph</code> вручную</p>
+<p>Этанол, построенный непосредственно из литералов <code>Atom</code>/<code>Bond</code> вместо разбора SMILES.</p>
+<p class="ex-types">Ключевые переменные: <code>mol: MolGraph</code>; <code>c1: AtomId</code>, <code>c2: AtomId</code>, <code>o1: AtomId</code>.</p>
+<pre><code>use core_chem::{Atom, Bond, BondOrder, Element, MolGraph, Stereo};
+
+fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
+    let mut mol = MolGraph::new();
+
+    let new_carbon = |mol: &amp;mut MolGraph| {
+        mol.add_atom(Atom {
+            element: Element::C,
+            formal_charge: 0,
+            isotope: None,
+            aromatic: false,
+            stereo: Stereo::None,
+            explicit_h: None,
+        })
+    };
+
+    let c1 = new_carbon(&amp;mut mol);
+    let c2 = new_carbon(&amp;mut mol);
+    let o1 = mol.add_atom(Atom {
+        element: Element::O,
+        formal_charge: 0,
+        isotope: None,
+        aromatic: false,
+        stereo: Stereo::None,
+        explicit_h: None,
+    });
+
+    mol.add_bond(Bond { source: c1, target: c2, order: BondOrder::Single, stereo: Stereo::None })?;
+    mol.add_bond(Bond { source: c2, target: o1, order: BondOrder::Single, stereo: Stereo::None })?;
+
+    assert_eq!(mol.hydrogen_count(c1), 3); <span class="cm">// CH3-</span>
+    assert_eq!(mol.hydrogen_count(c2), 2); <span class="cm">// -CH2-</span>
+    assert_eq!(mol.hydrogen_count(o1), 1); <span class="cm">// -OH</span>
+
+    mol.validate()?;
+    Ok(())
+}</code></pre>
+
+<p class="ex-title">8.4 Валидация обнаруживает химически невозможную структуру</p>
+<p class="ex-types">Ключевые переменные: <code>mol: MolGraph</code>; <code>e: ChemError</code> (в ветке <code>Err</code>).</p>
+<pre><code>use core_chem::parse_smiles;
+
+fn main() {
+    <span class="cm">// Пять одинарных связей к одному атому углерода: синтаксически валидный SMILES,</span>
+    <span class="cm">// но химически невозможно (максимальная валентность углерода — 4).</span>
+    let mol = parse_smiles("CC(C)(C)(C)C").unwrap();
+    match mol.validate() {
+        Ok(()) =&gt; println!("валидна"),
+        Err(e) =&gt; println!("отклонена: {e}"),
+    }
+}</code></pre>
+
+<p class="ex-title">8.5 Канонический SMILES для двух записей этанола</p>
+<p>
+<code>CCO</code> и <code>OCC</code> — обе этанол. Прямое сравнение строк сообщает, что они
+разные; сравнение их канонических форм сообщает, что они идентичны.
+</p>
+<p class="ex-types">Ключевые переменные: <code>a: String</code>, <code>b: String</code> — результат канонического SMILES.</p>
+<pre><code>use core_chem::{parse_smiles, to_canonical_smiles};
+
+fn main() {
+    let a = to_canonical_smiles(&amp;parse_smiles("CCO").unwrap());
+    let b = to_canonical_smiles(&amp;parse_smiles("OCC").unwrap());
+
+    assert_eq!(a, b); <span class="cm">// идентичные канонические строки для одной молекулы</span>
+    println!("этанол канонизируется в: {a}");
+}</code></pre>
+
+<p class="ex-title">8.6 Канонический SMILES для молекулы побольше (аспирин)</p>
+<p class="ex-types">Ключевые переменные: <code>a: String</code>, <code>b: String</code>.</p>
+<pre><code>use core_chem::{parse_smiles, to_canonical_smiles};
+
+fn main() {
+    let a = to_canonical_smiles(&amp;parse_smiles("CC(=O)Oc1ccccc1C(=O)O").unwrap());
+    let b = to_canonical_smiles(&amp;parse_smiles("OC(=O)c1ccccc1OC(C)=O").unwrap());
+
+    assert_eq!(a, b, "обе записи аспирина должны канонизироваться идентично");
+    println!("аспирин канонизируется в: {a}");
+}</code></pre>
+
+<p class="ex-title">8.7 Ароматичность: бензол, записанный двумя способами</p>
+<p class="ex-types">Ключевые переменные: <code>a: String</code>, <code>b: String</code>.</p>
+<pre><code>use core_chem::{parse_smiles, to_canonical_smiles};
+
+fn main() {
+    let a = to_canonical_smiles(&amp;parse_smiles("c1ccccc1").unwrap());
+    let b = to_canonical_smiles(&amp;parse_smiles("c1ccc(cc1)").unwrap()); <span class="cm">// то же кольцо, другая расстановка скобок</span>
+
+    assert_eq!(a, b);
+    println!("бензол канонизируется в: {a}");
+}</code></pre>
+
+<p class="ex-title">8.8 Фьюженные ароматические кольца: нафталин</p>
+<p>
+Нафталин — два бензольных кольца, слитые по общей связи; каждый мостиковый атом углерода
+лежит сразу на трёх ароматических кольцевых связях. Плоское приближение «1.5 электрона на
+ароматическую связь» дало бы для такого атома 3 &times; 1.5 = 4.5, что превышает
+валентность углерода 4, и <code>validate()</code> отверг бы его. Шаг кекулизации
+<code>core-chem</code> (§3.2) сначала приводит связи к альтернирующей одинарно-двойной
+картине. См. также §8.13 — тот же механизм на гетероароматических кольцах.
+</p>
+<p class="ex-types">Ключевые переменные: <code>a: String</code>, <code>b: String</code>; <code>mol: MolGraph</code>; <code>total_h: u32</code>.</p>
+<pre><code>use core_chem::{parse_smiles, to_canonical_smiles};
+
+fn main() {
+    let a = to_canonical_smiles(&amp;parse_smiles("c1ccc2ccccc2c1").unwrap());
+    let b = to_canonical_smiles(&amp;parse_smiles("c1ccc2c(c1)cccc2").unwrap());
+    assert_eq!(a, b);
+
+    let mol = parse_smiles(&amp;a).unwrap();
+    assert_eq!(mol.n_atoms(), 10);
+    assert_eq!(mol.n_bonds(), 11); <span class="cm">// 10 связей колец + 1 общая связь слияния</span>
+    mol.validate().unwrap();
+
+    let total_h: u32 = mol.atoms().map(|(id, _)| mol.hydrogen_count(id) as u32).sum();
+    assert_eq!(total_h, 8); <span class="cm">// нафталин = C10H8</span>
+}</code></pre>
+
+<p class="ex-title">8.9 Кофеин</p>
+<p>
+Кофеин (1,3,7-триметилксантин, C8H10N4O2), записанный с явными двойными связями, а не
+через атомы в нижнем регистре, так что его слитая пяти-шестичленная кольцевая система не
+зависит от обработки ароматичности.
+</p>
+<p class="ex-types">Ключевые переменные: <code>mol: MolGraph</code>; <code>c: usize</code>, <code>n: usize</code>, <code>o: usize</code>; <code>h: u32</code>.</p>
+<pre><code>use core_chem::{parse_smiles, Element};
+
+fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
+    let mol = parse_smiles("CN1C=NC2=C1C(=O)N(C)C(=O)N2C")?;
+
+    let c = mol.atoms().filter(|(_, a)| a.element == Element::C).count();
+    let n = mol.atoms().filter(|(_, a)| a.element == Element::N).count();
+    let o = mol.atoms().filter(|(_, a)| a.element == Element::O).count();
+    let h: u32 = mol.atoms().map(|(id, _)| mol.hydrogen_count(id) as u32).sum();
+
+    assert_eq!((c, n, o, h), (8, 4, 2, 10)); <span class="cm">// кофеин = C8H10N4O2</span>
+    mol.validate()?;
+    Ok(())
+}</code></pre>
+
+<p class="ex-title">8.10 Чтение строки SDF через <code>chem-io</code></p>
+<p class="ex-types">Ключевые переменные: <code>mols: Vec&lt;MolGraph&gt;</code>; <code>mol: &amp;MolGraph</code>; <code>carbons: usize</code>, <code>oxygens: usize</code>.</p>
+<pre><code>use chem_io::read_sdf_string;
+use core_chem::Element;
+
+const ASPIRIN_SDF: &amp;str = r#"aspirin
+
+
+ 13 13  0  0  0  0  0  0  0  0999 V2000
+    0.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    1.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    1.5000    0.8000    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0
+    1.5000   -0.8000    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0
+    2.5000   -0.8000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    3.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    4.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    4.5000   -0.8000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    4.0000   -1.6000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    3.0000   -1.6000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    5.0000    0.8000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    6.0000    0.8000    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0
+    4.5000    1.6000    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0  0  0  0
+  2  3  2  0  0  0  0
+  2  4  1  0  0  0  0
+  4  5  1  0  0  0  0
+  5  6  4  0  0  0  0
+  6  7  4  0  0  0  0
+  7  8  4  0  0  0  0
+  8  9  4  0  0  0  0
+  9 10  4  0  0  0  0
+ 10  5  4  0  0  0  0
+  7 11  1  0  0  0  0
+ 11 12  2  0  0  0  0
+ 11 13  1  0  0  0  0
+M  END
+$$$$
+"#;
+
+fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
+    let mols = read_sdf_string(ASPIRIN_SDF)?;
+    let mol = &amp;mols[0];
+
+    let carbons = mol.atoms().filter(|(_, a)| a.element == Element::C).count();
+    let oxygens = mol.atoms().filter(|(_, a)| a.element == Element::O).count();
+    assert_eq!((mol.n_atoms(), carbons, oxygens), (13, 9, 4));
+
+    mol.validate()?;
+    Ok(())
+}</code></pre>
+
+<p class="ex-title">8.11 Чтение строки MOL2</p>
+<p class="ex-types">Ключевые переменные: <code>mols: Vec&lt;MolGraph&gt;</code>.</p>
+<pre><code>use chem_io::read_mol2_string;
+
+const WATER_MOL2: &amp;str = r#"@&lt;TRIPOS&gt;MOLECULE
+water
+ 3 2 0 0 0
+SMALL
+NO_CHARGES
+
+@&lt;TRIPOS&gt;ATOM
+      1 O1          0.0000    0.0000    0.0000 O.3       1 MOL       0.0000
+      2 H1          0.9572    0.0000    0.0000 H         1 MOL       0.0000
+      3 H2         -0.2400    0.9266    0.0000 H         1 MOL       0.0000
+@&lt;TRIPOS&gt;BOND
+     1     1     2 1
+     2     1     3 1
+"#;
+
+fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
+    let mols = read_mol2_string(WATER_MOL2)?;
+    assert_eq!(mols[0].n_atoms(), 3);
+    assert_eq!(mols[0].n_bonds(), 2);
+    Ok(())
+}</code></pre>
+
+<p class="ex-title">8.12 Чтение строки XYZ (связи выводятся из геометрии)</p>
+<p class="ex-types">Ключевые переменные: <code>xyz: &amp;str</code>; <code>mols: Vec&lt;MolGraph&gt;</code>.</p>
+<pre><code>use chem_io::read_xyz_string;
+
+fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
+    let xyz = "3\nwater\n\
+               O 0.000000 0.000000 0.117300\n\
+               H 0.756950 0.000000 -0.469200\n\
+               H -0.756950 0.000000 -0.469200\n";
+
+    <span class="cm">// XYZ не содержит информации о связях; chem-io выводит связи из</span>
+    <span class="cm">// межатомных расстояний и ковалентных радиусов перед конвертацией.</span>
+    let mols = read_xyz_string(xyz)?;
+    assert_eq!(mols[0].n_atoms(), 3);
+    assert_eq!(mols[0].n_bonds(), 2); <span class="cm">// выведенные связи O-H, O-H</span>
+    Ok(())
+}</code></pre>
+
+<p class="ex-title">8.13 Кекулизация на фьюженном гетероцикле: индол</p>
+<p>
+Индол сливает бензольное кольцо с пиррольным по общей связи; два атома углерода слияния
+лежат на трёх ароматических кольцевых связях каждый, а пиррольный азот несёт явный H
+(<code>[nH]</code>), а не обычный нижний <code>n</code>. Шаг кекулизации (двудольное
+паросочетание по атомам, которым ещё требуется двойная связь) имеет отдельные тесты для
+пиридина, пиррола, фурана, тиофена, индола и имидазола (два по-разному типизированных
+азота в одном кольце), в дополнение к нафталину (§8.8).
+</p>
+<p class="ex-types">Ключевые переменные: <code>mol: MolGraph</code>; <code>total_h: u32</code>.</p>
+<pre><code>use core_chem::parse_smiles;
+
+fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
+    let mol = parse_smiles("c1ccc2[nH]ccc2c1")?;
+    assert_eq!(mol.n_atoms(), 9);
+
+    let total_h: u32 = mol.atoms().map(|(id, _)| mol.hydrogen_count(id) as u32).sum();
+    assert_eq!(total_h, 7); <span class="cm">// индол = C8H7N</span>
+
+    mol.validate()?; <span class="cm">// не прошло бы при одном лишь плоском приближении 1.5 на связь</span>
+    Ok(())
+}</code></pre>
+
+<p class="ex-title">8.14 TPSA аспирина</p>
+<p class="ex-types">Ключевые переменные: <code>aspirin: MolGraph</code>; <code>tpsa: f64</code>.</p>
+<pre><code>use chem_descriptors::calc_tpsa;
+use core_chem::parse_smiles;
+
+fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
+    let aspirin = parse_smiles("CC(=O)Oc1ccccc1C(=O)O")?;
+    let tpsa = calc_tpsa(&amp;aspirin);
+
+    <span class="cm">// эфирный C=O (17.07) + эфирный O (9.23) + карбоксильный C=O (17.07)</span>
+    <span class="cm">// + карбоксильный -OH (20.23) = 63.60, совпадает с часто упоминаемым значением PubChem.</span>
+    assert!((tpsa - 63.60).abs() &lt; 0.01);
+    println!("TPSA аспирина = {tpsa:.2} A^2");
+    Ok(())
+}</code></pre>
+
+<p class="ex-title">8.15 Запуск полного реестра дескрипторов</p>
+<p>
+Эта молекула получена из <code>parse_smiles</code> (только топология, без конформера),
+поэтому <code>RadiusOfGyration</code> в выведенной карте возвращается как
+<code>NaN</code>; случай с конформером — в §8.16.
+</p>
+<p class="ex-types">Ключевые переменные: <code>mol: MolGraph</code>; <code>registry: DescriptorRegistry</code>; <code>values: HashMap&lt;&amp;str, f64&gt;</code>; <code>names: Vec&lt;&amp;&amp;str&gt;</code>.</p>
+<pre><code>use chem_descriptors::DescriptorRegistry;
+use core_chem::parse_smiles;
+
+fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
+    let mol = parse_smiles("CC(=O)Oc1ccccc1C(=O)O")?; <span class="cm">// аспирин</span>
+    let registry = DescriptorRegistry::with_defaults();
+    let values = registry.compute_all(&amp;mol);
+
+    let mut names: Vec&lt;_&gt; = values.keys().collect();
+    names.sort();
+    for name in names {
+        println!("{name}: {:.3}", values[name]);
+    }
+    Ok(())
+}</code></pre>
+
+<p class="ex-title">8.16 От строки SDF к радиусу инерции</p>
+<p>Чтение строки SDF сохраняет её 3D-координаты как конформер (§4.2), что требуется <code>RadiusOfGyration</code> (§5.6).</p>
+<p class="ex-types">Ключевые переменные: <code>mols: Vec&lt;MolGraph&gt;</code>; <code>mol: &amp;MolGraph</code>; <code>rg: f64</code>.</p>
+<pre><code>use chem_descriptors::{Descriptor, RadiusOfGyration};
+use chem_io::read_sdf_string;
+
+const ASPIRIN_SDF: &amp;str = r#"aspirin
+
+
+ 13 13  0  0  0  0  0  0  0  0999 V2000
+    0.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    1.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    1.5000    0.8000    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0
+    1.5000   -0.8000    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0
+    2.5000   -0.8000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    3.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    4.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    4.5000   -0.8000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    4.0000   -1.6000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    3.0000   -1.6000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    5.0000    0.8000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    6.0000    0.8000    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0
+    4.5000    1.6000    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0  0  0  0
+  2  3  2  0  0  0  0
+  2  4  1  0  0  0  0
+  4  5  1  0  0  0  0
+  5  6  4  0  0  0  0
+  6  7  4  0  0  0  0
+  7  8  4  0  0  0  0
+  8  9  4  0  0  0  0
+  9 10  4  0  0  0  0
+ 10  5  4  0  0  0  0
+  7 11  1  0  0  0  0
+ 11 12  2  0  0  0  0
+ 11 13  1  0  0  0  0
+M  END
+$$$$
+"#;
+
+fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
+    let mols = read_sdf_string(ASPIRIN_SDF)?;
+    let mol = &amp;mols[0];
+
+    assert_eq!(mol.n_conformers(), 1); <span class="cm">// координаты SDF сохраняются как конформер</span>
+
+    let rg = RadiusOfGyration.compute(mol);
+    assert!(!rg.is_nan());
+    println!("радиус инерции аспирина (только тяжёлые атомы) = {rg:.3} A");
+    Ok(())
+}</code></pre>
+
+<p class="ex-title">8.17 Чтение строки PDB</p>
+<p>
+Этанол с явными связями <code>CONECT</code>, так что инференс связей по расстояниям не
+нужен. Колонки строятся через явные ширины полей, а не через буквально набранные пробелы.
+</p>
+<p class="ex-types">Ключевые переменные: <code>mols: Vec&lt;MolGraph&gt;</code>; <code>mol: &amp;MolGraph</code>; <code>conf: &amp;Conformer</code>.</p>
+<pre><code>use chem_io::read_pdb_string;
+
+<span class="cm">/// запись 1-6, серийный номер 7-11, имя 13-16, x 31-38, y 39-46, z 47-54, элемент 77-78.</span>
+fn atom_line(serial: i32, name4: &amp;str, x: f64, y: f64, z: f64, element: &amp;str) -&gt; String {
+    format!(
+        "HETATM{serial:&gt;5} {name4} ETH A   1    {x:&gt;8.3}{y:&gt;8.3}{z:&gt;8.3}  1.00  0.00          {element:&gt;2}"
+    )
+}
+
+fn conect_line(center: i32, others: &amp;[i32]) -&gt; String {
+    let mut s = format!("CONECT{center:&gt;5}");
+    for &amp;o in others {
+        s.push_str(&amp;format!("{o:&gt;5}"));
+    }
+    s
+}
+
+fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
+    let pdb = [
+        atom_line(1, " C1 ", 0.0, 0.0, 0.0, "C"),
+        atom_line(2, " C2 ", 1.5, 0.0, 0.0, "C"),
+        atom_line(3, " O1 ", 2.1, 1.3, 0.0, "O"),
+        conect_line(1, &amp;[2]),
+        conect_line(2, &amp;[1, 3]),
+        conect_line(3, &amp;[2]),
+        "END".to_string(),
+    ]
+    .join("\n");
+
+    let mols = read_pdb_string(&amp;pdb)?;
+    let mol = &amp;mols[0];
+    assert_eq!(mol.n_atoms(), 3);
+    assert_eq!(mol.n_bonds(), 2);
+
+    let total_h: u32 = mol.atoms().map(|(id, _)| mol.hydrogen_count(id) as u32).sum();
+    assert_eq!(total_h, 6); <span class="cm">// C2H6O</span>
+
+    <span class="cm">// Координаты PDB сохраняются как конформер, как и для SDF/MOL2/XYZ.</span>
+    let conf = mol.conformer(0).expect("координаты PDB должны стать конформером");
+    println!("координаты атома 1: ({}, {}, {})", conf.coords[1].x, conf.coords[1].y, conf.coords[1].z);
+    Ok(())
+}</code></pre>
+
+<p class="ex-title">8.18 Исправление заряд/валентность: оксоний и хлорид</p>
+<p>Демонстрирует исправленное поведение <code>charge_delta</code>, описанное в §3.2.</p>
+<p class="ex-types">Ключевые переменные: <code>oxonium: MolGraph</code>, <code>chloride: MolGraph</code>; <code>o_id: AtomId</code>, <code>cl_id: AtomId</code>.</p>
+<pre><code>use core_chem::parse_smiles;
+
+fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
+    <span class="cm">// Оксоний: заряженный O с одной настоящей связью (к C) и без явного H.</span>
+    <span class="cm">// Чтобы достичь катионной валентности O, равной 3 (как у H3O+), нужно 2 неявных H.</span>
+    let oxonium = parse_smiles("C[O+]")?;
+    let (o_id, _) = oxonium.atoms().nth(1).unwrap();
+    assert_eq!(oxonium.hydrogen_count(o_id), 2);
+    oxonium.validate()?;
+
+    <span class="cm">// Анион хлорида: нулевая оставшаяся связность (у Cl- 0 связей, не 2).</span>
+    let chloride = parse_smiles("[Cl-]")?;
+    let (cl_id, _) = chloride.atoms().next().unwrap();
+    assert_eq!(chloride.hydrogen_count(cl_id), 0);
+    chloride.validate()?;
+    Ok(())
+}</code></pre>
+
+<p class="ex-title">8.19 Принадлежность кольцу: межкольцевая связь бифенила</p>
+<p>
+Бифенил — два бензольных кольца, соединённые одной связью. Оба конца этой связи —
+кольцевые атомы, но сама связь не входит ни в одно из колец — именно это различие и
+призван делать <code>bond_in_ring</code> (§3.6).
+</p>
+<p class="ex-types">Ключевые переменные: <code>mol: MolGraph</code>; <code>in_ring: Vec&lt;bool&gt;</code>; <code>inter_ring: (BondId, &amp;Bond)</code>.</p>
+<pre><code>use core_chem::{parse_smiles, rings};
+
+fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
+    let mol = parse_smiles("c1ccccc1-c1ccccc1")?;
+    let in_ring = rings::atom_in_ring(&amp;mol);
+
+    let inter_ring = mol
+        .bonds()
+        .find(|(_, b)| {
+            in_ring[b.source.0 as usize]
+                &amp;&amp; in_ring[b.target.0 as usize]
+                &amp;&amp; !rings::bond_in_ring(&amp;mol, b.source, b.target, &amp;in_ring)
+        })
+        .expect("у бифенила ровно одна межкольцевая связь");
+
+    println!("межкольцевая связь: {:?} -- {:?}", inter_ring.1.source, inter_ring.1.target);
+    Ok(())
+}</code></pre>
+
+<p class="ex-title">8.20 ECFP-фингерпринты и сходство по Танимото/Dice</p>
+<p class="ex-types">Ключевые переменные: <code>fp_ethanol: Fingerprint</code>, <code>fp_propanol: Fingerprint</code>, <code>fp_benzene: Fingerprint</code>; <code>similar: f64</code>, <code>dissimilar: f64</code>.</p>
+<pre><code>use core_chem::{dice, ecfp, parse_smiles, tanimoto};
+
+fn main() {
+    let ethanol = parse_smiles("CCO").unwrap();
+    let propanol = parse_smiles("CCCO").unwrap();
+    let benzene = parse_smiles("c1ccccc1").unwrap();
+
+    let fp_ethanol = ecfp(&amp;ethanol, 2, 1024);
+    let fp_propanol = ecfp(&amp;propanol, 2, 1024);
+    let fp_benzene = ecfp(&amp;benzene, 2, 1024);
+
+    let similar = tanimoto(&amp;fp_ethanol, &amp;fp_propanol);
+    let dissimilar = tanimoto(&amp;fp_ethanol, &amp;fp_benzene);
+    assert!(similar &gt; dissimilar);
+    println!("этанол-пропанол танимото = {similar:.3}"); <span class="cm">// 0.333</span>
+    println!("этанол-бензол танимото = {dissimilar:.3}"); <span class="cm">// 0.000</span>
+
+    assert_eq!(dice(&amp;fp_ethanol, &amp;fp_ethanol), 1.0);
+}</code></pre>
+
+<p class="ex-title">8.21 Ранжирование кандидатов по сходству через <code>chem-scoring</code></p>
+<p class="ex-types">Ключевые переменные: <code>query: MolGraph</code>; <code>candidates: Vec&lt;MolGraph&gt;</code>; <code>scorer: TanimotoSimilarity</code>; <code>idx: usize</code>, <code>score: f64</code>.</p>
+<pre><code>use chem_scoring::{most_similar, ScoringFunction, TanimotoSimilarity};
+use core_chem::parse_smiles;
+
+fn main() {
+    let query = parse_smiles("CCO").unwrap(); <span class="cm">// этанол</span>
+    let candidates = vec![
+        parse_smiles("c1ccccc1").unwrap(), <span class="cm">// бензол, индекс 0</span>
+        parse_smiles("CCCO").unwrap(),     <span class="cm">// пропанол, индекс 1</span>
+    ];
+
+    let scorer = TanimotoSimilarity::default();
+    let direct = scorer.score(&amp;(query.clone(), candidates[1].clone()));
+    println!("{} (этанол против пропанола) = {direct:.3}", scorer.name());
+
+    let (idx, score) = most_similar(&amp;query, &amp;candidates, 2, 1024).unwrap();
+    assert_eq!(idx, 1, "пропанол (индекс 1) должен быть наиболее похож на этанол");
+    println!("наиболее похожий кандидат: индекс {idx}, оценка {score:.3}");
+}</code></pre>
+
+<p class="ex-title">8.22 Минимальный запуск докинга</p>
+<p>
+Две одноатомные (углеродные) «молекулы», выступающие в роли рецептора и лиганда, обе
+типизированы как <code>Hydrophobic</code> (§7.3). <code>score_pose</code> при точном
+контакте поверхностей (расстояние между центрами равно сумме радиусов Ван-дер-Ваальса
+XS двух атомов углерода, 1.9 + 1.9 = 3.8 Å) достигает значения, которое собственные
+тесты крейта документируют как теоретический оптимум для этой пары — около -0.0712.
+<code>search_pose</code>, запущенный со случайной позы где-то в области 10 Å, находит
+тот же оптимум.
+</p>
+<p class="ex-types">Ключевые переменные: <code>receptor: MolGraph</code>, <code>ligand: MolGraph</code>; <code>contact_score: f64</code>; <code>grid: GridBox</code>; <code>result: DockingResult</code>.</p>
+<pre><code>use core_chem::{parse_smiles, Vec3};
+use docking::{score_pose, search_pose, GridBox, ScoreWeights, SearchConfig};
+
+fn main() {
+    let receptor = parse_smiles("C").unwrap();
+    let receptor_coords = vec![Vec3::ZERO];
+    let ligand = parse_smiles("C").unwrap();
+    let ligand_coords = vec![Vec3::ZERO];
+    let weights = ScoreWeights::default();
+
+    <span class="cm">// Контакт поверхностей (d=0): расстояние между центрами равно сумме радиусов</span>
+    <span class="cm">// Ван-дер-Ваальса XS двух атомов углерода (1.9 + 1.9 = 3.8 A).</span>
+    let contact_score = score_pose(&amp;receptor, &amp;receptor_coords, &amp;ligand, &amp;[Vec3::new(3.8, 0.0, 0.0)], &amp;weights);
+    println!("оценка контакта поверхностей = {contact_score:.4}"); <span class="cm">// -0.0712</span>
+
+    let grid = GridBox::new(Vec3::ZERO, Vec3::new(10.0, 10.0, 10.0));
+    let config = SearchConfig { n_steps: 2000, ..SearchConfig::default() };
+    let mut rng = rand::rng();
+
+    let result = search_pose(&amp;receptor, &amp;receptor_coords, &amp;ligand, &amp;ligand_coords, &amp;grid, &amp;weights, &amp;config, &amp;mut rng);
+    println!("лучшая оценка search_pose = {:.4}", result.score);
+    assert!(result.score &lt; -0.05, "ожидался почти оптимальный контакт, получено {}", result.score);
+}</code></pre>
+
+<h2 id="limitations">9. Указатель известных ограничений</h2>
+<p>
+Каждое ограничение ниже документировано как пометка
+<span class="todo-label" style="background:var(--todo-bg);border:1px dashed var(--todo-border);padding:0.05rem 0.4rem;border-radius:4px;">Требует доработки</span>
+в соответствующей справочной записи. Этот раздел собирает их все в одном месте.
+</p>
+<table>
+<tr><th>Расположение</th><th>Сводка</th></tr>
+<tr><td>§3.1 (<code>Stereo</code>)</td><td>Маркеры направления связи и хиральности разбираются, но не преобразуются в дескрипторы стереохимии.</td></tr>
+<tr><td>§3.3 (<code>parse_smiles</code>)</td><td>Wildcard-атом <code>*</code> и синтаксис SMARTS не поддерживаются.</td></tr>
+<tr><td>§3.4 (<code>canonical_ranks</code>)</td><td>Тай-брейк не проверен для гипотетического неавтоморфного графа, который 1-WL уточнение не может разделить.</td></tr>
+<tr><td>§3.2 (модель валентности)</td><td><strong>Исправлено</strong>, не является текущим ограничением — ошибка знака в <code>charge_delta</code> для O/S/галогенов; см. пометку в §3.2 и демонстрацию в §8.18.</td></tr>
+<tr><td>§4.2 (<code>from_sdfrust_molecule</code>)</td><td>Dummy/query/R-group атомы и нестандартные query-типы связей MDL не конвертируются в химически значимые значения.</td></tr>
+<tr><td>§4.3 (PDB-ридер)</td><td>Мультимодельные файлы дают только первую модель; вывод элемента без колонок 77&ndash;78 — эвристика по имени.</td></tr>
+<tr><td>§5.4 (<code>MolLogP</code>)</td><td>Частичное покрытие типов атомов; непокрытые атомы переходят на обобщённое значение для своего элемента.</td></tr>
+<tr><td>§5.5 (<code>partial_charges_approx</code>)</td><td>Не проверено по опубликованной таблице параметров Gasteiger-Marsili.</td></tr>
+<tr><td>§7.3 (<code>classify</code>)</td><td>Классификация донор/акцептор — приближение к вышестоящей типизации PDBQT, которую этот крейт не выполняет; отдельный факт от проверенных радиусов и исключения серы/фосфора в том же модуле.</td></tr>
+</table>
+<p>
+Также не реализовано ни в одном месте репозитория: генератор конформеров (§3.7); формат
+файлов структур CML в <code>chem-io</code> (PDB реализован; SDF, MOL2, XYZ и PDB — четыре
+поддерживаемых формата); и, в <code>docking</code>, гибкость торсий лиганда и гибкость
+боковых цепей рецептора (§7 покрывает только жёсткое размещение — 3 трансляционные + 3
+вращательные степени свободы).
+</p>
+
+<hr>
+<footer>
+Справочник по API крейтов <code>core-chem</code>, <code>chem-io</code>,
+<code>chem-descriptors</code>, <code>chem-scoring</code> и <code>docking</code>
+репозитория <code>comp-chem</code>.
+</footer>
+
+</div>

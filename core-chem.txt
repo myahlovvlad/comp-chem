@@ -1,0 +1,569 @@
+Отлично. Ниже — практическая детализация: **(A)** фундаментальный модуль `core_chem` до уровня Rust-структур, трейтов и системы ошибок, и **(B)** схема экспорта MCP-инструментов для сквозного сценария `SMILES → докинг → MD-стабилизация`. В конце — как они стыкуются.
+
+---
+
+# A. `core_chem` — фундамент экосистемы
+
+## A.1. Философия дизайна
+
+Три решения, которые определяют всё остальное:
+
+1. **Arena-представление** (как в RDKit): атомы и связи хранятся в плотных `Vec`, а ссылки — через индексы (`AtomId`, `BondId`). Это даёт кэш-локальность, дешёвое клонирование и позволяет безопасно держать несколько «слоёв» (топология / конформеры / квантовые свойства) над одной и той же молекулой.
+2. **Разделение топологии (2D-граф) и геометрии (3D-конформеры)**. В `MolGraph` хранится только химия; координаты — в отдельном `ConformerSet`. Это критично: квантовая химия, докинг и MD работают с геометрией, а канонизация и дескрипторы — с топологией.
+3. **Трейты для расширяемости**. Дескрипторы, фингерпринты, форматы I/O — это трейты с регистрацией в runtime-реестре. Новый дескриптор добавляется одним `impl`, без правки ядра. Это и есть механизм, которым вы будете «наращивать» библиотеку годами.
+
+---
+
+## A.2. Базовые типы
+
+```rust
+// core_chem/src/types.rs
+
+use std::num::NonZeroU32;
+
+/// Плотный идентификатор атома внутри MolGraph.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
+pub struct AtomId(pub u32);
+
+/// Плотный идентификатор связи.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub struct BondId(pub u32);
+
+/// Химический элемент (компактное представление, покрывает таблицу Менделеева).
+/// Внутри — u8-код; публичный конструктор из символа/номера.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub struct Element(u8);
+impl Element {
+    pub const C: Self = Self(6);
+    pub const N: Self = Self(7);
+    pub const O: Self = Self(8);
+    pub const H: Self = Self(1);
+    // ...
+    pub fn from_symbol(s: &str) -> Option<Self> { /* lookup */ }
+    pub fn atomic_number(self) -> u8 { self.0 }
+    pub fn typical_valence(self) -> u8 { /* lookup */ }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum BondOrder { Single, Double, Triple, Aromatic, Other(u8) }
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Stereo { None, Up, Down, Unspecified }
+
+/// Атом — только химия, без координат.
+#[derive(Debug, Clone)]
+pub struct Atom {
+    pub element: Element,
+    pub formal_charge: i8,
+    pub isotope: Option<u16>,
+    pub aromatic: bool,
+    pub stereo: Stereo,
+    /// Явно заданное число водородов; None = рассчитать по валентности.
+    pub explicit_h: Option<u8>,
+}
+
+/// Связь.
+#[derive(Debug, Clone)]
+pub struct Bond {
+    pub source: AtomId,
+    pub target: AtomId,
+    pub order: BondOrder,
+    pub stereo: Stereo,
+}
+
+/// 3D-координата.
+#[derive(Debug, Clone, Copy)]
+pub struct Vec3 { pub x: f64, pub y: f64, pub z: f64 }
+
+/// Один конформер: координаты всех атомов + энергия (если известна).
+#[derive(Debug, Clone)]
+pub struct Conformer {
+    pub coords: Vec<Vec3>,       // длина == atoms.len()
+    pub energy_kcal: Option<f64>,
+    pub source: ConformerSource, // Generated | Docked | MdSnapshot | Experiment
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ConformerSource { Generated, Docked, MdSnapshot, Experiment, QuantumOptimized }
+```
+
+---
+
+## A.3. Ядро: `MolGraph`
+
+```rust
+// core_chem/src/mol.rs
+
+use std::collections::HashMap;
+
+/// Центральная сущность всей экосистемы.
+/// Топология + метаданные. Геометрия — в ConformerSet (см. ниже).
+#[derive(Debug, Clone)]
+pub struct MolGraph {
+    atoms: Vec<Atom>,
+    bonds: Vec<Bond>,
+    /// adjacency[atom] = список BondId, инцидентных атому.
+    adjacency: Vec<Vec<BondId>>,
+    /// Произвольные аннотации (имя, ID из базы, свойства).
+    metadata: HashMap<String, String>,
+}
+
+impl MolGraph {
+    pub fn new() -> Self { /* ... */ }
+
+    pub fn add_atom(&mut self, atom: Atom) -> AtomId { /* ... */ }
+    pub fn add_bond(&mut self, b: Bond) -> Result<BondId, ChemError> { /* валидация валентности */ }
+
+    pub fn atom(&self, id: AtomId) -> &Atom { &self.atoms[id.0 as usize] }
+    pub fn bond(&self, id: BondId) -> &Bond { &self.bonds[id.0 as usize] }
+    pub fn atoms(&self) -> impl Iterator<Item = (AtomId, &Atom)> { /* ... */ }
+    pub fn bonds(&self) -> impl Iterator<Item = (BondId, &Bond)> { /* ... */ }
+
+    pub fn neighbors(&self, id: AtomId) -> impl Iterator<Item = AtomId> + '_ {
+        self.adjacency[id.0 as usize].iter().map(move |&bid| {
+            let b = &self.bonds[bid.0 as usize];
+            if b.source == id { b.target } else { b.source }
+        })
+    }
+
+    /// Проверка валентностей всех атомов (с учётом implicit H).
+    pub fn validate(&self) -> Result<(), ChemError> { /* ... */ }
+
+    /// Число водородов на атоме с учётом explicit/implicit.
+    pub fn hydrogen_count(&self, id: AtomId) -> u8 { /* ... */ }
+}
+```
+
+### `ConformerSet` — отдельный слой геометрии
+
+```rust
+/// Владеет конформерами одной молекулы. Позволяет ленивую генерацию.
+pub struct ConformerSet {
+    mol: Arc<MolGraph>,          // разделяемая топология
+    conformers: Vec<Conformer>,
+    generator: Option<Box<dyn ConformerGenerator>>,
+}
+
+impl ConformerSet {
+    pub fn get(&self, idx: usize) -> Option<&Conformer> { self.conformers.get(idx) }
+    pub fn ensure(&mut self, n: usize) -> Result<&[Conformer], ChemError> {
+        if self.conformers.len() < n {
+            let gen = self.generator.as_ref()
+                .ok_or(ChemError::NoConformerGenerator)?;
+            let new = gen.generate(&self.mol, n - self.conformers.len())?;
+            self.conformers.extend(new);
+        }
+        Ok(&self.conformers)
+    }
+}
+
+pub trait ConformerGenerator: Send + Sync {
+    fn generate(&self, mol: &MolGraph, n: usize) -> Result<Vec<Conformer>, ChemError>;
+}
+```
+
+---
+
+## A.4. Трейты: форматы, дескрипторы, фингерпринты, подструктуры
+
+### Форматы ввода-вывода
+
+```rust
+// core_chem/src/io/mod.rs
+
+pub trait ReadFormat: Send + Sync {
+    fn name(&self) -> &'static str;                       // "sdf", "smi", "pdb"
+    fn extensions(&self) -> &'static [&'static str];
+    fn read_many(&self, bytes: &[u8]) -> Result<Vec<MolGraph>, ChemError>;
+    fn read_one(&self, bytes: &[u8]) -> Result<MolGraph, ChemError> {
+        self.read_many(bytes)?.into_iter().next()
+            .ok_or_else(|| ChemError::Parse { format: self.name(), detail: "empty input".into() })
+    }
+}
+
+pub trait WriteFormat: Send + Sync {
+    fn name(&self) -> &'static str;
+    fn extensions(&self) -> &'static [&'static str];
+    fn write_many(&self, mols: &[&MolGraph]) -> Result<Vec<u8>, ChemError>;
+    fn write_one(&self, mol: &MolGraph) -> Result<Vec<u8>, ChemError> {
+        self.write_many(&[mol])
+    }
+}
+
+/// Runtime-реестр форматов — расширяется из любого модуля.
+pub struct FormatRegistry { readers: Vec<Arc<dyn ReadFormat>>, writers: Vec<Arc<dyn WriteFormat>> }
+impl FormatRegistry {
+    pub fn reader_for_ext(&self, ext: &str) -> Option<&Arc<dyn ReadFormat>> { /* ... */ }
+    pub fn detect(&self, bytes: &[u8]) -> Option<&Arc<dyn ReadFormat>> { /* sniffing */ }
+}
+```
+
+### Дескрипторы — ключевой паттерн расширяемости
+
+```rust
+// core_chem/src/descriptors/mod.rs
+
+/// Каждый дескриптор — отдельный impl. Возвращает f64 (или вектор — см. ниже).
+pub trait Descriptor: Send + Sync {
+    /// Уникальное имя, по которому он экспортируется в Python и MCP: "MolWt", "TPSA", "NumHDonors".
+    fn name(&self) -> &'static str;
+    /// Версия — важно для воспроизводимости моделей QSAR.
+    fn version(&self) -> &'static str { "1" }
+    /// Нужна ли 3D-геометрия (тогда ядро обяжет подать Conformer).
+    fn needs_geometry(&self) -> bool { false }
+    fn compute(&self, mol: &MolGraph, conf: Option<&Conformer>) -> Result<f64, ChemError>;
+}
+
+/// Реестр — заполняется при инициализации; из Python/MCP доступен по имени.
+pub struct DescriptorRegistry { map: HashMap<&'static str, Arc<dyn Descriptor>> }
+impl DescriptorRegistry {
+    pub fn register(&mut self, d: Arc<dyn Descriptor>) { /* ... */ }
+    pub fn compute_all(&self, mol: &MolGraph, conf: Option<&Conformer>)
+        -> Result<HashMap<&'static str, f64>, ChemError> { /* ... */ }
+    pub fn compute_named(&self, names: &[&str], mol: &MolGraph, conf: Option<&Conformer>)
+        -> Result<Vec<(&'static str, f64)>, ChemError> { /* ... */ }
+}
+
+// ---- Пример реализации ----
+pub struct MolWt;
+impl Descriptor for MolWt {
+    fn name(&self) -> &'static str { "MolWt" }
+    fn compute(&self, mol: &MolGraph, _: Option<&Conformer>) -> Result<f64, ChemError> {
+        Ok(mol.atoms().map(|(_, a)| atomic_mass(a.element) + a.explicit_h.unwrap_or(0) as f64 * 1.008).sum())
+    }
+}
+
+pub struct NumRotatableBonds;
+impl Descriptor for NumRotatableBonds {
+    fn name(&self) -> &'static str { "NumRotatableBonds" }
+    fn compute(&self, mol: &MolGraph, _: Option<&Conformer>) -> Result<f64, ChemError> {
+        // одиночные не-циклические связи между тяжёлыми атомами с валентностью > 1
+        Ok(mol.bonds().filter(|(_, b)| is_rotatable(mol, b)).count() as f64)
+    }
+}
+```
+
+### Фингерпринты (векторные дескрипторы)
+
+```rust
+pub trait Fingerprint: Send + Sync {
+    fn name(&self) -> &'static str;            // "ECFP4", "MACCS"
+    fn n_bits(&self) -> usize;
+    fn compute(&self, mol: &MolGraph) -> Result<BitVec, ChemError>;
+}
+
+/// Простое битовое поле; для сравнения — Tanimoto/Dice.
+pub type BitVec = bitvec::vec::BitVec<u8, bitvec::order::Lsb0>;
+
+pub fn tanimoto(a: &BitVec, b: &BitVec) -> f64 { /* ... */ }
+```
+
+### Поиск подструктур (изоморфизм подграфов)
+
+```rust
+/// Запрос — это тоже MolGraph, но атомы могут быть «джокерами» (Any).
+pub struct SubstructureQuery { pub pattern: MolGraph, pub constraints: Vec<AtomConstraint> }
+
+pub trait SubstructureMatcher: Send + Sync {
+    /// Найти все вхождения паттерна в молекулу.
+    fn find_all(&self, mol: &MolGraph, q: &SubstructureQuery) -> Result<Vec<Match>, ChemError>;
+}
+
+pub struct Match { pub mapping: Vec<(AtomId /*mol*/, AtomId /*pattern*/)> }
+```
+
+---
+
+## A.5. Система ошибок
+
+Один общий `ChemError` для всей экосистемы, с контекстом. Из него автоматически генерируются Python-исключения (через `pyo3`) и MCP error-ответы.
+
+```rust
+// core_chem/src/error.rs
+
+#[derive(Debug, thiserror::Error)]
+pub enum ChemError {
+    #[error("parse error in {format}: {detail}")]
+    Parse { format: &'static str, detail: String },
+
+    #[error("invalid valence on atom {atom:?} (element {element:?}, expected <= {expected}, got {got})")]
+    Valence { atom: AtomId, element: Element, expected: u8, got: u8 },
+
+    #[error("no conformer generator registered")]
+    NoConformerGenerator,
+
+    #[error("3D geometry required but no conformer provided (descriptor {0})")]
+    GeometryRequired(&'static str),
+
+    #[error("unknown descriptor: {0}")]
+    UnknownDescriptor(String),
+
+    #[error("docking engine failed: {0}")]
+    Docking(String),
+
+    #[error("md simulation failed: {0}")]
+    Md(String),
+
+    #[error("quantum backend unavailable: {0}")]
+    QuantumBackend(String),
+
+    #[error(transparent)]
+    Io(#[from] std::io::Error),
+
+    // ...
+}
+
+/// Удобный тип для внутренних API.
+pub type ChemResult<T> = Result<T, ChemError>;
+```
+
+---
+
+## A.6. Структура crate (монорепозиторий)
+
+```
+chem-rs/                       (workspace)
+├── Cargo.toml
+├── crates/
+│   ├── core-chem/             ← типы, трейты, реестры, ошибки
+│   ├── chem-io/               ← форматы (sdf, smiles, pdb, mol2, xyz)
+│   ├── chem-descriptors/      ← реализация дескрипторов
+│   ├── chem-conformers/       ← генерация 3D (ETKDG-подобное)
+│   ├── quantum-chem/          ← SCF, DFT, полуэмпирика
+│   ├── mol-dynamics/          ← интеграторы, силовые поля, анализ
+│   ├── docking/               ← поиск + скоринг
+│   ├── struct-bio/            ← PDB, карманы, выравнивание
+│   ├── colloid/               ← BD, cDFT
+│   ├── ai-chemistry/          ← ONNX-инференс (GNN/диффузия)
+│   ├── viz/                   ← wgpu-рендеринг, egui-виджеты
+│   ├── mcp-server/            ← MCP-обёртка над всеми модулями
+│   └── python-bindings/       ← pyo3-обёртка (crate-type = cdylib)
+```
+
+`python-bindings` зависит от всех остальных и экспортирует единый модуль `chem`. `mcp-server` — отдельный бинарь, использующий те же реестры.
+
+---
+
+# B. MCP-экспорт: сквозной сценарий `SMILES → докинг → MD`
+
+## B.1. Принцип
+
+Каждый «инструмент» MCP — это **типизированная функция** с JSON-схемой входа/выхода. Реализуем трейт + макрос для автогенерации схем:
+
+```rust
+// mcp-server/src/tool.rs
+
+pub trait McpTool: Send + Sync {
+    fn name(&self) -> &'static str;
+    fn description(&self) -> &'static str;
+    fn input_schema(&self) -> serde_json::Value;    // генерируется макросом
+    fn output_schema(&self) -> serde_json::Value;
+    fn call(&self, input: serde_json::Value) -> Result<serde_json::Value, ChemError>;
+}
+```
+
+Макрос `#[mcp_tool]` над функцией даёт: имя = имя функции, JSON-схемы из типов аргументов (через `schemars`), `call` = десериализация → вызов → сериализация. Пример объявления инструмента:
+
+```rust
+#[mcp_tool(
+    name = "chem.descriptors.compute",
+    description = "Compute chemical descriptors for a SMILES string."
+)]
+pub fn compute_descriptors(
+    smiles: String,
+    #[tool(default)] names: Option<Vec<String>>, // None = все
+) -> Result<DescriptorReport, ChemError> { /* ... */ }
+```
+
+---
+
+## B.2. Инструменты сценария
+
+Ниже — минимальный, но полный набор для `SMILES → docking → MD`. Каждый — отдельный MCP-tool; они компонуются агентом.
+
+### Шаг 0 — разведка возможностей
+
+| Tool | Вход | Выход |
+|---|---|---|
+| `chem.info` | `{}` | список модулей, версий, доступных дескрипторов, форматов, бэкендов (квантовый, MD, ONNX), GPU-статус |
+
+### Шаг 1 — подготовка лиганда
+
+```jsonc
+// Tool: chem.prepare.ligand
+// in
+{
+  "smiles": "CC(=O)Oc1ccccc1C(=O)O",
+  "n_conformers": 20,
+  "ph": 7.4,
+  "forcefield": "MMFF94"
+}
+// out
+{
+  "mol_id": "lig_0af3…",
+  "canonical_smiles": "CC(=O)Oc1ccccc1C(=O)O",
+  "formula": "C9H8O4",
+  "mol_wt": 180.16,
+  "descriptors": { "MolWt": 180.16, "logP": 1.19, "TPSA": 63.6, "NumHDonors": 1, "NumHAcceptors": 4 },
+  "conformers": { "count": 20, "energies_kcal": [-12.3, -11.9, /* ... */] },
+  "warnings": []
+}
+```
+
+### Шаг 2 — подготовка рецептора
+
+```jsonc
+// Tool: chem.prepare.receptor
+// in
+{
+  "source": { "pdb_id": "1ABC" },          // или { "path": "..." } или { "pdb_bytes_b64": "..." }
+  "remove_waters": true,
+  "remove_ligands": true,
+  "protonate": { "ph": 7.4 },
+  "pocket": { "mode": "auto" }              // или { "mode": "box", "center": [x,y,z], "size": [22,22,22] }
+}
+// out
+{
+  "receptor_id": "rec_1ABC",
+  "n_atoms": 3214,
+  "pockets": [{ "id": "p1", "center": [12.1, -3.4, 8.0], "volume_a3": 412.5, "druggability": 0.81 }],
+  "selected_pocket": "p1",
+  "warnings": []
+}
+```
+
+### Шаг 3 — докинг
+
+```jsonc
+// Tool: chem.docking.run
+// in
+{
+  "ligand_id": "lig_0af3…",
+  "receptor_id": "rec_1ABC",
+  "pocket_id": "p1",
+  "search": { "algorithm": "monte_carlo", "n_poses": 9, "exhaustiveness": 8, "seed": 42 },
+  "scoring": { "function": "vina_like" },
+  "flexibility": { "ligand": "flexible", "receptor": "rigid" }
+}
+// out
+{
+  "job_id": "dock_9f21…",
+  "poses": [
+    { "rank": 1, "score": -9.2, "rmsd_lb": 0.0, "rmsd_ub": 0.0,
+      "contacts": [{"residue": "LYS123", "type": "hbond", "distance_a": 2.9},
+                    {"residue": "ASP45",  "type": "hydrophobic"}],
+      "pose_ref": "pose:1" },
+    { "rank": 2, "score": -8.7, "rmsd_lb": 0.4, "rmsd_ub": 1.3, "pose_ref": "pose:2" }
+    // ...
+  ],
+  "best_score": -9.2,
+  "score_breakdown": { "vdw": -12.1, "electrostatic": -4.3, "desolvation": 2.7, "hbond": -1.9 }
+}
+```
+
+### Шаг 4 — MD-стабилизация лучшей позы
+
+```jsonc
+// Tool: chem.md.stabilize_complex
+// in
+{
+  "receptor_id": "rec_1ABC",
+  "ligand_id": "lig_0af3…",
+  "pose_ref": "pose:1",
+  "forcefield": { "protein": "amber14sb", "ligand": "gaff2" },
+  "solvent": { "model": "tip3p", "padding_nm": 1.0, "ions": "0.15M NaCl" },
+  "protocol": {
+    "minimize": true,
+    "equilibrate_ns": 0.1,
+    "production_ns": 1.0,
+    "timestep_fs": 2.0,
+    "temperature_k": 300,
+    "pressure_bar": 1.0
+  },
+  "analysis": { "rmsd": true, "rmsf": true, "hbonds": true, "ligand_rmsd": true }
+}
+// out
+{
+  "job_id": "md_77c0…",
+  "status": "completed",
+  "trajectory_ref": "traj:77c0",
+  "metrics": {
+    "protein_rmsd_avg_nm": 0.21,
+    "ligand_rmsd_avg_nm": 0.09,
+    "hbonds_avg": 3.2,
+    "stable": true,
+    "contact_map_ref": "contacts:77c0"
+  },
+  "thermodynamics": {
+    "avg_temperature_k": 300.1,
+    "avg_pressure_bar": 0.98,
+    "avg_potential_energy_kcal_mol": -48213.4
+  }
+}
+```
+
+### Шаг 5 (опционально) — квантовый скоринг активного центра
+
+```jsonc
+// Tool: chem.quantum.score_complex
+// in
+{
+  "receptor_id": "rec_1ABC",
+  "ligand_id": "lig_0af3…",
+  "pose_ref": "pose:1",
+  "region": { "around": "LYS123", "radius_a": 5.0 },
+  "method": { "model": "dft", "functional": "B3LYP", "basis": "6-31G*", "solvent": "cpcm" }
+}
+// out
+{
+  "job_id": "qc_3e12…",
+  "interaction_energy_kcal_mol": -47.3,
+  "homo_lumo_gap_ev": 2.81,
+  "partial_charges_ref": "charges:3e12"
+}
+```
+
+### Шаг 6 — визуализация (единый слой для всех результатов)
+
+```jsonc
+// Tool: chem.viz.render
+// in
+{
+  "scene": {
+    "receptor_id": "rec_1ABC",
+    "ligand_id": "lig_0af3…",
+    "pose_ref": "pose:1",
+    "show": ["surface", "ligand", "hbonds", "pocket"],
+    "colormap": "electrostatic"
+  },
+  "output": { "format": "png", "width": 1024, "height": 768, "camera": "auto" }
+}
+// out
+{
+  "image_b64": "iVBORw0…",
+  "camera": { "target": [12.1,-3.4,8.0], "distance_a": 28.0, "angles": [30, 45] }
+}
+```
+
+---
+
+## B.3. Как это стыкуется
+
+Три уровня разделения — это и есть весь архитектурный смысл:
+
+1. **Rust-ядро** (`core_chem`, `docking`, `mol_dynamics`, `quantum_chem`) — знает *как* считать. Не знает про JSON, MCP и Python.
+2. **Адаптеры** — `python-bindings` (pyo3) и `mcp-server` (serde + schemars). Они *только* оборачивают типизированные Rust-API в JSON-схемы. Никакой бизнес-логики здесь нет.
+3. **Агент/скрипт** — LLM или пользовательский скрипт вызывает `chem.prepare.ligand → chem.docking.run → chem.md.stabilize_complex`, а всё вычисление выполняется нативно в Rust, кроссплатформенно (один `.whl` или один `.exe` MCP-сервера для Windows и Linux).
+
+**Экспорт в Python получается тем же трейтом**: `#[pymodule]` собирает те же реестры (`DescriptorRegistry`, `FormatRegistry`) и публикует их как `chem.descriptors.compute_all(mol)`, `chem.io.read(bytes, ext)` и т.д. То есть **один код — две обёртки** (Python и MCP), без дублирования.
+
+---
+
+## Что дальше — на выбор
+
+1. **Детализировать `chem-io`** — как через `nom` написать парсеры SDF/SMILES с фолбэком «строгий/толерантный» и как обрабатывать 3D-форматы (PDB/MOL2) без потери информации.
+2. **Детализировать `docking`** — структуру данных Vina-подобного скоринга (`Pose`, `ScoreBreakdown`), параллельный Monte-Carlo-поиск на `rayon`, интеграцию C++-исходников Vina через `cc-rs` как первый «окислённый» референс.
+3. **Спроектировать `mcp-server` целиком** — регистрация инструментов, аутентификация, стриминг прогресса долгих задач (MD/QC), отмена, очередь задач.
+4. **Спроектировать связку Python ↔ Rust** — `maturin`-конфиг, обработка GIL при долгих вычислениях (`allow_threads`), zero-copy передача траекторий в NumPy.
+
+Скажите, какой из пунктов развернуть — и продолжим в той же глубине.

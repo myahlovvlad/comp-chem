@@ -1,0 +1,1008 @@
+Ниже — детализация всех четырёх направлений. Каждый раздел построен как «архитектурное решение + конкретные типы и код».
+
+---
+
+# 1. `chem-io`: парсеры SDF/SMILES с фолбэком «строгий/толерантный» и обработка 3D-форматов
+
+## 1.1. Почему `nom` и как устроен фолбэк
+
+`nom` — это byte-oriented, zero-copy, streaming parser-combinator с PEG-подобной грамматикой (ordered choice, без встроенной левой рекурсии, неограниченный lookahead за счёт входа) . Ключевое свойство для фолбэка: **ordered choice** (`alt`) пробует парсеры по порядку и останавливается на первом успешном. Это и есть механизм «строгий → толерантный»: строгий парсер идёт первым, толерантный — вторым в `alt`.
+
+Важно: `nom` **возвращает слайс исходного входа** при успехе, а не копию — это zero-copy . Для больших SDF-файлов (миллионы молекул) это критично: вы не дублируете текст.
+
+## 1.2. Стратегия двух режимов
+
+```rust
+// chem-io/src/mode.rs
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ParseMode {
+    /// Строгий: любое нарушение грамматики — ошибка.
+    Strict,
+    /// Толерантный: чинит распространённые дефекты, собирает warnings.
+    Tolerant,
+}
+
+#[derive(Debug, Clone, Default)]
+pub struct ParseContext {
+    pub mode: ParseMode,
+    pub warnings: Vec<ParseWarning>,
+    /// Максимум предупреждений, чтобы не раздувать память на битых файлах.
+    pub max_warnings: usize,
+}
+```
+
+### Правило фолбэка
+
+```rust
+/// Парсит молекулу: сначала строго; если строгий упал и режим Tolerant —
+/// повторяет толерантным парсером на том же входе.
+pub fn parse_mol<'a>(input: &'a [u8], ctx: &mut ParseContext) -> ChemResult<MolGraph> {
+    match strict_mol(input) {
+        Ok((rest, mol)) if rest.is_empty() => Ok(mol),
+        Ok((rest, mol)) => {
+            // Строгий распарсил, но остался «хвост» — это тоже дефект.
+            if ctx.mode == ParseMode::Strict {
+                return Err(ChemError::Parse {
+                    format: "sdf",
+                    detail: format!("trailing bytes: {} left", rest.len()),
+                });
+            }
+            ctx.warn(ParseWarning::TrailingBytes(rest.len()));
+            Ok(mol)
+        }
+        Err(strict_err) => {
+            if ctx.mode == ParseMode::Strict {
+                return Err(ChemError::Parse {
+                    format: "sdf",
+                    detail: format!("{strict_err:?}"),
+                });
+            }
+            // Толерантный проход: тот же вход, другой парсер.
+            tolerant_mol(input, ctx).map(|(_, m)| m).map_err(|tol_err| {
+                ChemError::Parse {
+                    format: "sdf",
+                    detail: format!(
+                        "strict failed ({strict_err:?}), tolerant failed ({tol_err:?})"
+                    ),
+                }
+            })
+        }
+    }
+}
+```
+
+**Почему именно `alt` внутри тоже нужен**: даже внутри толерантного режима порядок ветвей определяет приоритет починки. Например, для заряда `+1`, `+`, `1+` — три разных записи; `alt` пробует их по порядку, и первый сработавший выигрывает.
+
+## 1.3. SMILES: строгий и толерантный парсеры
+
+SMILES — контекстно-свободная грамматика, и Rust справляется с ней хорошо; существуют полноценные реализации (purr, smiles-parser), покрывающие OpenSMILES . Но для фолбэка пишем **два уровня**, а не два разных парсера с нуля:
+
+```rust
+// chem-io/src/smiles/mod.rs
+
+/// Строгий SMILES: полная проверка по OpenSMILES.
+fn strict_smiles(input: &[u8]) -> IResult<&[u8], MolGraph> {
+    let (input, _) = opt(branch)(input)?;          // дизаллокация
+    let (input, atoms) = many1(atom_token)(input)?; // атомы и ветвления
+    let (input, _) = eof(input)?;
+    build_smiles_mol(atoms, Strictness::Strict)
+}
+
+/// Толерантный SMILES: надмножество строгого с починкой.
+fn tolerant_smiles(input: &[u8]) -> IResult<&[u8], MolGraph> {
+    let (input, _) = opt(branch)(input)?;
+    let (input, atoms) = many1(tolerant_atom_token)(input)?;
+    let (input, _) = opt(trailing_garbage)(input)?;  // хвост — warning, не ошибка
+    build_smiles_mol(atoms, Strictness::Tolerant)
+}
+
+/// Ключевые различия:
+/// strict_atom_token принимает только [A-Z][a-z]? (органические подмножества + brackets),
+/// tolerant_atom_token дополнительно принимает:
+///   - нижний регистр ароматики без brackets (c, n, o) там, где strict требует bracket;
+///   - незакрытые скобки балансируются;
+///   - `%`-нумерация рингов без второго числа трактуется как однозначная.
+```
+
+### Толерантные правила, которые стоит поддержать
+
+| Дефект | Строгий | Толерантный |
+|---|---|---|
+| Незакрытая `(` | ошибка | автозакрытие в конце |
+| Ароматический атом без bracket (`c1ccccc1`) | ошибка, если не разрешён контекст | принимается |
+| `[C@@H]` без `@`-проверки валентности | ошибка | warning, стерео помечается `Unspecified` |
+| Лишние пробелы между токенами | ошибка | пропускаются |
+| Хвостовой мусор после валидной молекулы | ошибка | warning `TrailingGarbage` |
+
+## 1.4. SDF (V2000/V3000)
+
+SDF — line-oriented формат, но V3000 использует continuation-записи и `M  V30`-префикс. Два уровня строгости имеют смысл прежде всего для **counts line** и **atom block**:
+
+```rust
+// chem-io/src/sdf/mod.rs
+
+fn strict_sdf_mol(input: &[u8]) -> IResult<&[u8], MolGraph> {
+    let (input, header) = sdf_header(input)?;
+    let (input, counts) = sdf_counts_strict(input)?;      // V2000 или V3000
+    let (input, mol) = match counts.version {
+        SdfVersion::V2000 => sdf_v2000_blocks(counts)(input)?,
+        SdfVersion::V3000 => sdf_v3000_blocks(counts)(input)?,
+    };
+    let (input, _) = opt(sdf_properties)(input)?;         // > <NAME> ... $$$$
+    let (input, _) = tag("$$$$")(input)?;
+    Ok((input, mol))
+}
+
+/// Толерантный слой поверх тех же блочных парсеров:
+/// - counts line с некорректной шириной полей → читаем по пробелам;
+/// - отсутствующий `$$$$` в конце файла → warning;
+/// - V2000 с >999 атомами → автоматический fallback на V3000-парсер;
+/// - невалидный символ элемента → атом с Element::Unknown + warning.
+```
+
+**Готовые референсы, которые можно использовать как ориентир или зависимость**:
+- `sdfrust` — pure-Rust парсер SDF V2000/V3000, MOL2 и XYZ, с streaming-итерацией (`iter_sdf_file`), zero external dependencies для парсинга и Python-биндингами .
+- `chematic-mol` — ещё один pure-Rust reader/writer для SDF/MOL V2000/V3000, CML, CDXML, RXN .
+
+Их наличие означает, что вам **не нужно писать SDF-парсер с нуля для MVP** — можно либо взять `sdfrust` как зависимость, либо скопировать его `nom`-грамматику как отправную точку и нарастить толерантный слой.
+
+## 1.5. 3D-форматы: PDB, mmCIF, MOL2 без потери информации
+
+Ключевая проблема 3D-форматов — **они хранят не только молекулу, но и контекст**: residue, chain, altloc, occupancy, B-factor, secondary structure. Если парсер возвращает только `MolGraph`, эта информация теряется безвозвратно.
+
+### Решение: «сырой» слой + проекция в `MolGraph`
+
+```rust
+// chem-io/src/pdb/mod.rs
+
+/// Сырое представление PDB: ничего не выбрасываем.
+#[derive(Debug, Clone)]
+pub struct PdbStructure {
+    pub header: PdbHeader,                 // HEADER, TITLE, REMARK 1/2/3/465...
+    pub atoms: Vec<PdbAtom>,               // все ATOM/HETATM как есть
+    pub models: Vec<ModelRange>,           // границы MODEL/ENDMDL
+    pub conect: Vec<ConectRecord>,         // явные связи
+    pub secondary_structure: Vec<SecStruct>, // HELIX/SHEET
+    pub remarks: Vec<Remark>,
+}
+
+#[derive(Debug, Clone)]
+pub struct PdbAtom {
+    pub serial: u32,
+    pub name: String,                      // "CA", "N", "OXT"
+    pub alt_loc: Option<char>,
+    pub residue_name: String,              // "ALA", "HEM"
+    pub chain_id: char,
+    pub residue_seq: i32,
+    pub insertion_code: Option<char>,
+    pub coord: Vec3,
+    pub occupancy: f32,
+    pub b_factor: f32,
+    pub element: Element,
+    pub charge: Option<i8>,
+    pub record_type: RecordType,           // Atom | Hetatm
+}
+
+impl PdbStructure {
+    /// Проекция в MolGraph — с явным сохранением контекста в metadata.
+    pub fn to_mol_graph(&self) -> MolGraph {
+        let mut mol = MolGraph::new();
+        for a in &self.atoms {
+            let id = mol.add_atom(Atom::from_element(a.element));
+            // Вся контекстная информация — в metadata атома, не теряется.
+            mol.metadata.insert(
+                format!("pdb:atom:{}", a.serial),
+                serde_json::json!({
+                    "name": a.name, "residue": a.residue_name,
+                    "chain": a.chain_id, "residue_seq": a.residue_seq,
+                    "alt_loc": a.alt_loc, "occupancy": a.occupancy,
+                    "b_factor": a.b_factor,
+                }).to_string(),
+            );
+        }
+        // Связи: из CONECT + эвристика по расстояниям (если CONECT нет).
+        for c in &self.conect { /* ... */ }
+        mol
+    }
+}
+```
+
+Аналогично для **mmCIF** и **MOL2**:
+
+```rust
+/// mmCIF — категориальная модель: не теряем ни одну category.
+pub struct MmcifBlock {
+    pub categories: HashMap<String, MmcifCategory>, // atom_site, struct_conf, ...
+}
+impl MmcifBlock {
+    pub fn to_mol_graph(&self) -> MolGraph { /* проекция atom_site + struct_conn */ }
+}
+
+/// MOL2 — TRIPOS: важно сохранить atom_type (например, C.ar, N.am, S.o2).
+pub struct Mol2Molecule {
+    pub atoms: Vec<Mol2Atom>,      // id, name, x,y,z, type, subst_id, subst_name, charge
+    pub bonds: Vec<Mol2Bond>,      // id, a1, a2, type (1,2,3,ar,am)
+    pub substructures: Vec<Mol2Subst>,
+}
+```
+
+**Готовый ориентир**: `bio-forge` — pure-Rust toolkit, который читает PDB/mmCIF и MOL2 с buffered readers/writers и точной диагностикой парсинга, плюс строит `Atom`/`Residue`/`Chain`/`Structure` на `nalgebra` . Это ровно тот паттерн «сырой слой + проекция», который нужен.
+
+### Правило «без потери информации»
+
+1. **Парсер возвращает сырую структуру** (`PdbStructure` / `MmcifBlock` / `Mol2Molecule`), а не сразу `MolGraph`.
+2. **`to_mol_graph()` — отдельный явный шаг**, который документирует, что именно проецируется, а что остаётся в `metadata`.
+3. **Writer умеет писать обратно из сырой структуры**, а не только из `MolGraph` — иначе round-trip невозможен.
+4. **Если `MolGraph` создан из 3D-формата и потом записан в SDF** — контекст residue/chain теряется по определению SDF; это должно быть видимым решением, а не молчаливой потерей.
+
+---
+
+# 2. `docking`: Vina-подобный скоринг, параллельный Monte-Carlo на `rayon`, интеграция C++ Vina через `cc-rs`
+
+## 2.1. Функция скоринга Vina: точная структура термов
+
+Vina использует эмпирическую scoring-функцию, которая суммирует вклады отдельных термов :
+
+$$
+E = w_1 \cdot \mathrm{Gauss}_1(d_{\mathrm{diff}}) + w_2 \cdot \mathrm{Gauss}_2(d_{\mathrm{diff}}) + w_3 \cdot \mathrm{Repulsion}(d_{\mathrm{diff}}) + w_4 \cdot \mathrm{Hydrophobic}(d_{\mathrm{diff}}) + w_5 \cdot \mathrm{HBond}(d_{\mathrm{diff}})
+$$
+
+где \(d_{\mathrm{diff}} = d - (r_i + r_j)\), \(d\) — расстояние между атомами \(i\) и \(j\), \(r_i, r_j\) — их радиусы . Дополнительно учитывается **штраф на ротационные связи** (penalty on rotatable bonds) .
+
+### Типы данных
+
+```rust
+// docking/src/scoring.rs
+
+/// Разложение оценки по термам — не просто скаляр.
+#[derive(Debug, Clone, Copy, Default)]
+pub struct ScoreBreakdown {
+    pub gauss1: f64,
+    pub gauss2: f64,
+    pub repulsion: f64,
+    pub hydrophobic: f64,
+    pub hbond: f64,
+    pub rot_penalty: f64,
+}
+
+impl ScoreBreakdown {
+    pub fn total(&self) -> f64 {
+        self.gauss1 + self.gauss2 + self.repulsion
+            + self.hydrophobic + self.hbond + self.rot_penalty
+    }
+}
+
+/// Одна поза лиганда.
+#[derive(Debug, Clone)]
+pub struct Pose {
+    pub rank: usize,
+    /// Координаты всех атомов лиганда (в порядке MolGraph).
+    pub coords: Vec<Vec3>,
+    /// Углы торсий (для лиганда, если гибкий).
+    pub torsions: Vec<f64>,
+    pub score: f64,
+    pub breakdown: ScoreBreakdown,
+    /// RMSD lower/upper bound относительно первой позы (как в Vina).
+    pub rmsd_lb: f64,
+    pub rmsd_ub: f64,
+    /// Контакты с рецептором — для объяснимости и MCP-выхода.
+    pub contacts: Vec<Contact>,
+}
+
+#[derive(Debug, Clone)]
+pub struct Contact {
+    pub receptor_atom: AtomId,
+    pub ligand_atom: AtomId,
+    pub kind: ContactKind,   // HBond | Hydrophobic | Repulsion | Vdw
+    pub distance_a: f64,
+}
+
+/// Веса scoring-функции — параметризуемы для Vinardo и калибровки.
+#[derive(Debug, Clone, Copy)]
+pub struct VinaWeights {
+    pub w_gauss1: f64,
+    pub w_gauss2: f64,
+    pub w_repulsion: f64,
+    pub w_hydrophobic: f64,
+    pub w_hbond: f64,
+    pub w_rot: f64,
+}
+
+impl Default for VinaWeights {
+    fn default() -> Self { /* значения Vina 1.2.x */ }
+}
+```
+
+### Функция скоринга
+
+```rust
+pub trait ScoringFunction: Send + Sync {
+    fn name(&self) -> &'static str;
+    fn score(
+        &self,
+        receptor: &ReceptorGrid,
+        ligand: &LigandState,
+    ) -> ScoreBreakdown;
+}
+
+pub struct VinaScoring { pub weights: VinaWeights }
+
+impl ScoringFunction for VinaScoring {
+    fn name(&self) -> &'static str { "vina" }
+
+    fn score(&self, grid: &ReceptorGrid, lig: &LigandState) -> ScoreBreakdown {
+        let mut b = ScoreBreakdown::default();
+        for (li, &l_atom) in lig.coords.iter().enumerate() {
+            let lig_type = lig.atom_types[li];
+            for &(ri, r_type) in grid.neighbors(l_atom, /* cutoff */ 8.0) {
+                let d = distance(l_atom, grid.atom_coord(ri));
+                let r_sum = grid.vdw_radius(ri) + ligand_vdw_radius(lig_type);
+                let d_diff = d - r_sum;
+                let pair = PairType::from(lig_type, r_type);
+
+                b.gauss1    += self.weights.w_gauss1    * gauss1(d_diff, &pair);
+                b.gauss2    += self.weights.w_gauss2    * gauss2(d_diff, &pair);
+                b.repulsion += self.weights.w_repulsion * repulsion(d_diff);
+                b.hydrophobic += self.weights.w_hydrophobic * hydrophobic(d_diff, &pair);
+                b.hbond     += self.weights.w_hbond     * hbond(d_diff, &pair);
+            }
+        }
+        b.rot_penalty = self.weights.w_rot * (lig.n_rotatable as f64);
+        b
+    }
+}
+```
+
+**Ключевое архитектурное решение**: `ScoreBreakdown` экспортируется в MCP и Python как отдельная структура. Пользователь/агент видит не только `score: -9.2`, но и *почему*: «ван-дер-ваальс дал −12.1, электростатика −4.3, десольватация +2.7» — это резко повышает объяснимость.
+
+## 2.2. Параллельный Monte-Carlo поиск на `rayon`
+
+Vina-подобный поиск — это **независимые MC-цепочки**, каждая из которых исследует конформационное пространство лиганда, с последующей локальной BFGS-оптимизацией и RMSD-кластеризацией поз . Это идеальный кандидат для `rayon`: цепочки не разделяют мутабельного состояния.
+
+```rust
+// docking/src/search.rs
+
+use rayon::prelude::*;
+
+pub struct SearchConfig {
+    /// Число независимых MC-цепочек (= exhaustiveness * CPU-коэффициент).
+    pub n_chains: usize,
+    pub max_steps_per_chain: usize,
+    pub temperature: f64,
+    pub seed: u64,
+    pub n_poses_to_keep: usize,
+}
+
+pub fn dock(
+    receptor: &ReceptorGrid,
+    ligand: &LigandTopology,
+    config: &SearchConfig,
+) -> Vec<Pose> {
+    // 1. Параллельные независимые цепочки — rayon сам разложит по ядрам.
+    let all_poses: Vec<Vec<Pose>> = (0..config.n_chains)
+        .into_par_iter()
+        .map(|chain_id| {
+            // Детерминированный seed на цепочку — воспроизводимость.
+            let mut rng = ChaCha8Rng::seed_from_u64(config.seed ^ chain_id as u64);
+            run_mc_chain(receptor, ligand, config, &mut rng)
+        })
+        .collect();
+
+    // 2. Слить, отсортировать по score, кластеризовать по RMSD.
+    let mut merged: Vec<Pose> = all_poses.into_iter().flatten().collect();
+    merged.sort_by(|a, b| a.score.partial_cmp(&b.score).unwrap());
+
+    cluster_by_rmsd(&mut merged, /* rmsd_threshold */ 2.0);
+    merged.truncate(config.n_poses_to_keep);
+    merged
+}
+
+fn run_mc_chain(
+    receptor: &ReceptorGrid,
+    ligand: &LigandTopology,
+    config: &SearchConfig,
+    rng: &mut ChaCha8Rng,
+) -> Vec<Pose> {
+    let mut current = Pose::random_start(ligand, rng);
+    let mut best: Vec<Pose> = Vec::new();
+    for _ in 0..config.max_steps_per_chain {
+        let candidate = mutate(&current, ligand, rng);          // случайный jitter
+        let energy = VinaScoring::default().score(receptor, &candidate);
+        if accept(energy.total(), current.score, config.temperature, rng) {
+            current = candidate;
+            // Локальная оптимизация лучших кандидатов — BFGS.
+            let optimized = bfgs_optimize(receptor, ligand, &current);
+            if optimized.score < current.score { current = optimized; }
+        }
+        best.push(current.clone());
+    }
+    best
+}
+```
+
+**Почему `rayon`, а не ручные потоки**: `into_par_iter` на диапазоне цепочек даёт data-parallel без `unsafe`, без data races (гарантия компилятора), и автоматически использует все ядра. Для батч-скрининга (много лигандов в одном рецепторе) второй уровень параллелизма — `par_iter` по лигандам с **общим** `ReceptorGrid` (read-only), что тоже безопасно.
+
+**Готовый ориентир**: `rustdock-vina` — Rust-реимплементация AutoDock Vina 1.2.7 со скорингом Vina и Vinardo, Monte-Carlo поиском с независимыми цепочками, BFGS-локальной оптимизацией и RMSD-кластеризацией, batch screening многих лигандов в одном боксе параллельно . На CASF-2016 и PoseBusters он воспроизводит Vina по качеству и работает быстрее (median wall time 2.7 s vs 4.0 s на CASF-2016) .
+
+## 2.3. Интеграция C++ Vina через `cc-rs`
+
+`cc-rs` — build-time зависимость Cargo, которая компилирует C/C++/assembly/CUDA в статический архив, линкуемый в Rust-crate . Это ровно тот механизм, которым «окисляют» C++-референс: исходники Vina лежат в `vendor/`, `build.rs` их компилирует, Rust вызывает их через FFI.
+
+### Структура crate
+
+```
+docking/
+├── Cargo.toml
+├── build.rs
+├── vendor/
+│   └── vina/
+│       ├── lib/
+│       │   ├── atom_constants.h
+│       │   ├── scoring_function.cpp
+│       │   ├── monte_carlo.cpp
+│       │   └── ...
+│       └── CMakeLists.txt      # не используется cc-rs, но нужен для сравнения
+└── src/
+    ├── lib.rs
+    ├── ffi.rs                  # extern "C" обёртки
+    └── safe.rs                 # безопасный Rust API
+```
+
+### `build.rs`
+
+```rust
+// docking/build.rs
+fn main() {
+    let mut build = cc::Build::new();
+    build
+        .cpp(true)
+        .std("c++17")
+        .include("vendor/vina/lib")
+        .files([
+            "vendor/vina/lib/scoring_function.cpp",
+            "vendor/vina/lib/monte_carlo.cpp",
+            "vendor/vina/lib/parse_pdbqt.cpp",
+            // ...
+        ])
+        // Для Windows/MSVC и Linux/gcc — одинаковый вызов cc.
+        .warnings(false)
+        .compile("vina_core");           // → libvina_core.a
+
+    // Сообщаем cargo, что нужно пересобирать при изменении исходников.
+    println!("cargo:rerun-if-changed=vendor/vina/lib");
+}
+```
+
+`cc-rs` сам выбирает компилятор под целевую платформу (MSVC на Windows, gcc/clang на Linux) и создаёт статический архив . Для C++-interop часто используют `cxx` поверх `cc`, но для чистого C-ABI (как у Vina) достаточно ручного `extern "C"`.
+
+### FFI-слой
+
+```rust
+// docking/src/ffi.rs
+
+#[repr(C)]
+pub struct VinaAtom {
+    pub x: f64, pub y: f64, pub z: f64,
+    pub radius: f64,
+    pub atom_type: u32,
+}
+
+#[repr(C)]
+pub struct VinaScore {
+    pub total: f64,
+    pub gauss1: f64,
+    pub gauss2: f64,
+    pub repulsion: f64,
+    pub hydrophobic: f64,
+    pub hbond: f64,
+    pub rot_penalty: f64,
+}
+
+extern "C" {
+    /// Обёртка, которую мы сами добавляем в vendor-исходники,
+    /// потому что оригинальный C++ API Vina — не C-ABI.
+    fn vina_score_pose(
+        receptor: *const VinaAtom, n_rec: usize,
+        ligand:   *const VinaAtom, n_lig: usize,
+        out:      *mut VinaScore,
+    ) -> i32;
+
+    fn vina_dock(
+        receptor: *const VinaAtom, n_rec: usize,
+        ligand:   *const VinaAtom, n_lig: usize,
+        n_poses:  usize,
+        out_poses: *mut VinaAtom,   // n_poses * n_lig
+        out_scores: *mut VinaScore,
+    ) -> i32;
+}
+```
+
+### Безопасный Rust-API поверх FFI
+
+```rust
+// docking/src/safe.rs
+
+pub struct VinaBackend { /* маркер + конфиг */ }
+
+impl ScoringFunction for VinaBackend {
+    fn score(&self, grid: &ReceptorGrid, lig: &LigandState) -> ScoreBreakdown {
+        let rec = grid.to_vina_atoms();
+        let lig_atoms = lig.to_vina_atoms();
+        let mut out = VinaScore::default();
+        let rc = unsafe {
+            ffi::vina_score_pose(
+                rec.as_ptr(), rec.len(),
+                lig_atoms.as_ptr(), lig_atoms.len(),
+                &mut out,
+            )
+        };
+        assert_eq!(rc, 0, "vina_score_pose failed");
+        ScoreBreakdown {
+            gauss1: out.gauss1, gauss2: out.gauss2,
+            repulsion: out.repulsion, hydrophobic: out.hydrophobic,
+            hbond: out.hbond, rot_penalty: out.rot_penalty,
+        }
+    }
+    fn name(&self) -> &'static str { "vina-cpp" }
+}
+```
+
+**Почему это «первый окисленный референс»**: вы получаете нативную кроссплатформенную сборку (один `build.rs` работает и на MSVC, и на gcc), но при этом C++-код Vina остаётся *как есть* — вы не переписываете его. Постепенно, терм за термом, можно заменять вызовы `ffi::vina_*` на чистые Rust-реализации и сравнивать результаты на бенчмарках (CASF-2016, PoseBusters) — это и есть стратегия «окисления» с регрессионным контролем.
+
+---
+
+# 3. `mcp-server`: регистрация инструментов, аутентификация, стриминг прогресса, отмена, очередь
+
+## 3.1. Регистрация инструментов
+
+MCP-сервер — это JSON-RPC поверх Streamable HTTP или stdio. Инструменты регистрируются в реестре, который строится из тех же Rust-функций, что и Python-API.
+
+```rust
+// mcp-server/src/registry.rs
+
+pub struct ToolRegistry {
+    tools: HashMap<String, Arc<dyn McpTool>>,
+}
+
+impl ToolRegistry {
+    pub fn register(&mut self, tool: Arc<dyn McpTool>) {
+        self.tools.insert(tool.name().to_string(), tool);
+    }
+
+    /// Автоматическая регистрация всех инструментов из модулей.
+    pub fn build_default() -> Self {
+        let mut r = Self { tools: HashMap::new() };
+        r.register(Arc::new(chem_info::Info));
+        r.register(Arc::new(chem_prepare::PrepareLigand));
+        r.register(Arc::new(chem_prepare::PrepareReceptor));
+        r.register(Arc::new(docking_tool::Dock));
+        r.register(Arc::new(md_tool::StabilizeComplex));
+        r.register(Arc::new(quantum_tool::ScoreComplex));
+        r.register(Arc::new(viz_tool::Render));
+        r
+    }
+
+    pub fn handle_call(&self, name: &str, args: Value) -> Result<Value, ChemError> {
+        let tool = self.tools.get(name)
+            .ok_or_else(|| ChemError::Mcp(format!("unknown tool: {name}")))?;
+        tool.call(args)
+    }
+}
+```
+
+**Принципиальное решение**: инструмент — это **трейт**, а не макрос-магия. `#[mcp_tool]` — лишь удобный генератор `impl McpTool` для функции; под капотом всё тот же `HashMap<String, Arc<dyn McpTool>>`. Это значит, что реестр можно наполнять динамически (например, плагинами) и что тестировать инструмент можно как обычную Rust-функцию.
+
+## 3.2. Аутентификация: OAuth 2.0 по спецификации MCP
+
+Спецификация MCP требует, чтобы MCP-серверы **SHOULD** использовать OAuth 2.0 Protected Resource Metadata (RFC 9728), а MCP-клиенты **MUST** реализовывать OAuth 2.0 Authorization Server Discovery . При 401 Unauthorized сервер **MUST** использовать заголовок `WWW-Authenticate` для указания URL метаданных ресурс-сервера .
+
+```rust
+// mcp-server/src/auth.rs
+
+pub struct AuthConfig {
+    pub resource_metadata_url: Url,   // /.well-known/oauth-protected-resource
+    pub required_scopes: Vec<String>,
+}
+
+/// Middleware: пропускает запрос, если Bearer-токен валиден и покрывает scopes.
+pub async fn authorize(
+    req: Request,
+    cfg: &AuthConfig,
+    validator: &dyn TokenValidator,
+) -> Result<Request, AuthError> {
+    let token = req.headers()
+        .get("Authorization")
+        .and_then(|v| v.to_str().ok())
+        .and_then(|s| s.strip_prefix("Bearer "));
+
+    match token {
+        Some(t) if validator.validate(t, &cfg.required_scopes).await? => Ok(req),
+        _ => Err(AuthError::Unauthorized {
+            // RFC 9728: указать, где взять метаданные ресурс-сервера.
+            www_authenticate: format!(
+                "Bearer resource_metadata=\"{}\"",
+                cfg.resource_metadata_url
+            ),
+        }),
+    }
+}
+```
+
+**Для локального/stdio-режима** аутентификация не нужна (процесс и так под контролем пользователя); OAuth включается только для HTTP-транспорта.
+
+## 3.3. Стриминг прогресса долгих задач
+
+MCP поддерживает **опциональное отслеживание прогресса** для долгих операций через уведомления: сервер **MAY** отправлять `notifications/progress` по запросу клиента, а клиент включает в запрос `progressToken` .
+
+```rust
+// mcp-server/src/progress.rs
+
+/// Канал, через который долгая задача (MD/QC) шлёт прогресс.
+pub struct ProgressReporter {
+    tx: tokio::sync::mpsc::Sender<ProgressUpdate>,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct ProgressUpdate {
+    pub progress: f64,          // 0.0 .. 1.0
+    pub total: Option<f64>,
+    pub message: Option<String>, // "SCF iteration 42/80"
+}
+
+impl ProgressReporter {
+    pub fn report(&self, update: ProgressUpdate) {
+        // non-blocking; если канал переполнен — прогресс отбрасывается,
+        // это допустимо: прогресс не критичен для корректности.
+        let _ = self.tx.try_send(update);
+    }
+}
+
+/// MCP-обёртка: превращает ProgressReporter в notifications/progress.
+async fn stream_progress(
+    mut rx: tokio::sync::mpsc::Receiver<ProgressUpdate>,
+    progress_token: ProgressToken,
+    send: impl Fn(JsonRpcNotification) + Send + 'static,
+) {
+    while let Some(update) = rx.recv().await {
+        send(JsonRpcNotification {
+            method: "notifications/progress",
+            params: json!({
+                "progressToken": progress_token,
+                "progress": update.progress,
+                "total": update.total,
+                "message": update.message,
+            }),
+        });
+    }
+}
+```
+
+**Внутри ядра** долгие операции принимают `&dyn ProgressSink` — это позволяет одному и тому же коду слать прогресс и в MCP, и в Python (через callback), и в лог:
+
+```rust
+pub trait ProgressSink: Send + Sync {
+    fn update(&self, frac: f64, msg: Option<&str>);
+}
+
+impl ProgressSink for ProgressReporter { /* ... */ }
+impl ProgressSink for PyProgressCallback { /* ... */ }  // для Python-обёртки
+```
+
+## 3.4. Отмена
+
+Спецификация MCP различает отмену по транспорту:
+- **Streamable HTTP**: закрытие SSE-потока ответа **является** сигналом отмены; `notifications/cancelled` не требуется .
+- **stdio**: клиент **MUST** отправить `notifications/cancelled` с ID запроса .
+
+```rust
+// mcp-server/src/cancel.rs
+
+pub struct CancellationRegistry {
+    /// request_id → CancellationToken (tokio_util).
+    tokens: DashMap<RequestId, CancellationToken>,
+}
+
+impl CancellationRegistry {
+    pub fn register(&self, id: RequestId) -> CancellationToken {
+        let token = CancellationToken::new();
+        self.tokens.insert(id.clone(), token.clone());
+        token
+    }
+
+    pub fn cancel(&self, id: &RequestId) {
+        if let Some((_, token)) = self.tokens.remove(id) {
+            token.cancel();   // все await-точки задачи проснутся с Cancelled.
+        }
+    }
+}
+```
+
+Долгая задача обязана **периодически проверять** токен и освобождать ресурсы:
+
+```rust
+async fn run_md(job: MdJob, cancel: CancellationToken) -> Result<MdResult, ChemError> {
+    for step in 0..job.n_steps {
+        if cancel.is_cancelled() {
+            // Освобождаем всё, что успели выделить (файлы траектории, пулы).
+            job.cleanup().await;
+            return Err(ChemError::Cancelled);
+        }
+        integrate_step(&mut job)?;
+        if step % 1000 == 0 { job.progress.report(/* ... */); }
+    }
+    Ok(job.finish())
+}
+```
+
+Сервер, получив отмену, **не отправляет ответ** на отменённый запрос (требование спецификации: «Not send a response for the cancelled request») .
+
+## 3.5. Очередь задач
+
+Очередь нужна, потому что MD/QC-задачи долгие, а MCP-соединений может быть несколько. Решение — **внутренняя очередь с ограничением параллелизма** и явными состояниями:
+
+```rust
+// mcp-server/src/queue.rs
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum JobState {
+    Queued,
+    Running { started_at: Instant },
+    Completed { result_ref: String },
+    Failed { error: String },
+    Cancelled,
+}
+
+pub struct JobQueue {
+    /// Ограничение параллелизма: например, 1 тяжёлая MD-задача на CPU-пул.
+    semaphore: Arc<Semaphore>,
+    jobs: DashMap<JobId, JobHandle>,
+}
+
+impl JobQueue {
+    pub async fn submit<F, Fut, T>(&self, job_id: JobId, f: F) -> JobId
+    where
+        F: FnOnce(CancellationToken) -> Fut + Send + 'static,
+        Fut: Future<Output = Result<T, ChemError>> + Send,
+        T: Serialize + Send + 'static,
+    {
+        let cancel = CancellationToken::new();
+        self.jobs.insert(job_id.clone(), JobHandle::queued(cancel.clone()));
+
+        let sem = self.semaphore.clone();
+        let jobs = self.jobs.clone();
+        tokio::spawn(async move {
+            let _permit = sem.acquire().await.unwrap();
+            jobs.insert(job_id.clone(), JobHandle::running());
+            match f(cancel).await {
+                Ok(v) => jobs.insert(job_id.clone(), JobHandle::completed(serde_json::to_string(&v).unwrap())),
+                Err(ChemError::Cancelled) => jobs.insert(job_id, JobHandle::cancelled()),
+                Err(e) => jobs.insert(job_id, JobHandle::failed(e.to_string())),
+            }
+        });
+        job_id
+    }
+
+    pub fn status(&self, id: &JobId) -> Option<JobState> { /* ... */ }
+    pub fn cancel(&self, id: &JobId) { /* ... */ }
+}
+```
+
+**MCP-инструменты для очереди**:
+
+| Tool | Назначение |
+|---|---|
+| `jobs.submit` | Поставить задачу; возвращает `job_id` сразу |
+| `jobs.status` | `{ state: "running", progress: 0.42 }` |
+| `jobs.cancel` | Отменить по `job_id` |
+| `jobs.result` | Получить результат завершённой задачи |
+
+Это позволяет агенту запустить MD, получить `job_id`, опрашивать `jobs.status` или подписаться на `notifications/progress`, и при необходимости отменить — **не блокируя MCP-соединение** на минуты/часы.
+
+## 3.6. Транспорт и общая схема
+
+```
+MCP Client (LLM/агент)
+        │  JSON-RPC 2.0
+        ▼
+┌──────────────────────────────────────────┐
+│ mcp-server                                │
+│  ┌────────────┐  ┌─────────────────────┐ │
+│  │ Auth (OAuth│  │ ToolRegistry        │ │
+│  │ 2.0, RFC   │  │  chem.info          │ │
+│  │ 9728)      │  │  chem.prepare.*     │ │
+│  └─────┬──────┘  │  chem.docking.run   │ │
+│        │         │  chem.md.stabilize  │ │
+│  ┌─────▼──────┐  │  chem.quantum.*     │ │
+│  │ JobQueue   │  │  chem.viz.render    │ │
+│  │ (semaphore)│  │  jobs.*             │ │
+│  └─────┬──────┘  └──────────┬──────────┘ │
+│        │                    │            │
+│  ┌─────▼────────────────────▼──────────┐ │
+│  │ Rust core (chem-io, docking, md, …) │ │
+│  └─────────────────────────────────────┘ │
+└──────────────────────────────────────────┘
+        │ Streamable HTTP (SSE) / stdio
+        ▼
+   notifications/progress, notifications/cancelled
+```
+
+---
+
+# 4. Python ↔ Rust: `maturin`, освобождение GIL, zero-copy передача траекторий в NumPy
+
+## 4.1. `maturin`-конфигурация
+
+`maturin` собирает Rust-crate с `crate-type = ["cdylib"]` в нативный Python-модуль и упаковывает в wheel. Один и тот же `Cargo.toml` даёт wheel и под Windows, и под Linux.
+
+```toml
+# python-bindings/Cargo.toml
+
+[package]
+name = "chem-python"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "chem"
+crate-type = ["cdylib"]          # → chem.so / chem.pyd
+
+[dependencies]
+pyo3 = { version = "0.26", features = ["extension-module", "abi3-py39"] }
+numpy = "0.26"                   # rust-numpy
+core-chem = { path = "../core-chem" }
+docking   = { path = "../docking" }
+mol-dynamics = { path = "../mol-dynamics" }
+
+[features]
+default = []
+```
+
+```toml
+# python-bindings/pyproject.toml
+
+[build-system]
+requires = ["maturin>=1.8,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "chem"
+requires-python = ">=3.9"
+```
+
+```bash
+# Локальная разработка: собирает и устанавливает в текущее окружение.
+maturin develop --release
+
+# Wheel для распространения: кроссплатформенно, один и тот же Cargo.toml.
+maturin build --release
+```
+
+`abi3-py39` означает **один wheel на все Python ≥3.9**, а не отдельный под каждую минорную версию — это резко упрощает матрицу сборки.
+
+## 4.2. Освобождение GIL: `allow_threads` → `detach`
+
+**Важно**: в PyO3 0.28 API переименован. `Python::allow_threads` теперь называется `Python::detach`, а `Python::with_gil` — `Python::attach`. Старые имена `allow_threads`/`with_gil` пока работают как алиасы, но помечены deprecated и будут удалены . Переименование связано с тем, что в free-threaded Python 3.13+ GIL больше не является универсальной особенностью всех реализаций Python .
+
+### Паттерн: тяжёлое вычисление без GIL
+
+```rust
+// python-bindings/src/lib.rs
+
+use pyo3::prelude::*;
+use numpy::{PyArray1, PyArray2, PyArrayMethods, PyReadonlyArray2};
+
+/// Расчёт дескрипторов — CPU-bound, GIL не нужен во время счёта.
+#[pyfunction]
+fn compute_descriptors<'py>(
+    py: Python<'py>,
+    coords: PyReadonlyArray2<'py, f64>,   // N x 3, zero-copy view
+    names: Vec<String>,
+) -> PyResult<Py<PyArray1<f64>>> {
+    // 1. Проверяем форму и берём срез ДО отсоединения.
+    let shape = coords.shape();
+    if shape.len() != 2 || shape[1] != 3 {
+        return Err(pyo3::exceptions::PyValueError::new_err("coords must be N×3"));
+    }
+
+    // 2. Копируем ровно то, что нужно ядру, в owned-буфер.
+    //    Это единственная копия; дальше — чистая Rust-память.
+    let owned: Vec<[f64; 3]> = coords.as_array()
+        .outer_iter()
+        .map(|row| [row[0], row[1], row[2]])
+        .collect();
+
+    // 3. Освобождаем GIL на время тяжёлого счёта.
+    //    py.detach = бывший py.allow_threads.
+    let result: Vec<f64> = py.detach(|| {
+        core_chem::descriptors::compute_all_from_coords(&owned, &names)
+    });
+
+    // 4. Возвращаем owned Vec как NumPy-массив.
+    //    IntoPyArray = zero-copy: Rust-буфер передаётся Python без копии.
+    Ok(PyArray1::from_vec(py, result).into())
+}
+```
+
+**Почему здесь именно `detach`, а не `detach` поверх `PyReadonlyArray`**: держать `PyReadonlyArray` (ссылку в память Python) живой во время `detach` **небезопасно** — другой Python-поток теоретически может изменить массив, пока GIL отпущен. Документация `rust-numpy` прямо говорит, что безопасность lifetime-контракта лежит на авторе кода, а не на компиляторе . Поэтому правильный паттерн: **скопировать в owned-буфер → `detach` → вернуть owned результат**.
+
+## 4.3. Zero-copy передача траекторий в NumPy
+
+Для траекторий (тысячи кадров × тысячи атомов × 3 координаты) копирование на границе Python↔Rust недопустимо. Два направления требуют разных трейтов:
+
+- **Rust → Python**: `IntoPyArray` — передаёт **владение** `Vec`/`ndarray` в Python без копии (Rust-heap → Python-heap) .
+- **Python → Rust (borrow)**: `PyReadonlyArray` — zero-copy view, но действует только пока жив объект Python и удерживается GIL.
+- **Python → Rust (own)**: `PyReadonlyArray::to_owned_array()` — копия, зато безопасна после `detach`.
+
+### Траектория как `#[pyclass]` с ленивым доступом
+
+```rust
+// python-bindings/src/trajectory.rs
+
+/// Траектория хранится в Rust; Python получает view на кадр, а не копию.
+#[pyclass]
+pub struct PyTrajectory {
+    inner: Arc<mol_dynamics::Trajectory>,   // coords: Vec<Frame>
+}
+
+#[pymethods]
+impl PyTrajectory {
+    #[getter]
+    fn n_frames(&self) -> usize { self.inner.n_frames() }
+
+    #[getter]
+    fn n_atoms(&self) -> usize { self.inner.n_atoms() }
+
+    /// Zero-copy view одного кадра: NumPy-массив шарит память с Rust.
+    /// Время жизни view привязано к &self (borrow checker PyO3).
+    fn frame<'py>(&self, py: Python<'py>, idx: usize) -> PyResult<Bound<'py, PyArray2<f64>>> {
+        let frame = self.inner.frame(idx)
+            .ok_or_else(|| pyo3::exceptions::PyIndexError::new_err("frame out of range"))?;
+        // Frame хранит Vec<[f64;3]>; from_slice копирует в NumPy-heap.
+        // Для настоящего zero-copy нужен Frame, владеющий ndarray::Array2.
+        Ok(PyArray2::from_vec2(py, &frame.as_rows())?)  // копия здесь
+    }
+
+    /// Весь блок координат как один NumPy-массив (N_frames, N_atoms, 3).
+    /// Владеющий буфер отдаётся без копии — траектория потребляется.
+    fn into_numpy(self, py: Python<'_>) -> Bound<'_, PyArray3<f64>> {
+        let (nf, na) = (self.inner.n_frames(), self.inner.n_atoms());
+        let flat: Vec<f64> = self.inner.into_flat_coords();  // потребляет Arc
+        PyArray1::from_vec(py, flat)
+            .reshape([nf, na, 3])
+            .expect("shape known at construction")
+    }
+}
+```
+
+**Ключевое правило для zero-copy**: Rust-side владеет буфером в `ndarray::Array3<f64>` (а не `Vec<Vec<...>>`), и на границе вызывается `IntoPyArray` — тогда Rust-буфер становится NumPy-буфером без копии . Если траектория нужна и дальше в Rust, используется `ToPyArray` (копия) или `PyReadonlyArray`-view на время вызова.
+
+### Передача траектории в `rayon`-анализ из Python
+
+```rust
+#[pyfunction]
+fn analyze_trajectory<'py>(
+    py: Python<'py>,
+    traj: Py<PyTrajectory>,
+    metrics: Vec<String>,
+) -> PyResult<Vec<f64>> {
+    // Берём Arc внутри GIL, затем отпускаем GIL.
+    let inner = traj.borrow(py).inner.clone();
+    let result = py.detach(|| {
+        // Здесь rayon уже может использовать все ядра:
+        // GIL отпущен, Python-объекты не затрагиваются.
+        mol_dynamics::analysis::compute_parallel(&inner, &metrics)
+    });
+    Ok(result)
+}
+```
+
+**Итог по связке**:
+- `maturin develop` / `maturin build` даёт один кроссплатформенный wheel.
+- `py.detach` (бывший `allow_threads`) обязателен вокруг любого счёта длиннее нескольких миллисекунд — иначе Python-потоки блокируются.
+- Zero-copy достигается только через `IntoPyArray` (Rust → Python) и `PyReadonlyArray` (Python → Rust, borrow); при пересечении с `detach` нужен owned-буфер.
+- Траектория хранится в Rust как `ndarray::Array3` и отдаётся в NumPy либо view-ом (borrow), либо владением (`IntoPyArray`), но не `Vec<Vec<Vec<f64>>>` — иначе zero-copy невозможен.
+
+---
+
+Все четыре блока стыкуются через **общие типы ядра** (`MolGraph`, `Pose`, `Trajectory`, `ScoreBreakdown`, `ProgressSink`) и **общий реестр** (`FormatRegistry`, `DescriptorRegistry`, `ToolRegistry`), который одновременно питает Python-обёртку и MCP-сервер. Следующий логичный шаг — либо детализировать **`mol-dynamics` до уровня интеграторов и анализа траекторий**, либо **собрать минимальный end-to-end прототип** (`SMILES → prepare → dock → MCP-ответ`) на уже описанных типах.
