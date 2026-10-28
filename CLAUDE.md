@@ -32,7 +32,9 @@ MCP-инструмента, алгоритм толерантного парсе
   прямым чтением исходников RDKit, не по памяти); приближённые `charges` (частичные заряды)
   и `geometric::RadiusOfGyration`; `lipinski::evaluate` (Rule of Five).
 - `crates/chem-scoring` — `ScoringFunction` трейт, `TanimotoSimilarity`/`DiceSimilarity`,
-  `most_similar`, `consensus_rank` (AverageRank/Borda).
+  `most_similar`, `consensus_rank` (AverageRank/Borda); проводка на реальных данных —
+  `tests/consensus_with_docking.rs` комбинирует настоящий Vina-докинг-скор с настоящим
+  Tanimoto-сходством (dev-dependency на `docking`).
 - `crates/docking` — rigid-body докинг: `GridBox`, `Pose` (на `nalgebra::Isometry3`),
   **полностью верифицированный** скоринг AutoDock Vina (`scoring::score_pose` — все 5
   термов gauss1/gauss2/repulsion/hydrophobic/hbond, веса и XS-атом-тайпинг вытащены прямым
@@ -43,7 +45,7 @@ MCP-инструмента, алгоритм толерантного парсе
   опубликованных референсов (H2 R=1.4 bohr, HeH+ R=1.4632 bohr); живая сверка с
   NWChem/PySCF/GAMESS на этой машине ещё не сделана (PySCF не собрался — нет BLAS).
 
-`cargo test --workspace` — 90 тестов, все зелёные. Всё остальное из ARCHITECTURE.md —
+`cargo test --workspace` — 91 тест, все зелёные. Всё остальное из ARCHITECTURE.md —
 план, крейтов физически не существует (не добавляй их в workspace members, пока не
 начата реализация).
 

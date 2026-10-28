@@ -6,3 +6,6 @@ license.workspace = true
 
 [dependencies]
 core-chem = { path = "../core-chem" }
+
+[dev-dependencies]
+docking = { path = "../docking" }
