@@ -1,0 +1,17 @@
+﻿# External reference/analysis environment used for this benchmark pass.
+# Python 3.12; native Rust engine is built separately with Cargo.lock.
+rdkit==2026.9.1
+numpy==2.5.4
+scipy==1.18.1
+pandas==3.1.0
+posebusters==0.6.5
+pdbfixer==1.12.0
+OpenMM==8.6.1
+openbabel-wheel==3.1.1.23
+pillow==13.0.0
+python-dateutil==4.0.0
+PyYAML==6.0.3
+tzdata==2026.6
+# Independent optional PDBQT interchange parser used by earlier workflow checks.
+meeko==0.8.0
+gemmi==0.7.5

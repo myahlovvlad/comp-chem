@@ -1,0 +1,140 @@
+{
+  "engine": "Psi4",
+  "version": "1.11",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "units": "atomic",
+  "cases": [
+    {
+      "basis": "sto-3g",
+      "source": "reference\\qm\\fields-sto3g.json",
+      "source_sha256": "da15bc28eebb5f2eb4195a6bea15a93f5662b8673cee4b2e7816e8bef0d53a8e",
+      "errors": {
+        "orbital_probability": 1.313510953108131e-10,
+        "energy": 2.439077206872753e-08,
+        "orbital_energies": 1.9476670587437184e-07,
+        "density": 3.466413349938191e-10,
+        "potential": 1.692450235513121e-09,
+        "electric_field": 2.553241507108339e-09
+      },
+      "tolerances": {
+        "orbital_probability": 1e-06,
+        "energy": 1e-07,
+        "orbital_energies": 3e-06,
+        "density": 1e-06,
+        "potential": 2e-06,
+        "electric_field": 2e-06
+      },
+      "passed": true,
+      "samples": [
+        {
+          "point_bohr": [
+            0.0,
+            0.0,
+            3.0
+          ],
+          "psi4_density": 0.0007420192104314765,
+          "psi4_potential": -0.031368410519853285,
+          "psi4_field": [
+            1.0755285551056204e-16,
+            -0.018977480460142082,
+            -0.025999762110946678
+          ]
+        },
+        {
+          "point_bohr": [
+            2.0,
+            1.0,
+            2.0
+          ],
+          "psi4_density": 0.0032620846370530056,
+          "psi4_potential": 0.024776425192797102,
+          "psi4_field": [
+            -0.002390330265327534,
+            -0.025782693767445686,
+            0.046425100525681606
+          ]
+        },
+        {
+          "point_bohr": [
+            -3.0,
+            2.0,
+            -1.0
+          ],
+          "psi4_density": 0.0023243845615591916,
+          "psi4_potential": 0.05455586551884606,
+          "psi4_field": [
+            -0.04393040198638687,
+            0.015921725990529767,
+            -0.03302266356193892
+          ]
+        }
+      ]
+    },
+    {
+      "basis": "6-31g*",
+      "source": "reference\\qm\\fields-631g.json",
+      "source_sha256": "f64e18be49a33939e35bc13aed35e90f60c4829460ff302e3c5a3fef803e2987",
+      "errors": {
+        "orbital_probability": 1.810815292851986e-09,
+        "energy": 2.0116601717745652e-09,
+        "orbital_energies": 1.6697066484994139e-07,
+        "density": 7.80837178335908e-10,
+        "potential": 1.8363613268901346e-09,
+        "electric_field": 1.7900342874632713e-09
+      },
+      "tolerances": {
+        "orbital_probability": 1e-06,
+        "energy": 1e-07,
+        "orbital_energies": 3e-06,
+        "density": 1e-06,
+        "potential": 2e-06,
+        "electric_field": 2e-06
+      },
+      "passed": true,
+      "samples": [
+        {
+          "point_bohr": [
+            0.0,
+            0.0,
+            3.0
+          ],
+          "psi4_density": 0.0031123371387841393,
+          "psi4_potential": -0.05077300112307137,
+          "psi4_field": [
+            -3.142017895862992e-16,
+            -0.020517403803455066,
+            -0.0336254411193162
+          ]
+        },
+        {
+          "point_bohr": [
+            2.0,
+            1.0,
+            2.0
+          ],
+          "psi4_density": 0.003961055694576635,
+          "psi4_potential": 0.02941547083818641,
+          "psi4_field": [
+            -0.01166127861293953,
+            -0.03234411475828203,
+            0.06220337309543189
+          ]
+        },
+        {
+          "point_bohr": [
+            -3.0,
+            2.0,
+            -1.0
+          ],
+          "psi4_density": 0.0014695483513688366,
+          "psi4_potential": 0.07677526053784556,
+          "psi4_field": [
+            -0.05388014950455711,
+            0.021839702413775586,
+            -0.04523821123076269
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "engine": "Psi4",
+  "engine_version": "1.11",
+  "python": "3.12.16",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "method": "RHF",
+  "scf_type": "PK",
+  "energy_unit": "hartree",
+  "coordinate_unit": "bohr",
+  "tolerance_hartree": 1e-07,
+  "cases": [
+    {
+      "case": "water_sto3g",
+      "basis": "sto-3g",
+      "convention": "5D",
+      "coordinates_bohr": "0,-0.143225816552,0;1.638036840407,1.136548822547,0;-1.638036840407,1.136548822547,0",
+      "basis_functions": 7,
+      "psi4_energy": -74.94207992819221,
+      "rust_energy": -74.94207995404253,
+      "absolute_error": 2.5850312113107066e-08,
+      "passed": true
+    },
+    {
+      "case": "water_631g_5d",
+      "basis": "6-31g*",
+      "convention": "5D",
+      "coordinates_bohr": "0,0,0;1.43042809121456,1.10817661873449,0;-1.43042809121456,1.10817661873449,0",
+      "basis_functions": 18,
+      "psi4_energy": -76.00911730228157,
+      "rust_energy": -76.009117300273,
+      "absolute_error": 2.008562205446651e-09,
+      "passed": true
+    },
+    {
+      "case": "water_631g_6d",
+      "basis": "6-31g*",
+      "convention": "6D",
+      "coordinates_bohr": "0,0,0;1.43042809121456,1.10817661873449,0;-1.43042809121456,1.10817661873449,0",
+      "basis_functions": 19,
+      "psi4_energy": -76.01051467492249,
+      "rust_energy": -76.01051468198034,
+      "absolute_error": 7.0578494160145056e-09,
+      "passed": true
+    }
+  ],
+  "input_sha256": "67b2cde7203263251e26ff6200fb27e116e444ed726aac320059c4901d495139"
+}

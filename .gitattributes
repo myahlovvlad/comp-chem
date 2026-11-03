@@ -1,0 +1,8 @@
+# Keep vendored reference bytes stable for the recorded SHA-256 checks.
+reference/rdkit/* -text
+reference/docking/*.pdb -text
+reference/qm/fields-*.json -text
+# Published hashes describe exact artifact bytes on every platform.
+reference/** -text -whitespace
+benchmarks/results/** -text -whitespace
+docs/requirements/** -text -whitespace

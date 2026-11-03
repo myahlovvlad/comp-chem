@@ -1,57 +1,22 @@
-//! 3D conformer generation from 2D topology via classical Distance Geometry
-//! (DG) -- the predecessor RDKit calls plain "DG", before its ETKDG method
-//! layered on knowledge-based torsion preferences. Pure Rust, `nalgebra` for
-//! the linear algebra, no bindings to RDKit or any other C/C++ library --
-//! RDKit's own classical-DG source
-//! (`Code/GraphMol/DistGeomHelpers/BoundsMatrixBuilder.cpp`,
-//! `Code/DistGeom/DistGeomUtils.cpp`, `Code/DistGeom/ChiralViolationContribs.cpp`)
-//! was read directly (via `curl`) as the algorithm and constant reference,
-//! not as a dependency.
-//!
-//! ## Pipeline
-//! 1. [`bounds::build_bounds_matrix`] -- 1-2/1-3/everything-else distance
-//!    bounds from topology (bond orders, hybridization, van der Waals
-//!    radii). See that module's docs for the full algorithm and its sources.
-//! 2. [`embed::embed`] -- classical metric MDS (double-centered squared
-//!    trial distances, top-3 eigenvectors of the Gram matrix) gives an
-//!    initial, bounds-respecting-ish 3D point cloud.
-//! 3. [`refine::refine`] -- gradient descent drives every pairwise distance
-//!    (and, when supplied, every tetrahedral chirality-sign constraint,
-//!    [`chirality::ChiralConstraint`]) into its own bounds.
-//! 4. [`best_of_attempts`] repeats steps 2-3 for several random seeds and
-//!    keeps the lowest-violation result -- a simplified, single-winner
-//!    version of RDKit's own multi-attempt `EmbedMolecule` strategy.
-//!
-//! ## Implicit hydrogens
-//! `core_chem::MolGraph` does not store implicit hydrogens as atoms (see
-//! `hydrogen_count`/`implicit_h_by_valence`), but a usable 3D geometry needs
-//! real positions for them (ethane's H-C-H angle isn't checkable without
-//! explicit H atoms). [`expand_implicit_hydrogens`] materializes every
-//! implicit hydrogen as a real atom + bond in a *new* `MolGraph` (original
-//! atom ids are preserved exactly; new hydrogens are appended afterward),
-//! and [`generate_conformer`] calls it automatically. This is a crate-local
-//! utility, not a change to `core_chem` itself.
-//!
-//! ## Stereochemistry -- what's handled and what honestly is not
-//! See [`chirality`]'s module docs for the full account. Short version:
-//! tetrahedral chirality is implemented as a real signed-volume constraint
-//! (transcribed from RDKit's own `ChiralSet`/`ChiralViolationContribs`), but
-//! the only input this crate can currently extract a concrete *sign* from is
-//! an MDL wedge bond plus an existing reference conformer
-//! ([`generate_conformer_preserving_stereo`], [`chirality::detect_from_wedge_bonds`]).
-//! SMILES `@`/`@@` already collapse to `Stereo::Unspecified` upstream in
-//! `core_chem::smiles` (an existing, pre-dated gap, not something fixed
-//! here), so [`generate_conformer`]'s primary topology-only path builds zero
-//! chirality constraints and embeds any stereocenter with an arbitrary
-//! handedness. Double-bond cis/trans is not handled at all in this pass.
+//! Classical Distance Geometry: bounds -> MDS -> gradient refinement.
+//! Explicit hydrogens are materialized, keeping original atom IDs. Normalized
+//! tetrahedral parity becomes signed-volume constraints; defined alkene stereo
+//! adds planar 1-4 distance constraints. Generated geometry is stereo-validated
+//! before it is returned. Reference/wedge stereo remains available separately.
+//! Not ETKDG; no CIP labels or complete ring/coordination perception.
 
 pub mod bounds;
 pub mod chirality;
 pub mod embed;
+mod generation;
 pub mod radii;
 pub mod refine;
+pub use generation::{
+    assess_geometry, generate_conformer_with_config, generate_ensemble, GenerationConfig,
+    GeometryQuality,
+};
 
-use core_chem::{Atom, Bond, BondOrder, ChemResult, Conformer, ConformerSource, Element, MolGraph, Stereo, Vec3};
+use core_chem::{ChemResult, Conformer, ConformerSource, MolGraph, Vec3};
 use rand::rngs::StdRng;
 use rand::SeedableRng;
 
@@ -75,40 +40,24 @@ pub const DEFAULT_MAX_ITERS: usize = 500;
 /// output still refers to the same atom as index `i` in `mol` for every
 /// `i < mol.n_atoms()`.
 pub fn expand_implicit_hydrogens(mol: &MolGraph) -> MolGraph {
-    let mut out = MolGraph::new();
-    for (_, atom) in mol.atoms() {
-        let mut copy = atom.clone();
-        copy.explicit_h = Some(0); // every hydrogen is about to become a real atom
-        out.add_atom(copy);
-    }
-    for (_, bond) in mol.bonds() {
-        out.add_bond(Bond { source: bond.source, target: bond.target, order: bond.order, stereo: bond.stereo })
-            .expect("copying an already-valid bond between already-added atoms cannot fail");
-    }
-    for (id, _) in mol.atoms() {
-        for _ in 0..mol.hydrogen_count(id) {
-            let h = out.add_atom(Atom {
-                element: Element::H,
-                formal_charge: 0,
-                isotope: None,
-                aromatic: false,
-                stereo: Stereo::None,
-                explicit_h: Some(0),
-            });
-            out.add_bond(Bond { source: id, target: h, order: BondOrder::Single, stereo: Stereo::None })
-                .expect("a freshly added hydrogen atom cannot already be bonded to anything");
-        }
-    }
-    out
+    mol.with_explicit_hydrogens()
+        .expect("copying valid topology preserves graph invariants")
 }
 
-fn best_of_attempts(bounds: &bounds::BoundsMatrix, chiral: &[ChiralConstraint], seed: u64) -> refine::RefineResult {
+fn best_of_attempts(
+    bounds: &bounds::BoundsMatrix,
+    chiral: &[ChiralConstraint],
+    seed: u64,
+) -> refine::RefineResult {
     let mut best: Option<refine::RefineResult> = None;
     for attempt in 0..DEFAULT_ATTEMPTS {
         let mut rng = StdRng::seed_from_u64(seed.wrapping_add(attempt as u64));
         let initial = embed::embed(bounds, &mut rng);
         let result = refine::refine(bounds, chiral, initial, DEFAULT_MAX_ITERS);
-        let is_better = best.as_ref().map(|b| result.final_penalty < b.final_penalty).unwrap_or(true);
+        let is_better = best
+            .as_ref()
+            .map(|b| result.final_penalty < b.final_penalty)
+            .unwrap_or(true);
         if is_better {
             best = Some(result);
         }
@@ -116,29 +65,22 @@ fn best_of_attempts(bounds: &bounds::BoundsMatrix, chiral: &[ChiralConstraint], 
     best.expect("DEFAULT_ATTEMPTS > 0, so at least one attempt always runs")
 }
 
-/// Generates a single 3D conformer for `mol` from topology alone (bond
-/// orders, hybridization-inferred angles, van der Waals radii -- no
-/// existing geometry needed or used). Implicit hydrogens are materialized
-/// first (see [`expand_implicit_hydrogens`]); the returned `MolGraph` is
-/// that expanded copy, with the generated geometry attached as its first
-/// conformer (`conformer(0)`).
-///
-/// Builds **no** chirality constraints (see the crate-level "Stereochemistry"
-/// section) -- any tetrahedral stereocenter embeds with an arbitrary
-/// handedness. Uses a fixed default seed, so repeated calls on the same
-/// input are reproducible; use [`generate_conformer_seeded`] for an
-/// explicit seed.
+/// Generate one conformer from topology, preserving defined local stereo.
+/// Materializes H; original atom IDs survive. Returns an error if UFF typing
+/// or final stereo validation fails. Default seed is 0xC0FFEE.
 pub fn generate_conformer(mol: &MolGraph) -> ChemResult<MolGraph> {
     generate_conformer_seeded(mol, 0xC0FFEE)
 }
 
 /// As [`generate_conformer`], with an explicit RNG seed.
 pub fn generate_conformer_seeded(mol: &MolGraph, seed: u64) -> ChemResult<MolGraph> {
-    let mut expanded = expand_implicit_hydrogens(mol);
-    let bounds = bounds::build_bounds_matrix(&expanded);
-    let result = best_of_attempts(&bounds, &[], seed);
-    expanded.add_conformer(Conformer::new(result.coords, ConformerSource::Generated))?;
-    Ok(expanded)
+    generate_conformer_with_config(
+        mol,
+        &GenerationConfig {
+            seed,
+            ..GenerationConfig::default()
+        },
+    )
 }
 
 /// Generates a new 3D conformer for `mol`, preserving the handedness of
@@ -151,10 +93,27 @@ pub fn generate_conformer_seeded(mol: &MolGraph, seed: u64) -> ChemResult<MolGra
 /// read via `chem_io` -- already carries explicit hydrogens when relevant to
 /// a stereocenter), and expanding hydrogens here would silently invalidate
 /// that shared indexing.
-pub fn generate_conformer_preserving_stereo(mol: &MolGraph, reference: &Conformer, seed: u64) -> ChemResult<MolGraph> {
-    let bounds = bounds::build_bounds_matrix(mol);
-    let chiral = chirality::detect_from_wedge_bonds(mol, reference);
+pub fn generate_conformer_preserving_stereo(
+    mol: &MolGraph,
+    reference: &Conformer,
+    seed: u64,
+) -> ChemResult<MolGraph> {
+    mol.validate_coordinates(&reference.coords)?;
+    force_field::atom_type::validate_uff_types(mol)?;
+    let bounds = bounds::build_bounds_matrix_checked(mol)?;
+    let mut chiral = chirality::detect_from_parity(mol);
+    chiral.extend(
+        chirality::detect_from_wedge_bonds(mol, reference)
+            .into_iter()
+            .filter(|c| !core_chem::stereo::is_tetrahedral(mol.atom(c.center).stereo)),
+    );
     let result = best_of_attempts(&bounds, &chiral, seed);
+    mol.validate_stereochemistry(&result.coords)?;
+    if bounds.max_violation(&result.coords) > GenerationConfig::default().max_bound_violation {
+        return Err(core_chem::ChemError::Graph(
+            "reference-stereo DG quality rejected".into(),
+        ));
+    }
     let mut out = mol.clone();
     out.add_conformer(Conformer::new(result.coords, ConformerSource::Generated))?;
     Ok(out)
@@ -181,7 +140,11 @@ mod tests {
         assert_eq!(expanded.n_atoms(), 8); // 2 C + 6 H
         assert_eq!(expanded.n_bonds(), 7); // 1 C-C + 6 C-H
         for id in 0..8u32 {
-            assert_eq!(expanded.hydrogen_count(core_chem::AtomId(id)), 0, "every H should now be explicit");
+            assert_eq!(
+                expanded.hydrogen_count(core_chem::AtomId(id)),
+                0,
+                "every H should now be explicit"
+            );
         }
     }
 
@@ -195,7 +158,9 @@ mod tests {
         let topology = parse_smiles("CC").unwrap();
         let mol = generate_conformer(&topology).expect("ethane should embed successfully");
         assert_eq!(mol.n_atoms(), 8);
-        let conf = mol.conformer(0).expect("generate_conformer attaches a conformer");
+        let conf = mol
+            .conformer(0)
+            .expect("generate_conformer attaches a conformer");
 
         let c = force_field::params::lookup("C_3").unwrap();
         let h = force_field::params::lookup("H_").unwrap();
@@ -205,18 +170,27 @@ mod tests {
         // Atom layout from expand_implicit_hydrogens: 0,1 = the two carbons;
         // 2,3,4 = carbon 0's hydrogens; 5,6,7 = carbon 1's hydrogens.
         let d_cc = conf.coords[0].distance(conf.coords[1]);
-        assert!((d_cc - r_cc).abs() < 0.05, "C-C distance {d_cc} should be close to the UFF rest length {r_cc}");
+        assert!(
+            (d_cc - r_cc).abs() < 0.05,
+            "C-C distance {d_cc} should be close to the UFF rest length {r_cc}"
+        );
 
         for h_idx in [2, 3, 4, 5, 6, 7] {
             let c_idx = if h_idx < 5 { 0 } else { 1 };
             let d_ch = conf.coords[c_idx].distance(conf.coords[h_idx]);
-            assert!((d_ch - r_ch).abs() < 0.05, "C-H distance {d_ch} (atom {h_idx}) should be close to the UFF rest length {r_ch}");
+            assert!(
+                (d_ch - r_ch).abs() < 0.05,
+                "C-H distance {d_ch} (atom {h_idx}) should be close to the UFF rest length {r_ch}"
+            );
         }
 
         let angle_deg = |a: usize, center: usize, b: usize| -> f64 {
             let v1 = conf.coords[a].sub(conf.coords[center]);
             let v2 = conf.coords[b].sub(conf.coords[center]);
-            (v1.dot(v2) / (v1.norm() * v2.norm())).clamp(-1.0, 1.0).acos().to_degrees()
+            (v1.dot(v2) / (v1.norm() * v2.norm()))
+                .clamp(-1.0, 1.0)
+                .acos()
+                .to_degrees()
         };
 
         // H-C-H angle on each carbon should be close to the tetrahedral
@@ -232,18 +206,27 @@ mod tests {
         // should also be close to tetrahedral.
         for h_idx in [2, 3, 4] {
             let a = angle_deg(1, 0, h_idx);
-            assert!((a - tetrahedral).abs() < 5.0, "C-C-H angle {a} deg should be close to tetrahedral {tetrahedral} deg");
+            assert!(
+                (a - tetrahedral).abs() < 5.0,
+                "C-C-H angle {a} deg should be close to tetrahedral {tetrahedral} deg"
+            );
         }
         for h_idx in [5, 6, 7] {
             let a = angle_deg(0, 1, h_idx);
-            assert!((a - tetrahedral).abs() < 5.0, "C-C-H angle {a} deg should be close to tetrahedral {tetrahedral} deg");
+            assert!(
+                (a - tetrahedral).abs() < 5.0,
+                "C-C-H angle {a} deg should be close to tetrahedral {tetrahedral} deg"
+            );
         }
 
         // And, literally as the brief asks: no bound violations in the
         // final geometry.
         let bounds = bounds::build_bounds_matrix(&mol);
         let violation = max_bound_violation(&bounds, &conf.coords);
-        assert!(violation < 1e-3, "final geometry should satisfy every distance bound, worst violation = {violation}");
+        assert!(
+            violation < 1e-3,
+            "final geometry should satisfy every distance bound, worst violation = {violation}"
+        );
     }
 
     #[test]
@@ -267,7 +250,10 @@ mod tests {
         let ring = [(0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 0)];
         for (a, b) in ring {
             let d = conf.coords[a].distance(conf.coords[b]);
-            assert!((d - r_cc).abs() < 0.1, "ring C-C bond {a}-{b} = {d}, expected close to {r_cc}");
+            assert!(
+                (d - r_cc).abs() < 0.1,
+                "ring C-C bond {a}-{b} = {d}, expected close to {r_cc}"
+            );
         }
 
         // A nonzero residual violation is expected and understood here, not

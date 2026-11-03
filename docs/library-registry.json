@@ -1,0 +1,1361 @@
+{
+  "schema_version": 1,
+  "reviewed": "2026-11-02",
+  "scope": {
+    "en": "Capability-family inventory of all 32 distinct tools in the supplied brief, compared with the ten existing Rust crates. This is not an exhaustive API-symbol catalogue. Partial coverage does not imply numerical parity, upstream integration or production readiness. Unknown platform support remains an open verification item.",
+    "ru": "Реестр семейств возможностей всех 32 различных инструментов из брифа со сверкой по десяти существующим Rust-крейтам. Это не исчерпывающий каталог API-символов. Частичное покрытие не означает численного соответствия, интеграции или готовности к production. Неустановленная поддержка платформ остаётся открытой проверкой."
+  },
+  "libraries": [
+    {
+      "id": "nwchem",
+      "name": "NWChem",
+      "source": "https://nwchemgit.github.io/",
+      "platform": {
+        "en": "Native Windows/Linux support is not established by the reviewed source; do not select as a required backend before a two-platform smoke test.",
+        "ru": "Поддержка Windows/Linux без WSL не установлена по изученному источнику; до выбора обязательным бэкендом нужен запуск на обеих ОС."
+      },
+      "features": [
+        {
+          "name": "Molecular single-point RHF; limited built-in bases; Gaussian integrals",
+          "status": "partial",
+          "paths": [
+            "crates/quantum-chem/src/scf.rs",
+            "crates/quantum-chem/src/basis.rs",
+            "crates/quantum-chem/src/integrals.rs"
+          ],
+          "name_ru": "Молекулярный RHF при фиксированной геометрии, ограниченные базисы и гауссовы интегралы"
+        },
+        {
+          "name": "DFT / TDDFT",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "DFT / TDDFT"
+        },
+        {
+          "name": "MP2 / coupled cluster / MCSCF",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "MP2 / coupled cluster / MCSCF"
+        },
+        {
+          "name": "Gradients / geometry optimization / frequencies",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Градиенты, оптимизация геометрии, частоты"
+        },
+        {
+          "name": "Periodic plane waves / AIMD / QM-MM / MPI",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Периодические плоские волны / AIMD / QM-MM / MPI"
+        }
+      ],
+      "next": {
+        "en": "Use as an independent reference first; specify geometry, units, charge, basis and 5D/6D convention. No runner or output parser exists.",
+        "ru": "Сначала использовать как независимый эталон: фиксировать геометрию, единицы, заряд, базис и 5D/6D. Запуска и разбора вывода нет."
+      }
+    },
+    {
+      "id": "pyscf",
+      "name": "PySCF",
+      "source": "https://pyscf.org/user/index.html",
+      "platform": {
+        "en": "Linux supported; official installation guide explicitly requires WSL on Windows (https://pyscf.org/user/install.html). Not a native Windows dependency.",
+        "ru": "Linux поддерживается; официальная инструкция требует WSL на Windows (https://pyscf.org/user/install.html). Не подходит обязательной зависимостью для Windows без WSL."
+      },
+      "features": [
+        {
+          "name": "Molecular RHF; Cartesian and real spherical Gaussian infrastructure",
+          "status": "partial",
+          "paths": [
+            "crates/quantum-chem/src/scf.rs",
+            "crates/quantum-chem/src/basis.rs",
+            "crates/quantum-chem/src/integrals.rs"
+          ],
+          "name_ru": "Молекулярный RHF, декартовы и вещественные сферические гауссовы функции"
+        },
+        {
+          "name": "UHF / ROHF / DFT",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "UHF / ROHF / DFT"
+        },
+        {
+          "name": "MP2 / CC / CI / multireference methods",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "MP2 / CC / CI / многоконфигурационные методы"
+        },
+        {
+          "name": "Periodic systems / density fitting",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Периодические системы и density fitting"
+        },
+        {
+          "name": "Gradients / response / excited states",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Градиенты, отклик, возбуждённые состояния"
+        }
+      ],
+      "next": {
+        "en": "Live H2O validation completed against native Windows Psi4, not PySCF; see reference/qm. Earlier PySCF H2/HeH+ checks remain historical records; no PySCF runtime adapter exists.",
+        "ru": "Живая сверка H2O выполнена через нативный Windows Psi4, не PySCF; см. reference/qm. Ранние H2/HeH+ PySCF остаются историческими записями; runtime-адаптера PySCF нет."
+      }
+    },
+    {
+      "id": "mdtraj",
+      "name": "MDTraj",
+      "source": "https://mdtraj.readthedocs.io/en/stable/installation.html",
+      "platform": {
+        "en": "Cross-platform Conda installation documented; exact Python/platform binary combination still needs testing.",
+        "ru": "Документирована кроссплатформенная установка Conda; конкретную комбинацию Python/ОС нужно проверить."
+      },
+      "features": [
+        {
+          "name": "Static coordinates and radius of gyration (not a trajectory API)",
+          "status": "partial",
+          "paths": [
+            "crates/core-chem/src/geometry.rs",
+            "crates/chem-descriptors/src/geometric.rs"
+          ],
+          "name_ru": "Статические координаты и радиус инерции (без API траекторий)"
+        },
+        {
+          "name": "Trajectory readers / writers / topology",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Чтение и запись траекторий, топология"
+        },
+        {
+          "name": "RMSD / RMSF / alignment",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "RMSD / RMSF / выравнивание"
+        },
+        {
+          "name": "Contacts / hydrogen bonds / DSSP",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Контакты, водородные связи, DSSP"
+        },
+        {
+          "name": "SASA / periodic distance analysis",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "SASA / расстояния с периодическими границами"
+        }
+      ],
+      "next": {
+        "en": "Introduce a frame/topology/unit-cell model and validate RMSD and periodic distances against MDTraj.",
+        "ru": "Добавить модель кадров, топологии и ячейки; сверить RMSD и периодические расстояния с MDTraj."
+      }
+    },
+    {
+      "id": "ase",
+      "name": "ASE",
+      "source": "https://ase.gitlab.io/ase/install.html",
+      "platform": {
+        "en": "Linux and Windows installation documented. Availability of external calculators is separate from ASE itself.",
+        "ru": "Установка Linux и Windows документирована. Доступность внешних калькуляторов проверяется отдельно от ASE."
+      },
+      "features": [
+        {
+          "name": "Atom coordinates and limited molecular file reading",
+          "status": "partial",
+          "paths": [
+            "crates/core-chem/src/geometry.rs",
+            "crates/chem-io/src/lib.rs"
+          ],
+          "name_ru": "Координаты атомов и ограниченное чтение молекулярных файлов"
+        },
+        {
+          "name": "Calculator protocol / external engine adapters",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Протокол калькулятора и адаптеры внешних движков"
+        },
+        {
+          "name": "Periodic cells / crystals / builders",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Периодические ячейки, кристаллы, построение структур"
+        },
+        {
+          "name": "Geometry optimization / NEB / MD",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Оптимизация геометрии / NEB / MD"
+        },
+        {
+          "name": "Atomistic database / simulation GUI",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "База атомистических структур и GUI симуляций"
+        }
+      ],
+      "next": {
+        "en": "Define a calculator contract for energy and forces and preserve units; use ASE as a Python interoperability target.",
+        "ru": "Определить контракт калькулятора энергии и сил с единицами; ASE использовать как цель Python-совместимости."
+      }
+    },
+    {
+      "id": "deepchem",
+      "name": "DeepChem",
+      "source": "https://deepchem.readthedocs.io/en/latest/",
+      "platform": {
+        "en": "Native Windows/Linux support is not established by the reviewed source; do not select as a required backend before a two-platform smoke test.",
+        "ru": "Поддержка Windows/Linux без WSL не установлена по изученному источнику; до выбора обязательным бэкендом нужен запуск на обеих ОС."
+      },
+      "features": [
+        {
+          "name": "Handcrafted molecular features (no DeepChem compatibility)",
+          "status": "partial",
+          "paths": [
+            "crates/chem-descriptors/src/lib.rs",
+            "crates/core-chem/src/fingerprint.rs"
+          ],
+          "name_ru": "Молекулярные признаки по формулам (без совместимости с DeepChem)"
+        },
+        {
+          "name": "Datasets / loaders / featurizers",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Наборы данных, загрузчики, построение признаков"
+        },
+        {
+          "name": "Scaffold splits / transformations / metrics",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Разбиение по каркасам, преобразования, метрики"
+        },
+        {
+          "name": "Graph models / training / inference",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Графовые модели, обучение, предсказания"
+        },
+        {
+          "name": "Uncertainty / pretrained model workflows",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Оценка неопределённости и предобученные модели"
+        }
+      ],
+      "next": {
+        "en": "Start with reproducible feature export and dataset splits before choosing a model runtime; verify optional framework dependencies per OS.",
+        "ru": "Начать с воспроизводимого экспорта признаков и разбиения данных; затем выбирать runtime и проверять зависимости ML по ОС."
+      }
+    },
+    {
+      "id": "rdkit",
+      "name": "RDKit",
+      "source": "https://www.rdkit.org/docs/GettingStartedInPython.html",
+      "platform": {
+        "en": "Windows/Linux installation documented at https://www.rdkit.org/docs/Install.html; this does not imply all plugins share support.",
+        "ru": "Windows/Linux документированы в https://www.rdkit.org/docs/Install.html; поддержка расширений проверяется отдельно."
+      },
+      "features": [
+        {
+          "name": "Molecular graph / SMILES / aromaticity / rings",
+          "status": "partial",
+          "paths": [
+            "crates/core-chem/src/lib.rs"
+          ],
+          "name_ru": "Молекулярный граф / SMILES / ароматика / кольца"
+        },
+        {
+          "name": "Tetrahedral @/@@ and relative alkene stereo",
+          "name_ru": "Тетраэдральная @/@@ и относительная стереохимия алкенов",
+          "status": "partial",
+          "paths": [
+            "crates/core-chem/src/stereo.rs",
+            "crates/core-chem/src/smiles.rs",
+            "crates/core-chem/src/canonical.rs",
+            "crates/chem-conformers/src/chirality.rs"
+          ]
+        },
+        {
+          "name": "ECFP-like fingerprints / similarity",
+          "status": "partial",
+          "paths": [
+            "crates/core-chem/src/fingerprint.rs",
+            "crates/chem-scoring/src/lib.rs"
+          ],
+          "name_ru": "ECFP-подобные отпечатки и сходство"
+        },
+        {
+          "name": "Descriptors / TPSA / complete Crippen table / Gasteiger PEOE",
+          "status": "partial",
+          "paths": [
+            "crates/chem-descriptors/src/lib.rs",
+            "crates/chem-descriptors/src/crippen.rs",
+            "crates/chem-descriptors/src/gasteiger.rs"
+          ],
+          "name_ru": "Дескрипторы / TPSA / полная таблица Crippen / Gasteiger PEOE"
+        },
+        {
+          "name": "Ring-aware DG, geometry checks and four-term UFF numerical-force minimization",
+          "status": "partial",
+          "paths": [
+            "crates/chem-conformers/src/generation.rs",
+            "crates/chem-conformers/src/bounds.rs",
+            "crates/force-field/src/optimize.rs"
+          ],
+          "name_ru": "DG с поправками циклов, контроль геометрии и минимизация четырёх термов UFF численными силами"
+        },
+        {
+          "name": "CIP labels / extended stereo / SMARTS / substructure search",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "CIP-метки / расширенные stereo-классы / SMARTS / подструктурный поиск"
+        },
+        {
+          "name": "SMIRKS / reactions / InChI",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "SMIRKS / реакции / InChI"
+        },
+        {
+          "name": "Native seeded DG; external RDKit ETKDG/MMFF94 optimization",
+          "status": "partial",
+          "paths": [
+            "crates/chem-conformers/src/generation.rs",
+            "benchmarks/conversions.py"
+          ],
+          "name_ru": "Native DG-кандидаты; внешний RDKit ETKDG/MMFF94"
+        },
+        {
+          "name": "Depiction / chemical standardization / general sanitization",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Изображения / стандартизация химии / общий sanitization"
+        },
+        {
+          "name": "External RDKit: descriptors, SMARTS features, InChI, reaction fingerprints, tautomer preparation",
+          "name_ru": "Внешний RDKit: дескрипторы, SMARTS-признаки, InChI, reaction fingerprints и таутомеры",
+          "status": "partial",
+          "paths": [
+            "benchmarks/descriptors.py",
+            "benchmarks/preparation.py",
+            "tools/chemistry.py"
+          ]
+        }
+      ],
+      "next": {
+        "en": "Native CIP/general SMARTS remain absent. Python adapters expose selected RDKit capabilities; they do not implement the full upstream API.",
+        "ru": "В native отсутствуют CIP и общий SMARTS. Python-адаптеры предоставляют выбранные функции RDKit, не весь upstream API."
+      }
+    },
+    {
+      "id": "biodbs",
+      "name": "biodbs",
+      "source": "https://github.com/qwerty239qwe/biodbs",
+      "platform": {
+        "en": "Native Windows/Linux support is not established by the reviewed source; do not select as a required backend before a two-platform smoke test.",
+        "ru": "Поддержка Windows/Linux без WSL не установлена по изученному источнику; до выбора обязательным бэкендом нужен запуск на обеих ОС."
+      },
+      "features": [
+        {
+          "name": "PubChem / ChEMBL clients",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Клиенты PubChem / ChEMBL"
+        },
+        {
+          "name": "BioMart / Ensembl / KEGG / QuickGO / HPA / FDA clients",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Клиенты BioMart / Ensembl / KEGG / QuickGO / HPA / FDA"
+        },
+        {
+          "name": "Async / batching / retry / caching",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Асинхронность, пакетные запросы, повторы и кэш"
+        },
+        {
+          "name": "Typed responses / tabular export / enrichment",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Типизированные ответы, табличный экспорт и анализ обогащения"
+        },
+        {
+          "name": "Independent PubChem/ChEMBL HTTP adapters with cache, attribution and assay records",
+          "name_ru": "Независимые HTTP-адаптеры PubChem/ChEMBL: кеш, источники, assay-записи",
+          "status": "partial",
+          "paths": [
+            "benchmarks/properties.py"
+          ]
+        }
+      ],
+      "next": {
+        "en": "No biodbs package integration. Independent PubChem/ChEMBL adapters exist; federated search remains absent.",
+        "ru": "Пакет biodbs не интегрирован. Есть самостоятельные адаптеры PubChem/ChEMBL; федеративного поиска нет."
+      }
+    },
+    {
+      "id": "lammps",
+      "name": "LAMMPS",
+      "source": "https://docs.lammps.org/Manual.html",
+      "platform": {
+        "en": "Linux and native Windows installers documented: https://docs.lammps.org/Install_windows.html. Packages, MPI and GPU builds differ.",
+        "ru": "Linux и нативные Windows-инсталляторы документированы: https://docs.lammps.org/Install_windows.html. Состав пакетов, MPI и GPU зависит от сборки."
+      },
+      "features": [
+        {
+          "name": "Static bonded and nonbonded energy concepts only",
+          "status": "partial",
+          "paths": [
+            "crates/force-field/src/lib.rs"
+          ],
+          "name_ru": "Только концепции статической энергии связанных и несвязанных атомов"
+        },
+        {
+          "name": "Time integration / ensembles / constraints",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Интегрирование во времени, ансамбли, ограничения"
+        },
+        {
+          "name": "Periodic cells / neighbor lists / long-range electrostatics",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Периодические ячейки, списки соседей, дальнодействующая электростатика"
+        },
+        {
+          "name": "Materials potentials / coarse graining / reactive potentials",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Потенциалы материалов, крупнозернистые и реактивные модели"
+        },
+        {
+          "name": "MPI / GPU / trajectory output",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "MPI / GPU / вывод траекторий"
+        }
+      ],
+      "next": {
+        "en": "Add force evaluation and a CPU NVE baseline before advanced potentials or accelerators; alternatively design an optional executable adapter.",
+        "ru": "Начать с сил и CPU NVE до сложных потенциалов и ускорителей; альтернативно отдельный опциональный адаптер запуска."
+      }
+    },
+    {
+      "id": "gromacs",
+      "name": "GROMACS",
+      "source": "https://manual.gromacs.org/current/reference-manual/index.html",
+      "platform": {
+        "en": "Linux and native Windows builds documented. Windows needs a separate FFT library route; gmxapi is not tested on Windows.",
+        "ru": "Документированы Linux и нативная сборка Windows. В Windows нужен отдельный путь FFT; gmxapi на Windows не протестирован."
+      },
+      "features": [
+        {
+          "name": "Static molecular energy concepts only",
+          "status": "partial",
+          "paths": [
+            "crates/force-field/src/lib.rs"
+          ],
+          "name_ru": "Только концепции статической молекулярной энергии"
+        },
+        {
+          "name": "Biomolecular preparation / topology and force fields",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Подготовка биомолекул, топология и силовые поля"
+        },
+        {
+          "name": "MD integrators / thermostat / barostat / constraints",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Интеграторы MD, термостат, баростат, ограничения"
+        },
+        {
+          "name": "PME / periodic cells / domain decomposition",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "PME / периодические ячейки / декомпозиция области"
+        },
+        {
+          "name": "Free energy / trajectory analysis / GPU",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Свободная энергия, анализ траекторий и GPU"
+        }
+      ],
+      "next": {
+        "en": "Do not equate UFF with biomolecular preparation; add validated topology, units and force-field terms before claiming compatible MD.",
+        "ru": "Не приравнивать UFF к подготовке биомолекул; для совместимой MD нужны проверенные топологии, единицы и термы силового поля."
+      },
+      "platform_source": "https://manual.gromacs.org/current/install-guide/index.html"
+    },
+    {
+      "id": "openmm",
+      "name": "OpenMM",
+      "source": "https://docs.openmm.org/latest/userguide/",
+      "platform": {
+        "en": "Linux/Windows packages documented in the Getting Started installation guide; CUDA/OpenCL availability depends on drivers and build.",
+        "ru": "Пакеты Linux/Windows описаны в Getting Started; CUDA/OpenCL зависят от драйверов и сборки."
+      },
+      "features": [
+        {
+          "name": "Four UFF terms, numerical forces and SD/PR+ CG; no OpenMM System/Context",
+          "status": "partial",
+          "paths": [
+            "crates/force-field/src/optimize.rs"
+          ],
+          "name_ru": "Четыре терма UFF, численные силы и SD/PR+ CG; нет OpenMM System/Context"
+        },
+        {
+          "name": "System / Context / State / integrators",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "System / Context / State / интеграторы"
+        },
+        {
+          "name": "Topology / force-field XML / constraints",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Топология, XML силовых полей, ограничения"
+        },
+        {
+          "name": "PME / thermostat / barostat / custom forces",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "PME / термостат / баростат / пользовательские силы"
+        },
+        {
+          "name": "Trajectory reporters / CPU and GPU simulation platforms",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Запись траекторий и платформы симуляций CPU/GPU"
+        },
+        {
+          "name": "External PDBFixer/OpenMM receptor hydrogenation at pH; no receptor relaxation",
+          "name_ru": "Внешний PDBFixer/OpenMM: водороды при заданном pH; без релаксации рецептора",
+          "status": "partial",
+          "paths": [
+            "benchmarks/preparation.py"
+          ]
+        }
+      ],
+      "next": {
+        "en": "Use OpenMM as the reference for an eventual NVE/integrator increment; UFF energy alone is not an MD engine.",
+        "ru": "Использовать OpenMM как эталон будущего NVE/интегратора; одной энергии UFF для движка MD недостаточно."
+      }
+    },
+    {
+      "id": "hoomd",
+      "name": "HOOMD-blue",
+      "source": "https://hoomd-blue.readthedocs.io/en/stable/",
+      "platform": {
+        "en": "Documented binaries: linux-64, osx-64, osx-arm64; no native Windows binary listed. Source-build support on Windows remains unverified.",
+        "ru": "Документированные бинарники: linux-64, osx-64, osx-arm64; нативной Windows в списке нет. Сборка из исходников на Windows не подтверждена."
+      },
+      "features": [
+        {
+          "name": "Pair and bonded energy concepts only",
+          "status": "partial",
+          "paths": [
+            "crates/force-field/src/lib.rs"
+          ],
+          "name_ru": "Только концепции парной энергии и энергии связанных атомов"
+        },
+        {
+          "name": "Particle simulation state / MD",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Состояние системы частиц и MD"
+        },
+        {
+          "name": "Hard-particle Monte Carlo",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Монте-Карло твёрдых частиц"
+        },
+        {
+          "name": "MPI domain decomposition / GPU",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "MPI-декомпозиция области и GPU"
+        },
+        {
+          "name": "GSD trajectories / custom operations",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Траектории GSD и пользовательские операции"
+        }
+      ],
+      "next": {
+        "en": "Check supported platforms at https://hoomd-blue.readthedocs.io/en/stable/installation.html; keep optional until native Windows is demonstrated.",
+        "ru": "Проверить платформы по installation.html; оставить опциональным до подтверждения нативной Windows."
+      },
+      "platform_source": "https://hoomd-blue.readthedocs.io/en/stable/installation.html"
+    },
+    {
+      "id": "openmd",
+      "name": "OpenMD",
+      "source": "https://openmd.org/",
+      "platform": {
+        "en": "Native Windows/Linux support is not established by the reviewed source; do not select as a required backend before a two-platform smoke test.",
+        "ru": "Поддержка Windows/Linux без WSL не установлена по изученному источнику; до выбора обязательным бэкендом нужен запуск на обеих ОС."
+      },
+      "features": [
+        {
+          "name": "Point-atom static energy concepts only",
+          "status": "partial",
+          "paths": [
+            "crates/force-field/src/lib.rs"
+          ],
+          "name_ru": "Только концепции статической энергии точечных атомов"
+        },
+        {
+          "name": "Orientational degrees of freedom / multipoles",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Ориентационные степени свободы и мультиполи"
+        },
+        {
+          "name": "MD / ensembles / force fields",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "MD / ансамбли / силовые поля"
+        },
+        {
+          "name": "MPI simulation / analysis tools",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "MPI-симуляции и инструменты анализа"
+        }
+      ],
+      "next": {
+        "en": "Map orientational state and topology before an adapter; inspect the linked build manual for a native Windows route.",
+        "ru": "До адаптера определить ориентационные состояния и топологию; проверить нативную сборку Windows по руководству."
+      }
+    },
+    {
+      "id": "gamdpy",
+      "name": "gamdpy",
+      "source": "https://gamdpy.readthedocs.io/en/stable/",
+      "platform": {
+        "en": "Native Windows/Linux support is not established by the reviewed source; do not select as a required backend before a two-platform smoke test.",
+        "ru": "Поддержка Windows/Linux без WSL не установлена по изученному источнику; до выбора обязательным бэкендом нужен запуск на обеих ОС."
+      },
+      "features": [
+        {
+          "name": "Numba CUDA molecular dynamics",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Молекулярная динамика Numba CUDA"
+        },
+        {
+          "name": "Configuration / pair potentials / integrators",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Конфигурация, парные потенциалы, интеграторы"
+        },
+        {
+          "name": "GPU trajectory and dynamics workflows",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Траектории и анализ динамики на GPU"
+        }
+      ],
+      "next": {
+        "en": "Requires a separately validated CUDA/Numba environment; use as a future GPU reference, not evidence of a CPU fallback.",
+        "ru": "Нужно отдельно проверить CUDA/Numba; использовать как будущий GPU-эталон, не заявлять CPU fallback без проверки."
+      }
+    },
+    {
+      "id": "torchsim",
+      "name": "TorchSim",
+      "source": "https://github.com/TorchSim/torch-sim",
+      "platform": {
+        "en": "Native Windows/Linux support is not established by the reviewed source; do not select as a required backend before a two-platform smoke test.",
+        "ru": "Поддержка Windows/Linux без WSL не установлена по изученному источнику; до выбора обязательным бэкендом нужен запуск на обеих ОС."
+      },
+      "features": [
+        {
+          "name": "Batched PyTorch atomistic simulation",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Пакетные атомистические симуляции PyTorch"
+        },
+        {
+          "name": "ML interatomic potential adapters",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Адаптеры межатомных ML-потенциалов"
+        },
+        {
+          "name": "NVE / NVT / NPT / relaxation",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "NVE / NVT / NPT / релаксация"
+        },
+        {
+          "name": "Differentiable workflows / trajectory reporting",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Дифференцируемые расчёты и запись траекторий"
+        }
+      ],
+      "next": {
+        "en": "Introduce a force-provider contract and batch representation before MLIP integration; PyTorch support alone does not prove every model works on Windows.",
+        "ru": "До MLIP нужны контракт поставщика сил и пакетное представление; поддержка PyTorch не доказывает работу всех моделей на Windows."
+      }
+    },
+    {
+      "id": "simulon",
+      "name": "Simulon",
+      "source": "https://github.com/JinZongxiao/Simulon",
+      "platform": {
+        "en": "Native Windows/Linux support is not established by the reviewed source; do not select as a required backend before a two-platform smoke test.",
+        "ru": "Поддержка Windows/Linux без WSL не установлена по изученному источнику; до выбора обязательным бэкендом нужен запуск на обеих ОС."
+      },
+      "features": [
+        {
+          "name": "PyTorch molecular dynamics",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Молекулярная динамика PyTorch"
+        },
+        {
+          "name": "Optional custom CUDA kernels",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Опциональные пользовательские CUDA-ядра"
+        },
+        {
+          "name": "Extensible simulation workflows",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Расширяемые сценарии симуляций"
+        }
+      ],
+      "next": {
+        "en": "Identity resolved to JinZongxiao/Simulon; pin a revision and inspect tests and optional kernels before adoption.",
+        "ru": "Идентифицирован как JinZongxiao/Simulon; до использования зафиксировать ревизию и проверить тесты и CUDA-ядра."
+      }
+    },
+    {
+      "id": "kups",
+      "name": "kUPS",
+      "source": "https://github.com/cusp-ai-oss/kups",
+      "platform": {
+        "en": "Native Windows/Linux support is not established by the reviewed source; do not select as a required backend before a two-platform smoke test.",
+        "ru": "Поддержка Windows/Linux без WSL не установлена по изученному источнику; до выбора обязательным бэкендом нужен запуск на обеих ОС."
+      },
+      "features": [
+        {
+          "name": "JAX differentiable batched simulation",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Дифференцируемые пакетные симуляции JAX"
+        },
+        {
+          "name": "NVE / NVT / NPT / Monte Carlo",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "NVE / NVT / NPT / Монте-Карло"
+        },
+        {
+          "name": "FIRE / L-BFGS relaxation",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Релаксация FIRE / L-BFGS"
+        },
+        {
+          "name": "Classical and ML potentials / Ewald",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Классические и ML-потенциалы, метод Эвальда"
+        }
+      ],
+      "next": {
+        "en": "Verify JAX device and OS matrix, including native Windows GPU separately; no differentiable force pipeline exists locally.",
+        "ru": "Проверить матрицу JAX/устройств/ОС, отдельно GPU Windows без WSL; локального дифференцируемого расчёта сил нет."
+      }
+    },
+    {
+      "id": "psi4",
+      "name": "Psi4",
+      "source": "https://psicode.org/psi4manual/master/index.html",
+      "platform": {
+        "en": "Linux and native Windows binaries are documented under Supported Systems; verify the selected build and dependencies.",
+        "ru": "В Supported Systems документированы бинарники Linux и Windows без WSL; проверить выбранную сборку и зависимости."
+      },
+      "features": [
+        {
+          "name": "Single-point RHF and Gaussian basis concepts",
+          "status": "partial",
+          "paths": [
+            "crates/quantum-chem/src/scf.rs",
+            "crates/quantum-chem/src/basis.rs",
+            "crates/quantum-chem/src/integrals.rs"
+          ],
+          "name_ru": "Концепции RHF при фиксированной геометрии и гауссовых базисов"
+        },
+        {
+          "name": "DFT / SAPT / MP2 / coupled cluster",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "DFT / SAPT / MP2 / coupled cluster"
+        },
+        {
+          "name": "Gradients / optimization / frequencies",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Градиенты, оптимизация, частоты"
+        },
+        {
+          "name": "RHF orbitals, density and ESP grids; density fitting absent",
+          "status": "partial",
+          "paths": [
+            "crates/quantum-chem/src/fields.rs",
+            "crates/chem-io/src/cube.rs"
+          ],
+          "name_ru": "Сетки RHF-орбиталей, плотности и ESP; density fitting отсутствует"
+        }
+      ],
+      "next": {
+        "en": "Check the supported-systems section before choosing binaries; use independent small-system RHF comparisons first.",
+        "ru": "Перед выбором бинарников проверить supported systems; начать с независимой сверки RHF на малых системах."
+      },
+      "platform_source": "https://psicode.org/psi4manual/master/introduction.html"
+    },
+    {
+      "id": "cp2k",
+      "name": "CP2K",
+      "source": "https://manual.cp2k.org/trunk/",
+      "platform": {
+        "en": "Native Windows/Linux support is not established by the reviewed source; do not select as a required backend before a two-platform smoke test.",
+        "ru": "Поддержка Windows/Linux без WSL не установлена по изученному источнику; до выбора обязательным бэкендом нужен запуск на обеих ОС."
+      },
+      "features": [
+        {
+          "name": "Molecular Gaussian single-point infrastructure only",
+          "status": "partial",
+          "paths": [
+            "crates/quantum-chem/src/scf.rs",
+            "crates/quantum-chem/src/basis.rs",
+            "crates/quantum-chem/src/integrals.rs"
+          ],
+          "name_ru": "Только гауссова молекулярная инфраструктура при фиксированной геометрии"
+        },
+        {
+          "name": "Periodic GPW / GAPW / DFT",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Периодические GPW / GAPW / DFT"
+        },
+        {
+          "name": "AIMD / classical MD / QM-MM",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "AIMD / классическая MD / QM-MM"
+        },
+        {
+          "name": "Sampling / NEB / geometry optimization",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Сэмплирование / NEB / оптимизация геометрии"
+        },
+        {
+          "name": "Distributed CPU / accelerator execution",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Распределённые расчёты на CPU и ускорителях"
+        }
+      ],
+      "next": {
+        "en": "Defer until periodic cells and force-provider APIs exist; do not describe Gaussian RHF as a GPW implementation.",
+        "ru": "Отложить до модели периодических ячеек и API сил; гауссов RHF не является реализацией GPW."
+      }
+    },
+    {
+      "id": "qmcpack",
+      "name": "QMCPACK",
+      "source": "https://qmcpack.readthedocs.io/en/develop/",
+      "platform": {
+        "en": "Native Windows/Linux support is not established by the reviewed source; do not select as a required backend before a two-platform smoke test.",
+        "ru": "Поддержка Windows/Linux без WSL не установлена по изученному источнику; до выбора обязательным бэкендом нужен запуск на обеих ОС."
+      },
+      "features": [
+        {
+          "name": "Variational / diffusion Monte Carlo",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Вариационный и диффузионный Монте-Карло"
+        },
+        {
+          "name": "Auxiliary-field QMC",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "QMC со вспомогательными полями"
+        },
+        {
+          "name": "Trial wavefunctions / orbital import",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Пробные волновые функции и импорт орбиталей"
+        },
+        {
+          "name": "Distributed CPU / GPU QMC",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Распределённый QMC на CPU/GPU"
+        }
+      ],
+      "next": {
+        "en": "Separate research track; RHF may supply orbitals eventually, but no trial-wavefunction exporter or QMC sampler exists.",
+        "ru": "Отдельное исследовательское направление; RHF потенциально даст орбитали, но экспортера пробной волновой функции и QMC-сэмплера нет."
+      }
+    },
+    {
+      "id": "xtb",
+      "name": "xTB",
+      "source": "https://xtb-docs.readthedocs.io/en/latest/",
+      "platform": {
+        "en": "Native Windows/Linux support is not established by the reviewed source; do not select as a required backend before a two-platform smoke test.",
+        "ru": "Поддержка Windows/Linux без WSL не установлена по изученному источнику; до выбора обязательным бэкендом нужен запуск на обеих ОС."
+      },
+      "features": [
+        {
+          "name": "GFNn-xTB semiempirical energy",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Полуэмпирическая энергия GFNn-xTB"
+        },
+        {
+          "name": "Gradients / optimization / frequencies",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Градиенты, оптимизация, частоты"
+        },
+        {
+          "name": "Solvation / molecular properties",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Сольватация и молекулярные свойства"
+        }
+      ],
+      "next": {
+        "en": "Prefer a bounded optional CLI adapter over reimplementing parameters; inspect https://xtb-docs.readthedocs.io/en/latest/setup.html per platform.",
+        "ru": "Предпочесть ограниченный опциональный CLI-адаптер переносу параметров; платформы проверить по setup.html."
+      }
+    },
+    {
+      "id": "openfermion",
+      "name": "OpenFermion",
+      "source": "https://quantumai.google/openfermion",
+      "platform": {
+        "en": "Native Windows/Linux support is not established by the reviewed source; do not select as a required backend before a two-platform smoke test.",
+        "ru": "Поддержка Windows/Linux без WSL не установлена по изученному источнику; до выбора обязательным бэкендом нужен запуск на обеих ОС."
+      },
+      "features": [
+        {
+          "name": "Fermionic operators / molecular Hamiltonians",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Фермионные операторы и молекулярные гамильтонианы"
+        },
+        {
+          "name": "Fermion-to-qubit transforms",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Преобразования фермионных операторов в кубитные"
+        },
+        {
+          "name": "Quantum simulation / operator analysis",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Квантовая симуляция и анализ операторов"
+        }
+      ],
+      "next": {
+        "en": "Requires integral export and explicit orbital/spin conventions; not a replacement for the classical SCF implementation.",
+        "ru": "Нужен экспорт интегралов и явные конвенции орбиталей/спина; классический SCF этим не заменяется."
+      }
+    },
+    {
+      "id": "pennylane",
+      "name": "PennyLane",
+      "source": "https://docs.pennylane.ai/en/stable/introduction/chemistry.html",
+      "platform": {
+        "en": "Native Windows/Linux support is not established by the reviewed source; do not select as a required backend before a two-platform smoke test.",
+        "ru": "Поддержка Windows/Linux без WSL не установлена по изученному источнику; до выбора обязательным бэкендом нужен запуск на обеих ОС."
+      },
+      "features": [
+        {
+          "name": "Quantum chemistry Hamiltonians",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Гамильтонианы квантовой химии"
+        },
+        {
+          "name": "Differentiable quantum circuits / devices",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Дифференцируемые квантовые схемы и устройства"
+        },
+        {
+          "name": "VQE / gradients / quantum workflows",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "VQE / градиенты / квантовые расчёты"
+        }
+      ],
+      "next": {
+        "en": "Optional research integration after a Hamiltonian export contract; device/plugin OS support must be checked individually.",
+        "ru": "Опциональная исследовательская интеграция после контракта экспорта гамильтониана; ОС проверять отдельно для устройств и плагинов."
+      }
+    },
+    {
+      "id": "molstar",
+      "name": "Mol*",
+      "source": "https://github.com/molstar/molstar",
+      "platform": {
+        "en": "Browser-based: Linux/Windows usage depends on browser graphics support; no local benchmark was run.",
+        "ru": "Браузерный: работа Linux/Windows зависит от графических возможностей браузера; локального бенчмарка нет."
+      },
+      "features": [
+        {
+          "name": "Macromolecular parsing / structure representations",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Чтение макромолекул и структурные представления"
+        },
+        {
+          "name": "Standalone WebGL atoms, field isosurfaces and MO levels; no Mol* integration",
+          "status": "partial",
+          "paths": [
+            "crates/chem-viz/src/lib.rs",
+            "crates/chem-viz/src/viewer.html"
+          ],
+          "name_ru": "Автономный WebGL: атомы, изоповерхности полей и уровни MO; интеграции Mol* нет"
+        },
+        {
+          "name": "Selections / annotations / streaming",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Выборки, аннотации, потоковая загрузка"
+        }
+      ],
+      "next": {
+        "en": "Prefer a separate viewer consuming exported structures; no GUI, browser bridge, LOD or scaling benchmark exists locally.",
+        "ru": "Отдельный viewer на экспортированных структурах; локально нет GUI, браузерного моста, LOD и бенчмарков масштаба."
+      }
+    },
+    {
+      "id": "vtx",
+      "name": "VTX",
+      "source": "https://github.com/VTX-Molecular-Visualization/VTX",
+      "platform": {
+        "en": "README lists native Windows installer/portable and Linux AppImage; graphics requirements still apply.",
+        "ru": "README перечисляет нативные Windows installer/portable и Linux AppImage; требования графики проверяются отдельно."
+      },
+      "features": [
+        {
+          "name": "Interactive molecular rendering",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Интерактивный молекулярный рендеринг"
+        },
+        {
+          "name": "Molecular representations / selections",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Молекулярные представления и выборки"
+        },
+        {
+          "name": "Desktop visualization workflows",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Настольная визуализация"
+        }
+      ],
+      "next": {
+        "en": "File export is the first interoperability step; do not promise whole-cell performance without a workload and hardware benchmark.",
+        "ru": "Первый шаг совместимости: экспорт файлов; производительность на целых клетках требует бенчмарка с указанным оборудованием."
+      }
+    },
+    {
+      "id": "megane",
+      "name": "megane",
+      "source": "https://github.com/megane-labs/megane",
+      "platform": {
+        "en": "Browser/Jupyter-oriented; Python and GPU/browser backends need per-platform validation.",
+        "ru": "Ориентация на браузер/Jupyter; Python и GPU/браузерные бэкенды требуют проверки по ОС."
+      },
+      "features": [
+        {
+          "name": "Interactive atomistic rendering",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Интерактивный атомистический рендеринг"
+        },
+        {
+          "name": "Jupyter / browser visualization",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Визуализация в Jupyter и браузере"
+        },
+        {
+          "name": "Large-system rendering workflows",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Рендеринг больших систем"
+        }
+      ],
+      "next": {
+        "en": "Use exported coordinates and trajectories; the supplied million-atoms/60-fps claim is not an acceptance result for comp-chem.",
+        "ru": "Использовать экспорт координат и траекторий; заявленные миллион атомов/60 fps не являются результатом проверки comp-chem."
+      }
+    },
+    {
+      "id": "atomes",
+      "name": "atomes",
+      "source": "https://slookeur.github.io/atomes-doc/",
+      "platform": {
+        "en": "Linux and Windows downloads documented at https://atomes.ipcms.fr/download/. No local install was performed.",
+        "ru": "Загрузки Linux и Windows документированы на https://atomes.ipcms.fr/download/. Локальная установка не выполнялась."
+      },
+      "features": [
+        {
+          "name": "Atomic-model analysis / plots",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Анализ атомистических моделей и графики"
+        },
+        {
+          "name": "Interactive visualization / editing / crystal builder",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Интерактивная визуализация, редактирование, построение кристаллов"
+        },
+        {
+          "name": "MD input preparation assistants (upstream coverage varies)",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Помощники подготовки MD (покрытие upstream различается)"
+        }
+      ],
+      "next": {
+        "en": "File export first; upstream download page states LAMMPS and QM-MM assistants are incomplete, so do not promise those workflows.",
+        "ru": "Сначала экспорт файлов; upstream предупреждает о незавершённых LAMMPS и QM-MM assistants — эти сценарии не обещать."
+      },
+      "platform_source": "https://slookeur.github.io/atomes-doc/"
+    },
+    {
+      "id": "vmd",
+      "name": "VMD",
+      "source": "https://www.ks.uiuc.edu/Research/vmd/",
+      "platform": {
+        "en": "Official page lists Unix/Linux and Windows builds; current alpha and stable builds differ in platform availability.",
+        "ru": "Официальная страница перечисляет Unix/Linux и Windows; доступность платформ у alpha и стабильных версий различается."
+      },
+      "features": [
+        {
+          "name": "Molecular / trajectory visualization",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Визуализация молекул и траекторий"
+        },
+        {
+          "name": "Analysis scripting",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Скрипты анализа"
+        },
+        {
+          "name": "Rendering / plugin workflows",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Рендеринг и плагины"
+        }
+      ],
+      "next": {
+        "en": "Use a file-based viewer workflow; confirm current downloads, platform build and distribution terms before packaging.",
+        "ru": "Начать с просмотра через файлы; до поставки проверить текущие загрузки, сборки для ОС и условия распространения."
+      },
+      "platform_source": "https://www.ks.uiuc.edu/Research/vmd/"
+    },
+    {
+      "id": "pymol",
+      "name": "Open-Source PyMOL",
+      "source": "https://github.com/schrodinger/pymol-open-source",
+      "platform": {
+        "en": "Native Windows/Linux support is not established by the reviewed source; do not select as a required backend before a two-platform smoke test.",
+        "ru": "Поддержка Windows/Linux без WSL не установлена по изученному источнику; до выбора обязательным бэкендом нужен запуск на обеих ОС."
+      },
+      "features": [
+        {
+          "name": "Molecular representations / selections",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Молекулярные представления и выборки"
+        },
+        {
+          "name": "Ray-traced images",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Изображения с трассировкой лучей"
+        },
+        {
+          "name": "Scripting / molecular visualization",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Скрипты и молекулярная визуализация"
+        }
+      ],
+      "next": {
+        "en": "Keep source and commercial distributions distinct; export structures first, then verify an optional scripted renderer on both OSes.",
+        "ru": "Различать открытую и коммерческую сборки; сначала экспорт структур, затем проверка опционального рендера на обеих ОС."
+      }
+    },
+    {
+      "id": "ovito",
+      "name": "OVITO",
+      "source": "https://docs.ovito.org/",
+      "platform": {
+        "en": "Native Windows/Linux builds documented with version/architecture requirements; Basic/Pro/Python feature coverage differs.",
+        "ru": "Документированы нативные Windows/Linux с требованиями к версиям и архитектуре; возможности Basic/Pro/Python различаются."
+      },
+      "features": [
+        {
+          "name": "Particle / materials visualization",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Визуализация частиц и материалов"
+        },
+        {
+          "name": "Data pipelines / structural analysis",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Конвейеры данных и структурный анализ"
+        },
+        {
+          "name": "Trajectory processing / rendering",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Обработка траекторий и рендеринг"
+        }
+      ],
+      "next": {
+        "en": "Check Basic/Pro/Python feature availability separately; define trajectory export and validate a materials example.",
+        "ru": "Проверять доступность функций Basic/Pro/Python отдельно; определить экспорт траекторий и проверить материаловедческий пример."
+      },
+      "platform_source": "https://docs.ovito.org/installation.html"
+    },
+    {
+      "id": "mdanalysis",
+      "name": "MDAnalysis",
+      "source": "https://docs.mdanalysis.org/stable/index.html",
+      "platform": {
+        "en": "Native Windows/Linux support is not established by the reviewed source; do not select as a required backend before a two-platform smoke test.",
+        "ru": "Поддержка Windows/Linux без WSL не установлена по изученному источнику; до выбора обязательным бэкендом нужен запуск на обеих ОС."
+      },
+      "features": [
+        {
+          "name": "Static coordinates and radius of gyration only",
+          "status": "partial",
+          "paths": [
+            "crates/core-chem/src/geometry.rs",
+            "crates/chem-descriptors/src/geometric.rs"
+          ],
+          "name_ru": "Только статические координаты и радиус инерции"
+        },
+        {
+          "name": "Universe / selections / topology",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Universe / выборки / топология"
+        },
+        {
+          "name": "Trajectory readers / transformations",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Чтение и преобразование траекторий"
+        },
+        {
+          "name": "RMSD / contacts / hydrogen bonds / analysis",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "RMSD / контакты / водородные связи / анализ"
+        }
+      ],
+      "next": {
+        "en": "Share the trajectory model with MDTraj rather than building two independent representations; confirm reader-level platform support.",
+        "ru": "Общая модель траекторий с MDTraj вместо двух представлений; платформы проверить отдельно для ридеров."
+      }
+    },
+    {
+      "id": "espresso",
+      "name": "ESPResSo",
+      "source": "https://espressomd.github.io/doc/",
+      "platform": {
+        "en": "Native Windows/Linux support is not established by the reviewed source; do not select as a required backend before a two-platform smoke test.",
+        "ru": "Поддержка Windows/Linux без WSL не установлена по изученному источнику; до выбора обязательным бэкендом нужен запуск на обеих ОС."
+      },
+      "features": [
+        {
+          "name": "Soft-matter particle simulation",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Симуляция частиц мягкой материи"
+        },
+        {
+          "name": "Electrostatics / hydrodynamic coupling",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Электростатика и гидродинамическая связь"
+        },
+        {
+          "name": "Coarse graining / sampling / visualization links",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Крупнозернистые модели, сэмплирование, связь с визуализаторами"
+        }
+      ],
+      "next": {
+        "en": "Defer until an MD state model exists; verify installation and optional visualization independently.",
+        "ru": "Отложить до модели состояния MD; установку и опциональную визуализацию проверять отдельно."
+      }
+    },
+    {
+      "id": "mupif",
+      "name": "MuPIF",
+      "source": "https://github.com/mupif/mupif",
+      "platform": {
+        "en": "Native Windows/Linux support is not established by the reviewed source; do not select as a required backend before a two-platform smoke test.",
+        "ru": "Поддержка Windows/Linux без WSL не установлена по изученному источнику; до выбора обязательным бэкендом нужен запуск на обеих ОС."
+      },
+      "features": [
+        {
+          "name": "Distributed multiphysics workflows",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Распределённые мультифизические расчёты"
+        },
+        {
+          "name": "Model / data / unit contracts",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Контракты моделей, данных и единиц"
+        },
+        {
+          "name": "Remote execution / workflow orchestration",
+          "status": "missing",
+          "paths": [],
+          "name_ru": "Удалённое исполнение и оркестрация вычислений"
+        }
+      ],
+      "next": {
+        "en": "Define serializable task/result/provenance contracts before distributed execution; do not equate local Rust crates with MuPIF adapters.",
+        "ru": "До распределённого исполнения нужны сериализуемые задачи, результаты и происхождение данных; локальные крейты не являются MuPIF-адаптерами."
+      }
+    }
+  ]
+}

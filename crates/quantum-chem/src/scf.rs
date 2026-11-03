@@ -19,6 +19,10 @@ pub struct ScfResult {
     pub electronic_energy: f64,
     pub nuclear_repulsion: f64,
     pub orbital_energies: Vec<f64>,
+    /// AO rows, MO columns; orbitals ordered by increasing energy.
+    pub orbital_coefficients: DMatrix<f64>,
+    pub density_matrix: DMatrix<f64>,
+    pub occupations: Vec<f64>,
     pub iterations: usize,
     pub converged: bool,
 }
@@ -36,7 +40,11 @@ pub fn rhf(
     max_iterations: usize,
     energy_tolerance: f64,
 ) -> ScfResult {
-    assert_eq!(n_electrons % 2, 0, "restricted closed-shell HF requires an even electron count");
+    assert_eq!(
+        n_electrons % 2,
+        0,
+        "restricted closed-shell HF requires an even electron count"
+    );
     assert!(!basis.is_empty(), "basis set must not be empty");
     let n_occ = n_electrons / 2;
     let n = basis.len();
@@ -60,7 +68,8 @@ pub fn rhf(
         for j in 0..n {
             for k in 0..n {
                 for l in 0..n {
-                    eri[idx(i, j, k, l)] = electron_repulsion(&basis[i], &basis[j], &basis[k], &basis[l]);
+                    eri[idx(i, j, k, l)] =
+                        electron_repulsion(&basis[i], &basis[j], &basis[k], &basis[l]);
                 }
             }
         }
@@ -116,16 +125,22 @@ pub fn rhf(
         }
 
         iterations = iter + 1;
-        if (electronic_energy - prev_energy).abs() < energy_tolerance {
+        let (new_c, new_energies) = diagonalize(&f);
+        let new_p = density_from_c(&new_c);
+        // Energy alone can appear converged while orbital energies/fields
+        // still drift. Require the density to converge as well.
+        let density_change = (&new_p - &p).iter().map(|x| x.abs()).fold(0.0, f64::max);
+        if (electronic_energy - prev_energy).abs() < energy_tolerance
+            && density_change < energy_tolerance.sqrt().clamp(1e-12, 1e-9)
+        {
             converged = true;
             break;
         }
         prev_energy = electronic_energy;
 
-        let (new_c, new_energies) = diagonalize(&f);
         c = new_c;
         orbital_energies = new_energies;
-        p = density_from_c(&c);
+        p = new_p;
     }
 
     let mut nuclear_repulsion = 0.0;
@@ -136,8 +151,18 @@ pub fn rhf(
         }
     }
 
-    let _ = c; // retained for future orbital-level consumers; silence unused warning if orbital_energies alone is read
-    ScfResult { total_energy: electronic_energy + nuclear_repulsion, electronic_energy, nuclear_repulsion, orbital_energies, iterations, converged }
+    let occupations = (0..n).map(|i| if i < n_occ { 2.0 } else { 0.0 }).collect();
+    ScfResult {
+        total_energy: electronic_energy + nuclear_repulsion,
+        electronic_energy,
+        nuclear_repulsion,
+        orbital_energies,
+        orbital_coefficients: c,
+        density_matrix: p,
+        occupations,
+        iterations,
+        converged,
+    }
 }
 
 #[cfg(test)]
@@ -165,10 +190,19 @@ mod tests {
         // number of unknown provenance) backs this reference.
         let bond_length = 1.4;
         let atoms = vec![
-            QmAtom { charge: 1.0, position: Vec3::ZERO },
-            QmAtom { charge: 1.0, position: Vec3::new(bond_length, 0.0, 0.0) },
+            QmAtom {
+                charge: 1.0,
+                position: Vec3::ZERO,
+            },
+            QmAtom {
+                charge: 1.0,
+                position: Vec3::new(bond_length, 0.0, 0.0),
+            },
         ];
-        let basis = vec![sto3g::hydrogen_1s(atoms[0].position), sto3g::hydrogen_1s(atoms[1].position)];
+        let basis = vec![
+            sto3g::hydrogen_1s(atoms[0].position),
+            sto3g::hydrogen_1s(atoms[1].position),
+        ];
         let result = rhf(&atoms, &basis, 2, 100, 1e-12);
 
         assert!(result.converged, "SCF should converge for H2");
@@ -190,10 +224,19 @@ mod tests {
         // scratch implementation, Spartan Student Edition, and PySCF.
         let bond_length = 1.4632;
         let atoms = vec![
-            QmAtom { charge: 2.0, position: Vec3::ZERO },
-            QmAtom { charge: 1.0, position: Vec3::new(bond_length, 0.0, 0.0) },
+            QmAtom {
+                charge: 2.0,
+                position: Vec3::ZERO,
+            },
+            QmAtom {
+                charge: 1.0,
+                position: Vec3::new(bond_length, 0.0, 0.0),
+            },
         ];
-        let basis = vec![sto3g::helium_1s(atoms[0].position), sto3g::hydrogen_1s(atoms[1].position)];
+        let basis = vec![
+            sto3g::helium_1s(atoms[0].position),
+            sto3g::hydrogen_1s(atoms[1].position),
+        ];
         let result = rhf(&atoms, &basis, 2, 100, 1e-12);
 
         assert!(result.converged, "SCF should converge for HeH+");
@@ -229,14 +272,27 @@ mod tests {
         let h1 = Vec3::new(1.638036840407, 1.136548822547, 0.0);
         let h2 = Vec3::new(-1.638036840407, 1.136548822547, 0.0);
         let atoms = vec![
-            QmAtom { charge: 8.0, position: o },
-            QmAtom { charge: 1.0, position: h1 },
-            QmAtom { charge: 1.0, position: h2 },
+            QmAtom {
+                charge: 8.0,
+                position: o,
+            },
+            QmAtom {
+                charge: 1.0,
+                position: h1,
+            },
+            QmAtom {
+                charge: 1.0,
+                position: h2,
+            },
         ];
         let mut basis = sto3g::oxygen(o);
         basis.push(sto3g::hydrogen_1s(h1));
         basis.push(sto3g::hydrogen_1s(h2));
-        assert_eq!(basis.len(), 7, "STO-3G water: O(1s,2s,2px,2py,2pz) + H(1s) + H(1s)");
+        assert_eq!(
+            basis.len(),
+            7,
+            "STO-3G water: O(1s,2s,2px,2py,2pz) + H(1s) + H(1s)"
+        );
 
         let result = rhf(&atoms, &basis, 10, 200, 1e-12);
 
@@ -289,9 +345,18 @@ mod tests {
         let h1 = Vec3::new(r_bohr * half_angle.sin(), r_bohr * half_angle.cos(), 0.0);
         let h2 = Vec3::new(-r_bohr * half_angle.sin(), r_bohr * half_angle.cos(), 0.0);
         let atoms = vec![
-            QmAtom { charge: 8.0, position: o },
-            QmAtom { charge: 1.0, position: h1 },
-            QmAtom { charge: 1.0, position: h2 },
+            QmAtom {
+                charge: 8.0,
+                position: o,
+            },
+            QmAtom {
+                charge: 1.0,
+                position: h1,
+            },
+            QmAtom {
+                charge: 1.0,
+                position: h2,
+            },
         ];
         (atoms, o, h1, h2)
     }
@@ -343,7 +408,11 @@ mod tests {
         let mut basis = g631gstar::oxygen_6d(o);
         basis.extend(g631gstar::hydrogen(h1));
         basis.extend(g631gstar::hydrogen(h2));
-        assert_eq!(basis.len(), 19, "6-31G*/6D water: O(15, incl. 6 Cartesian d) + H(2) + H(2)");
+        assert_eq!(
+            basis.len(),
+            19,
+            "6-31G*/6D water: O(15, incl. 6 Cartesian d) + H(2) + H(2)"
+        );
 
         let result = rhf(&atoms, &basis, 10, 200, 1e-12);
         assert!(result.converged, "SCF should converge for H2O/6-31G*(6D)");
@@ -386,16 +455,26 @@ mod tests {
         let mut basis_5d = g631gstar::oxygen(o);
         basis_5d.extend(g631gstar::hydrogen(h1));
         basis_5d.extend(g631gstar::hydrogen(h2));
-        assert_eq!(basis_5d.len(), 18, "6-31G*/5D water: O(14, incl. 5 spherical d) + H(2) + H(2)");
+        assert_eq!(
+            basis_5d.len(),
+            18,
+            "6-31G*/5D water: O(14, incl. 5 spherical d) + H(2) + H(2)"
+        );
 
         let result_5d = rhf(&atoms, &basis_5d, 10, 200, 1e-12);
-        assert!(result_5d.converged, "SCF should converge for H2O/6-31G*(5D)");
+        assert!(
+            result_5d.converged,
+            "SCF should converge for H2O/6-31G*(5D)"
+        );
 
         let mut basis_6d = g631gstar::oxygen_6d(o);
         basis_6d.extend(g631gstar::hydrogen(h1));
         basis_6d.extend(g631gstar::hydrogen(h2));
         let result_6d = rhf(&atoms, &basis_6d, 10, 200, 1e-12);
-        assert!(result_6d.converged, "SCF should converge for H2O/6-31G*(6D)");
+        assert!(
+            result_6d.converged,
+            "SCF should converge for H2O/6-31G*(6D)"
+        );
 
         let gap = result_5d.total_energy - result_6d.total_energy;
         assert!(gap > 0.0, "5D must not be lower than 6D (6D is a strict superset of the 5D variational space); gap={gap}");

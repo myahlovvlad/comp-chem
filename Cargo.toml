@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/core-chem", "crates/chem-io", "crates/chem-descriptors", "crates/chem-scoring", "crates/docking", "crates/quantum-chem", "crates/force-field", "crates/chem-conformers"]
+members = ["crates/core-chem", "crates/chem-io", "crates/chem-descriptors", "crates/chem-scoring", "crates/docking", "crates/quantum-chem", "crates/force-field", "crates/chem-conformers", "crates/chem-viz", "crates/chem-workflow"]
 
 [workspace.package]
 edition = "2021"

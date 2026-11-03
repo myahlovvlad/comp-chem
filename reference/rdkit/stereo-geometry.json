@@ -1,0 +1,215 @@
+{
+  "rdkit": "2026.09.1",
+  "cases": [
+    {
+      "smiles": "F[C@](Cl)(Br)I",
+      "seed": 0,
+      "expected": "F[C@](Cl)(Br)I",
+      "inferred_from_geometry": "F[C@](Cl)(Br)I",
+      "passed": true
+    },
+    {
+      "smiles": "F[C@](Cl)(Br)I",
+      "seed": 1,
+      "expected": "F[C@](Cl)(Br)I",
+      "inferred_from_geometry": "F[C@](Cl)(Br)I",
+      "passed": true
+    },
+    {
+      "smiles": "F[C@](Cl)(Br)I",
+      "seed": 2,
+      "expected": "F[C@](Cl)(Br)I",
+      "inferred_from_geometry": "F[C@](Cl)(Br)I",
+      "passed": true
+    },
+    {
+      "smiles": "F[C@](Cl)(Br)I",
+      "seed": 3,
+      "expected": "F[C@](Cl)(Br)I",
+      "inferred_from_geometry": "F[C@](Cl)(Br)I",
+      "passed": true
+    },
+    {
+      "smiles": "F[C@](Cl)(Br)I",
+      "seed": 4,
+      "expected": "F[C@](Cl)(Br)I",
+      "inferred_from_geometry": "F[C@](Cl)(Br)I",
+      "passed": true
+    },
+    {
+      "smiles": "F[C@@](Cl)(Br)I",
+      "seed": 0,
+      "expected": "F[C@@](Cl)(Br)I",
+      "inferred_from_geometry": "F[C@@](Cl)(Br)I",
+      "passed": true
+    },
+    {
+      "smiles": "F[C@@](Cl)(Br)I",
+      "seed": 1,
+      "expected": "F[C@@](Cl)(Br)I",
+      "inferred_from_geometry": "F[C@@](Cl)(Br)I",
+      "passed": true
+    },
+    {
+      "smiles": "F[C@@](Cl)(Br)I",
+      "seed": 2,
+      "expected": "F[C@@](Cl)(Br)I",
+      "inferred_from_geometry": "F[C@@](Cl)(Br)I",
+      "passed": true
+    },
+    {
+      "smiles": "F[C@@](Cl)(Br)I",
+      "seed": 3,
+      "expected": "F[C@@](Cl)(Br)I",
+      "inferred_from_geometry": "F[C@@](Cl)(Br)I",
+      "passed": true
+    },
+    {
+      "smiles": "F[C@@](Cl)(Br)I",
+      "seed": 4,
+      "expected": "F[C@@](Cl)(Br)I",
+      "inferred_from_geometry": "F[C@@](Cl)(Br)I",
+      "passed": true
+    },
+    {
+      "smiles": "N[C@H](C)O",
+      "seed": 0,
+      "expected": "C[C@@H](N)O",
+      "inferred_from_geometry": "C[C@@H](N)O",
+      "passed": true
+    },
+    {
+      "smiles": "N[C@H](C)O",
+      "seed": 1,
+      "expected": "C[C@@H](N)O",
+      "inferred_from_geometry": "C[C@@H](N)O",
+      "passed": true
+    },
+    {
+      "smiles": "N[C@H](C)O",
+      "seed": 2,
+      "expected": "C[C@@H](N)O",
+      "inferred_from_geometry": "C[C@@H](N)O",
+      "passed": true
+    },
+    {
+      "smiles": "N[C@H](C)O",
+      "seed": 3,
+      "expected": "C[C@@H](N)O",
+      "inferred_from_geometry": "C[C@@H](N)O",
+      "passed": true
+    },
+    {
+      "smiles": "N[C@H](C)O",
+      "seed": 4,
+      "expected": "C[C@@H](N)O",
+      "inferred_from_geometry": "C[C@@H](N)O",
+      "passed": true
+    },
+    {
+      "smiles": "N[C@@H](C)O",
+      "seed": 0,
+      "expected": "C[C@H](N)O",
+      "inferred_from_geometry": "C[C@H](N)O",
+      "passed": true
+    },
+    {
+      "smiles": "N[C@@H](C)O",
+      "seed": 1,
+      "expected": "C[C@H](N)O",
+      "inferred_from_geometry": "C[C@H](N)O",
+      "passed": true
+    },
+    {
+      "smiles": "N[C@@H](C)O",
+      "seed": 2,
+      "expected": "C[C@H](N)O",
+      "inferred_from_geometry": "C[C@H](N)O",
+      "passed": true
+    },
+    {
+      "smiles": "N[C@@H](C)O",
+      "seed": 3,
+      "expected": "C[C@H](N)O",
+      "inferred_from_geometry": "C[C@H](N)O",
+      "passed": true
+    },
+    {
+      "smiles": "N[C@@H](C)O",
+      "seed": 4,
+      "expected": "C[C@H](N)O",
+      "inferred_from_geometry": "C[C@H](N)O",
+      "passed": true
+    },
+    {
+      "smiles": "F/C=C/F",
+      "seed": 0,
+      "expected": "F/C=C/F",
+      "inferred_from_geometry": "F/C=C/F",
+      "passed": true
+    },
+    {
+      "smiles": "F/C=C/F",
+      "seed": 1,
+      "expected": "F/C=C/F",
+      "inferred_from_geometry": "F/C=C/F",
+      "passed": true
+    },
+    {
+      "smiles": "F/C=C/F",
+      "seed": 2,
+      "expected": "F/C=C/F",
+      "inferred_from_geometry": "F/C=C/F",
+      "passed": true
+    },
+    {
+      "smiles": "F/C=C/F",
+      "seed": 3,
+      "expected": "F/C=C/F",
+      "inferred_from_geometry": "F/C=C/F",
+      "passed": true
+    },
+    {
+      "smiles": "F/C=C/F",
+      "seed": 4,
+      "expected": "F/C=C/F",
+      "inferred_from_geometry": "F/C=C/F",
+      "passed": true
+    },
+    {
+      "smiles": "F/C=C\\F",
+      "seed": 0,
+      "expected": "F/C=C\\F",
+      "inferred_from_geometry": "F/C=C\\F",
+      "passed": true
+    },
+    {
+      "smiles": "F/C=C\\F",
+      "seed": 1,
+      "expected": "F/C=C\\F",
+      "inferred_from_geometry": "F/C=C\\F",
+      "passed": true
+    },
+    {
+      "smiles": "F/C=C\\F",
+      "seed": 2,
+      "expected": "F/C=C\\F",
+      "inferred_from_geometry": "F/C=C\\F",
+      "passed": true
+    },
+    {
+      "smiles": "F/C=C\\F",
+      "seed": 3,
+      "expected": "F/C=C\\F",
+      "inferred_from_geometry": "F/C=C\\F",
+      "passed": true
+    },
+    {
+      "smiles": "F/C=C\\F",
+      "seed": 4,
+      "expected": "F/C=C\\F",
+      "inferred_from_geometry": "F/C=C\\F",
+      "passed": true
+    }
+  ]
+}

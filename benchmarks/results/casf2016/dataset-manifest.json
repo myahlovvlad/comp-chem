@@ -1,0 +1,2567 @@
+[
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "1a30",
+    "ligand_id": "1a30",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1a30\\1a30_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1a30\\1a30_ligand.mol2",
+    "protein_sha256": "38b676ade82a12ac5be77ff9cc74d0e48b5e773931a93923bec55282b5c0f2fc",
+    "ligand_sha256": "cf91f7e45916544f1bf74789d7dfc45c82d2234765315a6d87dc993bcfed189c"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "1bcu",
+    "ligand_id": "1bcu",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1bcu\\1bcu_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1bcu\\1bcu_ligand.mol2",
+    "protein_sha256": "9789523fb8a49689cf7cbf1d8a34c02d00f1e488e9bd0e3812a3faa17d01534b",
+    "ligand_sha256": "6a67c557bfb1e16124c7956f60984d7109bfc1a3aeef664c2f013e6baa418592"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "1bzc",
+    "ligand_id": "1bzc",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1bzc\\1bzc_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1bzc\\1bzc_ligand.mol2",
+    "protein_sha256": "25983e18f5ddabb129c71212b91f812a75bddbff44825c752004e6f189337867",
+    "ligand_sha256": "2a902d1d30edc54f698b00206e1090dff25d08d5d31fb609650c8b83b9ae689c"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "1c5z",
+    "ligand_id": "1c5z",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1c5z\\1c5z_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1c5z\\1c5z_ligand.mol2",
+    "protein_sha256": "4e6baece5252cb2e2ed71b9efff042e253b87628cccee8ccf16449f4e58aca9b",
+    "ligand_sha256": "115ab4693bc587624c9de94907d337480f7b93037cf8230feba3bf4630d35259"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "1e66",
+    "ligand_id": "1e66",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1e66\\1e66_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1e66\\1e66_ligand.mol2",
+    "protein_sha256": "3ccfe2be1ea27099e91acc02758d29617b35e966472067fea5754f7daa678eba",
+    "ligand_sha256": "24a73d54f097e539d23f8190799fe26bbb1308debeacc1fd31d2f5605adfe34d"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "1eby",
+    "ligand_id": "1eby",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1eby\\1eby_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1eby\\1eby_ligand.mol2",
+    "protein_sha256": "672254f7f22b7f51b5146e4f369584cb4f376e454eb70d6717a29d65faa60701",
+    "ligand_sha256": "18e8fc8c3564941f578b9236e384b86539f4297075aa3817534c3037eede6127"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "1g2k",
+    "ligand_id": "1g2k",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1g2k\\1g2k_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1g2k\\1g2k_ligand.mol2",
+    "protein_sha256": "aab0dc82ef3ee94aa675e0d127be3b9d1e367ced5f8b5506c5bd152b401635ef",
+    "ligand_sha256": "3100057f4facc94a68ec4aed61de3e4467947454a8b535d4020868cf174268e4"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "1gpk",
+    "ligand_id": "1gpk",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1gpk\\1gpk_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1gpk\\1gpk_ligand.mol2",
+    "protein_sha256": "7d7b29756df54434344a94564bed48ba336bffcd81319da33190c377b412aac3",
+    "ligand_sha256": "c74ef1744c2d55937678924c8c882ebf967541d675ccb72c4a7d2ab4e7645674"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "1gpn",
+    "ligand_id": "1gpn",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1gpn\\1gpn_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1gpn\\1gpn_ligand.mol2",
+    "protein_sha256": "10125d557548a9314e98694ecd673cc88821fbbc7f0958eea763f342ef63f72c",
+    "ligand_sha256": "3dde751e0d172a205ffa4e2788866b6b082096637eed4e8f546aab5d6b78e781"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "1h22",
+    "ligand_id": "1h22",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1h22\\1h22_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1h22\\1h22_ligand.mol2",
+    "protein_sha256": "efd9be7294f146b8c854ab09e4494826294081351f0272c85e8cf02a44457e85",
+    "ligand_sha256": "042eab43be77635cd9a861673cf556343c8d336b21cffd063916ec9aca73cafc"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "1h23",
+    "ligand_id": "1h23",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1h23\\1h23_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1h23\\1h23_ligand.mol2",
+    "protein_sha256": "68a172ed65c29c6631d9a917b555ae864e306ee737cb4d6fd97561996ca3b366",
+    "ligand_sha256": "ac12f9e33bfa77fc8626d91c3322016b68205d40c934ba0a2be9e682a764b9f9"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "1k1i",
+    "ligand_id": "1k1i",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1k1i\\1k1i_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1k1i\\1k1i_ligand.mol2",
+    "protein_sha256": "521430490690a747e795ede8774648f4918c4907a0e197ea713863bf74b0b15b",
+    "ligand_sha256": "a73f72810e9a5b7d4df13438c660324570eef6ca85c5029417da36be12754326"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "1lpg",
+    "ligand_id": "1lpg",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1lpg\\1lpg_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1lpg\\1lpg_ligand.mol2",
+    "protein_sha256": "ecd8f735baab4b93cb4c466d1dc4c50edad51f335927171ebf3681072aa5faaa",
+    "ligand_sha256": "2dafce9878e8a488d1ffae7ecb064f1ff3676473d3f3d57334b9a37c86a70419"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "1mq6",
+    "ligand_id": "1mq6",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1mq6\\1mq6_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1mq6\\1mq6_ligand.mol2",
+    "protein_sha256": "37a27b9d805cf80d9ac33f9f0a9408583a465e3cdfd909c06e55deff3514a796",
+    "ligand_sha256": "9c64dad7f53d7628e7352e78ef95f36b5cc3edb1adb4ef6efdddb73a870f0205"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "1nc1",
+    "ligand_id": "1nc1",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1nc1\\1nc1_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1nc1\\1nc1_ligand.mol2",
+    "protein_sha256": "4610a9ef72e218a58159c6c99a0555fc182545c75cba15b1c7c3077eb5786a88",
+    "ligand_sha256": "2af655f6415e67bf191d4d688f817a5c63b05654cb528351a71c8f3a8845c633"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "1nc3",
+    "ligand_id": "1nc3",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1nc3\\1nc3_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1nc3\\1nc3_ligand.mol2",
+    "protein_sha256": "95019d12dc5c4371e06df2a5785c119c8e64258a3c2029ff74a993c7463abef0",
+    "ligand_sha256": "01a5b808a8c89596caf4e71a02a138e85c2b0b2868b5d44baac100498fcb5f8f"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "1nvq",
+    "ligand_id": "1nvq",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1nvq\\1nvq_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1nvq\\1nvq_ligand.mol2",
+    "protein_sha256": "ef13050633e3d062c792513a258609dbc9f2b0d55c6a2000659035b811af982c",
+    "ligand_sha256": "32bf952b3552b74bc0117c3d4bd359c3166c62b1ce6fc03f4bdd04ad6f773f0b"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "1o0h",
+    "ligand_id": "1o0h",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1o0h\\1o0h_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1o0h\\1o0h_ligand.mol2",
+    "protein_sha256": "903910ebfdbcbb291fcdbfaeb74152c10904b81c8cb3f873a172efc3dbdd4a0e",
+    "ligand_sha256": "76e454922faf0c62b7068781ca62e1c12e28ed9299c67b037c5f8b4d8cfaba52"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "1o3f",
+    "ligand_id": "1o3f",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1o3f\\1o3f_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1o3f\\1o3f_ligand.mol2",
+    "protein_sha256": "6a2a176a6817919d0fc2de1c7c6d9bc0c923a45768875ef2b3569b0d5e252068",
+    "ligand_sha256": "2345d1482004b74c7e3e5d8e6860a473c63cd2a7604fca4b4d1079d115813a9c"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "1o5b",
+    "ligand_id": "1o5b",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1o5b\\1o5b_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1o5b\\1o5b_ligand.mol2",
+    "protein_sha256": "e38f8d497d36eef434a6dcc907606f728b2e43af71656bf577210baf8b21c4fa",
+    "ligand_sha256": "3adec84a5df6474c83b6cb03d05ad352ff07ec4f262ddf638f6248088064199c"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "1owh",
+    "ligand_id": "1owh",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1owh\\1owh_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1owh\\1owh_ligand.mol2",
+    "protein_sha256": "8e5acb9a62d21eecfcec4a5e547ebf78d3ee6b98ac867c815021ca966ac67a96",
+    "ligand_sha256": "b511a4f36edf4e76ba2ba8ae7a11b726241c5458d5ac25b22f922fc3a73d0acf"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "1oyt",
+    "ligand_id": "1oyt",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1oyt\\1oyt_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1oyt\\1oyt_ligand.mol2",
+    "protein_sha256": "5013f472f7ed4dba71a9b027b1b65439041841e1f979c94753fa575a6c382d02",
+    "ligand_sha256": "946f30dd64584864c491a40b8f3037295fa91895b049307669afa755cdcd24ef"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "1p1n",
+    "ligand_id": "1p1n",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1p1n\\1p1n_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1p1n\\1p1n_ligand.mol2",
+    "protein_sha256": "cabb252cbbe1282d26047ffe6c1eded71055f037ca62a9cad85d10f14668e8b1",
+    "ligand_sha256": "fe863006c70291de16bf5fd99d0d8d37034182a0b5fda3d6570223b54ba89575"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "1p1q",
+    "ligand_id": "1p1q",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1p1q\\1p1q_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1p1q\\1p1q_ligand.mol2",
+    "protein_sha256": "757a3606a6f31a1d126a590173496ecafa23c7f54ca9e3dd398d49f4663a9700",
+    "ligand_sha256": "55f7d0ffe80cf008231ccadfb94f0a955cdfb92f2fdcb87fb6d72ce6800b6bbf"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "1ps3",
+    "ligand_id": "1ps3",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1ps3\\1ps3_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1ps3\\1ps3_ligand.mol2",
+    "protein_sha256": "c53ab465ffa35e0efcd0a39be2ea256dff232e1feeed202fb20e3054fa5fe202",
+    "ligand_sha256": "6f39afc422cf329215ff4cb578e2b5a4c9262c7ce0d1529be137732d48dbeaee"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "1pxn",
+    "ligand_id": "1pxn",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1pxn\\1pxn_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1pxn\\1pxn_ligand.mol2",
+    "protein_sha256": "434a165256002558159b0c0897278ae719b552b313d0e1f6c66788a9948de6a3",
+    "ligand_sha256": "891420368f72a6ca66e18926809071be08b2c741eba58a69ae166badd7198010"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "1q8t",
+    "ligand_id": "1q8t",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1q8t\\1q8t_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1q8t\\1q8t_ligand.mol2",
+    "protein_sha256": "60893942150831fead1108e6b67b4d0846f9af771b96223ad32c41da0f5308d3",
+    "ligand_sha256": "9620c1124e2f9f4f5defd23fc735be9471aca2acf95e3688ff4763894f48e543"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "1q8u",
+    "ligand_id": "1q8u",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1q8u\\1q8u_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1q8u\\1q8u_ligand.mol2",
+    "protein_sha256": "79baa0684d62eff59c13aceba78011b69a655a2fbc93466afe8623dbbb72cf8a",
+    "ligand_sha256": "c5003515b423215f477b64c3f1cd990dfc35ecc9694d498ae5a526ad65b72640"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "1qf1",
+    "ligand_id": "1qf1",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1qf1\\1qf1_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1qf1\\1qf1_ligand.mol2",
+    "protein_sha256": "a3b762c73cd1e0eb3d2bbcea2064cb6ab1af45a7ac51ad6557da0540ba082b2b",
+    "ligand_sha256": "64f29f303db898cc6e86806b666c61fbcff87c8c69b454c17bf47f3ba6185138"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "1qkt",
+    "ligand_id": "1qkt",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1qkt\\1qkt_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1qkt\\1qkt_ligand.mol2",
+    "protein_sha256": "9dd2e853fe52e61dc03f9791974699f446bf53e524986e370a9bd7b76aeddff5",
+    "ligand_sha256": "a13372a81351ea31b1fa379b35e693992bfde863ff226a04abb552dd8f14b586"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "1r5y",
+    "ligand_id": "1r5y",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1r5y\\1r5y_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1r5y\\1r5y_ligand.mol2",
+    "protein_sha256": "3a6284827b233769f10fc711bfc7a36311b8d62fb43d6393917c1cf067de6392",
+    "ligand_sha256": "d2d50f314226622a33a4c7861271e9f50dcc8da83b26f15d64d13de95aadf912"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "1s38",
+    "ligand_id": "1s38",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1s38\\1s38_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1s38\\1s38_ligand.mol2",
+    "protein_sha256": "33ff88a20814c2f1768a6abc5d5c96121473da9d4323ad9bba92eeacfb445b71",
+    "ligand_sha256": "96b440ca1776bdc2fd9b785f8b4a4351581de84641ce2ad45ba1746d7dae9dea"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "1sqa",
+    "ligand_id": "1sqa",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1sqa\\1sqa_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1sqa\\1sqa_ligand.mol2",
+    "protein_sha256": "cf86e36a1b547a6dc194a9eda2a170311a4bd2e9a325cac85ab555d4009bd370",
+    "ligand_sha256": "55e654cbffae881e1c9c0977eb656ae40088c4eed68c0cde71bd944440539fca"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "1syi",
+    "ligand_id": "1syi",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1syi\\1syi_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1syi\\1syi_ligand.mol2",
+    "protein_sha256": "cbe36e0eb6cf2ed3bf7008f66c4494b88f305c6dca99278bed96a01f566528c8",
+    "ligand_sha256": "4d04aaf9d5fe04483a4d4525b403eb8c8781ae1768607e6fc4c80e5dca95296e"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "1u1b",
+    "ligand_id": "1u1b",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1u1b\\1u1b_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1u1b\\1u1b_ligand.mol2",
+    "protein_sha256": "25dd2a7d32d8843186c430269aa8f90b81ca95080db0f5dcacf6bae04387e3eb",
+    "ligand_sha256": "a59507e51a5dd512597eaccadb74deb9e4e9835bf132b33c8ab3b97291e1ee98"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "1uto",
+    "ligand_id": "1uto",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1uto\\1uto_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1uto\\1uto_ligand.mol2",
+    "protein_sha256": "d52475fdc446f11bbab1962a4ba37fb9c2a77e68f5cdfb5bd4fc991460c61b52",
+    "ligand_sha256": "0d9b32f8a3087ad9bacf7aee4bc68ca9e92185bc90d09712bb2b71b1c0751a59"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "1vso",
+    "ligand_id": "1vso",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1vso\\1vso_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1vso\\1vso_ligand.mol2",
+    "protein_sha256": "743e45b8c5c34eefb6d7ca9bf85445ce6dd715024244ca8234bf855b3f4302b1",
+    "ligand_sha256": "63dcc5f0c5d06fe797fd075bc16c766110ed2ca4a8261152b53417296f88b3a5"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "1w4o",
+    "ligand_id": "1w4o",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1w4o\\1w4o_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1w4o\\1w4o_ligand.mol2",
+    "protein_sha256": "c30cc7153b3fee8b9da84e34c912e9de746f9fece39e280f1613a997e796086f",
+    "ligand_sha256": "afeebf7f767c35be2dd92ad84c79eae0f3accd27f82013c49a7edf6701c24a4e"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "1y6r",
+    "ligand_id": "1y6r",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1y6r\\1y6r_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1y6r\\1y6r_ligand.mol2",
+    "protein_sha256": "6f22d6710b26d469a19c81e018a94f839a3d5613db6b531ed0dd6ad5040e0f7f",
+    "ligand_sha256": "03eaf295adca18c7d1f2485219cc32f9ca66f8c8ce74c044eb0ff54e74fbdb36"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "1yc1",
+    "ligand_id": "1yc1",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1yc1\\1yc1_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1yc1\\1yc1_ligand.mol2",
+    "protein_sha256": "29216879d4813e55e4aa918c42e186622b893b2455092bd94330dd989fa04c21",
+    "ligand_sha256": "42200f2991a29fe34b30403c5f2d9ce275e91ff507db32dd639ff22d69da05d6"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "1ydr",
+    "ligand_id": "1ydr",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1ydr\\1ydr_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1ydr\\1ydr_ligand.mol2",
+    "protein_sha256": "772a0de2af6ba182ea7311cd3d811e97ddde721b0549b758d00018057b6d880b",
+    "ligand_sha256": "4e9ad702bb43186ea1e060adf1822315d94766d0668eae500dbb7ac02cf3f9a5"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "1ydt",
+    "ligand_id": "1ydt",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1ydt\\1ydt_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1ydt\\1ydt_ligand.mol2",
+    "protein_sha256": "378786889e1eb66e81e6d76943b8e7dea3acf2f07d176cca2119585b0e5fb0fe",
+    "ligand_sha256": "489efcbccd1a21301cc15a2bd8b4de8a2d2fd39f050f4311e046afe8f028ade0"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "1z6e",
+    "ligand_id": "1z6e",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1z6e\\1z6e_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1z6e\\1z6e_ligand.mol2",
+    "protein_sha256": "10914daf15169b2c48f3c76189fd355527e22f0a5e1c604b997eabfef05ed9aa",
+    "ligand_sha256": "772584ee580538251a3d3345777cee54a1948ca142bccb0e8b531aa4b7a3058e"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "1z95",
+    "ligand_id": "1z95",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1z95\\1z95_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1z95\\1z95_ligand.mol2",
+    "protein_sha256": "717800f86d883e805bc219ef52e6bfef0d2d0e13ac345d68f248d3c12a10801e",
+    "ligand_sha256": "4c488fe253fff8432f9ffe804e937247866f04cd67007c6bd457728ad0279af4"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "1z9g",
+    "ligand_id": "1z9g",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1z9g\\1z9g_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\1z9g\\1z9g_ligand.mol2",
+    "protein_sha256": "443874b44d096cef981453e2a40f2d504baa4ad2cf569fa95d57d46b8eac9d39",
+    "ligand_sha256": "deb2b43e75e4f0ed4e0bd9b03b0ecd16d6a085f846577bc29c65c51ca611c029"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "2al5",
+    "ligand_id": "2al5",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2al5\\2al5_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2al5\\2al5_ligand.mol2",
+    "protein_sha256": "a3030c525d673c11147000b45fca50252278a160ede211a061ee84e4e435e997",
+    "ligand_sha256": "e203fcb114d658d01184d9e54b670593d9268f93a3e9f5409ac6befdc729e2f1"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "2br1",
+    "ligand_id": "2br1",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2br1\\2br1_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2br1\\2br1_ligand.mol2",
+    "protein_sha256": "d129dc509d7e824a3cff35dcccee96dba14298044c9c206bfae0caa25bfa09f6",
+    "ligand_sha256": "2e2485fe4890290c50e374bb8db81850ef68b76323704f19674b50ee0459dafb"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "2brb",
+    "ligand_id": "2brb",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2brb\\2brb_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2brb\\2brb_ligand.mol2",
+    "protein_sha256": "630a9ea25721492e8a353fc7164c0f71680bf50885d1562b09c182a4d26147fa",
+    "ligand_sha256": "0b6b22c0061322a752e60c075988dcf0560e6b7829f841d13c056ca0eea95c5f"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "2c3i",
+    "ligand_id": "2c3i",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2c3i\\2c3i_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2c3i\\2c3i_ligand.mol2",
+    "protein_sha256": "90b83e48105e57035236ef5793224ef9a9683598fea09b8426272f77b5c23a27",
+    "ligand_sha256": "3e65dc8e8990c4949e92c811c8dad162272cb27237216e73543053682280fb16"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "2cbv",
+    "ligand_id": "2cbv",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2cbv\\2cbv_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2cbv\\2cbv_ligand.mol2",
+    "protein_sha256": "50234ddf575656e28b63f567fa41a9c829033f7bce5a1ddc598492a5257194aa",
+    "ligand_sha256": "e1074d2a73be7c034e1bea64611b253212a36d89c4f6dcc29be9ab0f1861454e"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "2cet",
+    "ligand_id": "2cet",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2cet\\2cet_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2cet\\2cet_ligand.mol2",
+    "protein_sha256": "5031ad386069b20ce4bbd656eb61a9c4e7c9a716646baca6c6efa139f396619f",
+    "ligand_sha256": "e9307cc46ee102f4d87f207acee118fe1f4d1e149182328c1256ebe436620e21"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "2fvd",
+    "ligand_id": "2fvd",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2fvd\\2fvd_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2fvd\\2fvd_ligand.mol2",
+    "protein_sha256": "a464972680e9aa009eb23e407d1a6eae2932d44f6928975383288b3a23a5cba9",
+    "ligand_sha256": "8c7e277055c5e77312a4ac31e4ddcac33959b67752f2340f43f1071c497d98f7"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "2fxs",
+    "ligand_id": "2fxs",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2fxs\\2fxs_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2fxs\\2fxs_ligand.mol2",
+    "protein_sha256": "e73e009f1ba70258715b2309ce9ff9cb4722072a3d75e1bb86619ac9ba0fed44",
+    "ligand_sha256": "53debb222bb58a6a539730aa6fbe642812923610f806882c852ab914a8efa50a"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "2hb1",
+    "ligand_id": "2hb1",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2hb1\\2hb1_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2hb1\\2hb1_ligand.mol2",
+    "protein_sha256": "23654848e6a0fa0ccbe43873b9b9ee66186b9a022263373fceb9b2e3cceb90c3",
+    "ligand_sha256": "5006703b4a678c36063e524d549ab2750708923a81dd28608433921aa149073d"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "2iwx",
+    "ligand_id": "2iwx",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2iwx\\2iwx_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2iwx\\2iwx_ligand.mol2",
+    "protein_sha256": "4705c514d1369e41aca2cc1b2227e61e2714e5257bac65af7a6aaa39d0ee7d6e",
+    "ligand_sha256": "83577288154b54d99161953aad5dd0146bf2aa2272755f26c38eed0cd0607404"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "2j78",
+    "ligand_id": "2j78",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2j78\\2j78_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2j78\\2j78_ligand.mol2",
+    "protein_sha256": "9a5fc34d59cba67214bdffe784fb8b2de7ccf794329ac6c97cb712f13c6e8852",
+    "ligand_sha256": "42fdf1b0cae4f89a7c74d79dd4acd715327ab4549abaa29b0430634cbbebd185"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "2j7h",
+    "ligand_id": "2j7h",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2j7h\\2j7h_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2j7h\\2j7h_ligand.mol2",
+    "protein_sha256": "988ce3b92c559cd71b03d2d6b0b186f541a21dad5ddd36a163ca16f43f3638e5",
+    "ligand_sha256": "52550b972e0441a673e47e5d9f45738b6775652827c290f7ff1477090bff11df"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "2p15",
+    "ligand_id": "2p15",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2p15\\2p15_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2p15\\2p15_ligand.mol2",
+    "protein_sha256": "e57a240095d3b3b96ea2c7f19ae21cbc4ef10189ca315f9a194ac128b2c4699f",
+    "ligand_sha256": "d401ca37cf43913411705679c1f575e68a1d8e09c62d82d7dee64cbd016bb4d4"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "2p4y",
+    "ligand_id": "2p4y",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2p4y\\2p4y_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2p4y\\2p4y_ligand.mol2",
+    "protein_sha256": "ac061b535efb6abbedc0b281d48a5d9852a0ccbfc2a0e0d5f259b43054fe31a1",
+    "ligand_sha256": "60a001e0e1271f75be0ea86f21fff5b82ecd636bd9b8a6b642ca4f09caaddfb0"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "2pog",
+    "ligand_id": "2pog",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2pog\\2pog_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2pog\\2pog_ligand.mol2",
+    "protein_sha256": "8f02658e3eee1d2f8af843c4e06a20e56d38959997521ee63cfc4cedb14ddd09",
+    "ligand_sha256": "5dabab001745c12e3b1847102535b4fe49ab00679db9e56307885759d70c3c61"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "2qbp",
+    "ligand_id": "2qbp",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2qbp\\2qbp_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2qbp\\2qbp_ligand.mol2",
+    "protein_sha256": "157826bb6a78a434f3700360063e51cffd91c73c47bc6fd04a2c6babcbf7daff",
+    "ligand_sha256": "9a8d758ac6060085dd285f9dbb2fc0d0de44ddd18d04ba69671560dfc9d7367c"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "2qbq",
+    "ligand_id": "2qbq",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2qbq\\2qbq_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2qbq\\2qbq_ligand.mol2",
+    "protein_sha256": "cbad228406b2daa2ed3725c11f43eda625b6697cbd243cb93790972a0c4ace66",
+    "ligand_sha256": "939cebae0fc488da8d4d322b480aa1ca7736ee625eb77a44d061b76ecf4b8180"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "2qbr",
+    "ligand_id": "2qbr",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2qbr\\2qbr_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2qbr\\2qbr_ligand.mol2",
+    "protein_sha256": "689154dfdcd74343694e0cedaca0d3340885071b6fedfb15690f9313ddc54e21",
+    "ligand_sha256": "1cd26854e41de8c891ba1a88f57ff18753d6601933757add777e12512494b7ec"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "2qe4",
+    "ligand_id": "2qe4",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2qe4\\2qe4_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2qe4\\2qe4_ligand.mol2",
+    "protein_sha256": "0d5f294a3c0d148829b2ad7d29e9078c9c46894da36cb346bfbf5bca34885042",
+    "ligand_sha256": "4ae035d953f2df3d0fdd020868c065a7cd65e3e24a8f24b6a94b239f19ddd1c1"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "2qnq",
+    "ligand_id": "2qnq",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2qnq\\2qnq_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2qnq\\2qnq_ligand.mol2",
+    "protein_sha256": "e9a48b15b12bc0f7f24d366796144d0bd0d81ea788942d7a4a177f2a1221fb93",
+    "ligand_sha256": "f094a9689af2a13d249da14280f28bdf173f8e56fa5a610d78b6f9b1758673ab"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "2r9w",
+    "ligand_id": "2r9w",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2r9w\\2r9w_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2r9w\\2r9w_ligand.mol2",
+    "protein_sha256": "4398c7b19a82086a5156ce6e9ccccff817d40bfee7bc88b8919abade86be75e0",
+    "ligand_sha256": "ea079dda3be514f7806a1830a79b4da0bf5549c8f44c2b63836dcf9fe5cfcbed"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "2v00",
+    "ligand_id": "2v00",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2v00\\2v00_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2v00\\2v00_ligand.mol2",
+    "protein_sha256": "ce00145b46da36a51792628b6322437c7acb30cbc6c165c47443a1ed3d2256fa",
+    "ligand_sha256": "6ddb638c07c9f29265ae8a3ee2408fb72b80aa090ab67c185c7f6cd89b8f076d"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "2v7a",
+    "ligand_id": "2v7a",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2v7a\\2v7a_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2v7a\\2v7a_ligand.mol2",
+    "protein_sha256": "c71dfdd3f9cd9cd1158147803ddb5cbbbaaa55a73ec5c90f2e4967b7c2b5b2c7",
+    "ligand_sha256": "8df7f1f22131349513cd9f9919eb926c2073df6f3d3ce6327e460b6ebaa727c5"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "2vkm",
+    "ligand_id": "2vkm",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2vkm\\2vkm_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2vkm\\2vkm_ligand.mol2",
+    "protein_sha256": "dfc9f2ca54f435329e9b823e6db307f586e8764dc8abfee8ea7cf0d28c90335a",
+    "ligand_sha256": "3d27a09db36cf8fab630acadaabcfd2141aabcfe5ede6fb29db525934cbf6711"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "2vvn",
+    "ligand_id": "2vvn",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2vvn\\2vvn_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2vvn\\2vvn_ligand.mol2",
+    "protein_sha256": "68b8335cd264cddbf2c05516e457f2a7319d4f56a6048f03f8a1edb55b0003ba",
+    "ligand_sha256": "113f73696ceaec85f68963cf47103cf3af7082d564ba37b34e6a88ccefa1f9c0"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "2vw5",
+    "ligand_id": "2vw5",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2vw5\\2vw5_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2vw5\\2vw5_ligand.mol2",
+    "protein_sha256": "2bf9bd05627bc1b0707067fa4f2ce262d0d69e26428773a8f10f286b3463bb68",
+    "ligand_sha256": "30fbc1445aaf6501082c0d0dfb5d4f1f28b6b05a4e3abd11c94d8905c182c4ab"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "2w4x",
+    "ligand_id": "2w4x",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2w4x\\2w4x_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2w4x\\2w4x_ligand.mol2",
+    "protein_sha256": "30705a6633c75e05b36b37defa171478046e06fe72e22bb6d4d8538e0e1fbab4",
+    "ligand_sha256": "8d229bff8c847a92d2a080c8e9439ce3e3f8ce3902b6115cf8b4dc075516cdc6"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "2w66",
+    "ligand_id": "2w66",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2w66\\2w66_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2w66\\2w66_ligand.mol2",
+    "protein_sha256": "8c7808fa71314b7db8ee85f6669fdf14a8489f7afa472d5e5f1914273d98380a",
+    "ligand_sha256": "2b7e41a36837d88f176238a924d96d858d23ff65569afa25f588baa179f7122e"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "2wbg",
+    "ligand_id": "2wbg",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2wbg\\2wbg_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2wbg\\2wbg_ligand.mol2",
+    "protein_sha256": "151494e56eb50ca3d4d54be33c745f63d7af8292d1bc1e2647394d1baa62cae0",
+    "ligand_sha256": "b30707991465e66fb9cf1f6eae5c873dd3018fda4698586c127e9b61543e15ea"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "2wca",
+    "ligand_id": "2wca",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2wca\\2wca_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2wca\\2wca_ligand.mol2",
+    "protein_sha256": "4ecdcbb0754a4303ae28997ddfed02eba472cc9a676e2c325406bfd46625fd89",
+    "ligand_sha256": "f50dc2c8890a683ce9f4638eeb3acc881737d5b935da7958fb4f5c7cb8e5bb7c"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "2weg",
+    "ligand_id": "2weg",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2weg\\2weg_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2weg\\2weg_ligand.mol2",
+    "protein_sha256": "f75f850744860803da99d20843a915848f1771bc89006ae0f3ec11ad2adf0306",
+    "ligand_sha256": "3c99ae522793bcfd815b6246e443d610e55bc5caf92c337beeade363b3d4b5bf"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "2wer",
+    "ligand_id": "2wer",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2wer\\2wer_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2wer\\2wer_ligand.mol2",
+    "protein_sha256": "d1f0d098d848dad004c918df5f5a846cdde1952de8614a96c21f1c2208ee91a6",
+    "ligand_sha256": "131190de857abafcdc9aee768a09d25f5c4716fdfd6f1b9811d6f7bb35831919"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "2wn9",
+    "ligand_id": "2wn9",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2wn9\\2wn9_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2wn9\\2wn9_ligand.mol2",
+    "protein_sha256": "0a13d024338647a9ed458245635ff0d7251e71f622c2cd8f3e7003fc73699d73",
+    "ligand_sha256": "2f379f4280c4e8793a2f6fb82cdb1f984b91068a9e9087362c324ac7f44c16c7"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "2wnc",
+    "ligand_id": "2wnc",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2wnc\\2wnc_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2wnc\\2wnc_ligand.mol2",
+    "protein_sha256": "d6209bbc7ff73db5eb4862e7e1c6a2dc5a916ef7857d4641641fab96611d01dc",
+    "ligand_sha256": "45e84fb288b88fdcefa84964f5ed1a923268c79412e22441280354c1ee7500cf"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "2wtv",
+    "ligand_id": "2wtv",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2wtv\\2wtv_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2wtv\\2wtv_ligand.mol2",
+    "protein_sha256": "516860c284608f72cb5e48ed75a94a8d43802afffbe4fb1d089df3e7c8b7af17",
+    "ligand_sha256": "a4c90940d64464ff6a0748ff0fd1b6630e219a8c269fc5e9a6b1100c860a3a6a"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "2wvt",
+    "ligand_id": "2wvt",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2wvt\\2wvt_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2wvt\\2wvt_ligand.mol2",
+    "protein_sha256": "1d6e630c48b36f2e33bd0f8f8a986d4df4380a99e8ee9fe6077f1c72e2be481c",
+    "ligand_sha256": "fc905161455c43d84bdbb90ee750476239f5ccfa7a198422512bc23643f18396"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "2x00",
+    "ligand_id": "2x00",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2x00\\2x00_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2x00\\2x00_ligand.mol2",
+    "protein_sha256": "b1e16a13f9e6d2311792f397b6e2f024c852eecba5efe8bf1e42dbd789c6f8fa",
+    "ligand_sha256": "5ba67d9cea9354029bbf28b1ee8426f1599f188ac3f569a92377c33b7e3f41ee"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "2xb8",
+    "ligand_id": "2xb8",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2xb8\\2xb8_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2xb8\\2xb8_ligand.mol2",
+    "protein_sha256": "c5ca35bb4e13e00f552635dee613948755b2b5280a5523d3e0232089c30b8b19",
+    "ligand_sha256": "7c4f84d277245f6bc6978ec9b9713ff84cec9d78973c832b28de515947aae56c"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "2xbv",
+    "ligand_id": "2xbv",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2xbv\\2xbv_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2xbv\\2xbv_ligand.mol2",
+    "protein_sha256": "49d09250193604e6775f2f4c339061e334a3ac0326cb30cc38043ebadc56744c",
+    "ligand_sha256": "a0b0cea58ba8639d8d9ea20113cd102817ddbba0737e38d7d8cdf23f3d2c155e"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "2xdl",
+    "ligand_id": "2xdl",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2xdl\\2xdl_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2xdl\\2xdl_ligand.mol2",
+    "protein_sha256": "31cb8661713b695ebefccb40270faf617b0d63e712fa9a5eb3b2f4c411d592e1",
+    "ligand_sha256": "713d1359dd1bf461a5d622cad3609f1cd965e75fad2f8252ac34186a6275adde"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "2xii",
+    "ligand_id": "2xii",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2xii\\2xii_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2xii\\2xii_ligand.mol2",
+    "protein_sha256": "829d93f10c7f521ac91f59155b60baf70e9a3b38601054d2deb557a520fc0415",
+    "ligand_sha256": "07228ed3d49de182fe87a0bd6c81463d3df17b3d5b24de06006473480e376ded"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "2xj7",
+    "ligand_id": "2xj7",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2xj7\\2xj7_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2xj7\\2xj7_ligand.mol2",
+    "protein_sha256": "726da5cd1783fa434038042b86574d14d730714a64f63435c140caff9a28274e",
+    "ligand_sha256": "056c438629357fd1e4ea1b53d7ce43a512fff0f44c6cac5f510fdb19ee01c688"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "2xnb",
+    "ligand_id": "2xnb",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2xnb\\2xnb_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2xnb\\2xnb_ligand.mol2",
+    "protein_sha256": "0b0c5623e8e0d9b1b03482a990e7c8ada0b3426d09bb5e00908135cb4023c4f7",
+    "ligand_sha256": "c1d499598eaada11ff1a8879262ddb5dc74276a97e8a69b7aeb447ba81947887"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "2xys",
+    "ligand_id": "2xys",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2xys\\2xys_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2xys\\2xys_ligand.mol2",
+    "protein_sha256": "bb203655918fa8fe378e9e803989ebec71e1c0af6a24ec63ab17f324ab327d56",
+    "ligand_sha256": "9902b9d8faf51d7a8dd759363e05c5e41d1f5b694e43834e732b4038bcc560a7"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "2y5h",
+    "ligand_id": "2y5h",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2y5h\\2y5h_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2y5h\\2y5h_ligand.mol2",
+    "protein_sha256": "38c6e4761daa651905bf63b72f8f8d07042a89688f6fba31c73a109a4a377452",
+    "ligand_sha256": "1598066be4de8ed25fc9040a1cc2c20e06ca86d1eadf3a64f258591626d39788"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "2yfe",
+    "ligand_id": "2yfe",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2yfe\\2yfe_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2yfe\\2yfe_ligand.mol2",
+    "protein_sha256": "7b9f3312220f3d8d4696664c891d64ca986d7e8eab459af5715285100cd614c4",
+    "ligand_sha256": "5429b240c6072240d8cf5ba51605adb486703a9a6f72c6864251e7745b71fd9f"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "2yge",
+    "ligand_id": "2yge",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2yge\\2yge_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2yge\\2yge_ligand.mol2",
+    "protein_sha256": "063eb4b7bab336f97f86d4e8f0de61149dda5a755c5c2092db8e3b3d86a462fd",
+    "ligand_sha256": "dfd95fe7cb8e6caf8ee35b4eeae07a98b0c21434012a58e09321ec56574b14c1"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "2yki",
+    "ligand_id": "2yki",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2yki\\2yki_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2yki\\2yki_ligand.mol2",
+    "protein_sha256": "5d65168a75adba0b2ddd8f0282d5a018c6e022965c533f7a5951e12034ca2330",
+    "ligand_sha256": "493cb2c9cf8c127e18516eb9e86d624e6dbf06797d5e40e0547c47d833e4571c"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "2ymd",
+    "ligand_id": "2ymd",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2ymd\\2ymd_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2ymd\\2ymd_ligand.mol2",
+    "protein_sha256": "1ae60bca9ac002ff30b354ce79ff6cee2b1fcf64675fd30cefc5ad4f8c5678e0",
+    "ligand_sha256": "b6daf6c2e487b6b04416f7593ca43bda10ee9db93fc47330c7abc659ef30fef3"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "2zb1",
+    "ligand_id": "2zb1",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2zb1\\2zb1_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2zb1\\2zb1_ligand.mol2",
+    "protein_sha256": "fce1ffd37c4cd1a9b106b97b4f21ed1291c889d597196a7b2792a702feedfafd",
+    "ligand_sha256": "9f7b8585a592e6df98bf04ace7367bccb4815d7ef2602341df4dd1f0e23efe11"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "2zcq",
+    "ligand_id": "2zcq",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2zcq\\2zcq_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2zcq\\2zcq_ligand.mol2",
+    "protein_sha256": "1413279528f682a7e96d916530ccfbc8c309cabbd23d85d1ecc6836363854086",
+    "ligand_sha256": "22ece44eb89ac64d6c2cdc2229ef6b153952e6234021f6d6a72be689f3924988"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "2zcr",
+    "ligand_id": "2zcr",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2zcr\\2zcr_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2zcr\\2zcr_ligand.mol2",
+    "protein_sha256": "e365978475ebb938fa85528171713582b0154c997c4b3b36e4e248d3d7dce887",
+    "ligand_sha256": "c149e4c73811681510eabf044093628953a435f8fc5dac5867ad82707dd33932"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "2zda",
+    "ligand_id": "2zda",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2zda\\2zda_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2zda\\2zda_ligand.mol2",
+    "protein_sha256": "a09da7077eb89d013c504d916059e49cfbdbb4d43799cdc33c4002c34a7df369",
+    "ligand_sha256": "5e18dc635fa309b1c9ede2884d7acc4f4a8c4d0245dea9b38ac2d8453b894642"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "2zy1",
+    "ligand_id": "2zy1",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2zy1\\2zy1_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\2zy1\\2zy1_ligand.mol2",
+    "protein_sha256": "2182f22f25930663e05554be1c38cb1af37c3ab0d6151ff1333020898b23576f",
+    "ligand_sha256": "e8bada6e88ae56d37bcaef2fea0c2bf78462c0ccfa100baec63201344a3b6f72"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3acw",
+    "ligand_id": "3acw",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3acw\\3acw_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3acw\\3acw_ligand.mol2",
+    "protein_sha256": "ca4be8abf3182914f6a3a2b517f5b67a3eff40ee61352d662fcb62bc5982e08e",
+    "ligand_sha256": "16568bf4c79cbd47e092c1638984f1cec74de05cc732e9edc44853f55e42ab59"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3ag9",
+    "ligand_id": "3ag9",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3ag9\\3ag9_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3ag9\\3ag9_ligand.mol2",
+    "protein_sha256": "054601409f4e85f7818389701505da840d92155dc218d5b49cf3a8adab380ffb",
+    "ligand_sha256": "fd6fa5c73dcfedfb1322b082bec1a1f8f518a7cdff642b34543534aab6a91b4a"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3ao4",
+    "ligand_id": "3ao4",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3ao4\\3ao4_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3ao4\\3ao4_ligand.mol2",
+    "protein_sha256": "bf44b9827a07e722d0a5d97134430f065caf7aefd85af31dcc523cd192ef975f",
+    "ligand_sha256": "69257cdb749d31594aa39243d48a8301522b2554d44ee814760a8dfd634da0ca"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3arp",
+    "ligand_id": "3arp",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3arp\\3arp_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3arp\\3arp_ligand.mol2",
+    "protein_sha256": "0fed0ff99c41fc471ec088555e804eeffa85ace121a0679c5b3bc453107c1b3b",
+    "ligand_sha256": "74b0dcf0044977f8592d3da5b80b27df8b6b8c56d2a0bee15fe12b3db5ebc2b5"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3arq",
+    "ligand_id": "3arq",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3arq\\3arq_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3arq\\3arq_ligand.mol2",
+    "protein_sha256": "9fa1f2a2a3acab10044b319cc1ceac6746f61cab2399653fe8a70f33ffb75c6b",
+    "ligand_sha256": "ef3ecfad4ab5d97773f95bc542614875dd20e65a8fc10e12215d80f56524703e"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3aru",
+    "ligand_id": "3aru",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3aru\\3aru_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3aru\\3aru_ligand.mol2",
+    "protein_sha256": "235b06dc2cb34010cfd2690341489a4e8da6ccdd72734aab0546f4a5469fffbc",
+    "ligand_sha256": "a1937e5602a891ae49d406178f4029d82fd89ac489858c15002b7a5bf79a47d3"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3arv",
+    "ligand_id": "3arv",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3arv\\3arv_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3arv\\3arv_ligand.mol2",
+    "protein_sha256": "f2c45f965756341c799f34f70123e2da40e79dab43d8072cb919f67b178e9076",
+    "ligand_sha256": "411f577b2f35097770e9ef49caafb5abe0bbf7359ec3a3204f90aed59535cece"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3ary",
+    "ligand_id": "3ary",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3ary\\3ary_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3ary\\3ary_ligand.mol2",
+    "protein_sha256": "960de8d1ca227840c8d965330e64af3de21faba66d561ebb519dee31357ccaeb",
+    "ligand_sha256": "a771982c250589baf93a90e1efdc15332037502bb1fadbfce03a6ec7c7461628"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3b1m",
+    "ligand_id": "3b1m",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3b1m\\3b1m_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3b1m\\3b1m_ligand.mol2",
+    "protein_sha256": "3da1819ffc9599371e16749381b0d132afdee58189efc8d77c4f6e069262156a",
+    "ligand_sha256": "4263fdf4935ce386128a557014049d3f57cfced474deb37df52172464e3803af"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3b27",
+    "ligand_id": "3b27",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3b27\\3b27_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3b27\\3b27_ligand.mol2",
+    "protein_sha256": "9559596ac23606a52ba75e531c6690c7c344be37842b29b091ca8fd433fd4f9a",
+    "ligand_sha256": "6564863ea52fc93dcc23e4acf3cba5cf4fdb1921078698b894f768b22ac3ccfb"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3b5r",
+    "ligand_id": "3b5r",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3b5r\\3b5r_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3b5r\\3b5r_ligand.mol2",
+    "protein_sha256": "a3dc8223489a0e311b31f511965c607e086da250598883da7ab60ccbe8880be1",
+    "ligand_sha256": "67e03073a0b28e6b9c64c51f727c72772b4ee5ab01e2b8160a33ed2305fed170"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3b65",
+    "ligand_id": "3b65",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3b65\\3b65_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3b65\\3b65_ligand.mol2",
+    "protein_sha256": "d4075aa12c09ceb542c303a51b1708ec9463e2630370af8685ca5753b54dc0ae",
+    "ligand_sha256": "4c49dadcada496ef2de95d2a3e98f763554b4a33057bdf02550c62fa89be9c6c"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3b68",
+    "ligand_id": "3b68",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3b68\\3b68_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3b68\\3b68_ligand.mol2",
+    "protein_sha256": "d6a142da718ec05df85ec97a7c28b77a8f85a81a452d8803d8f8195ec330cf00",
+    "ligand_sha256": "947e1d191d7eafb7b198085101460f9946966095e3693b3db79d715289d2dc27"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3bgz",
+    "ligand_id": "3bgz",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3bgz\\3bgz_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3bgz\\3bgz_ligand.mol2",
+    "protein_sha256": "d070163e8f93114a0055575cb714dd9dc6fff809b8169273bf0c76b1c71a890f",
+    "ligand_sha256": "01babcb1f34b8120aac6735bd016802303f25a78ed9110f31bf6a47c86b74578"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3bv9",
+    "ligand_id": "3bv9",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3bv9\\3bv9_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3bv9\\3bv9_ligand.mol2",
+    "protein_sha256": "8cdb293e09ddab4479b1110683f7fce19e0166121c9b7c7bde7bbb146274551e",
+    "ligand_sha256": "a63cf7f68b4cafbaba691751407134113430f4d719bede395cef8cbc5cca1bbd"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3cj4",
+    "ligand_id": "3cj4",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3cj4\\3cj4_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3cj4\\3cj4_ligand.mol2",
+    "protein_sha256": "da46253578d677077121ac64abf5aad72c9aa70a559f1544cbc5c9c97e513d37",
+    "ligand_sha256": "a69cd8c52797bb9bf70a13596b7906d71fd77899b17484f18d13b0a7cc8430bf"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3coy",
+    "ligand_id": "3coy",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3coy\\3coy_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3coy\\3coy_ligand.mol2",
+    "protein_sha256": "05a75afb89076371d191ab8ec2f77170d6b5624b07f5787fb1425257096809f8",
+    "ligand_sha256": "06820361f2fb90c830b1178c056be2600ffe530b9c2d0250c2d465a90f587878"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3coz",
+    "ligand_id": "3coz",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3coz\\3coz_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3coz\\3coz_ligand.mol2",
+    "protein_sha256": "d448cc44633888261618084e95eab5d873aa71160b16aca43c7c978f9efe1ccc",
+    "ligand_sha256": "966a2897c9f0860eb1e9e08d335bd581423b0e2a1a73eecfb7164da5b230752f"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3d4z",
+    "ligand_id": "3d4z",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3d4z\\3d4z_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3d4z\\3d4z_ligand.mol2",
+    "protein_sha256": "1dc3d0221a403b231483dfe9d1d6a1948d1e3aeb4561e96fb1c6e82ed654abcb",
+    "ligand_sha256": "87c6bd450c5e0b49ee868da9d7f48ff326430b79081d1fcda3e087201e680d30"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3d6q",
+    "ligand_id": "3d6q",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3d6q\\3d6q_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3d6q\\3d6q_ligand.mol2",
+    "protein_sha256": "f888c15cdee4a5a5d9faa3e827981fbd675b4cdbda134f78fc2c373f4c559acd",
+    "ligand_sha256": "a8faaf2a4995b3e2487b3024eed534b154bea7d30fe42339539f56190c7234b1"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3dd0",
+    "ligand_id": "3dd0",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3dd0\\3dd0_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3dd0\\3dd0_ligand.mol2",
+    "protein_sha256": "30fab1353f6bb397bfa01c5a7f611dd2a2b56aa28cfda174d490aba3db224fc5",
+    "ligand_sha256": "0622e3b949880444be2d51d0fb689141a515bc5fc1a8c414555cd0f00b02ab06"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3dx1",
+    "ligand_id": "3dx1",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3dx1\\3dx1_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3dx1\\3dx1_ligand.mol2",
+    "protein_sha256": "17975f0dae42c49c0c9ac8b2cf6eb1d30d17903aaa7bc6912722ce8778a75a15",
+    "ligand_sha256": "09c5d0844c87eb5b23c80492a71cdb616f45028da6a95ea38409d9c9273c6599"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3dx2",
+    "ligand_id": "3dx2",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3dx2\\3dx2_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3dx2\\3dx2_ligand.mol2",
+    "protein_sha256": "1653b64832c522c892ec2f285026ff8c88af218566b14aa5891fe091d670cf76",
+    "ligand_sha256": "db2cd6928542901438ead256ac2bc4141a26f9068547098534b653752c73418c"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3dxg",
+    "ligand_id": "3dxg",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3dxg\\3dxg_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3dxg\\3dxg_ligand.mol2",
+    "protein_sha256": "39067056533c7546ef9658908d85759eabb9f3511e51ed82ad4ee9c5422ee446",
+    "ligand_sha256": "b05aa2026ab422f140277b9b5f4df49c2a574a83457ce969079f3575593b3918"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3e5a",
+    "ligand_id": "3e5a",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3e5a\\3e5a_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3e5a\\3e5a_ligand.mol2",
+    "protein_sha256": "1d5cfb90afc6965fc4c67da166d1258842190bac4f0ce4481526de1e4b310c3a",
+    "ligand_sha256": "6bc9c300e96c6224187c5128e7d723e933afb550d5885f6084ad2b67842abca3"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3e92",
+    "ligand_id": "3e92",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3e92\\3e92_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3e92\\3e92_ligand.mol2",
+    "protein_sha256": "0c05fa29f27f41df81a0875618481d6ae59fc123ff68bb5c8888c7c4bef8a6f3",
+    "ligand_sha256": "a9de539630038c84c224a1f1f47c169d55b1b2535bf3d93e7e5c6cf6dc20721c"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3e93",
+    "ligand_id": "3e93",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3e93\\3e93_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3e93\\3e93_ligand.mol2",
+    "protein_sha256": "6b4e3e0a003731534cd568cc1b2395557369f819c027baa85cf752ddf7aa92c7",
+    "ligand_sha256": "d6c614eff6cab0fd0cf68876c62e402f39a31fd730847c562b696326fa0863f6"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3ebp",
+    "ligand_id": "3ebp",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3ebp\\3ebp_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3ebp\\3ebp_ligand.mol2",
+    "protein_sha256": "3a19dfed92fed90081eeb51764a3b300276ff3bdcab3aa36d3fc18542136e30d",
+    "ligand_sha256": "f2024b3c269448fdf654c282e94631ad09273464456dff6fc4aff3e684ff49f8"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3ehy",
+    "ligand_id": "3ehy",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3ehy\\3ehy_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3ehy\\3ehy_ligand.mol2",
+    "protein_sha256": "6d9b7a11b512d0ae637ad3eaacc13034203b0b4a3ff14b235c88005132171e7c",
+    "ligand_sha256": "17e9f0c94139d6c03a4b9521e3a82fea1542781d78ae533d903429177c6bf002"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3ejr",
+    "ligand_id": "3ejr",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3ejr\\3ejr_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3ejr\\3ejr_ligand.mol2",
+    "protein_sha256": "b05a2c51d761c9740f842f982cc31556ca763dd33ed90a05a8e2e65a13b3933c",
+    "ligand_sha256": "c8c5029312f764ae08a6f181ccbd541dd7bf15870c193c0bd7fc48e2881e8d28"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3f3a",
+    "ligand_id": "3f3a",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3f3a\\3f3a_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3f3a\\3f3a_ligand.mol2",
+    "protein_sha256": "28680e6d94b9afa89258cf93dae6272dbc75eeb05bea38688e977e209f5a80c6",
+    "ligand_sha256": "329876e68fd9da4e8a192ccec226fb9512e57bef62aa1703f55e6573743d2681"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3f3c",
+    "ligand_id": "3f3c",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3f3c\\3f3c_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3f3c\\3f3c_ligand.mol2",
+    "protein_sha256": "3b93d8e8e8e20935427ee6bddc10a4d653dba95a5063f27d898f6c2cecfa2a08",
+    "ligand_sha256": "dd499a20e3cf87c1c306341de3e5cbda2a78adfb6edd8491011ea08aeecefd15"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3f3d",
+    "ligand_id": "3f3d",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3f3d\\3f3d_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3f3d\\3f3d_ligand.mol2",
+    "protein_sha256": "7fc6f3c20235698b87d1ce9f4e2ee956cd65157ae45e14f27700bc4e96102ea6",
+    "ligand_sha256": "fcc7bc979b8fb04249739a35d38e8ebaf0f5b3b1bfdc728aef0d61f475cc43ba"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3f3e",
+    "ligand_id": "3f3e",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3f3e\\3f3e_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3f3e\\3f3e_ligand.mol2",
+    "protein_sha256": "8a169efe435bc8a474144e9f13af217d2621e53f21f7ad9b0eda52d6ce72c2d6",
+    "ligand_sha256": "912dacb32ebd3a78a3e02c42c4219d2262f225a6cc660a14551eb4ecf0906b05"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3fcq",
+    "ligand_id": "3fcq",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3fcq\\3fcq_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3fcq\\3fcq_ligand.mol2",
+    "protein_sha256": "d7594e865f96246d91f43e4e916ad4c534fabe9583a24b9d4e9c90825a876f75",
+    "ligand_sha256": "5c6090d3649a123546eec337eda6df6889d6ca88e13acd356c297643fdd3ca7e"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3fur",
+    "ligand_id": "3fur",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3fur\\3fur_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3fur\\3fur_ligand.mol2",
+    "protein_sha256": "eea7debda2769b1279d55e4587a46178ab961d669f0df24e54197ad3451f6863",
+    "ligand_sha256": "8734242bc9638789840c32219b85fc7b449c2b7a545b7ea9518611887e719e55"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3fv1",
+    "ligand_id": "3fv1",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3fv1\\3fv1_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3fv1\\3fv1_ligand.mol2",
+    "protein_sha256": "c23d0629211a750e54b30ecf22085b5ee5720cca88a54f0aa40f28d5acd1d3f9",
+    "ligand_sha256": "f2b14bbd4bc50408f58c50cb27fc9450cfe2c7664abfdc896699d132ea2e2060"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3fv2",
+    "ligand_id": "3fv2",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3fv2\\3fv2_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3fv2\\3fv2_ligand.mol2",
+    "protein_sha256": "359feda3be8ea76366aec2e18d82ec8779bc728d94c109440d8ecee8c9cbf3d2",
+    "ligand_sha256": "d8f67ce9cf1603c4021c9b9bdde9c105f5a178ac99d4b955e4bbbe577cf9e966"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3g0w",
+    "ligand_id": "3g0w",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3g0w\\3g0w_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3g0w\\3g0w_ligand.mol2",
+    "protein_sha256": "79f4dda3ff9a9e1be87823f27d7297427d863464d976f98d1183edfea3fec63a",
+    "ligand_sha256": "ea66fd2b50cf45881c7c31d942f3ed867e6b76349deafab477742655201bcb15"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3g2n",
+    "ligand_id": "3g2n",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3g2n\\3g2n_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3g2n\\3g2n_ligand.mol2",
+    "protein_sha256": "4c1b7625da280097cc604b967cf2e1f67b0e42dee5513ecc7f19f312b661ae61",
+    "ligand_sha256": "81cfe33d063554b517b48879453ad408421a99a061aace9b2bd2472597e198fc"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3g2z",
+    "ligand_id": "3g2z",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3g2z\\3g2z_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3g2z\\3g2z_ligand.mol2",
+    "protein_sha256": "f9e872cebfddf16897ca4cce29c5196a126e673ceb2b1922d9905d3dbab0de0d",
+    "ligand_sha256": "32da47c3dac788ebfb7c8c621314596d8b8204cd461276072b163d88c72fbf6a"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3g31",
+    "ligand_id": "3g31",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3g31\\3g31_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3g31\\3g31_ligand.mol2",
+    "protein_sha256": "0dcea8f3186ea93edd216feab679889928c1d68ba95aaca5d47be8e053fc440d",
+    "ligand_sha256": "30fd969ab88da1f7fb3427b75202f9809a5fdbbe36916b12b55ff8bade7c3922"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3gbb",
+    "ligand_id": "3gbb",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3gbb\\3gbb_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3gbb\\3gbb_ligand.mol2",
+    "protein_sha256": "42a182772216f862be5651fa2c6fa5306d12e90527de8646d1e1682852829c28",
+    "ligand_sha256": "475e607d20712240c7edf110d57ad3711c1ae2dd05bf897f60111892acf92083"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3gc5",
+    "ligand_id": "3gc5",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3gc5\\3gc5_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3gc5\\3gc5_ligand.mol2",
+    "protein_sha256": "13ae52d39e9e5663cf7fbed62bacdd874adf73a9691239fce84234a93affd19f",
+    "ligand_sha256": "cda06d6189d440878a8c9ccfd8cfba54ece26cb5f121784ab6f1d263c3ebe60d"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3ge7",
+    "ligand_id": "3ge7",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3ge7\\3ge7_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3ge7\\3ge7_ligand.mol2",
+    "protein_sha256": "15bb015a260da16cac98d74a995b48f0370b8efc3b9dd4280997c27f2a887aad",
+    "ligand_sha256": "7ba0432d0560ac7a15b9eb851ba0d05ebb9daa6e994e30b56921f31f9bde5965"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3gnw",
+    "ligand_id": "3gnw",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3gnw\\3gnw_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3gnw\\3gnw_ligand.mol2",
+    "protein_sha256": "9341a2a08e2ef13422179d8fd267b7dbf76213a4d9a4881aa3c8f74ef930c36f",
+    "ligand_sha256": "94472a2d227b067e0c430320c905b9b8f9541e53bdc4f8d420e1c85b43ab81c9"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3gr2",
+    "ligand_id": "3gr2",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3gr2\\3gr2_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3gr2\\3gr2_ligand.mol2",
+    "protein_sha256": "f987da39b71199da6a0b948b00fb384e0f873535d5e81ae60a64d6db01a1fd1c",
+    "ligand_sha256": "8fc08cc6c94259c46bd812b0fd740e7dad569f7e94282bd511711ad8673d14a1"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3gv9",
+    "ligand_id": "3gv9",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3gv9\\3gv9_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3gv9\\3gv9_ligand.mol2",
+    "protein_sha256": "07bee9784dacd59c409a9175b87ec7e6fb3e83b25b48f3941c75cf2877848ff1",
+    "ligand_sha256": "3fac00385ee8abd78d4fd7c1cb1d0e15b231b511189c4f963ee89d2d2254f961"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3gy4",
+    "ligand_id": "3gy4",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3gy4\\3gy4_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3gy4\\3gy4_ligand.mol2",
+    "protein_sha256": "6558b60f456ba3188744059a7b4511bef63234451c74841e8ed99fdf36f9bcfa",
+    "ligand_sha256": "48919d1150781062859aa5a729a86262172624e4fc20dfd1ca516be32703ec19"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3ivg",
+    "ligand_id": "3ivg",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3ivg\\3ivg_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3ivg\\3ivg_ligand.mol2",
+    "protein_sha256": "f1302b2039d653dd1d999c42af47a44bf488b972608b04dca39ec6c5514cadb0",
+    "ligand_sha256": "3575344434aecb1dc55b382af0e594bd877c222f4c91c8e91f942d9e0748215e"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3jvr",
+    "ligand_id": "3jvr",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3jvr\\3jvr_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3jvr\\3jvr_ligand.mol2",
+    "protein_sha256": "2f0257dbf55db8694722ee18d3d69fedd466ae4738f93b91177113e9478b8a0c",
+    "ligand_sha256": "9c49af6650ba8de1f0a67eac9d017050e780402283f808d923478e872b09b328"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3jvs",
+    "ligand_id": "3jvs",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3jvs\\3jvs_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3jvs\\3jvs_ligand.mol2",
+    "protein_sha256": "d1617f6d322023d2ca2ba7f6d80edd0913ec528dde6f84f45017b7e8b2e4634e",
+    "ligand_sha256": "8103dc7b99a056173080e0190eb79958bed4b54771dd0d3d2315d73774ad5e84"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3jya",
+    "ligand_id": "3jya",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3jya\\3jya_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3jya\\3jya_ligand.mol2",
+    "protein_sha256": "eb6bc41ad4245504a3b92184000a5fc66b37b93f4a6a5f940af7482e1ae61330",
+    "ligand_sha256": "537230266c6411915e4b5c2ba21d149cef09e6c472bc1b70ae6bf1671c9d8116"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3k5v",
+    "ligand_id": "3k5v",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3k5v\\3k5v_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3k5v\\3k5v_ligand.mol2",
+    "protein_sha256": "99ffcd535a77263c7d4c0b852029cf069d4247475d77ecc9a259a1352ef386e2",
+    "ligand_sha256": "6eadcde534d833f882fc61f42643284a67c90949bb20a7ed7f75b4f24e6ba23b"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3kgp",
+    "ligand_id": "3kgp",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3kgp\\3kgp_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3kgp\\3kgp_ligand.mol2",
+    "protein_sha256": "4b04adc8fbbb53d7c5d1e98a166e1a62ba78107a9f032deb59f30bc5ae49da00",
+    "ligand_sha256": "80e90c49f79523cc9bdc7f39869caf5582a047eec059d83d3aada7601204e04e"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3kr8",
+    "ligand_id": "3kr8",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3kr8\\3kr8_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3kr8\\3kr8_ligand.mol2",
+    "protein_sha256": "b0da9e59a99c9071a7a949a67373e53b642d7fedf3f94b326aff9219005d1df7",
+    "ligand_sha256": "2ffcb0d6abb4030c8a05ae727d73ce13a3e03fb3bcdce38fedb68fd331bd2829"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3kwa",
+    "ligand_id": "3kwa",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3kwa\\3kwa_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3kwa\\3kwa_ligand.mol2",
+    "protein_sha256": "e2713f414598d81a8e717e4db6e406043d8aa8c75f2d898e258c163e103cddbf",
+    "ligand_sha256": "01a948ce2afa7131309743f57d2074e540b9f5d10653ab6d75f6edb725b70762"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3l7b",
+    "ligand_id": "3l7b",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3l7b\\3l7b_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3l7b\\3l7b_ligand.mol2",
+    "protein_sha256": "914e30f3f07bcd53f3a028c0325b41111a6042dd34309daccd704e6455314f26",
+    "ligand_sha256": "13171fb48a997e05aa80e2c3605ca00e43de9e83cbc2ebc93fb3cc9f04c38e3f"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3lka",
+    "ligand_id": "3lka",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3lka\\3lka_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3lka\\3lka_ligand.mol2",
+    "protein_sha256": "79677caffbc04379667c9b00f54f7925c66ddb7f0ed78a39914ed0c3694c7c48",
+    "ligand_sha256": "2e0021c4a846c9d238ec5d01fa7be8d984c8c9600154cc3cf0819722c5191980"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3mss",
+    "ligand_id": "3mss",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3mss\\3mss_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3mss\\3mss_ligand.mol2",
+    "protein_sha256": "5d88fb8be7671270874e42633d0a5054e51777e5c6d303f070423a9e05b10b46",
+    "ligand_sha256": "77a2f0292e07c4e390e273900ee15db877babaf365e675a55e3b0aad0027ed38"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3myg",
+    "ligand_id": "3myg",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3myg\\3myg_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3myg\\3myg_ligand.mol2",
+    "protein_sha256": "8c09ffd118e24c699af020d69b32aeeeeac58247a83fa06fdc4782c9d68c39e6",
+    "ligand_sha256": "5c8caa3cf9b4e57adbcad9de72f6c05430ebc1174a6dca7a4c8becc979f5288e"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3n76",
+    "ligand_id": "3n76",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3n76\\3n76_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3n76\\3n76_ligand.mol2",
+    "protein_sha256": "9d2e021d57b286dac5356d0099725cdfb86f330cb1e03d3bf2765e4f2488f1e3",
+    "ligand_sha256": "e083d47f2570d29cbc82f1f58e857005fe114f9aa068bb9bf8542b90d54ea4c2"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3n7a",
+    "ligand_id": "3n7a",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3n7a\\3n7a_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3n7a\\3n7a_ligand.mol2",
+    "protein_sha256": "b7dff54ed711e7f137fb0e9bb450b9b3a6f7fdb236754a39700a825866355b17",
+    "ligand_sha256": "c18fa7bcd7282bd216807909aae289811bf88ad1da08f46af294f245e3b50794"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3n86",
+    "ligand_id": "3n86",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3n86\\3n86_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3n86\\3n86_ligand.mol2",
+    "protein_sha256": "08d60879f3812451468fd6536e106f1d8eac098b962937d1b3723470cbfbabe7",
+    "ligand_sha256": "b5e1d9a44c88ddff0a4d604db946c67f8e8d1b4bb94654dc13fa805289a87ee5"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3nq9",
+    "ligand_id": "3nq9",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3nq9\\3nq9_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3nq9\\3nq9_ligand.mol2",
+    "protein_sha256": "410ba4f8088dd0a495f52f08d23ed63084d01ad3a6bb96c6d20968a0ca3e5f66",
+    "ligand_sha256": "79692983a41f43a0f8cadca8af0d171803f6fdac3a8bd59c9745a04e77055760"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3nw9",
+    "ligand_id": "3nw9",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3nw9\\3nw9_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3nw9\\3nw9_ligand.mol2",
+    "protein_sha256": "c8fb8a700edf0552a1526781aa67716d6cc7b0b8cbbea2eb4a49c393d4e384f4",
+    "ligand_sha256": "a450f58cb0cde1fed165b521781b881401d7028d1654babfaeb3618f40157bc0"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3nx7",
+    "ligand_id": "3nx7",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3nx7\\3nx7_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3nx7\\3nx7_ligand.mol2",
+    "protein_sha256": "556645f0eec5512340484bca759d070d14af1a81023e3910e8f5017b52646dfe",
+    "ligand_sha256": "5dfcc7d4636676b0bebcd4266093dca131f84c83a84a17a179f6307e27a43769"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3o9i",
+    "ligand_id": "3o9i",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3o9i\\3o9i_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3o9i\\3o9i_ligand.mol2",
+    "protein_sha256": "e9579e43896affc886c325f30119540e372a1752fb4336e27815b50f1f4b2127",
+    "ligand_sha256": "8b02b4c6eb9d5cbf74b9e3d6dec860b18e33638da1f30dd641b1424defa4fb20"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3oe4",
+    "ligand_id": "3oe4",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3oe4\\3oe4_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3oe4\\3oe4_ligand.mol2",
+    "protein_sha256": "eb9f1e23d68bdcce38bbcfd145a5eef39201ce2a9fdb07fdc9e1661a1c20cb47",
+    "ligand_sha256": "e6fced8693a841c0fe832e3e84c0fad57302fefa3a9fd6dd98bacb62cfc22be0"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3oe5",
+    "ligand_id": "3oe5",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3oe5\\3oe5_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3oe5\\3oe5_ligand.mol2",
+    "protein_sha256": "cffc79ee9eaf8d96d7110caef383941c533b7d1e0600491f35de63c6d455622c",
+    "ligand_sha256": "c516f6bd2b0207047567ea9a30a249360820ae44ad01dd84bafab74c89f31cb6"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3ozs",
+    "ligand_id": "3ozs",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3ozs\\3ozs_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3ozs\\3ozs_ligand.mol2",
+    "protein_sha256": "b4f6e4252c507e8dec516d6fc1aac566d29e92149444a6e517df0e90a4053e65",
+    "ligand_sha256": "dc23c3a469247417362a77153a4427a4db1acb5668a59f358e344a773514a50a"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3ozt",
+    "ligand_id": "3ozt",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3ozt\\3ozt_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3ozt\\3ozt_ligand.mol2",
+    "protein_sha256": "81e614c768fe77ed6e19178255872b102e29617dfbf0583d6bf18af79efae739",
+    "ligand_sha256": "96cdb28839ceb5d316ed4afc27496894116916e56c155370a46af0c4df140cb5"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3p5o",
+    "ligand_id": "3p5o",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3p5o\\3p5o_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3p5o\\3p5o_ligand.mol2",
+    "protein_sha256": "e600daaecb6fc244e05cdfc703dc5965dc3486b92ee96572b84e5482df3d984c",
+    "ligand_sha256": "465d1baf8490ecc955fe0e75eee0cd4142683afc037b3839180215fd8eedc649"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3prs",
+    "ligand_id": "3prs",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3prs\\3prs_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3prs\\3prs_ligand.mol2",
+    "protein_sha256": "6a294ddeb8eaaf9a876ac9ad7a3e2715da586fdb7877d4cac306d4348932e34b",
+    "ligand_sha256": "e0aa71a1d71e5156ba1eca646fa4998a0054e609f16665a5ee73c97dd93d4fe1"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3pww",
+    "ligand_id": "3pww",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3pww\\3pww_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3pww\\3pww_ligand.mol2",
+    "protein_sha256": "351db504aee7d52f588e720c0f9d88ceb65fa738aa9a3d393ec5cbed4af96efb",
+    "ligand_sha256": "ba4d086f47b885fee4ea788a8f8fca76ffd00bd96902815f3ba337c7d5b07e78"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3pxf",
+    "ligand_id": "3pxf",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3pxf\\3pxf_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3pxf\\3pxf_ligand.mol2",
+    "protein_sha256": "da77d566d58c80325ac59b9cd739f9259830a9fc819a5a599fda07ff83153c3e",
+    "ligand_sha256": "f41395763e621b59c883f5f6bd45cd307ffd01373a6953f499a062cabf59743d"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3pyy",
+    "ligand_id": "3pyy",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3pyy\\3pyy_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3pyy\\3pyy_ligand.mol2",
+    "protein_sha256": "7adf8fe001192e05bc0fd44940d1775d0820265677e694e281540af066946ff3",
+    "ligand_sha256": "93baf78e798bbe8f28d44ba7ba819434c1bba4ddd647eda775ace8e6bb632c31"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3qgy",
+    "ligand_id": "3qgy",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3qgy\\3qgy_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3qgy\\3qgy_ligand.mol2",
+    "protein_sha256": "e32083d1c74807495428a060834015db70d6647c6e6cfa04faeff528228882fd",
+    "ligand_sha256": "13fc3405fff8e2e6072b248662c691367536e66c0ee65a66a4b2c1ed3dc97d6e"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3qqs",
+    "ligand_id": "3qqs",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3qqs\\3qqs_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3qqs\\3qqs_ligand.mol2",
+    "protein_sha256": "8bcf2e6a5ed01897e26bf89ab57417dcb849edf5f9be5b5e06b2ee1779160d7f",
+    "ligand_sha256": "93097fe3ab19a0a1f362418ddeb8617d0622c136dd8df6aa813b9c4dff45b27c"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3r88",
+    "ligand_id": "3r88",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3r88\\3r88_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3r88\\3r88_ligand.mol2",
+    "protein_sha256": "1fb054d3b092a41da9001c7b05a2c2262afcf8c5cb0f8a64d7e084f8f7329d2e",
+    "ligand_sha256": "d2fbc2a63a8543e4dfe25ae7200e41dfabe8cb8401598461f00e930f855b8080"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3rlr",
+    "ligand_id": "3rlr",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3rlr\\3rlr_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3rlr\\3rlr_ligand.mol2",
+    "protein_sha256": "313458c2fe5390809cfb3c71ed5fbdf02415cfbaef7d88ce169ed86c8220bc38",
+    "ligand_sha256": "1e8b0df222a196412d7b39291fa128c1f99d62d532460b10ae297babb3efa94f"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3rr4",
+    "ligand_id": "3rr4",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3rr4\\3rr4_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3rr4\\3rr4_ligand.mol2",
+    "protein_sha256": "a8fbb902be438c0f69df6972959db66d54b6804efbe025854aedd5124624de36",
+    "ligand_sha256": "ed7fc10edd7ea1dec1956ab48a22e6b91578379be6a634d87d8176e778f8a290"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3rsx",
+    "ligand_id": "3rsx",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3rsx\\3rsx_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3rsx\\3rsx_ligand.mol2",
+    "protein_sha256": "28ce195f2ca5acecdc149a06c52e6109bffa088fa48055904a7889be762970c7",
+    "ligand_sha256": "92b745d8e3b9c61ae584e208842e5afb79a7145a3e1fd685088d239b9c5a102a"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3ryj",
+    "ligand_id": "3ryj",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3ryj\\3ryj_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3ryj\\3ryj_ligand.mol2",
+    "protein_sha256": "3d3534be52e3cb5e72931d3d68949f74f09bd4942db02555f317e45569d0a4ce",
+    "ligand_sha256": "c5a14074f834517c404b4c619c69dce6eb5a1d509f3c75f483dce29843b3a132"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3syr",
+    "ligand_id": "3syr",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3syr\\3syr_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3syr\\3syr_ligand.mol2",
+    "protein_sha256": "fef046337bd866892bc0949d9bd855828e12de4bd0ebff8bed17b7a07957a726",
+    "ligand_sha256": "db8b82221b9bf29c5c6be424d38c85d9a13d3f5ab06b1118cb1570201a51ab32"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3tsk",
+    "ligand_id": "3tsk",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3tsk\\3tsk_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3tsk\\3tsk_ligand.mol2",
+    "protein_sha256": "748dcd97ace1b885cedee579cf3c123d4497bddcef1124e40aa03ee1defeb25a",
+    "ligand_sha256": "78fa10bfb5fc0311fbbf0b5b65da07f767d61a8490f1952e27f43397ef9e01c6"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3twp",
+    "ligand_id": "3twp",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3twp\\3twp_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3twp\\3twp_ligand.mol2",
+    "protein_sha256": "b0305e3c7e96e35464458f21d988de38b889392d28fd29c6ec0eaf649fb1026f",
+    "ligand_sha256": "706abe1fa8dad306d31bea3b352abe1cf1754fc968cf9f215f88da41162427a9"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3u5j",
+    "ligand_id": "3u5j",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3u5j\\3u5j_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3u5j\\3u5j_ligand.mol2",
+    "protein_sha256": "dafec42da0d6e24028aa8473359e91e230bae671bb4d121b7b02e4f4305538af",
+    "ligand_sha256": "90cb1ef13067d56c19e08d839562cf55203350f339997064069135e3745cae69"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3u8k",
+    "ligand_id": "3u8k",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3u8k\\3u8k_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3u8k\\3u8k_ligand.mol2",
+    "protein_sha256": "08a0aa97958f7bf27417985fbdc0b0b748a7bca15fcdaa8a9136d57d74d29f65",
+    "ligand_sha256": "7b9b7c1c8f9d4e1d6d4d6ce641e414c68aad97e84505f95cd8fbd02d750e4b39"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3u8n",
+    "ligand_id": "3u8n",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3u8n\\3u8n_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3u8n\\3u8n_ligand.mol2",
+    "protein_sha256": "d614eeb55dbca2dad4b2f06de654990e51fe18061b422b7a0c33dc76023cfd69",
+    "ligand_sha256": "dd1068cac3e8044ba1f72f5b7531771d289a6cd89292776d0ed04e9c3172a076"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3u9q",
+    "ligand_id": "3u9q",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3u9q\\3u9q_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3u9q\\3u9q_ligand.mol2",
+    "protein_sha256": "6521903d30d683b66a8ce90da17b211b190cdc3117e2f15253175867efec6cbf",
+    "ligand_sha256": "6f256f28387f33de5dcf59a5d015b63fd65c1accf31fbcb07c79c50fe4975621"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3udh",
+    "ligand_id": "3udh",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3udh\\3udh_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3udh\\3udh_ligand.mol2",
+    "protein_sha256": "86a37fb7fb3ef5311afc8a9ba4ce2863d0326764d9c2998bfffe496dd3afe827",
+    "ligand_sha256": "8c0e424acfa4c6054f5147274ee51461d4446bd0f455f62dda0f3d03ade42860"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3ueu",
+    "ligand_id": "3ueu",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3ueu\\3ueu_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3ueu\\3ueu_ligand.mol2",
+    "protein_sha256": "3d96ff0e828406f70bc727652c9d33c6fb94d0cf424f51639c54caee7dc12485",
+    "ligand_sha256": "d892c105067e306153b12f1982a730cd3509cb66404afebafbb6b43d8ea87c0c"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3uev",
+    "ligand_id": "3uev",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3uev\\3uev_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3uev\\3uev_ligand.mol2",
+    "protein_sha256": "ecb69edf8c7e917f248561865f64ccad54aaef1b060951b897c5f47c4867bd56",
+    "ligand_sha256": "3fcb8cf1391563a0ec14d7980f1ed1fdb3535a3d31b4be54a1551821c5bbb978"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3uew",
+    "ligand_id": "3uew",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3uew\\3uew_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3uew\\3uew_ligand.mol2",
+    "protein_sha256": "899a351b08190f2c995ef95021fc22ee0e35d989840c7a18d5218163c25f40ad",
+    "ligand_sha256": "8b43a5266e751c4be44a425e451ec1727c6ce8c7de8bae63075e71888ebe4bb2"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3uex",
+    "ligand_id": "3uex",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3uex\\3uex_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3uex\\3uex_ligand.mol2",
+    "protein_sha256": "f81d6ef4a74208f458210e8110b1e3efd145bc63fcf6bff953cd43c800e1b84c",
+    "ligand_sha256": "e65b62b5e30ceb3cd85e5da61c18e0e6c9b5793ed0e3c14d8f0633356b1ce6eb"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3ui7",
+    "ligand_id": "3ui7",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3ui7\\3ui7_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3ui7\\3ui7_ligand.mol2",
+    "protein_sha256": "62a51c4d5a96b8b2b0388e1e9f9dc55763d39996935f1ed30c1bdfd2ef282e0e",
+    "ligand_sha256": "8817f6603a8d01e75d4eabc0dcd20b983e77c2a4a06a7f29d839444d99b31ab2"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3uo4",
+    "ligand_id": "3uo4",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3uo4\\3uo4_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3uo4\\3uo4_ligand.mol2",
+    "protein_sha256": "167c3b19d72fe7ca191dfc533522b44e7f8224178899bf2cdfef94252b8e8b7e",
+    "ligand_sha256": "8e1d82a1ecbf242e41d16ade1e5de9233a11116f4a9d8d2d9318d3b2e79990d0"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3up2",
+    "ligand_id": "3up2",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3up2\\3up2_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3up2\\3up2_ligand.mol2",
+    "protein_sha256": "4adf0c494ef29f7169156da1c2ccee6c5b9676e8d826b3869074cae6242da799",
+    "ligand_sha256": "78621862cd9611538299860d64c36187af7022a609bd3987d59ce064569d2b8a"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3uri",
+    "ligand_id": "3uri",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3uri\\3uri_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3uri\\3uri_ligand.mol2",
+    "protein_sha256": "03b1b8c59bd72520faca258f2a1c4a5677e161bf3ace4a9df3ae7003d585f8b1",
+    "ligand_sha256": "6905ec168093ac0eb4a51b794269aa949f6074101a9d023a890ac82eff5af7dd"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3utu",
+    "ligand_id": "3utu",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3utu\\3utu_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3utu\\3utu_ligand.mol2",
+    "protein_sha256": "0f3d2ec020bf0499c7949f9383de52cb4d4749e25a139bcaedf0842922ec6632",
+    "ligand_sha256": "0186003647bbeb5f3d50d93c9ccea0c5479dc70ff5c0c4fa6750c168824aef7d"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3uuo",
+    "ligand_id": "3uuo",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3uuo\\3uuo_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3uuo\\3uuo_ligand.mol2",
+    "protein_sha256": "80b28a058a5a2da46bc2e3e91e26c1e14c4f2fd7514c051559b017ab0e93dcf9",
+    "ligand_sha256": "80f521bbbf12ad618c2f4d412f208664ad6da4dda0493753e6167823d9259ee2"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3wtj",
+    "ligand_id": "3wtj",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3wtj\\3wtj_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3wtj\\3wtj_ligand.mol2",
+    "protein_sha256": "fa7170e58a6dec7431fb825b3b696c76b9f070dd1b2a09e97f5aef78adc8870f",
+    "ligand_sha256": "be6c4045a2cb294ebe7b04cfcc6d1a05215b2ba186af16cfaabf941a83aae118"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3wz8",
+    "ligand_id": "3wz8",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3wz8\\3wz8_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3wz8\\3wz8_ligand.mol2",
+    "protein_sha256": "9de2f60abeea752abc06f866597255ca08fe75bf09cc749f76951adc30b0b45f",
+    "ligand_sha256": "c4ab792895fca68f37789d8718a367586e4d4bc52a2bb3e20bd5253aea72eefe"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3zdg",
+    "ligand_id": "3zdg",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3zdg\\3zdg_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3zdg\\3zdg_ligand.mol2",
+    "protein_sha256": "02f1601374911f1d80a9077f891f354dc15e286b025cf26e47c84c5795dc334b",
+    "ligand_sha256": "80ebe6f62891d541fa96cf6c009c8b8d79f120a46f703880dc4c85df66af60d4"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3zso",
+    "ligand_id": "3zso",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3zso\\3zso_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3zso\\3zso_ligand.mol2",
+    "protein_sha256": "8aca338632f5d9239d5d4510aee04c528a217391e70ce33941ce83086ec8b9d1",
+    "ligand_sha256": "2e9967c9ed3a863e807d0c0a274c706e03e9ee001f4c91fb03a67bbd0ccbed72"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3zsx",
+    "ligand_id": "3zsx",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3zsx\\3zsx_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3zsx\\3zsx_ligand.mol2",
+    "protein_sha256": "0412decf4240c09a44c0d2da5b3675ec7e2304bb1089e7f1fcb5d11f8513f074",
+    "ligand_sha256": "0fd85ade03034c0a82d42fdc8ce6bbef0a528cd647713b5667eb9575a7da96d4"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "3zt2",
+    "ligand_id": "3zt2",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3zt2\\3zt2_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\3zt2\\3zt2_ligand.mol2",
+    "protein_sha256": "5a13d433970543020a7f5b87e8ff4438beba4ca3481b6eb154f4183642d9f1bf",
+    "ligand_sha256": "1fb33adf5024a6ee05b9aa4b18c2ef862844ccc7c9059d1457977963ba1adb4f"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4abg",
+    "ligand_id": "4abg",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4abg\\4abg_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4abg\\4abg_ligand.mol2",
+    "protein_sha256": "90055461f75f2bc49bc4e7c7e262a0b3f1b52c0520dae6fc052a2893502c38a5",
+    "ligand_sha256": "a014b39fedf94c70c4dd5d0d4c08c4a4d88a79f38aeaf3396f7284d894c5440f"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4agn",
+    "ligand_id": "4agn",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4agn\\4agn_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4agn\\4agn_ligand.mol2",
+    "protein_sha256": "23ad3d3daaa3ac618234425f311a55e74d9642aa7e82ea6c5bb709e5395ed8e0",
+    "ligand_sha256": "0688d973c57c841de6925f84e5767b7b983c952516efd610378db7c49cb74f0a"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4agp",
+    "ligand_id": "4agp",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4agp\\4agp_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4agp\\4agp_ligand.mol2",
+    "protein_sha256": "66777bfe5c13d6627b3dd6eaf49bb042145dfae2b2d5e2f9e19b4353a9a5fd97",
+    "ligand_sha256": "6e2bd785042c5281ad9165c9e1b21ec50770dd795b0526b24b0c73a8db74ad46"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4agq",
+    "ligand_id": "4agq",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4agq\\4agq_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4agq\\4agq_ligand.mol2",
+    "protein_sha256": "b7dc51ea893eca0f6b763994bbcde5f80c2864b26649e9bda7fc849e26bf5c4a",
+    "ligand_sha256": "254735e088563f898e53b6864a8fcab4e20fcc6724b7c5eff41810c909dfc7b8"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4bkt",
+    "ligand_id": "4bkt",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4bkt\\4bkt_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4bkt\\4bkt_ligand.mol2",
+    "protein_sha256": "879769fe350bdb9f92a931ee73b2415ee1cdba01512722575e07c1c36e09a767",
+    "ligand_sha256": "d1f01c2129ff8b8fc90821a705ea7b9f0e8f6e58f8a89fa80584563dba08b579"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4cig",
+    "ligand_id": "4cig",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4cig\\4cig_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4cig\\4cig_ligand.mol2",
+    "protein_sha256": "b816e5d6fd802630a95cdbfe233cafe413ee00bcc23eda713bfb88fa63b5d972",
+    "ligand_sha256": "6da244d946f07096f60fe248ddf1d49ffa237237b69d08a1e7d12b87cd73b2d7"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4ciw",
+    "ligand_id": "4ciw",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4ciw\\4ciw_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4ciw\\4ciw_ligand.mol2",
+    "protein_sha256": "696c11c37ef8e0dfae6168d48537cde387991d1e07163af520da8a1c8e14526f",
+    "ligand_sha256": "3dc0cda1f24c7df0f70a80d4734af410218ecd3a986dd4305df0e3e6d7cc299b"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4cr9",
+    "ligand_id": "4cr9",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4cr9\\4cr9_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4cr9\\4cr9_ligand.mol2",
+    "protein_sha256": "5acc7c221fce52623d6ae1097236d44734af3cc80dc973df3e3fbd199e3f8dc5",
+    "ligand_sha256": "b9c46254f475400e86a0d6065a2e6c23f6139a918556f6dd18de633d03fb05ba"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4cra",
+    "ligand_id": "4cra",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4cra\\4cra_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4cra\\4cra_ligand.mol2",
+    "protein_sha256": "138fe579d95003a067ad127daf246156b238bdfd3fd15d468ac38482de142775",
+    "ligand_sha256": "e7c4efbab64bfd4891c742446e043bfc33141252e61da784dd2f43679f438361"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4crc",
+    "ligand_id": "4crc",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4crc\\4crc_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4crc\\4crc_ligand.mol2",
+    "protein_sha256": "c6adbe98b79a45587985a5951758c16d595c98d8417776049f1d84b27df4cd8a",
+    "ligand_sha256": "b20a81235580204ce4f83d7e7e0da723e6da9040c5191d2b2a4dad2a247c6f90"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4ddh",
+    "ligand_id": "4ddh",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4ddh\\4ddh_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4ddh\\4ddh_ligand.mol2",
+    "protein_sha256": "79d8eeadeaba3576755967a1f58695b30de90faf352163b3f646a3d6f384ed78",
+    "ligand_sha256": "2bb22820423b4f21f80658cf1b4e6e461485f56f762bdd3cbbedfe691c8363c6"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4ddk",
+    "ligand_id": "4ddk",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4ddk\\4ddk_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4ddk\\4ddk_ligand.mol2",
+    "protein_sha256": "ac5ed099c5b6790fc54dbbce346cafc9de35d7dcad72439e0d4863131d965ff9",
+    "ligand_sha256": "636c5ecdd7a975866cc75b5a59c532d6228e54178d38e641129b97aba9ed3de0"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4de1",
+    "ligand_id": "4de1",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4de1\\4de1_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4de1\\4de1_ligand.mol2",
+    "protein_sha256": "08f439d8ed4f1687d04763f8ef18e3818853af59bbec1a8cc275532f1fcd075e",
+    "ligand_sha256": "5e68db2d5debff0c98a0942dcb72fd4c83f97c1a3e37a448a7f44f5ef9261492"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4de2",
+    "ligand_id": "4de2",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4de2\\4de2_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4de2\\4de2_ligand.mol2",
+    "protein_sha256": "2554db6596641a18f2faa2e63e7cd52952dab8a0b5906db8da0d55897b26e9eb",
+    "ligand_sha256": "3384be3d969fb439d271197ac4ee8e24d22cc1139512499780d0144a21570c7a"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4de3",
+    "ligand_id": "4de3",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4de3\\4de3_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4de3\\4de3_ligand.mol2",
+    "protein_sha256": "21763ec8f1706df6dd277bd097d33dc4199319c4c0fa259362aef44ed01f6dca",
+    "ligand_sha256": "465b65c8147ff96e4ac5317111a4e08dee285e97cd079d4b4aa9e65edf49f91e"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4djv",
+    "ligand_id": "4djv",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4djv\\4djv_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4djv\\4djv_ligand.mol2",
+    "protein_sha256": "08bba9c21730657ceb8189b089144f4f7b46cdf357998ab8bc3f5a0a3a5d47a7",
+    "ligand_sha256": "aa62947f9bfe9be6f76e2651aa31ee351cc5065018c9066304fc7195f7b0f93c"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4dld",
+    "ligand_id": "4dld",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4dld\\4dld_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4dld\\4dld_ligand.mol2",
+    "protein_sha256": "c1725c596c107a43282576f90e61e10b1988df215b5e31ea5a5bb5fc2e2b559f",
+    "ligand_sha256": "617eeef22a92c516e9588b64c028d936cf233c3b6afdac80b8b086ca68bf6c48"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4dli",
+    "ligand_id": "4dli",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4dli\\4dli_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4dli\\4dli_ligand.mol2",
+    "protein_sha256": "ee937335266dcd9f84af8629446370678768db545efc90c964e1402e11faf946",
+    "ligand_sha256": "8ffe1be4cd85622bb01d2be4db119e5ad1a023d3f10bde78b3a5c9fb66dd5f03"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4e5w",
+    "ligand_id": "4e5w",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4e5w\\4e5w_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4e5w\\4e5w_ligand.mol2",
+    "protein_sha256": "c6b0191796344b10e733bb972485b37d0584c60a4469425671d4098044b1eb28",
+    "ligand_sha256": "aa0f20456166f61dacd97301fa709aec18c49d0ba3191cef7d2d58d421556179"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4e6q",
+    "ligand_id": "4e6q",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4e6q\\4e6q_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4e6q\\4e6q_ligand.mol2",
+    "protein_sha256": "f15d78d0e40e159883acd12ea3eb86586a3e06ea30bf84add374dcbbaaabbff1",
+    "ligand_sha256": "23cfa56d245d80dc9795e430e4ee0f092d406bb3e8727044be3859d00c674732"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4ea2",
+    "ligand_id": "4ea2",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4ea2\\4ea2_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4ea2\\4ea2_ligand.mol2",
+    "protein_sha256": "109c719853b096d4e2f9beb3423a9190630514661c20e2b9e6798ed3606dd475",
+    "ligand_sha256": "68b3e1735c36df1d7390b2a99e023d30c51a2e8bfcb5f702a00a5b11ed9fae50"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4eky",
+    "ligand_id": "4eky",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4eky\\4eky_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4eky\\4eky_ligand.mol2",
+    "protein_sha256": "3f769b41e84cb4b089ee59d58fbcd51a15c48efc4ebb06d15bc70353645324d4",
+    "ligand_sha256": "f3ed4a20c6b578e889aabacce9b3fe56d51f217da383ef55b928dc866d659d54"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4eo8",
+    "ligand_id": "4eo8",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4eo8\\4eo8_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4eo8\\4eo8_ligand.mol2",
+    "protein_sha256": "16caeb17bfa28fdedb75bd8ac4b040cb3d54255a2e947558c12ebf1c487f7322",
+    "ligand_sha256": "9b7faf356158422d7d5d6c936fb7682d415949c505adada2cf1022520bd6d745"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4eor",
+    "ligand_id": "4eor",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4eor\\4eor_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4eor\\4eor_ligand.mol2",
+    "protein_sha256": "f2b664562ad31de5db0fa7eab06894e3200cc74bb2f62e6d29e7a18ce49d3894",
+    "ligand_sha256": "2b471a70fcc8e5476ae2280aee964c2f80e4b6deec6578b71866526400612aa7"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4f09",
+    "ligand_id": "4f09",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4f09\\4f09_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4f09\\4f09_ligand.mol2",
+    "protein_sha256": "736bbcc06d4e4e163a8db0015968920a6f25f180f04d25d2844fec5bda3674c9",
+    "ligand_sha256": "b98eb8cbfd8521738cc3de1ede3d43fb715081fba7b06d315a0fba2b7e56036d"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4f2w",
+    "ligand_id": "4f2w",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4f2w\\4f2w_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4f2w\\4f2w_ligand.mol2",
+    "protein_sha256": "dc1b3c43ca7b6ea7295bea60f17511fd29901e91f29131a45f5e2668dc466ef3",
+    "ligand_sha256": "30a64386a52e9c28193d792e219856ed29ea1b0699e6a84108415a9612dc0328"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4f3c",
+    "ligand_id": "4f3c",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4f3c\\4f3c_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4f3c\\4f3c_ligand.mol2",
+    "protein_sha256": "1ada7c076df0bc5be34b604e7d331926a339b2be76fcf421714c980ed700e582",
+    "ligand_sha256": "4902f23d1a3c0e48b9448e2ad0bc9e866dfd643d0721b591aa073434a20d7ab3"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4f9w",
+    "ligand_id": "4f9w",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4f9w\\4f9w_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4f9w\\4f9w_ligand.mol2",
+    "protein_sha256": "a1398798b3e9e463877e60c6dec5d4cb9a18922b4fd4a6e795a6e6b0ae282bc1",
+    "ligand_sha256": "de79dbd83779d5e36689f49d73e16394dcff7709d60ad11d54885b21a35e07e5"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4gfm",
+    "ligand_id": "4gfm",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4gfm\\4gfm_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4gfm\\4gfm_ligand.mol2",
+    "protein_sha256": "4541d4ebc9d0d4516c88cb40567b2890c0ddcede5e9929dbcb1ad477a1a9ca86",
+    "ligand_sha256": "fd78ef2740ae41da6b2aa6246c334e3a636e7d71103d61818ff54b7fbc310b4e"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4gid",
+    "ligand_id": "4gid",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4gid\\4gid_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4gid\\4gid_ligand.mol2",
+    "protein_sha256": "175715a45bfde1aa44aac9f3157c9b24b3989a00f4e1e45dd76efefa4242c7cc",
+    "ligand_sha256": "bae69e9a9c7cecf4d69304d7860966a22e1cadce66f13e3eda5c7f10e1514c2c"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4gkm",
+    "ligand_id": "4gkm",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4gkm\\4gkm_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4gkm\\4gkm_ligand.mol2",
+    "protein_sha256": "70c656e769f1124000af2588f121b12958be4a57decdbfa414e4dee451e0d176",
+    "ligand_sha256": "860cc34e466e9298b1b617f2ab83fa352fd4041f591f603cd6b05153316a83d1"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4gr0",
+    "ligand_id": "4gr0",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4gr0\\4gr0_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4gr0\\4gr0_ligand.mol2",
+    "protein_sha256": "d12aff1e2024a42a6776bef76ba9f8e82d5e338e2525bbc9fd5c79f39ca3a334",
+    "ligand_sha256": "dce87dcf6c878d1ce7771fb33b1001629279c27d0d25bc848806d9b5bfc754d8"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4hge",
+    "ligand_id": "4hge",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4hge\\4hge_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4hge\\4hge_ligand.mol2",
+    "protein_sha256": "5544f786063e47f0eda08f7dfb16ef00f58f8cf74637e6cb914e6a82e38d8a3c",
+    "ligand_sha256": "1e007316585b1a3a02da8a8d71f049444a28959f6e5aa01c338e2ef906248d44"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4ih5",
+    "ligand_id": "4ih5",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4ih5\\4ih5_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4ih5\\4ih5_ligand.mol2",
+    "protein_sha256": "f95c402069fb879715c3e4b866dfb008313f6772b9e7653ca47cec9c2809ed33",
+    "ligand_sha256": "fd496cceeecf39f17e96160bac5f03542ebf2449f87568064d939a37d5458cd6"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4ih7",
+    "ligand_id": "4ih7",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4ih7\\4ih7_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4ih7\\4ih7_ligand.mol2",
+    "protein_sha256": "7ac3b2c43dbbeabc640d4a4432769c7c6e69f061ead6a56b21136cbe2887e162",
+    "ligand_sha256": "d96a016e63fed3c49bb259d316b3d0d67cd0cd462e90319998ef0768d1d86408"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4ivb",
+    "ligand_id": "4ivb",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4ivb\\4ivb_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4ivb\\4ivb_ligand.mol2",
+    "protein_sha256": "0690c7908016d0865f1750fd2d0fb59fe3fa99a0c31c248ef98c221f6c39af96",
+    "ligand_sha256": "d9e2517854b9da137965a06cb3f3957428bb519623c2228d42804765c39eb13e"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4ivc",
+    "ligand_id": "4ivc",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4ivc\\4ivc_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4ivc\\4ivc_ligand.mol2",
+    "protein_sha256": "516a201a6d27fb25657bada71763e8256813ea3e9c047852662a58bb14ceb819",
+    "ligand_sha256": "8cac3be4c47bcb251528fc99a4c52d832cc72142d61cf14b32fe4f38acafb91f"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4ivd",
+    "ligand_id": "4ivd",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4ivd\\4ivd_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4ivd\\4ivd_ligand.mol2",
+    "protein_sha256": "7d5b4cc67b59e505ab51968f9e0ed3bf70dc599805e9ac101548f2b961488dcb",
+    "ligand_sha256": "3ebcceabf0f30047d0e7e1519ea1d475d374886554f596844cecb980e6752265"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4j21",
+    "ligand_id": "4j21",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4j21\\4j21_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4j21\\4j21_ligand.mol2",
+    "protein_sha256": "608e0944d7efb61dc3c2ff121d31f80e5eda1adf91e0947982ed49b616317e68",
+    "ligand_sha256": "fc9424bfda834fee55c6cd9fbd5107bf03e19ab6ef3f1274ac0294bd3b1e63a6"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4j28",
+    "ligand_id": "4j28",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4j28\\4j28_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4j28\\4j28_ligand.mol2",
+    "protein_sha256": "29c1718135004d6c91c3209c4307cbae44f51886434e2a50d139d8bbd6aafc1e",
+    "ligand_sha256": "19125b7534b4fca851486b14b166d909adb12b8b4916f391cb69f43dd4f6d606"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4j3l",
+    "ligand_id": "4j3l",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4j3l\\4j3l_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4j3l\\4j3l_ligand.mol2",
+    "protein_sha256": "17f0e6ec0cc30852aacaa3adaa5055e7571d5389348c08015d6a5c1fa8ad5733",
+    "ligand_sha256": "898b7bf186e5cf41ec1f466c1c5f393fd11e248f6699eee53186ab2dc089a26b"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4jfs",
+    "ligand_id": "4jfs",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4jfs\\4jfs_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4jfs\\4jfs_ligand.mol2",
+    "protein_sha256": "cd1a23babeb0a5425378f0dd87792a14225d706da4d7ecd3d7dd9a42ca3994a9",
+    "ligand_sha256": "3d2e2f41df00576c561a1d7e066cfe44c20dc2ccf44a6a241fcf690d66dde002"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4jia",
+    "ligand_id": "4jia",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4jia\\4jia_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4jia\\4jia_ligand.mol2",
+    "protein_sha256": "096a78ccae49d18f12983cff53e6c63a5b1e198d97b8573c54ce73e5530f03d6",
+    "ligand_sha256": "4e6b11ec32fb285a7f7da991ba4356abdd1cdf03dbe84b079c9411336a641298"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4jsz",
+    "ligand_id": "4jsz",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4jsz\\4jsz_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4jsz\\4jsz_ligand.mol2",
+    "protein_sha256": "5a868d19c58c6fbd80f4ccb09e8214b6b4e8d8392aea8b06a41a891e637e844f",
+    "ligand_sha256": "54aee9a10b864f017d3e3d8da3e98e75de45af69bdf22f72e1eede6511825ee4"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4jxs",
+    "ligand_id": "4jxs",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4jxs\\4jxs_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4jxs\\4jxs_ligand.mol2",
+    "protein_sha256": "cd1ed947962f57b97f441a7e192d6bffe67c83fcd994ebb6f06e731f2ca1664e",
+    "ligand_sha256": "de58c5039c17287958c6c65c22c8534e97addf33bcb138c5a2b8fe51c7078bc1"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4k18",
+    "ligand_id": "4k18",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4k18\\4k18_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4k18\\4k18_ligand.mol2",
+    "protein_sha256": "264d489f6d116a027c17fa081977793ff65045d776e8449b2296bc960e45e6e0",
+    "ligand_sha256": "78a88435a52c83006a83f48dbb73379482008632bcf4b06f195013aae67fdd17"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4k77",
+    "ligand_id": "4k77",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4k77\\4k77_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4k77\\4k77_ligand.mol2",
+    "protein_sha256": "5dbd7fc275f65193ed2e6fa594160c17a04c1c9cf397f3ef862bcc25cbf58e19",
+    "ligand_sha256": "cc7cc0f2f4c77c239a3c4ccd64898397ea5e47f2cb98beded3724770acf3bfc9"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4kz6",
+    "ligand_id": "4kz6",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4kz6\\4kz6_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4kz6\\4kz6_ligand.mol2",
+    "protein_sha256": "d15d9934969615a3bebf3cd5657e892935aacf14e65cb3d88e9c345d110aa8e2",
+    "ligand_sha256": "8a3cce2b2d185ed0ded868eee7efac459fcc9369fb1f05abf7e3b46c609cec2c"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4kzq",
+    "ligand_id": "4kzq",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4kzq\\4kzq_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4kzq\\4kzq_ligand.mol2",
+    "protein_sha256": "3c424e5f400c2bf2ae7015cbb8d1408a3c8aed47c669261e15e726b71ac6ea81",
+    "ligand_sha256": "e07ad3a9e51a4579a1e614022d7ed0270d3afe7d935afc3e3b1176cb5d1bc87b"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4kzu",
+    "ligand_id": "4kzu",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4kzu\\4kzu_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4kzu\\4kzu_ligand.mol2",
+    "protein_sha256": "e20a01b15b7a23fb9db43a0d78bae649d81eb3ac7edb15215ad53ed266c00fa4",
+    "ligand_sha256": "336cbbacc79e7fb4520014048838dc2daf601843cec940a60d51be55b304587d"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4llx",
+    "ligand_id": "4llx",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4llx\\4llx_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4llx\\4llx_ligand.mol2",
+    "protein_sha256": "ee6be565638c58d9b608a5cb79a98dae39566a60b4ae019ea6a23a45c2b7a834",
+    "ligand_sha256": "74b27601b3421cef1aeb68bea294740280ed79ab593d31b14775ae95f5edcc2a"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4lzs",
+    "ligand_id": "4lzs",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4lzs\\4lzs_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4lzs\\4lzs_ligand.mol2",
+    "protein_sha256": "9375542e80b2fd4e005af7b7d6532ebb0019b1359c71081cf6f48a2361c3316a",
+    "ligand_sha256": "0237b71914dca9579e5bef4c05e525b253e9f99e7594e5573365099d4c1f12a3"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4m0y",
+    "ligand_id": "4m0y",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4m0y\\4m0y_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4m0y\\4m0y_ligand.mol2",
+    "protein_sha256": "f2b1040546ed7c6d01e4ef39996afcc283be189a42df7bde3773db0d2ecbe7bc",
+    "ligand_sha256": "b5a98fd4ea45cb757f6c203108c10f33f40436ea1ee1f432f2caef14fc2aea0d"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4m0z",
+    "ligand_id": "4m0z",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4m0z\\4m0z_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4m0z\\4m0z_ligand.mol2",
+    "protein_sha256": "8eb56910faa3eb78ca1b8c244b01bf6094f2838a4db08a0b5198b68e6a96242d",
+    "ligand_sha256": "74bf11ddcc13765e619e353d68ce6ec789c33185457a7bfee390d7148a2dcd23"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4mgd",
+    "ligand_id": "4mgd",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4mgd\\4mgd_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4mgd\\4mgd_ligand.mol2",
+    "protein_sha256": "4aadd2866e74f959fabeec195c6d513eddb893a8cabd522621d7bece21c4c9d1",
+    "ligand_sha256": "22de62c3c7397dc6184d9be9ec2f296919a92ee05b82fe65069df7f87ca0d7be"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4mme",
+    "ligand_id": "4mme",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4mme\\4mme_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4mme\\4mme_ligand.mol2",
+    "protein_sha256": "f61b8d62d2f28a658ea9e7241194ec41e8b7122f6ff60d7375c6c744be40fb7e",
+    "ligand_sha256": "f37fe4ae5936e0622d08dda1b3d5b4452d5005d92de7ff51e19779e188c57d8d"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4ogj",
+    "ligand_id": "4ogj",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4ogj\\4ogj_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4ogj\\4ogj_ligand.mol2",
+    "protein_sha256": "73106818c99f996170454ee52895d26ea7a09ecc0d9362dc3c2741cde4bf2d87",
+    "ligand_sha256": "20bd03a25eafe4df50fadd7f43756528ecead96690efaa5f4302bdaf9bf92f55"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4owm",
+    "ligand_id": "4owm",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4owm\\4owm_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4owm\\4owm_ligand.mol2",
+    "protein_sha256": "1f7b4b87cfc1d81c775c39e9bb175f2cd6510a8e39ef4992064aa6435a6c6cc3",
+    "ligand_sha256": "94d850f435f30d3981ce3b0a5ec25d2051c59d81aa23b1ff29fd10f26cc2fd61"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4pcs",
+    "ligand_id": "4pcs",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4pcs\\4pcs_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4pcs\\4pcs_ligand.mol2",
+    "protein_sha256": "f0d8f03d2b8b65b14326b7afda33502092b06d936dd3aa67bd64a97f4a8066d6",
+    "ligand_sha256": "99ffeed4ab5eab83416a4f730579e00c30d9753900ef64a7c6fc793f23238657"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4qac",
+    "ligand_id": "4qac",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4qac\\4qac_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4qac\\4qac_ligand.mol2",
+    "protein_sha256": "01f759683b222272af0b69c1804fce705e3935f506c24528f4c4d820a3533a13",
+    "ligand_sha256": "3d106a44dd8688fcee8c303aabb543bff9b98ac82253a6f2d271f365981eb67c"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4qd6",
+    "ligand_id": "4qd6",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4qd6\\4qd6_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4qd6\\4qd6_ligand.mol2",
+    "protein_sha256": "85e8b4506c6fcb27e39c383c4e9cd5ed1b9f4bad38c43dd04fba0f9d77d69777",
+    "ligand_sha256": "9a68607bf643e125054bed10d6cb602253ca9037f9db9fb91ded0d7bec8ac0f9"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4rfm",
+    "ligand_id": "4rfm",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4rfm\\4rfm_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4rfm\\4rfm_ligand.mol2",
+    "protein_sha256": "e16db21f55cbecf2dee18bb91f84eedf5fa011cd664643d0af82d16ff22202bf",
+    "ligand_sha256": "2af9376c824290448fe4d4322d892ce2ea72d44500cb87f9c988281f0ac08a77"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4tmn",
+    "ligand_id": "4tmn",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4tmn\\4tmn_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4tmn\\4tmn_ligand.mol2",
+    "protein_sha256": "5189f9675c696149d20b348d6f295e1e6e85219bdbcce851836444a87b10c778",
+    "ligand_sha256": "42503a865f99e493a7b64173496ebc45dd15230a81a56202653f3bc8d10d7157"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4twp",
+    "ligand_id": "4twp",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4twp\\4twp_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4twp\\4twp_ligand.mol2",
+    "protein_sha256": "41b4e0c19119b3f68fd70de322fd74758df86a5e13f9c76556b86649d12f5174",
+    "ligand_sha256": "99dec514bb1f9fd571b3c2415b02bc25b979955082c7f7ae5096a873e99fb6a7"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4ty7",
+    "ligand_id": "4ty7",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4ty7\\4ty7_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4ty7\\4ty7_ligand.mol2",
+    "protein_sha256": "10ae1859eca101ef6d37ee7e965cea24f481c82654a955d0b058176f099df4c9",
+    "ligand_sha256": "9bbc2878ed492c1d9c05bb3bb893f2bddad4974641bd1e37f46b8bfab3afa119"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4u4s",
+    "ligand_id": "4u4s",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4u4s\\4u4s_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4u4s\\4u4s_ligand.mol2",
+    "protein_sha256": "fb752398996b8ab4cf1f54ec9778405ca759b7510fe71891c466b06893fabcf2",
+    "ligand_sha256": "9bb5bb3f7076adf279bddaae2ab44ec8e36b7610c2070cf2dfbb09629d9f1559"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4w9c",
+    "ligand_id": "4w9c",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4w9c\\4w9c_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4w9c\\4w9c_ligand.mol2",
+    "protein_sha256": "dde24221ee653af6ffe0c695a63943e06840c8910e5495a7a00035c174793ded",
+    "ligand_sha256": "c43b8e852b74ce3c9e067b1f365bc2143b028ba69bc5d9548fbcf89d0ded7a12"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4w9h",
+    "ligand_id": "4w9h",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4w9h\\4w9h_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4w9h\\4w9h_ligand.mol2",
+    "protein_sha256": "100e4af1ffe1bcc708bf0188a9ba09d649977a393aeab867324f7fb1cd0a762f",
+    "ligand_sha256": "5c73aca8cc31ef3245d47ad065119cc92f624c29f4c103fb79ad85cf08057c41"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4w9i",
+    "ligand_id": "4w9i",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4w9i\\4w9i_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4w9i\\4w9i_ligand.mol2",
+    "protein_sha256": "bdfab0154a869f84fa672017a4752889c5e69809e11e852f2bd3c22be8b5a03e",
+    "ligand_sha256": "a73d271007c7eb00bd79fb4a92621739b607cf899752ab7f800012101f272608"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4w9l",
+    "ligand_id": "4w9l",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4w9l\\4w9l_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4w9l\\4w9l_ligand.mol2",
+    "protein_sha256": "aa3c102e7f4d5eb3ce189e4191401e2e2c85cf0b125d270a373189cdb2db2e78",
+    "ligand_sha256": "b743f2a30292bdafa070208af8873d63622b749d0fc31448e60479e41f685277"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4wiv",
+    "ligand_id": "4wiv",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4wiv\\4wiv_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4wiv\\4wiv_ligand.mol2",
+    "protein_sha256": "c8cec288b9edd2a9a47ae6a2dd94e34d03c5ef7428c36f4a612d54159f557c8f",
+    "ligand_sha256": "795b799fbce1f2ea9552d617aafff453a0fcd9154f8bd95e590c926ed1a80f3c"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "4x6p",
+    "ligand_id": "4x6p",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4x6p\\4x6p_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\4x6p\\4x6p_ligand.mol2",
+    "protein_sha256": "27f8d1eff6142ded343128ffb316d4d5dfd2145508ac5800e05090e80fbf5249",
+    "ligand_sha256": "d00c9ca25110aa725833c10b7e689075df2809738e1e8dd22aa6b4ba87698369"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "5a7b",
+    "ligand_id": "5a7b",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\5a7b\\5a7b_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\5a7b\\5a7b_ligand.mol2",
+    "protein_sha256": "e2da601da1616a04ee55a76e60bc7c8d3397f3a8bd3f9773df051b328be77108",
+    "ligand_sha256": "44b95bdaa0cdc427e2de62c40b70d1fe91c0ea5eecb283a078a272de6588ab4f"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "5aba",
+    "ligand_id": "5aba",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\5aba\\5aba_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\5aba\\5aba_ligand.mol2",
+    "protein_sha256": "a5a4b468c4e9224599cd89c436cd339376d1813bf08294061837d259dab83338",
+    "ligand_sha256": "0cc6afa784e28facf1c6fa29326cb2f3d15add3195a9c6ce92f70f409ec77229"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "5c28",
+    "ligand_id": "5c28",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\5c28\\5c28_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\5c28\\5c28_ligand.mol2",
+    "protein_sha256": "ac3677c62abb2e549c4e3f4a6185663da16028e7e1b1e6ef875da956e77639b0",
+    "ligand_sha256": "4284f05804a4edba3347024f6d64ecadd68e86b37f7cfedba48a05a79d124c11"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "5c2h",
+    "ligand_id": "5c2h",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\5c2h\\5c2h_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\5c2h\\5c2h_ligand.mol2",
+    "protein_sha256": "59718184b6c4de964136707cca00f1eb1361fff3d24020e28878dbec60e67917",
+    "ligand_sha256": "6e3b5a920e33c84116d5c399484cfb5ff183cebaa44466897e7d94ee805e14a1"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "5dwr",
+    "ligand_id": "5dwr",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\5dwr\\5dwr_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\5dwr\\5dwr_ligand.mol2",
+    "protein_sha256": "582836eb84d52f68cec9680f09828f0e36eebb2a64e1b511747b9ba13ad545dd",
+    "ligand_sha256": "74092d514717f3e1854a01a8473e5f07988e1743cbb30fd7c28bc04ef2b8ecc5"
+  },
+  {
+    "benchmark": "casf2016",
+    "pdb_id": "5tmn",
+    "ligand_id": "5tmn",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\5tmn\\5tmn_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\casf2016\\CASF-2016\\coreset\\5tmn\\5tmn_ligand.mol2",
+    "protein_sha256": "157c9a53e73ba2df7f76d85062cd769adc297549d70e3e262a035660186c22db",
+    "ligand_sha256": "1c129cbe9506156c2b071969a30be4234fde37e57463cf98e97d3c99e0c033df"
+  }
+]

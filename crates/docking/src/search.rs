@@ -212,10 +212,7 @@ mod tests {
 
         let grid = GridBox::new(Vec3::ZERO, Vec3::new(10.0, 10.0, 10.0));
         let weights = ScoreWeights::default();
-        let config = SearchConfig { n_steps: 500, ..SearchConfig::default() };
-        let mut rng = rand::rng();
-
-        let result = search_pose(&receptor, &receptor_coords, &ligand, &ligand_coords, &grid, &weights, &config, &mut rng);
+        let config = SearchConfig::default();
 
         // Theoretical optimum for two hydrophobic carbons at exact surface
         // contact (d=0) under the verified Vina weights is about -0.0712
@@ -223,7 +220,12 @@ mod tests {
         // A single random pose anywhere in a 10 A box is very unlikely to
         // land anywhere close by chance -- confirms the search is actually
         // improving on its starting point, not just returning it.
-        assert!(result.score < -0.05, "expected a near-optimal contact, got {}", result.score);
+        use rand::SeedableRng;
+        for seed in [0, 42, 2026] {
+            let mut rng = rand::rngs::StdRng::seed_from_u64(seed);
+            let result = search_pose(&receptor, &receptor_coords, &ligand, &ligand_coords, &grid, &weights, &config, &mut rng);
+            assert!(result.score < -0.05, "seed {seed}: expected a near-optimal contact, got {}", result.score);
+        }
     }
 
     #[test]

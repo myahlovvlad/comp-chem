@@ -1,0 +1,17 @@
+{
+  "retrieved": "2026-11-02",
+  "files": [
+    {
+      "file": "181l.pdb",
+      "url": "https://files.rcsb.org/download/181L.pdb",
+      "sha256": "77018feaaa65bb22dea47c784e8c059b0ccc09cd6dc7442b79cce83f3170985f",
+      "structure_url": "https://www.rcsb.org/structure/181L"
+    },
+    {
+      "file": "4w53.pdb",
+      "url": "https://files.rcsb.org/download/4W53.pdb",
+      "sha256": "72259fdc1e9a72bfcd5f1289258f0e896d987c02c0374230db9060275ee96b08",
+      "structure_url": "https://www.rcsb.org/structure/4W53"
+    }
+  ]
+}

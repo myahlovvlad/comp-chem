@@ -1,0 +1,32 @@
+{
+  "source_url": "https://zenodo.org/records/8278563/files/posebusters_paper_results.csv?download=1",
+  "source_sha256": "613f941c5f9beca14497acb16d6bb601ddd4e7aa94aafed8852b48038ea11efb",
+  "dataset": "PoseBusters published 308 subset",
+  "method": "AutoDock Vina from author results, post-processing none",
+  "n": 308,
+  "rmsd_threshold_angstrom": 2.0,
+  "rmsd_success": 184,
+  "physical_valid": 300,
+  "valid_rmsd_success": 179,
+  "checks": [
+    "docked_ligand_successfully_loaded",
+    "molecule_passes_rdkit_sanity_check",
+    "molecular_formula_preserved",
+    "molecular_bonds_preserved",
+    "sp3_stereochemistry_preserved",
+    "double_bond_stereochemistry_preserved",
+    "bond_lengths_within_bounds",
+    "bond_angles_within_bounds",
+    "no_internal_clashes",
+    "aromatic_ring_flatness_passes",
+    "double_bond_flatness_passes",
+    "energy_ratio_within_threshold",
+    "no_clashes_with_protein",
+    "no_clashes_with_organic_cofactors",
+    "no_clashes_with_inorganic_cofactors",
+    "no_volume_clash_with_protein",
+    "no_volume_clash_with_organic_cofactors",
+    "no_volume_clash_with_inorganic_cofactors"
+  ],
+  "comparability": "Same IDs, but original author preparation/search settings/check version differ from our fixed-budget native pipeline. Contextual literature comparison, not a controlled same-protocol head-to-head."
+}

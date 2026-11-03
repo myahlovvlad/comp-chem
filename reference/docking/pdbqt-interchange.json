@@ -1,0 +1,18 @@
+{
+  "engine": "Meeko",
+  "version": "0.8.0",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "checks": [
+    {
+      "file": "target\\workflow\\ethanol\\ligand.pdbqt",
+      "sha256": "53ed4dda49612fdfaedf29c78d62b7cf6a5a2fdd2f8496dc44e14620892344b8",
+      "first_pose_atoms": 9
+    },
+    {
+      "file": "target\\workflow\\docking\\docked.pdbqt",
+      "sha256": "b8c22be2f413631f6b91295ad1a14006b95587ca0470f394a985948f3c10bb9a",
+      "first_pose_atoms": 12
+    }
+  ],
+  "scope": "Independent coordinate/record parser, skip_typing=True; does not validate chemistry, charges or docking parity"
+}

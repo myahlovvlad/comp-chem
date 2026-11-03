@@ -4,7 +4,7 @@
 //! to score a ligand's own internal strain as it flexes its rotatable
 //! bonds.
 //!
-//! Reference: A. K. Rappé, C. J. Casewit, K. S. Colwell, W. A. Goddard III,
+//! Reference: A. K. RappГ©, C. J. Casewit, K. S. Colwell, W. A. Goddard III,
 //! W. M. Skiff, "UFF, a Full Periodic Table Force Field for Molecular
 //! Mechanics and Molecular Dynamics Simulations", J. Am. Chem. Soc. 1992,
 //! 114, 10024-10035.
@@ -18,7 +18,7 @@
 //!   `docking::scoring`/`chem_descriptors::tpsa`/`crippen` already use for
 //!   their own tables. The parameter table was additionally cross-checked
 //!   against OpenBabel's independently-maintained `data/UFF.prm` (which
-//!   itself documents having been derived from the same RDKit table) —
+//!   itself documents having been derived from the same RDKit table) вЂ”
 //!   every field used here matched byte-for-byte.
 //! - `atom_type.rs`'s SP/SP2/SP3 hybridization call and UFF-type-name
 //!   assignment is a **documented simplification**, analogous to
@@ -29,25 +29,27 @@
 //!   does and doesn't cover.
 //! - **Omitted versus full UFF** (deliberate scope limits, not bugs):
 //!   the out-of-plane "inversion"/improper-torsion term (paper eq. 19,
-//!   RDKit's `Inversion.cpp`) isn't implemented — it wasn't in this pass's
+//!   RDKit's `Inversion.cpp`) isn't implemented вЂ” it wasn't in this pass's
 //!   required term list, and mirrors how `docking::scoring` documents its
 //!   own omitted macrocycle "glue" term; trigonal-bipyramidal/octahedral
 //!   (`SP3D`/`SP3D2`) angle special-cases aren't implemented since this
 //!   crate's atom typer never produces those hybridizations; the vdW
 //!   distance cutoff RDKit uses purely for performance is not applied
-//!   (irrelevant at drug-sized molecule scale — this crate evaluates every
+//!   (irrelevant at drug-sized molecule scale вЂ” this crate evaluates every
 //!   qualifying pair, which is more complete, not less).
 //! - **Electrostatics is intentionally not part of [`intramolecular_energy`]**.
 //!   See `electrostatics.rs` for a separate, opt-in function: it reuses
-//!   `chem_descriptors::charges::partial_charges_approx` as-is (already
-//!   documented *there* as an approximate, non-Gasteiger-Marsili charge
-//!   model) rather than attempting to upgrade its rigor, which is out of
-//!   scope for this crate.
+//!   verified Gasteiger-Marsili parameters with explicit H coordinates.
+//!   Checked entry points diagnose missing parameters and coordinates;
+//!   legacy f64 energy functions return NaN instead of omitting unknown terms.
 
 pub mod angle_bend;
 pub mod atom_type;
 pub mod bond_stretch;
 pub mod electrostatics;
+pub mod field;
+pub mod optimize;
+pub use optimize::{UffModel,MinimizeConfig,MinimizeResult,minimize};
 pub mod params;
 pub mod torsion;
 pub mod vdw;
@@ -66,11 +68,12 @@ fn directly_bonded(mol: &MolGraph, a: AtomId, b: AtomId) -> bool {
 }
 
 fn shares_an_angle(mol: &MolGraph, a: AtomId, b: AtomId) -> bool {
-    mol.neighbors(a).any(|mid| mol.bond_between(mid, b).is_some())
+    mol.neighbors(a)
+        .any(|mid| mol.bond_between(mid, b).is_some())
 }
 
 /// Every atom pair (i, j) with i < j that is neither a 1-2 (bonded) nor a
-/// 1-3 (angle) relationship — the pairs UFF's van der Waals term is summed
+/// 1-3 (angle) relationship вЂ” the pairs UFF's van der Waals term is summed
 /// over.
 fn nonbonded_pairs(mol: &MolGraph) -> Vec<(AtomId, AtomId)> {
     let n = mol.n_atoms();
@@ -93,15 +96,22 @@ fn nonbonded_pairs(mol: &MolGraph) -> Vec<(AtomId, AtomId)> {
 /// the same "skip, don't panic or guess" convention RDKit's own builder
 /// uses (`if (params[idx1] && params[idx2])`).
 pub fn bond_stretch_energy(mol: &MolGraph, conformer: &Conformer) -> f64 {
+    if atom_type::validate_uff_types(mol).is_err()
+        || mol.validate_coordinates(&conformer.coords).is_err()
+    {
+        return f64::NAN;
+    }
     let mut total = 0.0;
     for (_, bond) in mol.bonds() {
-        let (Some(pa), Some(pb)) = (uff_params(mol, bond.source), uff_params(mol, bond.target)) else {
+        let (Some(pa), Some(pb)) = (uff_params(mol, bond.source), uff_params(mol, bond.target))
+        else {
             continue;
         };
         let order = bond.order.electrons();
         let r0 = bond_stretch::rest_length(order, pa, pb);
         let k = bond_stretch::force_constant(r0, pa, pb);
-        let r = conformer.coords[bond.source.0 as usize].distance(conformer.coords[bond.target.0 as usize]);
+        let r = conformer.coords[bond.source.0 as usize]
+            .distance(conformer.coords[bond.target.0 as usize]);
         total += bond_stretch::energy(r, r0, k);
     }
     total
@@ -110,6 +120,11 @@ pub fn bond_stretch_energy(mol: &MolGraph, conformer: &Conformer) -> f64 {
 /// Sum of UFF angle-bend energies over every I-J-K triple (J central, I/K
 /// distinct neighbors of J, each unordered pair counted once).
 pub fn angle_bend_energy(mol: &MolGraph, conformer: &Conformer) -> f64 {
+    if atom_type::validate_uff_types(mol).is_err()
+        || mol.validate_coordinates(&conformer.coords).is_err()
+    {
+        return f64::NAN;
+    }
     let mut total = 0.0;
     for j_idx in 0..mol.n_atoms() {
         let j = AtomId(j_idx as u32);
@@ -117,7 +132,9 @@ pub fn angle_bend_energy(mol: &MolGraph, conformer: &Conformer) -> f64 {
         if neighbors.len() < 2 {
             continue;
         }
-        let Some(pj) = uff_params(mol, j) else { continue };
+        let Some(pj) = uff_params(mol, j) else {
+            continue;
+        };
         let theta0 = pj.theta0_radians();
         let order = AngleOrder::from_central_hybridization(hybridization(mol, j));
 
@@ -127,8 +144,14 @@ pub fn angle_bend_energy(mol: &MolGraph, conformer: &Conformer) -> f64 {
                 let (Some(pi), Some(pk)) = (uff_params(mol, i), uff_params(mol, k)) else {
                     continue;
                 };
-                let bo_ij = mol.bond_between(i, j).map(|bd| bd.order.electrons()).unwrap_or(1.0);
-                let bo_jk = mol.bond_between(j, k).map(|bd| bd.order.electrons()).unwrap_or(1.0);
+                let bo_ij = mol
+                    .bond_between(i, j)
+                    .map(|bd| bd.order.electrons())
+                    .unwrap_or(1.0);
+                let bo_jk = mol
+                    .bond_between(j, k)
+                    .map(|bd| bd.order.electrons())
+                    .unwrap_or(1.0);
                 let k_angle = angle_bend::force_constant(theta0, bo_ij, bo_jk, pi, pj, pk);
                 let cos_theta = angle_bend::cos_angle(
                     conformer.coords[i.0 as usize],
@@ -144,15 +167,22 @@ pub fn angle_bend_energy(mol: &MolGraph, conformer: &Conformer) -> f64 {
 
 /// An atom is "linear-blocked" for torsion purposes (the UFF paper/RDKit's
 /// `[!$(*#*)&!D1]` SMARTS half) if it has any triple bond at all, or is a
-/// terminal (degree-1) atom — neither can anchor a meaningful dihedral.
+/// terminal (degree-1) atom вЂ” neither can anchor a meaningful dihedral.
 fn blocks_torsion(mol: &MolGraph, id: AtomId) -> bool {
     mol.neighbors(id).count() <= 1
-        || mol.neighbors(id).any(|nb| mol.bond_between(id, nb).map(|b| b.order) == Some(BondOrder::Triple))
+        || mol
+            .neighbors(id)
+            .any(|nb| mol.bond_between(id, nb).map(|b| b.order) == Some(BondOrder::Triple))
 }
 
 /// Sum of UFF torsion energies over every rotatable-bond-anchored dihedral,
 /// per-bond force-constant normalization included (see `torsion.rs` docs).
 pub fn torsion_energy(mol: &MolGraph, conformer: &Conformer) -> f64 {
+    if atom_type::validate_uff_types(mol).is_err()
+        || mol.validate_coordinates(&conformer.coords).is_err()
+    {
+        return f64::NAN;
+    }
     let mut total = 0.0;
     for (_, bond) in mol.bonds() {
         let (idx1, idx2) = (bond.source, bond.target);
@@ -163,7 +193,9 @@ pub fn torsion_energy(mol: &MolGraph, conformer: &Conformer) -> f64 {
             continue;
         };
         let (hyb1, hyb2) = (hybridization(mol, idx1), hybridization(mol, idx2));
-        if !matches!(hyb1, Hybridization::Sp2 | Hybridization::Sp3) || !matches!(hyb2, Hybridization::Sp2 | Hybridization::Sp3) {
+        if !matches!(hyb1, Hybridization::Sp2 | Hybridization::Sp3)
+            || !matches!(hyb2, Hybridization::Sp2 | Hybridization::Sp3)
+        {
             continue;
         }
         let bond_order_23 = bond.order.electrons();
@@ -181,7 +213,16 @@ pub fn torsion_energy(mol: &MolGraph, conformer: &Conformer) -> f64 {
                 }
                 let end_atom_is_sp2 = hybridization(mol, b_idx) == Hybridization::Sp2
                     || hybridization(mol, e_idx) == Hybridization::Sp2;
-                let term = torsion::calc_torsion_params(bond_order_23, z1, z2, hyb1, hyb2, p1, p2, end_atom_is_sp2);
+                let term = torsion::calc_torsion_params(
+                    bond_order_23,
+                    z1,
+                    z2,
+                    hyb1,
+                    hyb2,
+                    p1,
+                    p2,
+                    end_atom_is_sp2,
+                );
                 candidates.push((b_idx, e_idx, term));
             }
         }
@@ -202,6 +243,11 @@ pub fn torsion_energy(mol: &MolGraph, conformer: &Conformer) -> f64 {
 
 /// Sum of UFF van der Waals energies over every 1-4-or-further atom pair.
 pub fn vdw_energy(mol: &MolGraph, conformer: &Conformer) -> f64 {
+    if atom_type::validate_uff_types(mol).is_err()
+        || mol.validate_coordinates(&conformer.coords).is_err()
+    {
+        return f64::NAN;
+    }
     let mut total = 0.0;
     for (a, b) in nonbonded_pairs(mol) {
         let (Some(pa), Some(pb)) = (uff_params(mol, a), uff_params(mol, b)) else {
@@ -216,10 +262,26 @@ pub fn vdw_energy(mol: &MolGraph, conformer: &Conformer) -> f64 {
 /// Total intramolecular (ligand-internal) UFF energy for `mol` at
 /// `conformer`'s current coordinates: bond stretch + angle bend + torsion +
 /// van der Waals. This is the function flexible docking calls to score a
-/// ligand's own strain as its rotatable bonds flex — see the crate-level
+/// ligand's own strain as its rotatable bonds flex вЂ” see the crate-level
 /// doc comment for exactly which UFF terms this does and doesn't include.
 pub fn intramolecular_energy(mol: &MolGraph, conformer: &Conformer) -> f64 {
-    bond_stretch_energy(mol, conformer) + angle_bend_energy(mol, conformer) + torsion_energy(mol, conformer) + vdw_energy(mol, conformer)
+    try_intramolecular_energy(mol, conformer).unwrap_or(f64::NAN)
+}
+
+pub fn try_intramolecular_energy(
+    mol: &MolGraph,
+    conformer: &Conformer,
+) -> core_chem::ChemResult<f64> {
+    mol.validate_coordinates(&conformer.coords)?;
+    atom_type::validate_uff_types(mol)?;
+    let e = bond_stretch_energy(mol, conformer)
+        + angle_bend_energy(mol, conformer)
+        + torsion_energy(mol, conformer)
+        + vdw_energy(mol, conformer);
+    if !e.is_finite() {
+        return Err(core_chem::ChemError::Graph("nonfinite UFF energy".into()));
+    }
+    Ok(e)
 }
 
 #[cfg(test)]
@@ -240,7 +302,15 @@ mod tests {
         let (c1, _) = mol.atoms().next().unwrap();
         let (c2, _) = mol.atoms().nth(1).unwrap();
         let coords: Vec<Vec3> = (0..mol.n_atoms())
-            .map(|i| if i == c1.0 as usize { Vec3::ZERO } else if i == c2.0 as usize { Vec3::new(r0 + 0.1, 0.0, 0.0) } else { Vec3::new(10.0 + i as f64, 10.0, 10.0) })
+            .map(|i| {
+                if i == c1.0 as usize {
+                    Vec3::ZERO
+                } else if i == c2.0 as usize {
+                    Vec3::new(r0 + 0.1, 0.0, 0.0)
+                } else {
+                    Vec3::new(10.0 + i as f64, 10.0, 10.0)
+                }
+            })
             .collect();
         let conformer = Conformer::new(coords, ConformerSource::Generated);
 
@@ -249,7 +319,10 @@ mod tests {
         // contributes >= 0 (they're placed far from their own equilibrium,
         // so this is only a lower-bound sanity check, not exact equality).
         let cc_only = bond_stretch::energy(r0 + 0.1, r0, k);
-        assert!(e >= cc_only - 1e-9, "total energy should be at least the hand-computed C-C term: {e} vs {cc_only}");
+        assert!(
+            e >= cc_only - 1e-9,
+            "total energy should be at least the hand-computed C-C term: {e} vs {cc_only}"
+        );
     }
 
     #[test]
@@ -276,7 +349,13 @@ mod tests {
             stereo: core_chem::Stereo::None,
             explicit_h: Some(0),
         });
-        mol.add_bond(core_chem::Bond { source: c1, target: c2, order: BondOrder::Single, stereo: core_chem::Stereo::None }).unwrap();
+        mol.add_bond(core_chem::Bond {
+            source: c1,
+            target: c2,
+            order: BondOrder::Single,
+            stereo: core_chem::Stereo::None,
+        })
+        .unwrap();
 
         let c = params::lookup("C_3").unwrap();
         let r0 = bond_stretch::rest_length(1.0, c, c);
@@ -288,7 +367,10 @@ mod tests {
 
         let expected = bond_stretch::energy(r0 + displacement, r0, k);
         let actual = intramolecular_energy(&mol, &conformer);
-        assert!((actual - expected).abs() < 1e-9, "actual={actual}, expected={expected}");
+        assert!(
+            (actual - expected).abs() < 1e-9,
+            "actual={actual}, expected={expected}"
+        );
     }
 
     #[test]
@@ -310,8 +392,20 @@ mod tests {
         let i = make_c(&mut mol);
         let j = make_c(&mut mol);
         let k = make_c(&mut mol);
-        mol.add_bond(core_chem::Bond { source: i, target: j, order: BondOrder::Single, stereo: core_chem::Stereo::None }).unwrap();
-        mol.add_bond(core_chem::Bond { source: j, target: k, order: BondOrder::Single, stereo: core_chem::Stereo::None }).unwrap();
+        mol.add_bond(core_chem::Bond {
+            source: i,
+            target: j,
+            order: BondOrder::Single,
+            stereo: core_chem::Stereo::None,
+        })
+        .unwrap();
+        mol.add_bond(core_chem::Bond {
+            source: j,
+            target: k,
+            order: BondOrder::Single,
+            stereo: core_chem::Stereo::None,
+        })
+        .unwrap();
 
         let c = params::lookup("C_3").unwrap();
         let r0 = bond_stretch::rest_length(1.0, c, c);
@@ -333,7 +427,10 @@ mod tests {
         let expected = angle_bend::energy(theta.cos(), theta0, order, k_angle);
 
         let actual = intramolecular_energy(&mol, &conformer);
-        assert!((actual - expected).abs() < 1e-9, "actual={actual}, expected={expected}");
+        assert!(
+            (actual - expected).abs() < 1e-9,
+            "actual={actual}, expected={expected}"
+        );
     }
 
     #[test]
@@ -345,7 +442,9 @@ mod tests {
         // local minimum around realistic chemical geometry.
         let mol = parse_smiles("CCO").unwrap();
         let n = mol.n_atoms();
-        let relaxed: Vec<Vec3> = (0..n).map(|i| Vec3::new(i as f64 * 1.5, 0.0, 0.0)).collect();
+        let relaxed: Vec<Vec3> = (0..n)
+            .map(|i| Vec3::new(i as f64 * 1.5, 0.0, 0.0))
+            .collect();
         let squashed: Vec<Vec3> = relaxed.iter().map(|p| p.scale(0.3)).collect();
 
         let relaxed_conf = Conformer::new(relaxed, ConformerSource::Generated);
@@ -353,7 +452,10 @@ mod tests {
 
         let e_relaxed = intramolecular_energy(&mol, &relaxed_conf);
         let e_squashed = intramolecular_energy(&mol, &squashed_conf);
-        assert!(e_squashed > e_relaxed, "squashing all bonds should raise energy: {e_squashed} vs {e_relaxed}");
+        assert!(
+            e_squashed > e_relaxed,
+            "squashing all bonds should raise energy: {e_squashed} vs {e_relaxed}"
+        );
     }
 
     #[test]
@@ -373,7 +475,10 @@ mod tests {
             .collect();
         let conformer = Conformer::new(coords, ConformerSource::Generated);
         let e = torsion_energy(&mol, &conformer);
-        assert!(e.abs() < 1e-6, "planar aromatic ring should have ~0 torsion strain: {e}");
+        assert!(
+            e.abs() < 1e-6,
+            "planar aromatic ring should have ~0 torsion strain: {e}"
+        );
     }
 
     #[test]
@@ -398,10 +503,25 @@ mod tests {
         let c1 = make_c(&mut mol);
         let c2 = make_c(&mut mol);
         let c3 = make_c(&mut mol);
-        mol.add_bond(core_chem::Bond { source: c1, target: c2, order: BondOrder::Single, stereo: core_chem::Stereo::None }).unwrap();
-        mol.add_bond(core_chem::Bond { source: c2, target: c3, order: BondOrder::Single, stereo: core_chem::Stereo::None }).unwrap();
+        mol.add_bond(core_chem::Bond {
+            source: c1,
+            target: c2,
+            order: BondOrder::Single,
+            stereo: core_chem::Stereo::None,
+        })
+        .unwrap();
+        mol.add_bond(core_chem::Bond {
+            source: c2,
+            target: c3,
+            order: BondOrder::Single,
+            stereo: core_chem::Stereo::None,
+        })
+        .unwrap();
 
         let pairs = nonbonded_pairs(&mol);
-        assert!(pairs.is_empty(), "propane's C1-C3 pair is 1-3 and must be excluded, got {pairs:?}");
+        assert!(
+            pairs.is_empty(),
+            "propane's C1-C3 pair is 1-3 and must be excluded, got {pairs:?}"
+        );
     }
 }

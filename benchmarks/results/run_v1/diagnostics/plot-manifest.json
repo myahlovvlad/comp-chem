@@ -1,0 +1,9 @@
+{
+  "matplotlib": "3.11.2",
+  "numpy": "2.5.4",
+  "measured_gradients": 499,
+  "zero_gradients": 0,
+  "unknown_gradients": 0,
+  "source": "convergence_report.csv",
+  "definition": "RMS over all Cartesian gradient components; all statuses included"
+}

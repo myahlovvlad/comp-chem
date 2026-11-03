@@ -6,5 +6,6 @@ license.workspace = true
 
 [dependencies]
 core-chem = { path = "../core-chem" }
+chem-descriptors = { path = "../chem-descriptors" }
 sdfrust = "0.7.0"
 thiserror = "2"

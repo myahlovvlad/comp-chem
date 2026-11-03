@@ -1,0 +1,10 @@
+test_nested_threads_cannot_exceed_cpu_budget (test_compute.Scheduling.test_nested_threads_cannot_exceed_cpu_budget) ... ok
+test_parallel_order_resume_and_failed_records_are_preserved (test_compute.Scheduling.test_parallel_order_resume_and_failed_records_are_preserved) ... ok
+test_stale_running_job_restarts_after_parent_interruption (test_compute.Scheduling.test_stale_running_job_restarts_after_parent_interruption) ... ok
+test_state_has_only_one_controller (test_compute.Scheduling.test_state_has_only_one_controller) ... ok
+test_timeout_terminates_worker_and_retains_denominator (test_compute.Scheduling.test_timeout_terminates_worker_and_retains_denominator) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.800s
+
+OK

@@ -1,0 +1,371 @@
+benchmark,pdb_id,ligand_id,status,reason,element_or_type,stage,stage_detail
+posebusters,5SB2,1K2,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,5SD5,HWI,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,5SIS,JSM,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,6M2B,EZO,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,6M73,FNR,failed,"PreparationError: Receptor chemistry/sanitization failed after topology repair: Explicit valence for atom # 3096 O, 3, is greater than permitted",,parse,receptor_types
+posebusters,6TW5,9M2,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,6TW7,NZB,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,6VTA,AKN,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,6XCT,478,failed,"KeyError: ('A', '1', '', 'ILE', 'H')",,parse,receptor_types
+posebusters,6XHT,V2V,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,6XM9,V55,skipped,receptor_unsupported_element,Co,uff_param,uff_param
+posebusters,6YJA,2BA,failed,RuntimeError: invalid molecule graph: DG quality rejected: maximum violation 0.0818 Angstrom,,dg,dg
+posebusters,6YMS,OZH,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,6YQV,8K2,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,6YR2,T1C,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,6YRV,PJ8,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,6YSP,PAL,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,6YT6,PKE,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,6Z14,Q4Z,skipped,uff_missing_param,O:degree=1:charge=-1,uff_param,uff_param
+posebusters,6Z2C,Q5E,failed,RuntimeError: invalid molecule graph: DG quality rejected: maximum violation 0.0993 Angstrom,,dg,dg
+posebusters,6Z4N,Q7B,skipped,receptor_unsupported_element,Co,uff_param,uff_param
+posebusters,6ZAE,ACV,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,6ZCY,QF8,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,6ZK5,IMH,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,6ZPB,3D1,skipped,receptor_unsupported_element,Co,uff_param,uff_param
+posebusters,7A9H,TPP,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7B2C,TP7,skipped,receptor_unsupported_element,"K,Ni,Xe",uff_param,uff_param
+posebusters,7B94,ANP,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7BKA,4JC,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7BMI,U4B,skipped,receptor_unsupported_element,Mn,uff_param,uff_param
+posebusters,7BTT,F8R,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7C0U,FGO,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7CD9,FVR,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7CIJ,G0C,failed,RuntimeError: invalid molecule graph: DG failed stereo validation,,dg,dg
+posebusters,7CNQ,G8X,timeout,Whole-task time budget 120.0s exceeded; process tree terminated,,score,pose_evaluation
+posebusters,7D5C,GV6,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7D6O,MTE,skipped,receptor_unsupported_element,Mo,uff_param,uff_param
+posebusters,7DUA,HJ0,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7ED2,A3P,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7ELT,TYM,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7EPV,FDA,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7ES1,UDP,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7F51,BA7,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7F5D,EUO,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7F8T,FAD,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7FHA,ADX,skipped,receptor_unsupported_element,K,uff_param,uff_param
+posebusters,7FRX,O88,skipped,receptor_unsupported_element,K,uff_param,uff_param
+posebusters,7JG0,GAR,skipped,uff_missing_param,O:degree=1:charge=-1,uff_param,uff_param
+posebusters,7JMV,4NC,skipped,receptor_unsupported_element,K,uff_param,uff_param
+posebusters,7JXX,VP7,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7JY3,VUD,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7K0V,VQP,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7KB1,WBJ,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7KC5,BJZ,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7KM8,WPD,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7KRU,ATP,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7L00,XCJ,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7L5F,XNG,skipped,receptor_unsupported_element,Co,uff_param,uff_param
+posebusters,7L7C,XQ1,skipped,receptor_unsupported_element,Cu,uff_param,uff_param
+posebusters,7LCU,XTA,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7LJN,GTP,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7LMO,NYO,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7LOU,IFM,skipped,receptor_unsupported_element,Mn,uff_param,uff_param
+posebusters,7LT0,ONJ,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7LZD,YHY,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7M31,TDR,timeout,Whole-task time budget 120.0s exceeded; process tree terminated,,score,pose_evaluation
+posebusters,7M3H,YPV,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7M6K,YRJ,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7MFP,Z7P,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7MGT,ZD4,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7MMH,ZJY,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7MSR,DCA,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7MWN,WI5,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7MYU,ZR7,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7N03,ZRP,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7N4N,0BK,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7N7B,T3F,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7N7H,CTP,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7NF0,BYN,skipped,receptor_unsupported_element,"K,Mn",uff_param,uff_param
+posebusters,7NF3,4LU,skipped,receptor_unsupported_element,"K,Mn",uff_param,uff_param
+posebusters,7NFB,GEN,failed,"PreparationError: Receptor chemistry/sanitization failed after topology repair: Explicit valence for atom # 8119 N, 5, is greater than permitted",,parse,receptor_types
+posebusters,7NGW,UAW,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7NLV,UJE,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7NP6,UK8,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7NPL,UKZ,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7NR8,UOE,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7NSW,HC4,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7NXO,UU8,failed,"PreparationError: Receptor chemistry/sanitization failed after topology repair: Explicit valence for atom # 3161 N, 5, is greater than permitted",,parse,receptor_types
+posebusters,7O0N,CDP,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7ODY,DGI,skipped,receptor_unsupported_element,Mn,uff_param,uff_param
+posebusters,7OEO,V9Z,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7OFK,VCH,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7OLI,8HG,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7OMX,CNA,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7OP9,06K,timeout,Whole-task time budget 120.0s exceeded; process tree terminated,,score,pose_evaluation
+posebusters,7OPG,06N,failed,RuntimeError: invalid molecule graph: DG quality rejected: maximum violation 0.0833 Angstrom,,dg,dg
+posebusters,7P1M,4IU,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7P5T,5YG,skipped,receptor_unsupported_element,K,uff_param,uff_param
+posebusters,7PGX,FMN,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7PIH,7QW,failed,"KeyError: ('A', '-2', '', 'GLY', 'H')",,parse,receptor_types
+posebusters,7PK0,BYC,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7PL1,SFG,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7PRM,81I,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7PT3,3KK,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7Q25,8J9,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7Q27,8KC,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7Q5I,I0F,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7QF4,RBF,skipped,receptor_unsupported_element,Co,uff_param,uff_param
+posebusters,7QGP,DJ8,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7QHG,T3B,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7QHL,D5P,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7QPP,VDX,failed,RuntimeError: invalid molecule graph: DG quality rejected: maximum violation 0.5400 Angstrom,,dg,dg
+posebusters,7R3D,APR,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7R6J,2I7,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7R7R,AWJ,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7R9N,F97,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7RH3,59O,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7RKW,5TV,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7RNI,60I,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7ROR,69X,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7ROU,66I,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7RWS,4UR,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7RZL,NPO,skipped,receptor_unsupported_element,Se,uff_param,uff_param
+posebusters,7SCW,GSP,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7SFO,98L,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7SIU,9ID,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7SUC,COM,skipped,receptor_unsupported_element,Ni,uff_param,uff_param
+posebusters,7T0D,FPP,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7T1D,E7K,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7TB0,UD1,skipped,receptor_unsupported_element,K,uff_param,uff_param
+posebusters,7TH4,FFO,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7TUO,KL9,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7TYP,KUR,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7U0U,FK5,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7U3J,L6U,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7UAS,MBU,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7UAW,MF6,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7UJ4,OQ4,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7UJF,R3V,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7ULC,56B,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7UMW,NAD,skipped,uff_missing_param,O:degree=1:charge=-1,uff_param,uff_param
+posebusters,7UQ3,O2U,skipped,receptor_unsupported_element,Mn,uff_param,uff_param
+posebusters,7UTW,NAI,skipped,receptor_unsupported_element,Cd,uff_param,uff_param
+posebusters,7UXS,OJC,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7UY4,SMI,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7UYB,OK0,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7V14,ORU,skipped,uff_missing_param,O:degree=1:charge=-1,uff_param,uff_param
+posebusters,7V3S,5I9,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7VC5,9SF,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7VWF,K55,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7VYJ,CA0,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7W06,ITN,skipped,receptor_unsupported_element,Se,uff_param,uff_param
+posebusters,7WCF,ACP,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7WL4,JFU,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7WPW,F15,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7WQQ,5Z6,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7WUY,76N,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7WY1,D0L,skipped,receptor_unsupported_element,Mo,uff_param,uff_param
+posebusters,7X5N,5M5,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7X9K,8OG,skipped,receptor_unsupported_element,Mn,uff_param,uff_param
+posebusters,7XBV,APC,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7XFA,D9J,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7XI7,4RI,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7XPO,UPG,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7XQZ,FPF,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7XRL,FWK,skipped,receptor_unsupported_element,"Co,K",uff_param,uff_param
+posebusters,7ZCC,OGA,skipped,receptor_unsupported_element,Mn,uff_param,uff_param
+posebusters,7ZHP,IQY,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,7ZTL,BCN,failed,"PreparationError: Receptor chemistry/sanitization failed after topology repair: Explicit valence for atom # 4568 N, 5, is greater than permitted",,parse,receptor_types
+posebusters,7ZXV,45D,failed,RuntimeError: invalid molecule graph: DG failed stereo validation,,dg,dg
+posebusters,7ZZW,KKW,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,8A1H,DLZ,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,8A2D,KXY,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,8AAU,LH0,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,8AP0,PRP,skipped,receptor_unsupported_element,K,uff_param,uff_param
+posebusters,8AY3,OE3,skipped,receptor_unsupported_element,Mn,uff_param,uff_param
+posebusters,8B8H,OJQ,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,8BOM,QU6,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,8C3N,ADP,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,8C5M,MTA,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,8CNH,V6U,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,8CSD,C5P,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,8D19,GSH,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,8D5D,5DK,failed,RuntimeError: invalid molecule graph: DG failed stereo validation,,dg,dg
+posebusters,8DHG,T78,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,8DP2,UMA,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,8EAB,VN2,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,8EXL,799,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,8EYE,X4I,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,8F4J,PHO,skipped,receptor_unsupported_element,Mn,uff_param,uff_param
+posebusters,8F8E,XJI,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,8FLV,ZB9,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,8FO5,Y4U,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,8G0V,YHT,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,8GFD,ZHR,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,8HFN,XGC,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+posebusters,8SLG,G5A,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,1a30,1a30,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,1bzc,1bzc,skipped,uff_missing_param,O:degree=1:charge=-1,uff_param,uff_param
+casf2016,1eby,1eby,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,1g2k,1g2k,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,1h22,1h22,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,1h23,1h23,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,1k1i,1k1i,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,1lpg,1lpg,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,1mq6,1mq6,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,1nc1,1nc1,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,1nc3,1nc3,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,1o0h,1o0h,skipped,uff_missing_param,O:degree=1:charge=-1,uff_param,uff_param
+casf2016,1owh,1owh,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,1oyt,1oyt,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,1pxn,1pxn,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,1q8t,1q8t,failed,"PreparationError: Receptor chemistry/sanitization failed after topology repair: Explicit valence for atom # 0 N, 5, is greater than permitted",,parse,receptor_types
+casf2016,1q8u,1q8u,failed,"PreparationError: Receptor chemistry/sanitization failed after topology repair: Explicit valence for atom # 51 C, 5, is greater than permitted",,parse,receptor_types
+casf2016,1qf1,1qf1,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,1sqa,1sqa,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,1u1b,1u1b,skipped,uff_missing_param,O:degree=1:charge=-1,uff_param,uff_param
+casf2016,1vso,1vso,skipped,uff_missing_param,O:degree=1:charge=-1,uff_param,uff_param
+casf2016,1w4o,1w4o,skipped,uff_missing_param,O:degree=1:charge=-1,uff_param,uff_param
+casf2016,1y6r,1y6r,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,1ydr,1ydr,failed,"PreparationError: Receptor chemistry/sanitization failed after topology repair: Explicit valence for atom # 3027 C, 5, is greater than permitted",,parse,receptor_types
+casf2016,1ydt,1ydt,failed,"PreparationError: Receptor chemistry/sanitization failed after topology repair: Explicit valence for atom # 3027 C, 5, is greater than permitted",,parse,receptor_types
+casf2016,1z6e,1z6e,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,1z95,1z95,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,1z9g,1z9g,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,2br1,2br1,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,2brb,2brb,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,2c3i,2c3i,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,2cet,2cet,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,2fvd,2fvd,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,2fxs,2fxs,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,2iwx,2iwx,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,2p15,2p15,failed,RuntimeError: invalid molecule graph: DG quality rejected: maximum violation 0.6385 Angstrom,,dg,dg
+casf2016,2p4y,2p4y,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,2qbp,2qbp,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,2qbr,2qbr,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,2qe4,2qe4,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,2qnq,2qnq,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,2r9w,2r9w,failed,"KeyError: ('A', '1', '', 'UNK', 'H')",,parse,receptor_types
+casf2016,2v7a,2v7a,failed,"PreparationError: Receptor chemistry/sanitization failed after topology repair: Explicit valence for atom # 2589 C, 5, is greater than permitted",,parse,receptor_types
+casf2016,2vkm,2vkm,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,2vw5,2vw5,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,2wbg,2wbg,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,2wca,2wca,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,2wer,2wer,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,2wn9,2wn9,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,2wtv,2wtv,failed,"PreparationError: Receptor chemistry/sanitization failed after topology repair: Explicit valence for atom # 2680 C, 5, is greater than permitted",,parse,receptor_types
+casf2016,2x00,2x00,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,2xbv,2xbv,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,2xnb,2xnb,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,2y5h,2y5h,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,2yfe,2yfe,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,2yge,2yge,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,2yki,2yki,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,2ymd,2ymd,timeout,Whole-task time budget 120.0s exceeded; process tree terminated,,score,pose_evaluation
+casf2016,2zcq,2zcq,skipped,uff_missing_param,O:degree=1:charge=-1,uff_param,uff_param
+casf2016,2zcr,2zcr,skipped,uff_missing_param,O:degree=1:charge=-1,uff_param,uff_param
+casf2016,2zda,2zda,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,2zy1,2zy1,skipped,uff_missing_param,O:degree=1:charge=-1,uff_param,uff_param
+casf2016,3ag9,3ag9,failed,"PreparationError: Receptor chemistry/sanitization failed after topology repair: Explicit valence for atom # 3031 C, 5, is greater than permitted",,parse,receptor_types
+casf2016,3ao4,3ao4,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,3arp,3arp,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,3arq,3arq,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,3aru,3aru,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,3b1m,3b1m,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,3b5r,3b5r,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,3b65,3b65,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,3b68,3b68,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,3bgz,3bgz,failed,"PreparationError: Receptor chemistry/sanitization failed after topology repair: Explicit valence for atom # 3580 C, 5, is greater than permitted",,parse,receptor_types
+casf2016,3bv9,3bv9,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,3cj4,3cj4,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,3coy,3coy,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,3coz,3coz,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,3dd0,3dd0,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,3dx2,3dx2,skipped,parse error in smiles: tetrahedral stereo requires four neighbors (including one bracket H),,parse,ligand_preflight
+casf2016,3dxg,3dxg,skipped,uff_missing_param,O:degree=1:charge=-1,uff_param,uff_param
+casf2016,3e5a,3e5a,failed,"PreparationError: Receptor chemistry/sanitization failed after topology repair: Explicit valence for atom # 2700 C, 5, is greater than permitted",,parse,receptor_types
+casf2016,3e92,3e92,failed,"PreparationError: Receptor chemistry/sanitization failed after topology repair: Explicit valence for atom # 2606 C, 5, is greater than permitted",,parse,receptor_types
+casf2016,3e93,3e93,failed,"PreparationError: Receptor chemistry/sanitization failed after topology repair: Explicit valence for atom # 2589 C, 5, is greater than permitted",,parse,receptor_types
+casf2016,3ebp,3ebp,failed,"PreparationError: Receptor chemistry/sanitization failed after topology repair: Explicit valence for atom # 10568 C, 5, is greater than permitted",,parse,receptor_types
+casf2016,3ejr,3ejr,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,3fur,3fur,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,3g0w,3g0w,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,3g2n,3g2n,failed,"PreparationError: Receptor chemistry/sanitization failed after topology repair: Explicit valence for atom # 10654 C, 5, is greater than permitted",,parse,receptor_types
+casf2016,3gc5,3gc5,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,3ge7,3ge7,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,3gnw,3gnw,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,3ivg,3ivg,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,3jvr,3jvr,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,3jvs,3jvs,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,3k5v,3k5v,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,3l7b,3l7b,failed,"PreparationError: Receptor chemistry/sanitization failed after topology repair: Explicit valence for atom # 10554 C, 5, is greater than permitted",,parse,receptor_types
+casf2016,3myg,3myg,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,3n76,3n76,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,3n86,3n86,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,3nw9,3nw9,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,3nx7,3nx7,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,3o9i,3o9i,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,3oe4,3oe4,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,3oe5,3oe5,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,3ozs,3ozs,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,3ozt,3ozt,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,3p5o,3p5o,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,3prs,3prs,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,3pww,3pww,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,3pxf,3pxf,skipped,uff_missing_param,O:degree=1:charge=-1,uff_param,uff_param
+casf2016,3pyy,3pyy,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,3qgy,3qgy,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,3ryj,3ryj,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,3syr,3syr,failed,"PreparationError: Receptor chemistry/sanitization failed after topology repair: Explicit valence for atom # 10515 C, 5, is greater than permitted",,parse,receptor_types
+casf2016,3tsk,3tsk,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,3uew,3uew,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,3uex,3uex,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,3uo4,3uo4,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,3up2,3up2,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,3uri,3uri,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,3utu,3utu,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,3wz8,3wz8,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,3zso,3zso,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,3zsx,3zsx,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,3zt2,3zt2,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,4agp,4agp,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,4agq,4agq,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,4cig,4cig,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,4cra,4cra,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,4crc,4crc,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,4de1,4de1,failed,"PreparationError: Receptor chemistry/sanitization failed after topology repair: Explicit valence for atom # 0 N, 5, is greater than permitted",,parse,receptor_types
+casf2016,4de2,4de2,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,4de3,4de3,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,4djv,4djv,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,4e5w,4e5w,failed,"PreparationError: Receptor chemistry/sanitization failed after topology repair: Explicit valence for atom # 2813 C, 5, is greater than permitted",,parse,receptor_types
+casf2016,4e6q,4e6q,failed,"PreparationError: Receptor chemistry/sanitization failed after topology repair: Explicit valence for atom # 2867 C, 5, is greater than permitted",,parse,receptor_types
+casf2016,4ea2,4ea2,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,4eky,4eky,failed,"PreparationError: Receptor chemistry/sanitization failed after topology repair: Explicit valence for atom # 10568 C, 5, is greater than permitted",,parse,receptor_types
+casf2016,4eo8,4eo8,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,4eor,4eor,failed,"PreparationError: Receptor chemistry/sanitization failed after topology repair: Explicit valence for atom # 2541 C, 5, is greater than permitted",,parse,receptor_types
+casf2016,4f09,4f09,failed,"PreparationError: Receptor chemistry/sanitization failed after topology repair: Explicit valence for atom # 2737 C, 5, is greater than permitted",,parse,receptor_types
+casf2016,4f2w,4f2w,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,4f3c,4f3c,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,4gfm,4gfm,failed,"PreparationError: Receptor chemistry/sanitization failed after topology repair: Explicit valence for atom # 2777 C, 5, is greater than permitted",,parse,receptor_types
+casf2016,4gid,4gid,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,4gr0,4gr0,skipped,uff_missing_param,O:degree=1:charge=-1,uff_param,uff_param
+casf2016,4hge,4hge,failed,"PreparationError: Receptor chemistry/sanitization failed after topology repair: Explicit valence for atom # 2672 C, 5, is greater than permitted",,parse,receptor_types
+casf2016,4ivb,4ivb,failed,"PreparationError: Receptor chemistry/sanitization failed after topology repair: Explicit valence for atom # 2799 C, 5, is greater than permitted",,parse,receptor_types
+casf2016,4ivc,4ivc,failed,"PreparationError: Receptor chemistry/sanitization failed after topology repair: Explicit valence for atom # 2799 C, 5, is greater than permitted",,parse,receptor_types
+casf2016,4ivd,4ivd,failed,"PreparationError: Receptor chemistry/sanitization failed after topology repair: Explicit valence for atom # 2784 C, 5, is greater than permitted",,parse,receptor_types
+casf2016,4j3l,4j3l,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,4jia,4jia,skipped,uff_missing_param,N:degree=3:charge=1,uff_param,uff_param
+casf2016,4k18,4k18,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,4k77,4k77,failed,"PreparationError: Receptor chemistry/sanitization failed after topology repair: Explicit valence for atom # 2635 C, 5, is greater than permitted",,parse,receptor_types
+casf2016,4llx,4llx,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,4m0y,4m0y,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,4mgd,4mgd,failed,"PreparationError: Receptor chemistry/sanitization failed after topology repair: Explicit valence for atom # 1179 C, 5, is greater than permitted",,parse,receptor_types
+casf2016,4ogj,4ogj,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,4pcs,4pcs,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,4qd6,4qd6,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,4rfm,4rfm,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,4tmn,4tmn,skipped,uff_missing_param,O:degree=1:charge=-1,uff_param,uff_param
+casf2016,4twp,4twp,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,4ty7,4ty7,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,4w9c,4w9c,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,4w9h,4w9h,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,4w9i,4w9i,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,4w9l,4w9l,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,4wiv,4wiv,skipped,uff_missing_param,N:degree=3:charge=1,uff_param,uff_param
+casf2016,4x6p,4x6p,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,5a7b,5a7b,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,5c2h,5c2h,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,uff_converge
+casf2016,5dwr,5dwr,failed,"PreparationError: Receptor chemistry/sanitization failed after topology repair: Explicit valence for atom # 3648 C, 5, is greater than permitted",,parse,receptor_types
+casf2016,5tmn,5tmn,skipped,uff_missing_param,O:degree=1:charge=-1,uff_param,uff_param

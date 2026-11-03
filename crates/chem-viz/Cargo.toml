@@ -1,0 +1,9 @@
+[package]
+name = "chem-viz"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+core-chem = { path = "../core-chem" }
+serde_json = "1"

@@ -1,4 +1,38 @@
+## Молекулярный workflow и поля — 2026-11-02
+
+Добавлены `chem-workflow` и `chem-viz` (workspace: 10 крейтов). Работают DG с контролем
+геометрии циклов, минимизация четырёх термов UFF численными силами, PDBQT, воспроизводимый
+докинг с RMSD-отчётом, классические поля PEOE, RHF-орбитали/плотность/QM ESP/E,
+cube и автономная WebGL-визуализация с диаграммой MO. Команды, результаты и ограничения:
+[docs/molecular-workflow.md](docs/molecular-workflow.md). Докинг: 6/6 на двух малых
+гидрофобных комплексах; это не общая валидация гибкого докинга. Живая сверка полей Psi4
+STO-3G/6-31G* пройдена. Нет inversion UFF, аналитических сил, DFT и подготовки белкового
+протонирования. Ниже сохранён предыдущий отчёт и история; текущий статус имеет приоритет.
+
 # comp-chem
+
+## Проход корректности ядра — 2026-11-02
+
+Текущая реализация и проверяемые границы описаны в `docs/core-correctness.md`.
+Добавлены нормализованные @/@@ и относительные алкеновые конфигурации, сохранение
+при канонизации и DG, checked-диагностика UFF/XS/дескрипторов, все 110 runtime-правил
+Crippen и Gasteiger-Marsili PEOE (12 итераций, отдельные H-заряды).
+Стандартные ключи зарядов теперь MaxPartialCharge/MinPartialCharge без `_approx`.
+Электростатика использует PEOE и требует явных H с координатами.
+Неподдерживаемая химия даёт ChemError в try_* API и NaN в старых f64-обёртках;
+фильтр Lipinski не пропускает такие результаты.
+
+H2O реально проверена через Psi4 1.11 для STO-3G, 6-31G* 5D и 6D: расхождения
+2.59e-8 / 2.01e-9 / 7.06e-9 Ha. Входы, результаты, логи и окружение — reference/qm.
+Независимые RDKit-проверки, source hashes и BSD-лицензия — reference/rdkit.
+Команды воспроизведения — docs/core-correctness.md.
+
+Нет CIP-именования R/S и E/Z по приоритетам, полного sanitization или всех моделей
+стерео/координации. Таблица Crippen полная, её matcher — частный, не общий SMARTS.
+Ниже сохранена история предыдущих реализаций; старые утверждения о потере @/@@,
+отсутствующей алкеновой стереохимии, частичном Crippen, default approximate charges
+и незакрытой живой H2O-сверке заменены результатами этого прохода.
+
 
 Кроссплатформенный (Windows/Linux) Rust-монорепозиторий для вычислительной химии и
 drug design: хемоинформатика, квантовая химия, молекулярная динамика, докинг, AI-скоринг.
@@ -139,17 +173,18 @@ ARCHITECTURE.md, "Что реализовано сейчас"). Всё оста�
 [docs/en/index.html](docs/en/index.html) и `docs/ru/index.html` (+ PDF) — PubChemPy-style
 API-референс (signature → Parameters/Returns/Raises → Notes, карточки на каждую
 функцию/структуру, отдельные "Needs work" callout'ы на известные ограничения) с
-24 проверенными рабочими примерами, покрывает `core-chem` (включая §3.8 Fingerprints/
+27 рабочими примерами, покрывает `core-chem` (включая §3.8 Fingerprints/
 ECFP/Tanimoto/Dice), `chem-io`, `chem-descriptors`, §6 `chem-scoring` (`ScoringFunction`,
 `most_similar`, `consensus_rank`), §7 `docking` (`GridBox`, `Pose`, атом-тайпинг,
-верифицированный `score_pose`, `search_pose` — **только rigid-body часть**) и §8
-`quantum-chem` (`basis`/`integrals`/`scf`, с RHF-примерами на H2/HeH+ и реальным выводом).
-**Документационный долг снова открыт** (2026-10-28): новый крейт `force-field` и
-гибкий докинг (`torsion::TorsionTree`, `search_flexible_pose`, `nrot_correction`) не
-отражены ни в HTML, ни в PDF — следующий проход документации должен добавить §9
-`force-field` и расширить §7 `docking` гибкой частью, той же карточной структурой
-signature → Parameters/Returns/Raises → Notes с "Needs work" callout'ами на атом-
-тайпинг-упрощения.
+верифицированный `score_pose`, `search_pose`, §7.6 гибкий лиганд), §8
+`quantum-chem` (s/p/d/f, 5D/6D и RHF H2/HeH+/H2O), §11 `force-field`, §12
+`chem-conformers`. Проход документации 2026-11-02 отражает все четыре расширения
+в HTML и PDF с ограничениями типизации, стереохимии и верификации.
+§13 — реестр семейств возможностей 32 инструментов из пользовательского списка;
+источник — `docs/library-registry.json`. Это не полный каталог upstream API и не
+утверждение об интеграции. Статусы платформ с неизвестной поддержкой требуют проверки.
+Официальный PySCF требует WSL на Windows, несмотря на запись о прошлой локальной
+численной сверке. Команды регенерации реестра, запуска примеров и PDF — `docs/README.md`.
 
 ## Привычки для этого репозитория
 
@@ -162,3 +197,17 @@ signature → Parameters/Returns/Raises → Notes с "Needs work" callout'ами
   ARCHITECTURE.md, раздел "Статус экосистемы") — не повторяй его заново, если не
   появилась новая причина (например, нужно перепроверить конкретный крейт перед тем,
   как добавить его как зависимость).
+
+<!-- benchmark-integration-status -->
+## Public benchmark and external integration increment
+
+`benchmarks/` prepares receptors through PDBFixer/OpenMM and ligands through RDKit, then invokes the native `benchmark-bridge` binary. Fixed seeds, dependency/source/engine hashes and per-case failures are recorded. Reference coordinates only define the box and evaluation. Results: `BENCHMARK_REPORT.md`; protocol: `benchmarks/README.md`. Native UFF coverage and fixed receptors remain limitations.
+
+`tools/chemistry.py` exposes external descriptor, attributed database, supplied-spectrum analysis, conversion and RDKit force-field adapters. These are not new native Rust implementations. `docs/user-scenarios.json` is executable through `tools/run_scenario.py`; missing models and future scenarios are explicit. See `docs/scenarios-and-descriptors.md`, descriptor/conversion/force-field registries. Preserve native benchmark protocol fingerprints when resuming runs.
+
+<!-- native-coverage-v1 -->
+## Native coverage / physics v1
+
+The baseline is immutable in `benchmarks/results/baseline_v0`; git was dirty, so its source archive and executable hash identify it. Parameter-only redocking is separate from `run_v1`. The native UFF typer adds exactly ten documented coverage cases (five isolated ions, S(VI), three N(+1) environments and resonant O(-1)); no ligand charge neutralization or bonded metal coordination model. Fixed receptor metals retain the existing Vina Met_D scoring.
+
+Default minimization is now 8 SD steps then PR+ nonlinear CG, strong-Wolfe search with Armijo fallback/reset, 2000 steps, both max-component gradient 1e-3 and relative energy-change 1e-8 required. Status is converged/max_steps/stalled. Central differences are evaluated per incident term, with nonfinite checks. See `docs/force-field-registry.json`, `reference/uff/`, and `BENCHMARK_REPORT.md` for measured limitations, including crystal-pose sanity failures. Never change weights using test poses. `benchmarks/compare_runs.py` compares full runs; the 20-real-complex regression checks IEEE754 coordinate/score bytes. Scenario count remains 21; descriptors/GAFF/ML/receptor relaxation are outside this increment.

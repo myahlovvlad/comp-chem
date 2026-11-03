@@ -1,0 +1,26 @@
+{
+  "posebusters": {
+    "record": "https://zenodo.org/records/8278563",
+    "archive_sha256": "495a8f432ee5612c0dfa3cc582829f112bfca3c29dddc2db2c3a8dc7609e721c",
+    "subset_url": "https://github.com/maabuu/posebusters/files/14516485/posebusters_pdb_ccd_ids.txt",
+    "subset_sha256": "a69a7b6b9a5a52531933078ef983e6c069e3a987a1d7a733bd7d72cbe1793de6",
+    "cases": 308
+  },
+  "casf2016": {
+    "url": "https://zenodo.org/records/19218614/files/casf_2016.tar.gz?download=1",
+    "record": "https://zenodo.org/records/19218614",
+    "archive_md5": "daa9cb4088844c28d179f3c1e5e5be3c",
+    "archive_sha256": "18ec111a8c9f6d066cb6d17bd18c2c23c4905c93e64dc42c2f34bd2a4bc20b7a",
+    "ids_sha256": "e81a5057a3db1da84c8a9cce6dc7679a22494f79a275dc33bcf965edc9355865",
+    "extracted_files": 1717,
+    "cases": 285,
+    "license": "CC-BY-4.0 per mirror record; cite DESPOT authors and original CASF/PDBbind",
+    "scope": "Only coreset receptor/ligand inputs. No benchmark_results, docking_decoys or precomputed scores used. Mirror identity recorded; no assertion of bitwise equivalence to the unavailable original PDBbind archive."
+  },
+  "dudez": {
+    "official": "https://dudez.docking.org/",
+    "lists": "https://dudez.docking.org/DUDE-Z-benchmark-grids/",
+    "receptors": "https://dudez.docking.org/DOCKING_GRIDS_AND_POSES/",
+    "note": "DUDE-Z is distinct from legacy DUD-E. List/receptor combination recommended by the official site; all source files hashed in each run manifest."
+  }
+}

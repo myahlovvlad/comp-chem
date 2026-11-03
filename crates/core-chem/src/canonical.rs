@@ -27,7 +27,7 @@
 use std::collections::HashMap;
 
 use crate::mol::MolGraph;
-use crate::types::{AtomId, BondOrder, Element};
+use crate::types::{AtomId, BondOrder, Element, Stereo};
 
 pub fn to_canonical_smiles(mol: &MolGraph) -> String {
     let n = mol.n_atoms();
@@ -55,7 +55,8 @@ fn bond_rank(order: BondOrder) -> u8 {
 
 fn initial_colors(mol: &MolGraph, in_ring: &[bool]) -> Vec<u32> {
     let n = mol.n_atoms();
-    let mut keys: Vec<(u32, u8, i8, bool, u8, bool)> = Vec::with_capacity(n);
+    type AtomInvariant = (u32, u8, i8, bool, u8, bool, Option<u16>);
+    let mut keys: Vec<AtomInvariant> = Vec::with_capacity(n);
     for (id, atom) in mol.atoms() {
         let degree = mol.neighbors(id).count() as u32;
         keys.push((
@@ -65,6 +66,7 @@ fn initial_colors(mol: &MolGraph, in_ring: &[bool]) -> Vec<u32> {
             atom.aromatic,
             mol.hydrogen_count(id),
             in_ring[id.0 as usize],
+            atom.isotope,
         ));
     }
     normalize(&keys)
@@ -89,7 +91,9 @@ fn refine(mol: &MolGraph, colors: &[u32]) -> Vec<u32> {
             let mut neigh: Vec<(u8, u32)> = mol
                 .neighbors(atom)
                 .map(|nb| {
-                    let bond = mol.bond_between(atom, nb).expect("adjacency implies a bond exists");
+                    let bond = mol
+                        .bond_between(atom, nb)
+                        .expect("adjacency implies a bond exists");
                     (bond_rank(bond.order), colors[nb.0 as usize])
                 })
                 .collect();
@@ -135,7 +139,13 @@ pub fn canonical_ranks(mol: &MolGraph) -> Vec<u32> {
         // Give the pivot a key that sorts before everything else, regardless
         // of its old color, so it becomes its own singleton class.
         let keys: Vec<(u8, u32)> = (0..n)
-            .map(|i| if i == pivot { (0u8, 0) } else { (1u8, colors[i]) })
+            .map(|i| {
+                if i == pivot {
+                    (0u8, 0)
+                } else {
+                    (1u8, colors[i])
+                }
+            })
             .collect();
         colors = refine(mol, &normalize(&keys));
     }
@@ -158,14 +168,21 @@ fn needs_bracket(mol: &MolGraph, id: AtomId) -> bool {
         || atom.isotope.is_some()
         || !is_organic_subset(atom.element)
         || mol.implicit_h_by_valence(id) != mol.hydrogen_count(id)
+        || crate::stereo::is_tetrahedral(atom.stereo)
+        || (atom.aromatic && atom.element != Element::C && mol.hydrogen_count(id) > 0)
+        || (atom.element == Element::I && mol.neighbors(id).count() > 1)
 }
 
 fn atom_symbol(element: Element, aromatic: bool) -> String {
     let symbol = element.symbol();
-    if aromatic { symbol.to_ascii_lowercase() } else { symbol.to_string() }
+    if aromatic {
+        symbol.to_ascii_lowercase()
+    } else {
+        symbol.to_string()
+    }
 }
 
-fn write_atom_token(out: &mut String, mol: &MolGraph, id: AtomId) {
+fn write_atom_token(out: &mut String, mol: &MolGraph, id: AtomId, stereo: Stereo) {
     let atom = mol.atom(id);
     if !needs_bracket(mol, id) {
         out.push_str(&atom_symbol(atom.element, atom.aromatic));
@@ -177,6 +194,11 @@ fn write_atom_token(out: &mut String, mol: &MolGraph, id: AtomId) {
         out.push_str(&iso.to_string());
     }
     out.push_str(&atom_symbol(atom.element, atom.aromatic));
+    match stereo {
+        Stereo::TetrahedralAnticlockwise => out.push('@'),
+        Stereo::TetrahedralClockwise => out.push_str("@@"),
+        _ => {}
+    }
     let h = mol.hydrogen_count(id);
     if h > 0 {
         out.push('H');
@@ -219,7 +241,13 @@ fn bond_symbol(order: BondOrder) -> &'static str {
 }
 
 fn write_bond_token(out: &mut String, mol: &MolGraph, a: AtomId, b: AtomId) {
-    let order = mol.bond_between(a, b).expect("edge exists").order;
+    let bond = mol.bond_between(a, b).expect("edge exists");
+    let order = bond.order;
+    if matches!(bond.stereo, Stereo::Forward | Stereo::Backward) {
+        let forward = (bond.stereo == Stereo::Forward) ^ (bond.source != a);
+        out.push(if forward { '/' } else { '\\' });
+        return;
+    }
     if order != default_bond_order(mol, a, b) {
         out.push_str(bond_symbol(order));
     }
@@ -231,8 +259,12 @@ fn is_ring_partner(
     opens_at: &HashMap<u32, Vec<(AtomId, u32)>>,
     closes_at: &HashMap<u32, Vec<(AtomId, u32)>>,
 ) -> bool {
-    opens_at.get(&atom.0).is_some_and(|v| v.iter().any(|&(other, _)| other == nb))
-        || closes_at.get(&atom.0).is_some_and(|v| v.iter().any(|&(other, _)| other == nb))
+    opens_at
+        .get(&atom.0)
+        .is_some_and(|v| v.iter().any(|&(other, _)| other == nb))
+        || closes_at
+            .get(&atom.0)
+            .is_some_and(|v| v.iter().any(|&(other, _)| other == nb))
 }
 
 fn ring_digit_token(digit: u32) -> String {
@@ -270,7 +302,8 @@ fn write_canonical(mol: &MolGraph, ranks: &[u32]) -> String {
         dfs_order.push(root);
         let mut neigh: Vec<AtomId> = mol.neighbors(root).collect();
         neigh.sort_by_key(|a| ranks[a.0 as usize]);
-        let mut stack: Vec<(AtomId, Option<AtomId>, Vec<AtomId>, usize)> = vec![(root, None, neigh, 0)];
+        let mut stack: Vec<(AtomId, Option<AtomId>, Vec<AtomId>, usize)> =
+            vec![(root, None, neigh, 0)];
 
         while let Some(frame) = stack.last_mut() {
             let (atom, parent, neighbors, next) = frame;
@@ -292,7 +325,11 @@ fn write_canonical(mol: &MolGraph, ranks: &[u32]) -> String {
                 let cur = *atom;
                 stack.push((nb, Some(cur), nb_neigh, 0));
             } else {
-                let key = if atom.0 < nb.0 { (atom.0, nb.0) } else { (nb.0, atom.0) };
+                let key = if atom.0 < nb.0 {
+                    (atom.0, nb.0)
+                } else {
+                    (nb.0, atom.0)
+                };
                 ring_digit.entry(key).or_insert(u32::MAX); // placeholder, assigned below
             }
         }
@@ -304,17 +341,29 @@ fn write_canonical(mol: &MolGraph, ranks: &[u32]) -> String {
     // deterministic assignment yields a valid canonical string); `%nn`
     // notation covers the rare molecule with more than 9 rings total.
     let mut remaining_edges: Vec<(u32, u32)> = ring_digit.keys().copied().collect();
-    remaining_edges.sort_by_key(|&(a, b)| pos_of[&a].max(pos_of[&b]));
+    remaining_edges.sort_by_key(|&(a, b)| (pos_of[&a].max(pos_of[&b]), pos_of[&a].min(pos_of[&b])));
     for (digit, (a, b)) in remaining_edges.into_iter().enumerate() {
         let digit = digit as u32 + 1;
-        let (first, second) = if pos_of[&a] < pos_of[&b] { (a, b) } else { (b, a) };
-        opens_at.entry(first).or_default().push((AtomId(second), digit));
-        closes_at.entry(second).or_default().push((AtomId(first), digit));
+        let (first, second) = if pos_of[&a] < pos_of[&b] {
+            (a, b)
+        } else {
+            (b, a)
+        };
+        opens_at
+            .entry(first)
+            .or_default()
+            .push((AtomId(second), digit));
+        closes_at
+            .entry(second)
+            .or_default()
+            .push((AtomId(first), digit));
     }
 
     // Pass 3: emit the string, re-walking the same deterministic spanning
     // forest (same rank-sorted neighbor order, same roots), honoring branch
     // structure via '(' ')' and separating disconnected components with '.'.
+    let directed = crate::stereo::canonical_directions(mol, ranks);
+    let mol = &directed;
     let mut out = String::new();
     let mut first_component = true;
     let mut emitted = vec![false; n];
@@ -327,7 +376,15 @@ fn write_canonical(mol: &MolGraph, ranks: &[u32]) -> String {
             out.push('.');
         }
         first_component = false;
-        emit_subtree(mol, root, ranks, &mut out, &mut emitted, &opens_at, &closes_at);
+        emit_subtree(
+            mol,
+            root,
+            ranks,
+            &mut out,
+            &mut emitted,
+            &opens_at,
+            &closes_at,
+        );
     }
 
     out
@@ -368,7 +425,36 @@ fn emit_subtree(
                 if let Some(p) = parent {
                     write_bond_token(out, mol, p, atom);
                 }
-                write_atom_token(out, mol, atom);
+                let mut order = Vec::new();
+                if let Some(p) = parent {
+                    order.push(p.0);
+                }
+                if mol.hydrogen_count(atom) == 1
+                    && crate::stereo::is_tetrahedral(mol.atom(atom).stereo)
+                {
+                    order.push(u32::MAX);
+                }
+                if let Some(v) = closes_at.get(&atom.0) {
+                    order.extend(v.iter().map(|(a, _)| a.0));
+                }
+                if let Some(v) = opens_at.get(&atom.0) {
+                    order.extend(v.iter().map(|(a, _)| a.0));
+                }
+                let mut kids: Vec<_> = mol
+                    .neighbors(atom)
+                    .filter(|&nb| {
+                        Some(nb) != parent
+                            && !emitted[nb.0 as usize]
+                            && !is_ring_partner(atom, nb, opens_at, closes_at)
+                    })
+                    .collect();
+                kids.sort_by_key(|a| rank_of_atom[a.0 as usize]);
+                order.extend(kids.iter().map(|a| a.0));
+                let mut stereo = mol.atom(atom).stereo;
+                if crate::stereo::odd_permutation(&order) {
+                    stereo = crate::stereo::invert(stereo);
+                }
+                write_atom_token(out, mol, atom, stereo);
                 emitted[atom.0 as usize] = true;
 
                 if let Some(closes) = closes_at.get(&atom.0) {
@@ -451,12 +537,15 @@ mod tests {
         let reparsed = parse_smiles(&a).unwrap();
         assert_eq!(reparsed.n_atoms(), 10);
         assert_eq!(reparsed.n_bonds(), 11); // 10 ring bonds + 1 fused shared bond
-        // Exercises Kekulization: the bridgehead carbons have 3 aromatic
-        // ring bonds each, which the flat 1.5-per-bond approximation alone
-        // would over-count (4.5 > valence 4). `aromaticity::kekule_orders`
-        // resolves them to a real alternating single/double pattern first.
+                                            // Exercises Kekulization: the bridgehead carbons have 3 aromatic
+                                            // ring bonds each, which the flat 1.5-per-bond approximation alone
+                                            // would over-count (4.5 > valence 4). `aromaticity::kekule_orders`
+                                            // resolves them to a real alternating single/double pattern first.
         reparsed.validate().unwrap();
-        let total_h: u32 = reparsed.atoms().map(|(id, _)| reparsed.hydrogen_count(id) as u32).sum();
+        let total_h: u32 = reparsed
+            .atoms()
+            .map(|(id, _)| reparsed.hydrogen_count(id) as u32)
+            .sum();
         assert_eq!(total_h, 8); // naphthalene = C10H8
     }
 
@@ -473,16 +562,36 @@ mod tests {
 
     #[test]
     fn canonical_output_reparses_to_the_same_molecule() {
-        for smiles in ["CC(=O)Oc1ccccc1C(=O)O", "c1ccccc1", "CCO", "[NH4+]", "C%10CCCCC%10"] {
+        for smiles in [
+            "CC(=O)Oc1ccccc1C(=O)O",
+            "c1ccccc1",
+            "CCO",
+            "[NH4+]",
+            "C%10CCCCC%10",
+        ] {
             let original = parse_smiles(smiles).unwrap();
             let canonical = to_canonical_smiles(&original);
             let reparsed = parse_smiles(&canonical).unwrap_or_else(|e| {
                 panic!("canonical form {canonical:?} of {smiles:?} failed to reparse: {e}")
             });
-            assert_eq!(original.n_atoms(), reparsed.n_atoms(), "atom count mismatch for {smiles}");
-            assert_eq!(original.n_bonds(), reparsed.n_bonds(), "bond count mismatch for {smiles}");
-            let h_orig: u32 = original.atoms().map(|(id, _)| original.hydrogen_count(id) as u32).sum();
-            let h_reparsed: u32 = reparsed.atoms().map(|(id, _)| reparsed.hydrogen_count(id) as u32).sum();
+            assert_eq!(
+                original.n_atoms(),
+                reparsed.n_atoms(),
+                "atom count mismatch for {smiles}"
+            );
+            assert_eq!(
+                original.n_bonds(),
+                reparsed.n_bonds(),
+                "bond count mismatch for {smiles}"
+            );
+            let h_orig: u32 = original
+                .atoms()
+                .map(|(id, _)| original.hydrogen_count(id) as u32)
+                .sum();
+            let h_reparsed: u32 = reparsed
+                .atoms()
+                .map(|(id, _)| reparsed.hydrogen_count(id) as u32)
+                .sum();
             assert_eq!(h_orig, h_reparsed, "H count mismatch for {smiles}");
         }
     }

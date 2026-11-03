@@ -1,0 +1,14 @@
+{
+  "cases": 20,
+  "source_run": "benchmarks\\results",
+  "within_0_3A": 13,
+  "failed": 0,
+  "optimizer_status_counts": {
+    "converged": 19,
+    "max_steps": 1,
+    "stalled": 0
+  },
+  "engine_sha256": "4e25c4f1d9e1b5564edd04f9f57592b03197f813f2f1bf60a60d682e73bb97be",
+  "selection": "Hash-selected computed cases; no outcome selection",
+  "scope": "Isolated ligand UFF minimization of reference for evaluation only. Crystal contacts and inversion terms are absent; a failed threshold remains a failed sanity check."
+}

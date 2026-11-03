@@ -1,4 +1,4 @@
-<title>comp-chem: core-chem и chem-io</title>
+<title>comp-chem: справочник API / RU</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
@@ -90,13 +90,23 @@
   .lang-switch { float: right; font-size: 0.95rem; }
   hr { border: none; border-top: 1px solid var(--code-border); margin: 3rem 0 1rem; }
   footer { color: var(--muted); font-size: 0.85rem; }
-</style>
+@media print {
+      @page { size: A4; margin: 16mm; }
+      .page { max-width: none; padding: 0; }
+      pre { white-space: pre-wrap; overflow-wrap: anywhere; break-inside: avoid; }
+      pre code { white-space: pre-wrap; }
+      code { overflow-wrap: anywhere; }
+      h2, h3, dt, .sig { break-after: avoid; }
+      tr { break-inside: avoid; }
+      .lang-switch { display: none; }
+    }
+    </style>
 
 <div class="page">
 
 <div class="lang-switch"><a href="../en/index.html">English version</a></div>
 <h1>comp-chem</h1>
-<p class="subtitle">Справочник по API крейтов <code>core-chem</code>, <code>chem-io</code>, <code>chem-descriptors</code>, <code>chem-scoring</code>, <code>docking</code> и <code>quantum-chem</code></p>
+<p class="subtitle">Справочник по API крейтов <code>core-chem</code>, <code>chem-io</code>, <code>chem-descriptors</code>, <code>chem-scoring</code>, <code>docking</code> и <code>quantum-chem</code>, <code>force-field</code>, <code>chem-conformers</code>, <code>chem-viz</code>, <code>chem-workflow</code></p>
 
 <div class="toc">
 <strong>Содержание</strong>
@@ -147,18 +157,28 @@
       <li><a href="#dk-pose">7.2 <code>Pose</code></a></li>
       <li><a href="#dk-atomtype">7.3 Типизация атомов</a></li>
       <li><a href="#dk-scoring">7.4 Скоринг</a></li>
-      <li><a href="#dk-search">7.5 Поиск позы</a></li>
+      <li><a href="#dk-flexible">7.6 Гибкий лиганд</a></li>
+<li><a href="#dk-search">7.5 Поиск позы</a></li>
     </ul>
   </li>
   <li><a href="#quantum-chem">8. Справочник <code>quantum-chem</code>
     <ul>
       <li><a href="#qc-basis">8.1 Базисные функции</a></li>
       <li><a href="#qc-integrals">8.2 Интегралы</a></li>
-      <li><a href="#qc-scf">8.3 SCF</a></li>
+      <li><a href="#qc-shells">8.4 s/p/d/f / 5D/6D</a></li>
+<li><a href="#qc-scf">8.3 SCF</a></li>
     </ul>
   </li>
-  <li><a href="#examples">9. Примеры использования</a></li>
-  <li><a href="#limitations">10. Указатель известных ограничений</a></li>
+
+<li><a href="#examples">9. Примеры использования</a></li>
+<li><a href="#limitations">10. Указатель известных ограничений</a></li>
+<li><a href="#force-field">11. <code>force-field</code></a></li>
+<li><a href="#chem-conformers">12. <code>chem-conformers</code></a></li>
+<li><a href="#library-registry">13. Реестр библиотек</a></li>
+<li><a href="#molecular-workflow">15. Молекулярный workflow, PDBQT и докинг</a></li>
+<li><a href="#molecular-fields">16. Электростатические поля, плотность и орбитали</a></li>
+<li><a href="#core-correctness">14. Корректность ядра</a></li>
+<li><a href="#integration-workflows">17. РџСѓР±Р»РёС‡РЅС‹Рµ benchmark, СЃС†РµРЅР°СЂРёРё Рё РґРµСЃРєСЂРёРїС‚РѕСЂС‹</a></li>
 </ul>
 </div>
 
@@ -167,8 +187,7 @@
 <code>comp-chem</code> — кроссплатформенный (Windows/Linux) Rust-репозиторий для
 вычислительной химии и drug design. Строится инкрементально: каждая подзадача
 (хемоинформатика, квантовая химия, молекулярная динамика, докинг, AI-скоринг) получает
-собственный крейт по готовности реализации. На сегодня существует три крейта, которым
-посвящён этот документ:
+собственный крейт по готовности реализации. На сегодня существует восемь крейтов, которым посвящён этот документ:
 </p>
 <ul>
   <li><code>core-chem</code> — хемоинформатические типы и алгоритмы: таблица элементов,
@@ -179,7 +198,7 @@
   <li><code>chem-descriptors</code> — молекулярные дескрипторы на <code>MolGraph</code>:
     структурные счётчики, TPSA, LogP, частичные заряды, радиус инерции, правило пяти
     Липинского.</li>
-</ul>
+<li><code>chem-scoring</code> — similarity / consensus ranking.</li><li><code>docking</code> — rigid / flexible ligand search.</li><li><code>quantum-chem</code> — RHF / Gaussian integrals.</li><li><code>force-field</code> — UFF.</li><li><code>chem-conformers</code> — classical Distance Geometry.</li></ul>
 
 <h3>Стратегия: использовать зрелые крейты, писать то, чего не хватает</h3>
 <p>
@@ -331,13 +350,8 @@ cargo fmt --all</code></pre>
 </dl>
 </div>
 
-<div class="api">
-<p class="sig"><code>enum Stereo { None, Up, Down, Unspecified }</code></p>
-<p class="desc">Маркер стереохимии на уровне связи или атома.</p>
-<dl class="meta">
-<dt>Варианты</dt><dd><code>None</code>, <code>Up</code>, <code>Down</code>, <code>Unspecified</code>.</dd>
-</dl>
-<div class="todo"><span class="todo-label">Требует доработки</span>Символы направления связи SMILES (<code>/</code> <code>\</code>) и флаг хиральности (<code>@</code>/<code>@@</code>) разбираются и сохраняются позиционно функцией <code>parse_smiles</code>, но не преобразуются в дескрипторы E/Z или тетраэдрической стереохимии. <code>Stereo</code> хранит только исходный маркер.</div>
+<div class="api"><p class="sig"><code>enum Stereo { None, Up, Down, Unspecified, TetrahedralAnticlockwise, TetrahedralClockwise, Forward, Backward }</code></p><p>Тетраэдральная чётность нормализована относительно соседей по возрастанию AtomId; виртуальный H последний. Up/Down — MDL wedge; Forward/Backward — направление slash от source к target. Это не CIP R/S. Относительная конфигурация алкенов хранится отдельно через DoubleBondStereo.</p></div>
+
 </div>
 
 <div class="api">
@@ -528,7 +542,7 @@ cargo fmt --all</code></pre>
 </dl>
 </div>
 
-<div class="todo"><span class="todo-label">Исправлено</span>Внутренняя функция <code>charge_delta</code> (используется <code>hydrogen_count</code>, <code>implicit_h_by_valence</code> и <code>validate</code>) ранее применяла противоположный знак для кислорода, серы и галогенов: катион терял связь, а анион приобретал — для этих элементов. По определению формального заряда катион приобретает одну связь, а анион теряет одну — равномерно для любого элемента со своей валентностью по умолчанию. <code>C[O+]</code> теперь корректно получает 2 неявных водорода (всего 3 связи, как у H3O+) вместо 0; <code>[Cl-]</code> теперь корректно получает 0 неявных водородов (0 связей, как у Cl-) вместо 2. Азот и фосфор этой ошибкой не затрагивались (были корректны и раньше). Рабочий пример: §9.18.</div>
+<div class="todo"><span class="todo-label">Исправлено</span>Внутренняя функция <code>charge_delta</code> (используется <code>hydrogen_count</code>, <code>implicit_h_by_valence</code> и <code>validate</code>) ранее применяла противоположный знак для кислорода, серы и галогенов: катион терял связь, а анион приобретал — для этих элементов. По определению формального заряда катион приобретает одну связь, а анион теряет одну — равномерно для любого элемента со своей валентностью по умолчанию. <code>C[OH2+]</code> теперь корректно получает 2 явно заданных водорода (всего 3 связи, как у H3O+) вместо 0; <code>[Cl-]</code> теперь корректно получает 0 неявных водородов (0 связей, как у Cl-) вместо 2. Азот и фосфор этой ошибкой не затрагивались (были корректны и раньше). Рабочий пример: §9.18.</div>
 
 <h3 id="cc-smiles">3.3 SMILES-ридер</h3>
 
@@ -541,7 +555,7 @@ cargo fmt --all</code></pre>
 <dt>Ошибки</dt><dd><code>ChemError::Parse</code> — несбалансированные <code>(</code>/<code>)</code>, незакрытая ring-связь, неизвестный символ элемента, некорректные цифры изотопа/заряда/числа H, символ связи без предшествующего атома либо пустая входная строка.</dd>
 <dt>Примечания</dt><dd>Поддерживает organic subset (<code>B C N O P S F Cl Br I</code> алифатические, <code>b c n o p s</code> ароматические), bracket-атомы (изотоп, заряд, явное число H), ветвления и ring closures (однозначные цифры и двухзначные <code>%nn</code>).</dd>
 </dl>
-<div class="todo"><span class="todo-label">Требует доработки</span>Wildcard-атом SMILES <code>*</code> и синтаксис SMARTS не поддерживаются. Символы направления связи (<code>/</code> <code>\</code>) и флаг хиральности (<code>@</code>/<code>@@</code>) считываются, но не порождают дескриптор стереохимии (см. <code>Stereo</code>, §3.1).</div>
+<div class="todo">Поддерживаются @/@@ и определённые slash-конфигурации алкенов с сохранением при канонизации и DG. CIP R/S, автоматическое именование E/Z по CIP-приоритетам, расширенные stereo-классы и wildcard/SMARTS не реализованы. Неполная или противоречивая directional-запись отклоняется.</div>
 </div>
 
 <h3 id="cc-canonical">3.4 Канонический SMILES</h3>
@@ -632,9 +646,9 @@ cargo fmt --all</code></pre>
 
 <h3 id="cc-geometry">3.7 3D-геометрия и конформеры</h3>
 <p>
-Хранение 3D-координат, размещённое поверх топологии <code>MolGraph</code>. В этом
-репозитории нет функции, порождающей конформеры; каждый конформер сейчас происходит из
-файла структуры, прочитанного через <code>chem-io</code>.
+Хранение 3D-координат поверх топологии <code>MolGraph</code>. Конформеры можно
+прочитать через <code>chem-io</code> или сгенерировать из топологии в
+<code>chem-conformers</code> (<a href="#chem-conformers">§12</a>).
 </p>
 
 <div class="api">
@@ -924,8 +938,8 @@ cargo fmt --all</code></pre>
 <table>
 <tr><th>Модуль</th><th>Статус</th></tr>
 <tr><td><code>tpsa</code> (§5.3)</td><td>Полная таблица вкладов переписана из эталонного исходника RDKit.</td></tr>
-<tr><td><code>crippen</code> (§5.4)</td><td>Значения переписаны из эталонного исходника RDKit; применены к подмножеству типов атомов эталонного алгоритма (см. §5.4).</td></tr>
-<tr><td><code>charges</code> (§5.5)</td><td>Не проверено по опубликованной таблице параметров (см. §5.5).</td></tr>
+<tr><td><code>crippen</code> (§5.4)</td><td>Полная встроенная таблица RDKit: 110 упорядоченных правил; неподдерживаемые атомы диагностируются.</td></tr>
+<tr><td><code>charges</code> (§5.5)</td><td>Gasteiger-Marsili PEOE: параметры и алгоритм из RDKit; старый _approx API сохранён отдельно.</td></tr>
 </table>
 
 <h3 id="cd-registry">5.1 Трейт <code>Descriptor</code> и <code>DescriptorRegistry</code></h3>
@@ -978,7 +992,7 @@ cargo fmt --all</code></pre>
 <p class="desc">Запускает все зарегистрированные дескрипторы на <code>mol</code>.</p>
 <dl class="meta">
 <dt>Параметры</dt><dd><code>mol</code> (<code>&amp;MolGraph</code>) — молекула для вычисления.</dd>
-<dt>Возвращает</dt><dd><code>HashMap&lt;&amp;'static str, f64&gt;</code> — с ключом по <code>.name()</code> каждого дескриптора, например <code>"MolWt"</code>, <code>"TPSA"</code>, <code>"MaxPartialCharge_approx"</code>.</dd>
+<dt>Возвращает</dt><dd><code>HashMap&lt;&amp;'static str, f64&gt;</code> — с ключом по <code>.name()</code> каждого дескриптора, например <code>"MolWt"</code>, <code>"TPSA"</code>, <code>"MaxPartialCharge"</code>.</dd>
 <dt>Ошибки</dt><dd>Нет (отдельные дескрипторы, не способные вычислить значение, возвращают <code>f64::NAN</code> вместо ошибки; см. <code>RadiusOfGyration</code>, §5.6).</dd>
 </dl>
 </div>
@@ -1035,14 +1049,8 @@ cargo fmt --all</code></pre>
 </dl>
 </div>
 
-<div class="api">
-<p class="sig"><code>struct MaxPartialCharge;</code> — имя <code>"MaxPartialCharge_approx"</code> &middot; <code>struct MinPartialCharge;</code> — имя <code>"MinPartialCharge_approx"</code></p>
-<p class="desc">Наибольшее или наименьшее значение из <code>partial_charges_approx</code> (§5.5).</p>
-<dl class="meta">
-<dt>compute(mol)</dt><dd><code>f64</code> — <code>max</code>/<code>min</code> по <code>partial_charges_approx(mol)</code>.</dd>
-<dt>Примечания</dt><dd>Окончание <code>_approx</code> в зарегистрированном имени отражает статус проверки из §5.5.</dd>
-</dl>
-</div>
+<div class="api"><p class="sig"><code>MaxPartialCharge; MinPartialCharge</code></p><p>Ключи реестра MaxPartialCharge / MinPartialCharge, без суффикса _approx. Максимум/минимум по PEOE-зарядам атомов графа. Заряды неявных H возвращаются отдельно и в экстремумы не включаются. try_compute возвращает ChemResult; compute возвращает NaN при ошибке.</p></div>
+
 
 <h3 id="cd-tpsa">5.3 TPSA (модуль <code>tpsa</code>)</h3>
 <p>
@@ -1074,54 +1082,10 @@ cargo fmt --all</code></pre>
 <p>Источник: P. Ertl, B. Rohde, P. Selzer, <em>J. Med. Chem.</em> 43, 3714&ndash;3717 (2000). Рабочий пример: §9.14 (аспирин, 63.60 Å²).</p>
 </div>
 
-<h3 id="cd-logp">5.4 LogP / Crippen (модуль <code>crippen</code>)</h3>
-<p>
-Эталонный метод Wildman-Crippen классифицирует каждый атом, включая водороды, через
-примерно 110 упорядоченных SMARTS-шаблонов (первое совпадение выигрывает) и суммирует
-вклады. Этот модуль реализует типы атомов, выражаемые через локальные проверки
-элемента/порядка связи/ароматичности/заряда — амины, спирты, эфиры, карбонилы,
-ароматика, галогены, фосфор, сера — покрывая примерно половину эталонной таблицы типов
-атомов. Типы атомов за пределами этого подмножества получают собственное
-значение-заглушку эталонной таблицы для своего элемента (<code>CS</code>/<code>NS</code>/
-<code>OS</code>/<code>HS</code> в эталонном исходнике) — тот же запасной вариант, к
-которому приходит собственный проход эталонного алгоритма по принципу «первое
-совпадение», если не сработал более специфичный шаблон. И специфичные значения, и
-значения-заглушки переписаны из эталонного исходника RDKit (<code>Crippen.cpp</code>).
-</p>
-
-<div class="api">
-<p class="sig"><code>struct MolLogP;</code> — имя <code>"MolLogP"</code></p>
-<p class="desc">Обёртка <code>Descriptor</code> над <code>calc_logp</code>.</p>
-<dl class="meta">
-<dt>compute(mol)</dt><dd><code>f64</code> — то же значение, что <code>calc_logp(mol)</code>.</dd>
-</dl>
-</div>
-
-<div class="api">
-<p class="sig"><code>fn calc_logp(mol: &amp;MolGraph) -&gt; f64</code></p>
-<p class="desc">Непосредственно вычисляет LogP.</p>
-<dl class="meta">
-<dt>Параметры</dt><dd><code>mol</code> (<code>&amp;MolGraph</code>) — молекула для вычисления.</dd>
-<dt>Возвращает</dt><dd><code>f64</code> — сумма вкладов Wildman-Crippen по каждому атому, включая водороды.</dd>
-<dt>Ошибки</dt><dd>Нет.</dd>
-</dl>
-<p>Источник: S. A. Wildman, G. M. Crippen, <em>J. Chem. Inf. Comput. Sci.</em> 39, 868&ndash;873 (1999).</p>
-<div class="todo"><span class="todo-label">Требует доработки</span>Типы атомов за пределами описанного выше подмножества локальных проверок получают обобщённое значение-заглушку эталонной таблицы для своего элемента, а не специфичное значение, которое выбрал бы полный алгоритм из 110 шаблонов. Это касается любого атома, чья корректная классификация зависит от подструктуры на расстоянии двух и более связей (например, личность заместителя в ароматическом кольце, карбонил, фланкированный гетероатомом).</div>
-</div>
-
-<h3 id="cd-charges">5.5 Частичные заряды (модуль <code>charges</code>)</h3>
-
-<div class="api">
-<p class="sig"><code>fn partial_charges_approx(mol: &amp;MolGraph) -&gt; Vec&lt;f64&gt;</code></p>
-<p class="desc">Приближённые частичные заряды атомов через итеративное уравнивание электроотрицательности.</p>
-<dl class="meta">
-<dt>Параметры</dt><dd><code>mol</code> (<code>&amp;MolGraph</code>) — молекула для вычисления.</dd>
-<dt>Возвращает</dt><dd><code>Vec&lt;f64&gt;</code> — один заряд на атом, в том же порядке, что <code>mol.atoms()</code>. Шесть итераций, каждая переносит заряд между связанными атомами пропорционально разности электроотрицательностей Полинга, с коэффициентом затухания, уменьшающимся вдвое каждый круг, начиная с формального заряда каждого атома.</dd>
-<dt>Ошибки</dt><dd>Нет.</dd>
-</dl>
-<div class="todo"><span class="todo-label">Требует доработки</span>Эта функция не проверена по опубликованной таблице параметров PEOE Gasteiger-Marsili. Метод Gasteiger-Marsili использует квадратичные коэффициенты по типу гибридизации (sp3-, sp2- и ароматический углерод имеют разные опубликованные значения); эта функция использует электроотрицательности Полинга на уровне элемента в цикле переноса заряда, по форме похожем на Gasteiger-Marsili, с константой переноса 0.15, не являющейся опубликованным значением. Относитесь к результату как к относительному ранжированию атомов внутри одной молекулы, а не как к абсолютной величине заряда.</div>
-</div>
-
+<h3 id="cd-logp">5.4 LogP / Crippen</h3><div class="api"><p class="sig"><code>try_calc_logp(mol: &amp;MolGraph) -&gt; ChemResult&lt;f64&gt;; calc_logp(mol: &amp;MolGraph) -&gt; f64</code></p><p>Полная таблица 110 правил из Crippen.cpp, включая порядок первого совпадения и типы H. Data/Crippen.txt содержит две отличающиеся H2-строки, поэтому используется встроенная runtime-таблица. Параметры, BSD-лицензия и SHA источников сохранены в reference/rdkit. try_calc_logp диагностирует отсутствующие в таблице атомы; calc_logp возвращает NaN. Вычисляется сумма вкладов, единицы LogP безразмерные. Требуются корректные валентности и aromatic-флаги графа; обычные 5-/6-кольца нормализуются из Kekule-записи, но общего RDKit-подобного sanitization нет.</p></div>
+<div class="api"><p class="sig"><code>crippen::atom_contributions(mol: &amp;MolGraph) -&gt; ChemResult&lt;Vec&lt;CrippenContribution&gt;&gt;</code></p><p>CrippenContribution { atom: AtomId, atom_type: &'static str, logp: f64 }. Сначала исходные атомы, затем материализованные H. Это частный matcher грамматики таблицы, не публичный SMARTS-движок.</p></div>
+<h3 id="cd-charges">5.5 Gasteiger-Marsili PEOE</h3><div class="api"><p class="sig"><code>gasteiger_charges(mol: &amp;MolGraph) -&gt; ChemResult&lt;GasteigerCharges&gt;</code></p><p>12 итераций PEOE с квадратичными коэффициентами по типу атома, распределением формального заряда по сопряжённым 1-3-партнёрам и параметром H 20.02. GasteigerCharges { atoms: Vec&lt;f64&gt;, hydrogens: Vec&lt;f64&gt; }: второй вектор содержит суммарный заряд H, отсутствующих в графе, для каждого родительского атома. Сумма обоих векторов сохраняет формальный заряд. Нет параметров — ChemError::UnsupportedAtomType; нет carbon fallback.</p></div>
+<div class="api"><p class="sig"><code>gasteiger::gasteiger_charges_with_iterations(mol: &amp;MolGraph, iterations: usize) -&gt; ChemResult&lt;GasteigerCharges&gt;</code></p><p>iterations: 1..=1000. Все заряды — в единицах заряда электрона. partial_charges_approx оставлен как историческая эвристика; default-дескрипторы и электростатика его больше не используют.</p></div>
 <h3 id="cd-rog">5.6 Радиус инерции (модуль <code>geometric</code>)</h3>
 
 <div class="api">
@@ -1158,7 +1122,7 @@ cargo fmt --all</code></pre>
 <dt>Параметры</dt><dd><code>mol</code> (<code>&amp;MolGraph</code>) — молекула для вычисления.</dd>
 <dt>Возвращает</dt><dd><code>RuleOfFive</code> — <code>violations</code> увеличивается на 1 за каждый превышенный порог: <code>mol_wt &gt; 500.0</code>, <code>hbd &gt; 5.0</code>, <code>hba &gt; 10.0</code>, <code>log_p &gt; 5.0</code>.</dd>
 <dt>Ошибки</dt><dd>Нет.</dd>
-<dt>Примечания</dt><dd><code>log_p</code> наследует частичное покрытие типов атомов <code>MolLogP</code> (§5.4).</dd>
+<dt>Примечания</dt><dd><code>log_p</code> использует полную таблицу Crippen; try_evaluate возвращает диагностику, evaluate — NaN и violations=255 при неподдерживаемой химии; passes() возвращает false.</dd>
 </dl>
 </div>
 
@@ -1273,13 +1237,7 @@ cargo fmt --all</code></pre>
 </div>
 
 <h2 id="docking">7. Справочник <code>docking</code></h2>
-<p>
-Жёсткий (rigid-body) молекулярный докинг: сетка связывающего сайта, типизация атомов и
-эмпирическая скоринговая функция AutoDock Vina, поиск позы методом симулированного
-отжига. Область действия: жёсткий рецептор, жёсткий лиганд — 3 трансляционные + 3
-вращательные степени свободы. Нет гибкости торсий лиганда и нет гибкости боковых цепей
-рецептора (см. §10).
-</p>
+<p>Докинг с жёстким рецептором: жёсткий или гибкий лиганд, Vina-подобный попарный скоринг и симулированный отжиг. Гибкий поиск добавляет торсионные углы к шести степеням свободы позы. Подготовка PDBQT добавлена в §15; гибкого рецептора и раскрытия макроциклов нет.</p>
 
 <h3 id="dk-grid">7.1 <code>GridBox</code></h3>
 <div class="api">
@@ -1401,7 +1359,7 @@ cargo fmt --all</code></pre>
 <dt>Возвращает</dt><dd><code>DockingAtomType</code> — металл (Na, Mg, K, Ca, Mn, Fe, Co, Ni, Cu, Zn, Cd, Hg, U) всегда <code>Donor</code> (проверено: <code>Met_D</code> у Vina). Иначе: N/O — <code>DonorAcceptor</code>, если у него есть хотя бы один водород, <code>Acceptor</code> — если нет. Углерод без соседей N/O/P/S, либо галоген (F/Cl/Br/I), — <code>Hydrophobic</code>. Всё остальное, включая весь S и P, — <code>Other</code>.</dd>
 <dt>Ошибки</dt><dd>Нет.</dd>
 </dl>
-<div class="todo"><span class="todo-label">Требует доработки</span>Классификация донор/акцептор аппроксимирована как «любой N/O — потенциальный акцептор» и «любой N/O/металл с хотя бы одним водородом — донор». Настоящая Vina вместо этого считывает это из вышестоящих типов атомов PDBQT (<code>NA</code>/<code>OA</code> против обычных <code>N</code>/<code>O</code>, и явного типа полярного водорода <code>HD</code>), назначаемых AutoDockTools/Meeko при подготовке лиганда — этап предобработки, которого у этого крейта нет. Приближение разрешающее: настоящая Vina исключает некоторые N/O из статуса акцептора (например, некоторые амидные или ароматические азоты), которые этот классификатор допускает. Это отдельный факт от проверенных радиусов и исключения серы/фосфора, описанных выше, которые не являются приближениями.</div>
+<div class="todo">Классификатор учитывает подготовленные метаданные N/NA и O/OA. Без них сохраняется разрешающая топологическая аппроксимация. Протонирование рецептора не выполняется.</div>
 </div>
 <div class="api">
 <p class="sig"><code>fn vdw_radius(element: Element) -&gt; f64</code></p>
@@ -1460,14 +1418,7 @@ cargo fmt --all</code></pre>
 <li><code>hydrophobic(d)</code>: <code>1</code>, если <code>d &lt;= 0.5</code>, <code>0</code>, если <code>d &gt;= 1.5</code>, линейная рампа между — только когда оба атома типизированы как <code>Hydrophobic</code></li>
 <li><code>hbond(d)</code>: <code>1</code>, если <code>d &lt;= -0.7</code>, <code>0</code>, если <code>d &gt;= 0.0</code>, линейная рампа между — только для пары <code>Donor</code>/<code>Acceptor</code></li>
 </ul>
-Это реализует только необработанную взвешенную попарную сумму — ровно то, до чего
-сводится сама Vina для полностью жёсткого докинга (ноль вращаемых связей). Поправка
-«Nrot» у Vina делит сумму на <code>1 + 0.05846 * N_tors</code>, что равно <code>1</code>
-(не действует) при <code>N_tors = 0</code>; здесь она опущена, поскольку у этого крейта
-нет торсий лиганда для подсчёта, а не потому, что её забыли добавить. Член-«клей» для
-макроциклов (пары псевдоатомов, отсечка 20 Å) также опущен как неприменимый за пределами
-функции раскрытия макроциклических колец Vina.
-</dd>
+<code>score_pose</code> возвращает межмолекулярную попарную сумму. <code>search_flexible_pose</code> умножает её на <code>nrot_correction(N_tors) = 1 / (1 + 0.05846 * N_tors)</code> и добавляет внутримолекулярную энергию UFF. Это отличается от составного inter+intra-baseline скоринга настоящего Vina. При N_tors=0 поправка равна 1. Macrocycle glue не реализован.</dd>
 </dl>
 </div>
 
@@ -1513,46 +1464,29 @@ cargo fmt --all</code></pre>
 </dl>
 </div>
 
-<h2 id="quantum-chem">8. Справочник <code>quantum-chem</code></h2>
-<p>
-Жёсткий (restricted, closed-shell) метод Хартри-Фока над s-типными сжатыми гауссовыми
-базисными функциями. Область действия, намеренно: только s-типные базисные функции
-(покрывает 1s-оболочку H/He в STO-3G, но не 2p-оболочку, нужную для O/N/C/F — p-типные
-интегралы — отдельная, более крупная работа, пока не реализованная); только
-закрыто-оболочечный (restricted) вариант (чётное число электронов; нет UHF/ROHF); только
-энергия в одной точке — нет оптимизации геометрии, нет частот, нет post-HF (MP2/CCSD),
-нет DFT.
-</p>
-<p>
-Формулы интегралов и процедура SCF следуют стандартному выводу у Szabo &amp; Ostlund,
-<em>Modern Quantum Chemistry</em>. Помимо проверок самосогласованности (самоперекрытие
-нормированной базисной функции должно равняться ровно 1.0), результаты сквозной цепочки
-проверены по независимо опубликованным эталонным полным энергиям: H2 при R=1.4 bohr
-совпадает с опубликованной реализацией HF/STO-3G с нуля с точностью до 1 микрохартри, а
-HeH+ при R=1.4632 bohr совпадает со стандартным-базисным эталоном, независимо
-воспроизведённым PySCF и Spartan Student Edition (рабочие примеры: §9.23, §9.24).
-Поскольку RHF при фиксированной геометрии и базисе не имеет свободы реализации — любая
-корректная реализация сходится к одному и тому же математическому ответу — совпадение с
-любым из опубликованных эталонов с такой точностью является свидетельством совпадения с
-обоими, хотя ни NWChem, ни PySCF, ни GAMESS не были запущены локально для этой проверки
-(см. §10).
-</p>
-<div class="todo"><span class="todo-label">Требует доработки</span>Реализованы только s-типные базисные функции. Это покрывает 1s-оболочку H и He в STO-3G, но не 2p-оболочку, нужную любому атому O/N/C/F — H2O и любая система, содержащая более тяжёлый атом основной группы, пока не может быть рассчитана этим крейтом. p-типные интегралы (учитывающие угловой момент гауссовы интегралы через разложение Эрмита или схему Макмурчи-Дэвидсона) — отдельная, более крупная работа.</div>
-<div class="todo"><span class="todo-label">Требует доработки</span>Результаты сквозной цепочки проверены по независимо опубликованным эталонным энергиям (выше), но не по живому локальному запуску NWChem, PySCF или GAMESS — ни один из трёх не был запущен на этой машине для данной проверки; сборка wheel-пакета PySCF локально не удалась из-за отсутствия библиотеки BLAS. RHF при фиксированной геометрии и базисе не имеет свободы реализации, так что совпадение с проверенным опубликованным эталоном с такой точностью — сильное свидетельство совпадения и с этими инструментами, но это не было подтверждено напрямую живым запуском ни одного из них.</div>
+<h3 id="dk-flexible">7.6 Гибкий лиганд</h3>
+<div class="api"><p class="sig"><code>TorsionTree::build(mol: &amp;MolGraph) -&gt; TorsionTree</code></p><p class="desc">Дерево вращаемых связей, корень — атом 0.</p><dl class="meta"><dt>Параметры</dt><dd><code>mol</code>: связный граф лиганда.</dd><dt>Возвращает</dt><dd><code>TorsionTree</code>; <code>n_torsions() -&gt; usize</code>; <code>bonds() -&gt; &amp;[RotatableBond]</code>.</dd><dt>Ошибки / предусловия</dt><dd>Result не возвращается; не валидирует связность.</dd><dt>Примечания</dt><dd>RotatableBond { near: AtomId, far: AtomId }; связи применяются от корня к листьям, включая вложенные поддеревья.</dd></dl></div>
+<div class="api"><p class="sig"><code>TorsionTree::apply(&amp;self, base: &amp;[Vec3], angles: &amp;[f64]) -&gt; Vec&lt;Vec3&gt;</code></p><p class="desc">Торсионное преобразование координат.</p><dl class="meta"><dt>Параметры</dt><dd><code>base</code>: Å; <code>angles</code>: радианы, по одному на связь.</dd><dt>Возвращает</dt><dd><code>Vec&lt;Vec3&gt;</code>, новые координаты.</dd><dt>Ошибки / предусловия</dt><dd>Panic: неверное число углов или недостаточно координат.</dd><dt>Примечания</dt><dd>Angles отсчитываются от base, накопления поворотов между вызовами нет.</dd></dl></div>
+<div class="api"><p class="sig"><code>FlexibleLigand::new(mol: &amp;&#x27;a MolGraph, base_coords: Vec&lt;Vec3&gt;) -&gt; FlexibleLigand&lt;&#x27;a&gt;</code></p><p class="desc">Лиганд с базовой геометрией и деревом торсий.</p><dl class="meta"><dt>Параметры</dt><dd><code>mol</code>, <code>base_coords</code> (Å, индексация графа).</dd><dt>Возвращает</dt><dd><code>FlexibleLigand</code>; <code>flexed_coords(&amp;self, angles: &amp;[f64]) -&gt; Vec&lt;Vec3&gt;</code>.</dd><dt>Ошибки / предусловия</dt><dd>Result не возвращается; размер координат обязан соответствовать графу.</dd><dt>Примечания</dt><dd>Fields: mol, base_coords, torsion_tree.</dd></dl></div>
+<div class="api"><p class="sig"><code>search_flexible_pose(receptor: &amp;MolGraph, receptor_coords: &amp;[Vec3], ligand: &amp;FlexibleLigand, grid: &amp;GridBox, weights: &amp;ScoreWeights, config: &amp;SearchConfig, rng: &amp;mut impl Rng) -&gt; FlexibleDockingResult</code></p><p class="desc">Совместный поиск позы и торсий.</p><dl class="meta"><dt>Параметры</dt><dd>Å / радианы; рецептор фиксирован; конфигурация как в §7.5.</dd><dt>Возвращает</dt><dd><code>FlexibleDockingResult { pose: Pose, torsions: Vec&lt;f64&gt;, score: f64 }</code>.</dd><dt>Ошибки / предусловия</dt><dd>Result не возвращается; положительная температура, корректные размеры координат и параметры поиска — ответственность вызывающего.</dd><dt>Примечания</dt><dd><code>score_pose</code> возвращает межмолекулярную попарную сумму. <code>search_flexible_pose</code> умножает её на <code>nrot_correction(N_tors) = 1 / (1 + 0.05846 * N_tors)</code> и добавляет внутримолекулярную энергию UFF. Это отличается от составного inter+intra-baseline скоринга настоящего Vina. При N_tors=0 поправка равна 1. Macrocycle glue не реализован.</dd></dl></div>
+<div class="api"><p class="sig"><code>nrot_correction(n_tors: f64) -&gt; f64</code></p><p class="desc">Множитель торсионной поправки.</p><dl class="meta"><dt>Параметры</dt><dd><code>n_tors</code>: число торсий, конечное и неотрицательное.</dd><dt>Возвращает</dt><dd><code>1 / (1 + 0.05846 * n_tors)</code>.</dd><dt>Ошибки / предусловия</dt><dd>Result не возвращается.</dd><dt>Примечания</dt><dd>NROT_COEFFICIENT = 0.05846; самостоятельно не меняет score_pose.</dd></dl></div>
 
+<h2 id="quantum-chem">8. Справочник <code>quantum-chem</code></h2>
+<p>Restricted closed-shell Hartree-Fock: гауссова инфраструктура s/p/d/f, интегралы Макмурчи-Дэвидсона, вещественные сферические оболочки 5D/7F. Встроенные STO-3G для H/He/O и 6-31G* для H/O. Поддержка углового момента не означает наличия таблиц базиса для всех элементов. Только чётное число электронов; UHF/ROHF, DFT, post-HF, оптимизации и частот нет.</p>
+<p>Зафиксированная верификация (2026-10-28): живой PySCF 2.14.0 для H2/HeH+; H2O/STO-3G против Crawford (-74.942079928192 Ha, допуск 1e-5 Ha); H2O/6-31G* 6D против NIST CCCBDB (-76.010747 Ha, допуск 1e-4 Ha) и вариационная проверка 5D. Это существующие записи/тесты, а не новые внешние запуски при обновлении документации. Живая сверка H2O закрыта через Psi4 1.11 для STO-3G, 6-31G* 5D и 6D; см. §14.</p>
 <h3 id="qc-basis">8.1 Базисные функции (модуль <code>basis</code>)</h3>
 
 <div class="api">
-<p class="sig"><code>struct Primitive { exponent: f64, coefficient: f64 }</code></p>
-<p class="desc">Одна примитивная гауссиана <code>coefficient * exp(-exponent * r^2)</code> внутри сжатой базисной функции.</p>
+<p class="sig"><code>struct Primitive { exponent: f64, coefficient: f64, shell: (i32, i32, i32) }</code></p>
+<p class="desc">Одна примитивная гауссиана <code>coefficient * x^l * y^m * z^n * exp(-exponent * r^2)</code> внутри сжатой базисной функции.</p>
 <dl class="meta">
-<dt>Поля</dt><dd><code>exponent</code> (<code class="ptype">f64</code>); <code>coefficient</code> (<code class="ptype">f64</code>).</dd>
+<dt>Поля</dt><dd><code>exponent</code> (<code class="ptype">f64</code>); <code>coefficient</code> (<code class="ptype">f64</code>); <code>shell: (i32, i32, i32)</code> (l,m,n).</dd>
 </dl>
 </div>
 
 <div class="api">
 <p class="sig"><code>struct ContractedGaussian { center: Vec3, primitives: Vec&lt;Primitive&gt; }</code></p>
-<p class="desc">Сжатая s-типная гауссиана: фиксированная линейная комбинация примитивных гауссиан с общим центром.</p>
+<p class="desc">Сжатая гауссова функция: фиксированная линейная комбинация примитивных гауссиан с общим центром.</p>
 <dl class="meta">
 <dt>Поля</dt><dd><code>center</code> (<code class="ptype">Vec3</code>); <code>primitives</code> (<code class="ptype">Vec&lt;Primitive&gt;</code>).</dd>
 </dl>
@@ -1589,7 +1523,7 @@ HeH+ при R=1.4632 bohr совпадает со стандартным-баз�
 </div>
 
 <h3 id="qc-integrals">8.2 Интегралы (модуль <code>integrals</code>)</h3>
-<p>Одно- и двухэлектронные интегралы над сжатыми s-типными гауссовыми базисными функциями, через стандартные формулы теоремы о произведении гауссиан / функции Бойса (Szabo &amp; Ostlund, приложение A).</p>
+<p>Одно- и двухэлектронные интегралы над s/p/d/f-гауссианами: разложение Эрмита по Макмурчи-Дэвидсону и обобщённые функции Бойса; сохранён быстрый s-only путь.</p>
 
 <div class="api">
 <p class="sig"><code>fn boys_f0(x: f64) -&gt; f64</code></p>
@@ -1604,7 +1538,7 @@ HeH+ при R=1.4632 bohr совпадает со стандартным-баз�
 
 <div class="api">
 <p class="sig"><code>fn overlap(a: &amp;ContractedGaussian, b: &amp;ContractedGaussian) -&gt; f64</code></p>
-<p class="desc">Интеграл перекрытия <code>&lt;A|B&gt;</code> между двумя сжатыми s-типными базисными функциями.</p>
+<p class="desc">Интеграл перекрытия <code>&lt;A|B&gt;</code> между двумя сжатыми гауссовыми базисными функциями.</p>
 <dl class="meta">
 <dt>Параметры</dt><dd><code>a</code>, <code>b</code> (<code>&amp;ContractedGaussian</code>).</dd>
 <dt>Возвращает</dt><dd><code>f64</code>.</dd>
@@ -1614,7 +1548,7 @@ HeH+ при R=1.4632 bohr совпадает со стандартным-баз�
 
 <div class="api">
 <p class="sig"><code>fn kinetic(a: &amp;ContractedGaussian, b: &amp;ContractedGaussian) -&gt; f64</code></p>
-<p class="desc">Интеграл кинетической энергии <code>&lt;A|-1/2 &nabla;^2|B&gt;</code> между двумя сжатыми s-типными базисными функциями.</p>
+<p class="desc">Интеграл кинетической энергии <code>&lt;A|-1/2 &nabla;^2|B&gt;</code> между двумя сжатыми гауссовыми базисными функциями.</p>
 <dl class="meta">
 <dt>Параметры</dt><dd><code>a</code>, <code>b</code> (<code>&amp;ContractedGaussian</code>).</dd>
 <dt>Возвращает</dt><dd><code>f64</code>.</dd>
@@ -1640,7 +1574,7 @@ HeH+ при R=1.4632 bohr совпадает со стандартным-баз�
 
 <div class="api">
 <p class="sig"><code>fn electron_repulsion(a: &amp;ContractedGaussian, b: &amp;ContractedGaussian, c: &amp;ContractedGaussian, d: &amp;ContractedGaussian) -&gt; f64</code></p>
-<p class="desc">Двухэлектронный интеграл отталкивания <code>(ab|cd)</code> (нотация химика: электрон 1 в <code>a, b</code>; электрон 2 в <code>c, d</code>) между четырьмя сжатыми s-типными базисными функциями.</p>
+<p class="desc">Двухэлектронный интеграл отталкивания <code>(ab|cd)</code> (нотация химика: электрон 1 в <code>a, b</code>; электрон 2 в <code>c, d</code>) между четырьмя сжатыми гауссовыми базисными функциями.</p>
 <dl class="meta">
 <dt>Параметры</dt><dd><code>a</code>, <code>b</code>, <code>c</code>, <code>d</code> (<code>&amp;ContractedGaussian</code>).</dd>
 <dt>Возвращает</dt><dd><code>f64</code>.</dd>
@@ -1694,6 +1628,12 @@ HeH+ при R=1.4632 bohr совпадает со стандартным-баз�
 <dt>Примечания</dt><dd>Строит матрицы перекрытия, остовного гамильтониана и двухэлектронного отталкивания один раз, затем итерирует: строит матрицу Фока из текущей плотности, диагонализует её в ортогонализованном базисе, формирует новую плотность из занятых орбиталей и проверяет изменение электронной энергии относительно <code>energy_tolerance</code>.</dd>
 </dl>
 </div>
+
+<h3 id="qc-shells">8.4 s/p/d/f / 5D/6D</h3>
+<div class="api"><p class="sig"><code>ContractedGaussian::new_shell(center: Vec3, shell: (i32, i32, i32), raw: &amp;[(f64, f64)]) -&gt; Self</code></p><p class="desc">Декартова оболочка.</p><dl class="meta"><dt>Параметры</dt><dd>center: bohr; shell: (l,m,n); raw: (exponent, coefficient).</dd><dt>Возвращает</dt><dd><code>ContractedGaussian</code>, самонормированная.</dd><dt>Ошибки / предусловия</dt><dd>Result не возвращается; нужны физически допустимые экспоненты и ненулевая норма.</dd><dt>Примечания</dt><dd>Primitive.shell задаёт угловой момент каждого примитива.</dd></dl></div>
+<div class="api"><p class="sig"><code>ContractedGaussian::new_spherical(center: Vec3, components: &amp;[((i32, i32, i32), f64)], raw: &amp;[(f64, f64)]) -&gt; Self</code></p><p class="desc">Линейная комбинация декартовых примитивов.</p><dl class="meta"><dt>Параметры</dt><dd>center: bohr; components: (shell, weight); raw: (exponent, coefficient).</dd><dt>Возвращает</dt><dd><code>ContractedGaussian</code>.</dd><dt>Ошибки / предусловия</dt><dd>Result не возвращается; ненулевая норма.</dd><dt>Примечания</dt><dd><code>spherical::new_d_shell(center, raw) -&gt; [ContractedGaussian; 5]</code>; <code>new_f_shell(center, raw) -&gt; [ContractedGaussian; 7]</code>.</dd></dl></div>
+<div class="api"><p class="sig"><code>sto3g::oxygen(center: Vec3) -&gt; Vec&lt;ContractedGaussian&gt;</code></p><p class="desc">Кислород STO-3G: 1s, 2s, 2px/2py/2pz.</p><dl class="meta"><dt>Параметры</dt><dd>center: bohr.</dd><dt>Возвращает</dt><dd>5 basis functions.</dd><dt>Ошибки / предусловия</dt><dd>Result не возвращается.</dd><dt>Примечания</dt><dd><code>oxygen_1s</code>, <code>oxygen_2s</code>, <code>oxygen_2p</code> доступны отдельно.</dd></dl></div>
+<div class="api"><p class="sig"><code>g631gstar::hydrogen(center: Vec3) -&gt; Vec&lt;ContractedGaussian&gt;; g631gstar::oxygen(center: Vec3) -&gt; Vec&lt;ContractedGaussian&gt;; g631gstar::oxygen_6d(center: Vec3) -&gt; Vec&lt;ContractedGaussian&gt;</code></p><p class="desc">Базис 6-31G*.</p><dl class="meta"><dt>Параметры</dt><dd>center: bohr.</dd><dt>Возвращает</dt><dd>H: 2; O: 14 (5D), 15 (6D).</dd><dt>Ошибки / предусловия</dt><dd>Result не возвращается.</dd><dt>Примечания</dt><dd>H2O: 18 (5D) / 19 (6D); сравнивать энергии только при совпадающей конвенции d-оболочек.</dd></dl></div>
 
 <h2 id="examples">9. Примеры использования</h2>
 <p>
@@ -2153,8 +2093,8 @@ fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
 
 fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
     <span class="cm">// Оксоний: заряженный O с одной настоящей связью (к C) и без явного H.</span>
-    <span class="cm">// Чтобы достичь катионной валентности O, равной 3 (как у H3O+), нужно 2 неявных H.</span>
-    let oxonium = parse_smiles("C[O+]")?;
+    <span class="cm">// Чтобы достичь катионной валентности O, равной 3 (как у H3O+), нужно 2 явно заданных H.</span>
+    let oxonium = parse_smiles("C[OH2+]")?;
     let (o_id, _) = oxonium.atoms().nth(1).unwrap();
     assert_eq!(oxonium.hydrogen_count(o_id), 2);
     oxonium.validate()?;
@@ -2290,15 +2230,15 @@ fn main() {
 
     let result = rhf(&amp;atoms, &amp;basis, 2, 100, 1e-12);
 
-    const REFERENCE: f64 = -1.1167152548634682;
+    const REFERENCE: f64 = -1.1167143250625511;
     assert!(result.converged);
-    assert!((result.total_energy - REFERENCE).abs() &lt; 1e-5);
+    assert!((result.total_energy - REFERENCE).abs() &lt; 1e-9);
     println!("total_energy = {:.10}", result.total_energy);
 }
 
 <span class="cm">// Реальный вывод:
-// total_energy = -1.1167143252
-// (совпадает с опубликованным эталоном -1.1167152548634682 с точностью до 1e-6 Ha)</span></code></pre>
+// total_energy = -1.1167143251
+// (PySCF: -1.1167143250625511; допуск 1e-9 Ha)</span></code></pre>
 
 <p class="ex-title">9.24 Жёсткий метод Хартри-Фока на HeH+</p>
 <p>
@@ -2330,6 +2270,50 @@ fn main() {
 //  не совпадает с собственным значением Szabo & Ostlund -2.86066 Ha, которое использует
 //  другую, нестандартную экспоненту гелия -- см. примечания к sto3g::helium_1s, §8.1)</span></code></pre>
 
+<p class="ex-title">9.25 DG + UFF</p><pre><code>use core_chem::parse_smiles;
+use chem_conformers::{generate_conformer, bounds::build_bounds_matrix, max_bound_violation};
+
+fn main() {
+    let mol = generate_conformer(&amp;parse_smiles(&quot;CC&quot;).unwrap()).unwrap();
+    let conf = mol.conformer(0).unwrap();
+    let bounds = build_bounds_matrix(&amp;mol);
+    assert_eq!(mol.n_atoms(), 8);
+    assert!(max_bound_violation(&amp;bounds, &amp;conf.coords) &lt; 1e-3);
+    let energy = force_field::intramolecular_energy(&amp;mol, conf);
+    assert!(energy.is_finite());
+    println!(&quot;UFF = {energy:.6} kcal/mol&quot;);
+}</code></pre>
+<p class="ex-title">9.26 Flexible ligand / Nrot</p><pre><code>use core_chem::parse_smiles;
+use chem_conformers::generate_conformer;
+use docking::search::FlexibleLigand;
+use docking::scoring::nrot_correction;
+
+fn main() {
+    let mol = generate_conformer(&amp;parse_smiles(&quot;CCCC&quot;).unwrap()).unwrap();
+    let ligand = FlexibleLigand::new(&amp;mol, mol.conformer(0).unwrap().coords.clone());
+    assert!(ligand.n_torsions() &gt; 0);
+    let coords = ligand.flexed_coords(&amp;vec![0.2; ligand.n_torsions()]);
+    assert_eq!(coords.len(), mol.n_atoms());
+    assert!(nrot_correction(ligand.n_torsions() as f64) &lt; 1.0);
+}</code></pre>
+<p class="ex-title">9.27 RHF H2O / STO-3G</p><pre><code>use core_chem::Vec3;
+use quantum_chem::{rhf, sto3g, QmAtom};
+
+fn main() {
+    // Geometry in bohr, as in the Crawford reference test.
+    let atoms = vec![
+        QmAtom { charge: 8.0, position: Vec3::new(0.0, -0.143225816552, 0.0) },
+        QmAtom { charge: 1.0, position: Vec3::new(1.638036840407, 1.136548822547, 0.0) },
+        QmAtom { charge: 1.0, position: Vec3::new(-1.638036840407, 1.136548822547, 0.0) },
+    ];
+    let mut basis = sto3g::oxygen(atoms[0].position);
+    basis.push(sto3g::hydrogen_1s(atoms[1].position));
+    basis.push(sto3g::hydrogen_1s(atoms[2].position));
+    let result = rhf(&amp;atoms, &amp;basis, 10, 200, 1e-10);
+    assert!(result.converged);
+    assert!((result.total_energy - (-74.942079928192)).abs() &lt; 1e-5);
+    println!(&quot;RHF = {:.10} Ha&quot;, result.total_energy);
+}</code></pre>
 <h2 id="limitations">10. Указатель известных ограничений</h2>
 <p>
 Каждое ограничение ниже документировано как пометка
@@ -2338,33 +2322,377 @@ fn main() {
 </p>
 <table>
 <tr><th>Расположение</th><th>Сводка</th></tr>
-<tr><td>§3.1 (<code>Stereo</code>)</td><td>Маркеры направления связи и хиральности разбираются, но не преобразуются в дескрипторы стереохимии.</td></tr>
+<tr><td>§3.1</td><td>Нормализованные тетраэдральные и относительные алкеновые конфигурации есть; CIP-меток и расширенных stereo-классов нет.</td></tr>
 <tr><td>§3.3 (<code>parse_smiles</code>)</td><td>Wildcard-атом <code>*</code> и синтаксис SMARTS не поддерживаются.</td></tr>
 <tr><td>§3.4 (<code>canonical_ranks</code>)</td><td>Тай-брейк не проверен для гипотетического неавтоморфного графа, который 1-WL уточнение не может разделить.</td></tr>
 <tr><td>§3.2 (модель валентности)</td><td><strong>Исправлено</strong>, не является текущим ограничением — ошибка знака в <code>charge_delta</code> для O/S/галогенов; см. пометку в §3.2 и демонстрацию в §9.18.</td></tr>
 <tr><td>§4.2 (<code>from_sdfrust_molecule</code>)</td><td>Dummy/query/R-group атомы и нестандартные query-типы связей MDL не конвертируются в химически значимые значения.</td></tr>
 <tr><td>§4.3 (PDB-ридер)</td><td>Мультимодельные файлы дают только первую модель; вывод элемента без колонок 77&ndash;78 — эвристика по имени.</td></tr>
-<tr><td>§5.4 (<code>MolLogP</code>)</td><td>Частичное покрытие типов атомов; непокрытые атомы переходят на обобщённое значение для своего элемента.</td></tr>
-<tr><td>§5.5 (<code>partial_charges_approx</code>)</td><td>Не проверено по опубликованной таблице параметров Gasteiger-Marsili.</td></tr>
+<tr><td>§5.4</td><td>Полная таблица Crippen есть; aromatic-флаги и валентности должны быть корректны; нет полного sanitization.</td></tr>
+<tr><td>§5.5</td><td>Default-дескрипторы используют PEOE; исторический partial_charges_approx остаётся эвристикой.</td></tr>
 <tr><td>§7.3 (<code>classify</code>)</td><td>Классификация донор/акцептор — приближение к вышестоящей типизации PDBQT, которую этот крейт не выполняет; отдельный факт от проверенных радиусов и исключения серы/фосфора в том же модуле.</td></tr>
-<tr><td>§8 (область действия <code>quantum-chem</code>)</td><td>Пока нет p-типных орбиталей — блокирует H2O и любую систему с O/N/C/F; можно рассчитать только системы с одними s-типными атомами (H2, HeH+, H2+, He2, …).</td></tr>
-<tr><td>§8 (проверка <code>quantum-chem</code>)</td><td>Проверено с точностью до ~1 микрохартри по независимо опубликованным эталонным энергиям, но пока не по живому локальному запуску NWChem/PySCF/GAMESS (сборка wheel-пакета PySCF локально не удалась — нет BLAS).</td></tr>
-</table>
-<p>
-Также не реализовано ни в одном месте репозитория: генератор конформеров (§3.7); формат
-файлов структур CML в <code>chem-io</code> (PDB реализован; SDF, MOL2, XYZ и PDB — четыре
-поддерживаемых формата); в <code>docking</code> — гибкость торсий лиганда и гибкость
-боковых цепей рецептора (§7 покрывает только жёсткое размещение — 3 трансляционные + 3
-вращательные степени свободы); и в <code>quantum-chem</code> — оптимизация геометрии,
-колебательные частоты, post-HF корреляция (MP2/CCSD) и DFT — только энергия в одной
-точке методом RHF (§8).
-</p>
 
+
+<tr><td>§8</td><td>Restricted closed-shell Hartree-Fock: гауссова инфраструктура s/p/d/f, интегралы Макмурчи-Дэвидсона, вещественные сферические оболочки 5D/7F. Встроенные STO-3G для H/He/O и 6-31G* для H/O. Поддержка углового момента не означает наличия таблиц базиса для всех элементов. Только чётное число электронов; UHF/ROHF, DFT, post-HF, оптимизации и частот нет. Зафиксированная верификация (2026-10-28): живой PySCF 2.14.0 для H2/HeH+; H2O/STO-3G против Crawford (-74.942079928192 Ha, допуск 1e-5 Ha); H2O/6-31G* 6D против NIST CCCBDB (-76.010747 Ha, допуск 1e-4 Ha) и вариационная проверка 5D. Это существующие записи/тесты, а не новые внешние запуски при обновлении документации. Живая сверка H2O закрыта через Psi4 1.11 для STO-3G, 6-31G* 5D и 6D; см. §14.</td></tr><tr><td>§7.6 / §11</td><td><code>score_pose</code> возвращает межмолекулярную попарную сумму. <code>search_flexible_pose</code> умножает её на <code>nrot_correction(N_tors) = 1 / (1 + 0.05846 * N_tors)</code> и добавляет внутримолекулярную энергию UFF. Это отличается от составного inter+intra-baseline скоринга настоящего Vina. При N_tors=0 поправка равна 1. Macrocycle glue не реализован.</td></tr><tr><td>§12</td><td>DG сохраняет поддерживаемую локальную стереохимию; CIP, расширенных stereo-классов и ETKDG нет; возможны остаточные нарушения границ.</td></tr></table><p>Ещё отсутствуют: CML, подготовка PDBQT, гибкий рецептор, MD, Python API, ML, сетевые базы и визуализатор. Полная карта семейств возможностей и следующих шагов — §13.</p>
+<h2 id="force-field">11. <code>force-field</code></h2><p>UFF: координаты Å, энергия ккал/моль. Не движок MD и не минимизатор. Типизация упрощена; checked API отклоняет неподдерживаемые типы и ошибки координат; старый API возвращает NaN.</p><div class="api"><p class="sig"><code>intramolecular_energy(mol: &amp;MolGraph, conformer: &amp;Conformer) -&gt; f64</code></p><p class="desc">Сумма stretch + bend + torsion + vdW.</p><dl class="meta"><dt>Параметры</dt><dd><code>mol</code>, <code>conformer</code>: координаты в порядке атомов графа.</dd><dt>Возвращает</dt><dd><code>f64</code> (kcal/mol).</dd><dt>Ошибки / предусловия</dt><dd>Result не возвращается; неверные координаты или типы дают NaN; try_intramolecular_energy возвращает диагностику.</dd><dt>Примечания</dt><dd>В intramolecular_energy нет inversion и электростатики. Электростатика использует PEOE и требует координат явных H.</dd></dl></div>
+<div class="api"><p class="sig"><code>bond_stretch_energy(mol: &amp;MolGraph, conformer: &amp;Conformer) -&gt; f64</code></p><p class="desc">Растяжение связей.</p><dl class="meta"><dt>Параметры</dt><dd><code>mol</code>, <code>conformer</code>: координаты в порядке атомов графа.</dd><dt>Возвращает</dt><dd><code>f64</code> (kcal/mol).</dd><dt>Ошибки / предусловия</dt><dd>Result не возвращается; неверные координаты или типы дают NaN; try_intramolecular_energy возвращает диагностику.</dd><dt>Примечания</dt><dd>В intramolecular_energy нет inversion и электростатики. Электростатика использует PEOE и требует координат явных H.</dd></dl></div>
+<div class="api"><p class="sig"><code>angle_bend_energy(mol: &amp;MolGraph, conformer: &amp;Conformer) -&gt; f64</code></p><p class="desc">Изгиб углов.</p><dl class="meta"><dt>Параметры</dt><dd><code>mol</code>, <code>conformer</code>: координаты в порядке атомов графа.</dd><dt>Возвращает</dt><dd><code>f64</code> (kcal/mol).</dd><dt>Ошибки / предусловия</dt><dd>Result не возвращается; неверные координаты или типы дают NaN; try_intramolecular_energy возвращает диагностику.</dd><dt>Примечания</dt><dd>В intramolecular_energy нет inversion и электростатики. Электростатика использует PEOE и требует координат явных H.</dd></dl></div>
+<div class="api"><p class="sig"><code>torsion_energy(mol: &amp;MolGraph, conformer: &amp;Conformer) -&gt; f64</code></p><p class="desc">Правильные торсии.</p><dl class="meta"><dt>Параметры</dt><dd><code>mol</code>, <code>conformer</code>: координаты в порядке атомов графа.</dd><dt>Возвращает</dt><dd><code>f64</code> (kcal/mol).</dd><dt>Ошибки / предусловия</dt><dd>Result не возвращается; неверные координаты или типы дают NaN; try_intramolecular_energy возвращает диагностику.</dd><dt>Примечания</dt><dd>В intramolecular_energy нет inversion и электростатики. Электростатика использует PEOE и требует координат явных H.</dd></dl></div>
+<div class="api"><p class="sig"><code>vdw_energy(mol: &amp;MolGraph, conformer: &amp;Conformer) -&gt; f64</code></p><p class="desc">Ван-дер-ваальс: исключены 1-2 и 1-3 пары.</p><dl class="meta"><dt>Параметры</dt><dd><code>mol</code>, <code>conformer</code>: координаты в порядке атомов графа.</dd><dt>Возвращает</dt><dd><code>f64</code> (kcal/mol).</dd><dt>Ошибки / предусловия</dt><dd>Result не возвращается; неверные координаты или типы дают NaN; try_intramolecular_energy возвращает диагностику.</dd><dt>Примечания</dt><dd>В intramolecular_energy нет inversion и электростатики. Электростатика использует PEOE и требует координат явных H.</dd></dl></div>
+<div class="api"><p class="sig"><code>electrostatics::electrostatic_energy(mol: &amp;MolGraph, conformer: &amp;Conformer) -&gt; f64</code></p><p class="desc">Опциональная кулоновская энергия.</p><dl class="meta"><dt>Параметры</dt><dd><code>mol</code>, <code>conformer</code>: координаты в порядке атомов графа.</dd><dt>Возвращает</dt><dd><code>f64</code> (kcal/mol).</dd><dt>Ошибки / предусловия</dt><dd>Result не возвращается; неверные координаты или типы дают NaN; try_intramolecular_energy возвращает диагностику.</dd><dt>Примечания</dt><dd>В intramolecular_energy нет inversion и электростатики. Электростатика использует PEOE и требует координат явных H.</dd></dl></div>
+<div class="api"><p class="sig"><code>atom_type::uff_type_name(mol: &amp;MolGraph, id: AtomId) -&gt; Option&lt;&amp;&#x27;static str&gt;</code></p><p class="desc">Выбор UFF-типа.</p><dl class="meta"><dt>Параметры</dt><dd><code>mol</code>, <code>id</code>.</dd><dt>Возвращает</dt><dd>Some(тип) / None.</dd><dt>Ошибки / предусловия</dt><dd>Требуется корректный AtomId.</dd><dt>Примечания</dt><dd>Имя функции и покрытие сверяются с исходником atom_type.rs; SP/SP2/SP3 — по порядкам связей и aromatic. Металлы и SP3D/SP3D2 не покрыты.</dd></dl></div>
+<h2 id="chem-conformers">12. <code>chem-conformers</code></h2><p>Классическая Distance Geometry: границы расстояний → MDS → уточнение градиентным спуском. Это не ETKDG; успешный Result не гарантирует нулевого нарушения границ.</p><div class="api"><p class="sig"><code>generate_conformer(mol: &amp;MolGraph) -&gt; ChemResult&lt;MolGraph&gt;</code></p><p class="desc">Генерация одного конформера из топологии.</p><dl class="meta"><dt>Параметры</dt><dd><code>mol</code>; seed: зерно RNG (по умолчанию 0xC0FFEE).</dd><dt>Возвращает</dt><dd>Копия MolGraph с явными H и присоединённым конформером.</dd><dt>Ошибки / предусловия</dt><dd>ChemResult; вырожденные входы отдельно не валидируются.</dd><dt>Примечания</dt><dd>10 попыток × до 500 итераций; SMILES @/@@ и определённая относительная конфигурация алкенов сохраняются и проверяются. При добавлении H конформеры входа отбрасываются; новая геометрия доступна как conformer(0).</dd></dl></div>
+<div class="api"><p class="sig"><code>generate_conformer_seeded(mol: &amp;MolGraph, seed: u64) -&gt; ChemResult&lt;MolGraph&gt;</code></p><p class="desc">Генерация одного конформера из топологии.</p><dl class="meta"><dt>Параметры</dt><dd><code>mol</code>; seed: зерно RNG (по умолчанию 0xC0FFEE).</dd><dt>Возвращает</dt><dd>Копия MolGraph с явными H и присоединённым конформером.</dd><dt>Ошибки / предусловия</dt><dd>ChemResult; вырожденные входы отдельно не валидируются.</dd><dt>Примечания</dt><dd>10 попыток × до 500 итераций; SMILES @/@@ и определённая относительная конфигурация алкенов сохраняются и проверяются. При добавлении H конформеры входа отбрасываются; новая геометрия доступна как conformer(0).</dd></dl></div>
+<div class="api"><p class="sig"><code>generate_conformer_preserving_stereo(mol: &amp;MolGraph, reference: &amp;Conformer, seed: u64) -&gt; ChemResult&lt;MolGraph&gt;</code></p><p class="desc">Signed-volume ограничения из MDL wedge-связей.</p><dl class="meta"><dt>Параметры</dt><dd><code>reference</code>: Å; та же индексация, что у mol.</dd><dt>Возвращает</dt><dd>MolGraph с добавленным конформером.</dd><dt>Ошибки / предусловия</dt><dd>ChemResult; valid coordinate indexing required.</dd><dt>Примечания</dt><dd>Не добавляет H; требует существующей референсной геометрии; не полный stereo-perception.</dd></dl></div>
+<div class="api"><p class="sig"><code>expand_implicit_hydrogens(mol: &amp;MolGraph) -&gt; MolGraph</code></p><p class="desc">Материализация неявных H.</p><dl class="meta"><dt>Параметры</dt><dd><code>mol</code>.</dd><dt>Возвращает</dt><dd>Новый MolGraph; исходные ID атомов сохраняются.</dd><dt>Ошибки / предусловия</dt><dd>Result не возвращается.</dd><dt>Примечания</dt><dd>Конформеры входа не копируются; новые H добавляются в конец.</dd></dl></div>
+<div class="api"><p class="sig"><code>bounds::build_bounds_matrix(mol: &amp;MolGraph) -&gt; BoundsMatrix; max_bound_violation(bounds: &amp;BoundsMatrix, coords: &amp;[Vec3]) -&gt; f64</code></p><p class="desc">Построение и проверка границ.</p><dl class="meta"><dt>Параметры</dt><dd>mol с явными H; coords: Å.</dd><dt>Возвращает</dt><dd>BoundsMatrix / максимальное нарушение (Å).</dd><dt>Ошибки / предусловия</dt><dd>Требуется соответствие размеров координат.</dd><dt>Примечания</dt><dd>Нет полного итеративного triangle smoothing, торсионных 1-4 границ и углов малых колец; у циклогексана остаточное нарушение около 0.3 Å.</dd></dl></div>
+
+<!-- library-registry:start -->
+<h2 id="library-registry">13. Реестр библиотек и пробелов</h2>
+<p>Реестр семейств возможностей всех 32 различных инструментов из брифа со сверкой по десяти существующим Rust-крейтам. Это не исчерпывающий каталог API-символов. Частичное покрытие не означает численного соответствия, интеграции или готовности к production. Неустановленная поддержка платформ остаётся открытой проверкой.</p>
+<p>Дата проверки источников: 2026-11-02. Native-покрытие и внешние Python-адаптеры указаны отдельно. «Частично» не означает эквивалентность upstream API. RDKit, Open Babel и PDBFixer/OpenMM проверены на Windows; GPU и другие платформы не проверены.</p>
+<h3 id="lib-nwchem">NWChem</h3>
+<p><a href="https://nwchemgit.github.io/">Официальный источник</a>. Поддержка Windows/Linux без WSL не установлена по изученному источнику; до выбора обязательным бэкендом нужен запуск на обеих ОС.</p>
+<table><thead><tr><th>Возможности</th><th>Статус в comp-chem / код</th></tr></thead><tbody>
+<tr><td>Молекулярный RHF при фиксированной геометрии, ограниченные базисы и гауссовы интегралы</td><td>Частично: <code>crates/quantum-chem/src/scf.rs</code>, <code>crates/quantum-chem/src/basis.rs</code>, <code>crates/quantum-chem/src/integrals.rs</code></td></tr>
+<tr><td>DFT / TDDFT</td><td>Нет</td></tr>
+<tr><td>MP2 / coupled cluster / MCSCF</td><td>Нет</td></tr>
+<tr><td>Градиенты, оптимизация геометрии, частоты</td><td>Нет</td></tr>
+<tr><td>Периодические плоские волны / AIMD / QM-MM / MPI</td><td>Нет</td></tr>
+</tbody></table>
+<p>Добавить / проверить: Сначала использовать как независимый эталон: фиксировать геометрию, единицы, заряд, базис и 5D/6D. Запуска и разбора вывода нет.</p>
+<h3 id="lib-pyscf">PySCF</h3>
+<p><a href="https://pyscf.org/user/index.html">Официальный источник</a>. Linux поддерживается; официальная инструкция требует WSL на Windows (https://pyscf.org/user/install.html). Не подходит обязательной зависимостью для Windows без WSL.</p>
+<table><thead><tr><th>Возможности</th><th>Статус в comp-chem / код</th></tr></thead><tbody>
+<tr><td>Молекулярный RHF, декартовы и вещественные сферические гауссовы функции</td><td>Частично: <code>crates/quantum-chem/src/scf.rs</code>, <code>crates/quantum-chem/src/basis.rs</code>, <code>crates/quantum-chem/src/integrals.rs</code></td></tr>
+<tr><td>UHF / ROHF / DFT</td><td>Нет</td></tr>
+<tr><td>MP2 / CC / CI / многоконфигурационные методы</td><td>Нет</td></tr>
+<tr><td>Периодические системы и density fitting</td><td>Нет</td></tr>
+<tr><td>Градиенты, отклик, возбуждённые состояния</td><td>Нет</td></tr>
+</tbody></table>
+<p>Добавить / проверить: Живая сверка H2O выполнена через нативный Windows Psi4, не PySCF; см. reference/qm. Ранние H2/HeH+ PySCF остаются историческими записями; runtime-адаптера PySCF нет.</p>
+<h3 id="lib-mdtraj">MDTraj</h3>
+<p><a href="https://mdtraj.readthedocs.io/en/stable/installation.html">Официальный источник</a>. Документирована кроссплатформенная установка Conda; конкретную комбинацию Python/ОС нужно проверить.</p>
+<table><thead><tr><th>Возможности</th><th>Статус в comp-chem / код</th></tr></thead><tbody>
+<tr><td>Статические координаты и радиус инерции (без API траекторий)</td><td>Частично: <code>crates/core-chem/src/geometry.rs</code>, <code>crates/chem-descriptors/src/geometric.rs</code></td></tr>
+<tr><td>Чтение и запись траекторий, топология</td><td>Нет</td></tr>
+<tr><td>RMSD / RMSF / выравнивание</td><td>Нет</td></tr>
+<tr><td>Контакты, водородные связи, DSSP</td><td>Нет</td></tr>
+<tr><td>SASA / расстояния с периодическими границами</td><td>Нет</td></tr>
+</tbody></table>
+<p>Добавить / проверить: Добавить модель кадров, топологии и ячейки; сверить RMSD и периодические расстояния с MDTraj.</p>
+<h3 id="lib-ase">ASE</h3>
+<p><a href="https://ase.gitlab.io/ase/install.html">Официальный источник</a>. Установка Linux и Windows документирована. Доступность внешних калькуляторов проверяется отдельно от ASE.</p>
+<table><thead><tr><th>Возможности</th><th>Статус в comp-chem / код</th></tr></thead><tbody>
+<tr><td>Координаты атомов и ограниченное чтение молекулярных файлов</td><td>Частично: <code>crates/core-chem/src/geometry.rs</code>, <code>crates/chem-io/src/lib.rs</code></td></tr>
+<tr><td>Протокол калькулятора и адаптеры внешних движков</td><td>Нет</td></tr>
+<tr><td>Периодические ячейки, кристаллы, построение структур</td><td>Нет</td></tr>
+<tr><td>Оптимизация геометрии / NEB / MD</td><td>Нет</td></tr>
+<tr><td>База атомистических структур и GUI симуляций</td><td>Нет</td></tr>
+</tbody></table>
+<p>Добавить / проверить: Определить контракт калькулятора энергии и сил с единицами; ASE использовать как цель Python-совместимости.</p>
+<h3 id="lib-deepchem">DeepChem</h3>
+<p><a href="https://deepchem.readthedocs.io/en/latest/">Официальный источник</a>. Поддержка Windows/Linux без WSL не установлена по изученному источнику; до выбора обязательным бэкендом нужен запуск на обеих ОС.</p>
+<table><thead><tr><th>Возможности</th><th>Статус в comp-chem / код</th></tr></thead><tbody>
+<tr><td>Молекулярные признаки по формулам (без совместимости с DeepChem)</td><td>Частично: <code>crates/chem-descriptors/src/lib.rs</code>, <code>crates/core-chem/src/fingerprint.rs</code></td></tr>
+<tr><td>Наборы данных, загрузчики, построение признаков</td><td>Нет</td></tr>
+<tr><td>Разбиение по каркасам, преобразования, метрики</td><td>Нет</td></tr>
+<tr><td>Графовые модели, обучение, предсказания</td><td>Нет</td></tr>
+<tr><td>Оценка неопределённости и предобученные модели</td><td>Нет</td></tr>
+</tbody></table>
+<p>Добавить / проверить: Начать с воспроизводимого экспорта признаков и разбиения данных; затем выбирать runtime и проверять зависимости ML по ОС.</p>
+<h3 id="lib-rdkit">RDKit</h3>
+<p><a href="https://www.rdkit.org/docs/GettingStartedInPython.html">Официальный источник</a>. Windows/Linux документированы в https://www.rdkit.org/docs/Install.html; поддержка расширений проверяется отдельно.</p>
+<table><thead><tr><th>Возможности</th><th>Статус в comp-chem / код</th></tr></thead><tbody>
+<tr><td>Молекулярный граф / SMILES / ароматика / кольца</td><td>Частично: <code>crates/core-chem/src/lib.rs</code></td></tr>
+<tr><td>Тетраэдральная @/@@ и относительная стереохимия алкенов</td><td>Частично: <code>crates/core-chem/src/stereo.rs</code>, <code>crates/core-chem/src/smiles.rs</code>, <code>crates/core-chem/src/canonical.rs</code>, <code>crates/chem-conformers/src/chirality.rs</code></td></tr>
+<tr><td>ECFP-подобные отпечатки и сходство</td><td>Частично: <code>crates/core-chem/src/fingerprint.rs</code>, <code>crates/chem-scoring/src/lib.rs</code></td></tr>
+<tr><td>Дескрипторы / TPSA / полная таблица Crippen / Gasteiger PEOE</td><td>Частично: <code>crates/chem-descriptors/src/lib.rs</code>, <code>crates/chem-descriptors/src/crippen.rs</code>, <code>crates/chem-descriptors/src/gasteiger.rs</code></td></tr>
+<tr><td>DG с поправками циклов, контроль геометрии и минимизация четырёх термов UFF численными силами</td><td>Частично: <code>crates/chem-conformers/src/generation.rs</code>, <code>crates/chem-conformers/src/bounds.rs</code>, <code>crates/force-field/src/optimize.rs</code></td></tr>
+<tr><td>CIP-метки / расширенные stereo-классы / SMARTS / подструктурный поиск</td><td>Нет</td></tr>
+<tr><td>SMIRKS / реакции / InChI</td><td>Нет</td></tr>
+<tr><td>Native DG-кандидаты; внешний RDKit ETKDG/MMFF94</td><td>Частично: <code>crates/chem-conformers/src/generation.rs</code>, <code>benchmarks/conversions.py</code></td></tr>
+<tr><td>Изображения / стандартизация химии / общий sanitization</td><td>Нет</td></tr>
+<tr><td>Внешний RDKit: дескрипторы, SMARTS-признаки, InChI, reaction fingerprints и таутомеры</td><td>Частично: <code>benchmarks/descriptors.py</code>, <code>benchmarks/preparation.py</code>, <code>tools/chemistry.py</code></td></tr>
+</tbody></table>
+<p>Добавить / проверить: В native отсутствуют CIP и общий SMARTS. Python-адаптеры предоставляют выбранные функции RDKit, не весь upstream API.</p>
+<h3 id="lib-biodbs">biodbs</h3>
+<p><a href="https://github.com/qwerty239qwe/biodbs">Официальный источник</a>. Поддержка Windows/Linux без WSL не установлена по изученному источнику; до выбора обязательным бэкендом нужен запуск на обеих ОС.</p>
+<table><thead><tr><th>Возможности</th><th>Статус в comp-chem / код</th></tr></thead><tbody>
+<tr><td>Клиенты PubChem / ChEMBL</td><td>Нет</td></tr>
+<tr><td>Клиенты BioMart / Ensembl / KEGG / QuickGO / HPA / FDA</td><td>Нет</td></tr>
+<tr><td>Асинхронность, пакетные запросы, повторы и кэш</td><td>Нет</td></tr>
+<tr><td>Типизированные ответы, табличный экспорт и анализ обогащения</td><td>Нет</td></tr>
+<tr><td>Независимые HTTP-адаптеры PubChem/ChEMBL: кеш, источники, assay-записи</td><td>Частично: <code>benchmarks/properties.py</code></td></tr>
+</tbody></table>
+<p>Добавить / проверить: Пакет biodbs не интегрирован. Есть самостоятельные адаптеры PubChem/ChEMBL; федеративного поиска нет.</p>
+<h3 id="lib-lammps">LAMMPS</h3>
+<p><a href="https://docs.lammps.org/Manual.html">Официальный источник</a>. Linux и нативные Windows-инсталляторы документированы: https://docs.lammps.org/Install_windows.html. Состав пакетов, MPI и GPU зависит от сборки.</p>
+<table><thead><tr><th>Возможности</th><th>Статус в comp-chem / код</th></tr></thead><tbody>
+<tr><td>Только концепции статической энергии связанных и несвязанных атомов</td><td>Частично: <code>crates/force-field/src/lib.rs</code></td></tr>
+<tr><td>Интегрирование во времени, ансамбли, ограничения</td><td>Нет</td></tr>
+<tr><td>Периодические ячейки, списки соседей, дальнодействующая электростатика</td><td>Нет</td></tr>
+<tr><td>Потенциалы материалов, крупнозернистые и реактивные модели</td><td>Нет</td></tr>
+<tr><td>MPI / GPU / вывод траекторий</td><td>Нет</td></tr>
+</tbody></table>
+<p>Добавить / проверить: Начать с сил и CPU NVE до сложных потенциалов и ускорителей; альтернативно отдельный опциональный адаптер запуска.</p>
+<h3 id="lib-gromacs">GROMACS</h3>
+<p><a href="https://manual.gromacs.org/current/reference-manual/index.html">Официальный источник</a>. Документированы Linux и нативная сборка Windows. В Windows нужен отдельный путь FFT; gmxapi на Windows не протестирован.</p>
+<p><a href="https://manual.gromacs.org/current/install-guide/index.html">Источник по платформам</a></p>
+<table><thead><tr><th>Возможности</th><th>Статус в comp-chem / код</th></tr></thead><tbody>
+<tr><td>Только концепции статической молекулярной энергии</td><td>Частично: <code>crates/force-field/src/lib.rs</code></td></tr>
+<tr><td>Подготовка биомолекул, топология и силовые поля</td><td>Нет</td></tr>
+<tr><td>Интеграторы MD, термостат, баростат, ограничения</td><td>Нет</td></tr>
+<tr><td>PME / периодические ячейки / декомпозиция области</td><td>Нет</td></tr>
+<tr><td>Свободная энергия, анализ траекторий и GPU</td><td>Нет</td></tr>
+</tbody></table>
+<p>Добавить / проверить: Не приравнивать UFF к подготовке биомолекул; для совместимой MD нужны проверенные топологии, единицы и термы силового поля.</p>
+<h3 id="lib-openmm">OpenMM</h3>
+<p><a href="https://docs.openmm.org/latest/userguide/">Официальный источник</a>. Пакеты Linux/Windows описаны в Getting Started; CUDA/OpenCL зависят от драйверов и сборки.</p>
+<table><thead><tr><th>Возможности</th><th>Статус в comp-chem / код</th></tr></thead><tbody>
+<tr><td>Четыре терма UFF, численные силы и SD/PR+ CG; нет OpenMM System/Context</td><td>Частично: <code>crates/force-field/src/optimize.rs</code></td></tr>
+<tr><td>System / Context / State / интеграторы</td><td>Нет</td></tr>
+<tr><td>Топология, XML силовых полей, ограничения</td><td>Нет</td></tr>
+<tr><td>PME / термостат / баростат / пользовательские силы</td><td>Нет</td></tr>
+<tr><td>Запись траекторий и платформы симуляций CPU/GPU</td><td>Нет</td></tr>
+<tr><td>Внешний PDBFixer/OpenMM: водороды при заданном pH; без релаксации рецептора</td><td>Частично: <code>benchmarks/preparation.py</code></td></tr>
+</tbody></table>
+<p>Добавить / проверить: Использовать OpenMM как эталон будущего NVE/интегратора; одной энергии UFF для движка MD недостаточно.</p>
+<h3 id="lib-hoomd">HOOMD-blue</h3>
+<p><a href="https://hoomd-blue.readthedocs.io/en/stable/">Официальный источник</a>. Документированные бинарники: linux-64, osx-64, osx-arm64; нативной Windows в списке нет. Сборка из исходников на Windows не подтверждена.</p>
+<p><a href="https://hoomd-blue.readthedocs.io/en/stable/installation.html">Источник по платформам</a></p>
+<table><thead><tr><th>Возможности</th><th>Статус в comp-chem / код</th></tr></thead><tbody>
+<tr><td>Только концепции парной энергии и энергии связанных атомов</td><td>Частично: <code>crates/force-field/src/lib.rs</code></td></tr>
+<tr><td>Состояние системы частиц и MD</td><td>Нет</td></tr>
+<tr><td>Монте-Карло твёрдых частиц</td><td>Нет</td></tr>
+<tr><td>MPI-декомпозиция области и GPU</td><td>Нет</td></tr>
+<tr><td>Траектории GSD и пользовательские операции</td><td>Нет</td></tr>
+</tbody></table>
+<p>Добавить / проверить: Проверить платформы по installation.html; оставить опциональным до подтверждения нативной Windows.</p>
+<h3 id="lib-openmd">OpenMD</h3>
+<p><a href="https://openmd.org/">Официальный источник</a>. Поддержка Windows/Linux без WSL не установлена по изученному источнику; до выбора обязательным бэкендом нужен запуск на обеих ОС.</p>
+<table><thead><tr><th>Возможности</th><th>Статус в comp-chem / код</th></tr></thead><tbody>
+<tr><td>Только концепции статической энергии точечных атомов</td><td>Частично: <code>crates/force-field/src/lib.rs</code></td></tr>
+<tr><td>Ориентационные степени свободы и мультиполи</td><td>Нет</td></tr>
+<tr><td>MD / ансамбли / силовые поля</td><td>Нет</td></tr>
+<tr><td>MPI-симуляции и инструменты анализа</td><td>Нет</td></tr>
+</tbody></table>
+<p>Добавить / проверить: До адаптера определить ориентационные состояния и топологию; проверить нативную сборку Windows по руководству.</p>
+<h3 id="lib-gamdpy">gamdpy</h3>
+<p><a href="https://gamdpy.readthedocs.io/en/stable/">Официальный источник</a>. Поддержка Windows/Linux без WSL не установлена по изученному источнику; до выбора обязательным бэкендом нужен запуск на обеих ОС.</p>
+<table><thead><tr><th>Возможности</th><th>Статус в comp-chem / код</th></tr></thead><tbody>
+<tr><td>Молекулярная динамика Numba CUDA</td><td>Нет</td></tr>
+<tr><td>Конфигурация, парные потенциалы, интеграторы</td><td>Нет</td></tr>
+<tr><td>Траектории и анализ динамики на GPU</td><td>Нет</td></tr>
+</tbody></table>
+<p>Добавить / проверить: Нужно отдельно проверить CUDA/Numba; использовать как будущий GPU-эталон, не заявлять CPU fallback без проверки.</p>
+<h3 id="lib-torchsim">TorchSim</h3>
+<p><a href="https://github.com/TorchSim/torch-sim">Официальный источник</a>. Поддержка Windows/Linux без WSL не установлена по изученному источнику; до выбора обязательным бэкендом нужен запуск на обеих ОС.</p>
+<table><thead><tr><th>Возможности</th><th>Статус в comp-chem / код</th></tr></thead><tbody>
+<tr><td>Пакетные атомистические симуляции PyTorch</td><td>Нет</td></tr>
+<tr><td>Адаптеры межатомных ML-потенциалов</td><td>Нет</td></tr>
+<tr><td>NVE / NVT / NPT / релаксация</td><td>Нет</td></tr>
+<tr><td>Дифференцируемые расчёты и запись траекторий</td><td>Нет</td></tr>
+</tbody></table>
+<p>Добавить / проверить: До MLIP нужны контракт поставщика сил и пакетное представление; поддержка PyTorch не доказывает работу всех моделей на Windows.</p>
+<h3 id="lib-simulon">Simulon</h3>
+<p><a href="https://github.com/JinZongxiao/Simulon">Официальный источник</a>. Поддержка Windows/Linux без WSL не установлена по изученному источнику; до выбора обязательным бэкендом нужен запуск на обеих ОС.</p>
+<table><thead><tr><th>Возможности</th><th>Статус в comp-chem / код</th></tr></thead><tbody>
+<tr><td>Молекулярная динамика PyTorch</td><td>Нет</td></tr>
+<tr><td>Опциональные пользовательские CUDA-ядра</td><td>Нет</td></tr>
+<tr><td>Расширяемые сценарии симуляций</td><td>Нет</td></tr>
+</tbody></table>
+<p>Добавить / проверить: Идентифицирован как JinZongxiao/Simulon; до использования зафиксировать ревизию и проверить тесты и CUDA-ядра.</p>
+<h3 id="lib-kups">kUPS</h3>
+<p><a href="https://github.com/cusp-ai-oss/kups">Официальный источник</a>. Поддержка Windows/Linux без WSL не установлена по изученному источнику; до выбора обязательным бэкендом нужен запуск на обеих ОС.</p>
+<table><thead><tr><th>Возможности</th><th>Статус в comp-chem / код</th></tr></thead><tbody>
+<tr><td>Дифференцируемые пакетные симуляции JAX</td><td>Нет</td></tr>
+<tr><td>NVE / NVT / NPT / Монте-Карло</td><td>Нет</td></tr>
+<tr><td>Релаксация FIRE / L-BFGS</td><td>Нет</td></tr>
+<tr><td>Классические и ML-потенциалы, метод Эвальда</td><td>Нет</td></tr>
+</tbody></table>
+<p>Добавить / проверить: Проверить матрицу JAX/устройств/ОС, отдельно GPU Windows без WSL; локального дифференцируемого расчёта сил нет.</p>
+<h3 id="lib-psi4">Psi4</h3>
+<p><a href="https://psicode.org/psi4manual/master/index.html">Официальный источник</a>. В Supported Systems документированы бинарники Linux и Windows без WSL; проверить выбранную сборку и зависимости.</p>
+<p><a href="https://psicode.org/psi4manual/master/introduction.html">Источник по платформам</a></p>
+<table><thead><tr><th>Возможности</th><th>Статус в comp-chem / код</th></tr></thead><tbody>
+<tr><td>Концепции RHF при фиксированной геометрии и гауссовых базисов</td><td>Частично: <code>crates/quantum-chem/src/scf.rs</code>, <code>crates/quantum-chem/src/basis.rs</code>, <code>crates/quantum-chem/src/integrals.rs</code></td></tr>
+<tr><td>DFT / SAPT / MP2 / coupled cluster</td><td>Нет</td></tr>
+<tr><td>Градиенты, оптимизация, частоты</td><td>Нет</td></tr>
+<tr><td>Сетки RHF-орбиталей, плотности и ESP; density fitting отсутствует</td><td>Частично: <code>crates/quantum-chem/src/fields.rs</code>, <code>crates/chem-io/src/cube.rs</code></td></tr>
+</tbody></table>
+<p>Добавить / проверить: Перед выбором бинарников проверить supported systems; начать с независимой сверки RHF на малых системах.</p>
+<h3 id="lib-cp2k">CP2K</h3>
+<p><a href="https://manual.cp2k.org/trunk/">Официальный источник</a>. Поддержка Windows/Linux без WSL не установлена по изученному источнику; до выбора обязательным бэкендом нужен запуск на обеих ОС.</p>
+<table><thead><tr><th>Возможности</th><th>Статус в comp-chem / код</th></tr></thead><tbody>
+<tr><td>Только гауссова молекулярная инфраструктура при фиксированной геометрии</td><td>Частично: <code>crates/quantum-chem/src/scf.rs</code>, <code>crates/quantum-chem/src/basis.rs</code>, <code>crates/quantum-chem/src/integrals.rs</code></td></tr>
+<tr><td>Периодические GPW / GAPW / DFT</td><td>Нет</td></tr>
+<tr><td>AIMD / классическая MD / QM-MM</td><td>Нет</td></tr>
+<tr><td>Сэмплирование / NEB / оптимизация геометрии</td><td>Нет</td></tr>
+<tr><td>Распределённые расчёты на CPU и ускорителях</td><td>Нет</td></tr>
+</tbody></table>
+<p>Добавить / проверить: Отложить до модели периодических ячеек и API сил; гауссов RHF не является реализацией GPW.</p>
+<h3 id="lib-qmcpack">QMCPACK</h3>
+<p><a href="https://qmcpack.readthedocs.io/en/develop/">Официальный источник</a>. Поддержка Windows/Linux без WSL не установлена по изученному источнику; до выбора обязательным бэкендом нужен запуск на обеих ОС.</p>
+<table><thead><tr><th>Возможности</th><th>Статус в comp-chem / код</th></tr></thead><tbody>
+<tr><td>Вариационный и диффузионный Монте-Карло</td><td>Нет</td></tr>
+<tr><td>QMC со вспомогательными полями</td><td>Нет</td></tr>
+<tr><td>Пробные волновые функции и импорт орбиталей</td><td>Нет</td></tr>
+<tr><td>Распределённый QMC на CPU/GPU</td><td>Нет</td></tr>
+</tbody></table>
+<p>Добавить / проверить: Отдельное исследовательское направление; RHF потенциально даст орбитали, но экспортера пробной волновой функции и QMC-сэмплера нет.</p>
+<h3 id="lib-xtb">xTB</h3>
+<p><a href="https://xtb-docs.readthedocs.io/en/latest/">Официальный источник</a>. Поддержка Windows/Linux без WSL не установлена по изученному источнику; до выбора обязательным бэкендом нужен запуск на обеих ОС.</p>
+<table><thead><tr><th>Возможности</th><th>Статус в comp-chem / код</th></tr></thead><tbody>
+<tr><td>Полуэмпирическая энергия GFNn-xTB</td><td>Нет</td></tr>
+<tr><td>Градиенты, оптимизация, частоты</td><td>Нет</td></tr>
+<tr><td>Сольватация и молекулярные свойства</td><td>Нет</td></tr>
+</tbody></table>
+<p>Добавить / проверить: Предпочесть ограниченный опциональный CLI-адаптер переносу параметров; платформы проверить по setup.html.</p>
+<h3 id="lib-openfermion">OpenFermion</h3>
+<p><a href="https://quantumai.google/openfermion">Официальный источник</a>. Поддержка Windows/Linux без WSL не установлена по изученному источнику; до выбора обязательным бэкендом нужен запуск на обеих ОС.</p>
+<table><thead><tr><th>Возможности</th><th>Статус в comp-chem / код</th></tr></thead><tbody>
+<tr><td>Фермионные операторы и молекулярные гамильтонианы</td><td>Нет</td></tr>
+<tr><td>Преобразования фермионных операторов в кубитные</td><td>Нет</td></tr>
+<tr><td>Квантовая симуляция и анализ операторов</td><td>Нет</td></tr>
+</tbody></table>
+<p>Добавить / проверить: Нужен экспорт интегралов и явные конвенции орбиталей/спина; классический SCF этим не заменяется.</p>
+<h3 id="lib-pennylane">PennyLane</h3>
+<p><a href="https://docs.pennylane.ai/en/stable/introduction/chemistry.html">Официальный источник</a>. Поддержка Windows/Linux без WSL не установлена по изученному источнику; до выбора обязательным бэкендом нужен запуск на обеих ОС.</p>
+<table><thead><tr><th>Возможности</th><th>Статус в comp-chem / код</th></tr></thead><tbody>
+<tr><td>Гамильтонианы квантовой химии</td><td>Нет</td></tr>
+<tr><td>Дифференцируемые квантовые схемы и устройства</td><td>Нет</td></tr>
+<tr><td>VQE / градиенты / квантовые расчёты</td><td>Нет</td></tr>
+</tbody></table>
+<p>Добавить / проверить: Опциональная исследовательская интеграция после контракта экспорта гамильтониана; ОС проверять отдельно для устройств и плагинов.</p>
+<h3 id="lib-molstar">Mol*</h3>
+<p><a href="https://github.com/molstar/molstar">Официальный источник</a>. Браузерный: работа Linux/Windows зависит от графических возможностей браузера; локального бенчмарка нет.</p>
+<table><thead><tr><th>Возможности</th><th>Статус в comp-chem / код</th></tr></thead><tbody>
+<tr><td>Чтение макромолекул и структурные представления</td><td>Нет</td></tr>
+<tr><td>Автономный WebGL: атомы, изоповерхности полей и уровни MO; интеграции Mol* нет</td><td>Частично: <code>crates/chem-viz/src/lib.rs</code>, <code>crates/chem-viz/src/viewer.html</code></td></tr>
+<tr><td>Выборки, аннотации, потоковая загрузка</td><td>Нет</td></tr>
+</tbody></table>
+<p>Добавить / проверить: Отдельный viewer на экспортированных структурах; локально нет GUI, браузерного моста, LOD и бенчмарков масштаба.</p>
+<h3 id="lib-vtx">VTX</h3>
+<p><a href="https://github.com/VTX-Molecular-Visualization/VTX">Официальный источник</a>. README перечисляет нативные Windows installer/portable и Linux AppImage; требования графики проверяются отдельно.</p>
+<table><thead><tr><th>Возможности</th><th>Статус в comp-chem / код</th></tr></thead><tbody>
+<tr><td>Интерактивный молекулярный рендеринг</td><td>Нет</td></tr>
+<tr><td>Молекулярные представления и выборки</td><td>Нет</td></tr>
+<tr><td>Настольная визуализация</td><td>Нет</td></tr>
+</tbody></table>
+<p>Добавить / проверить: Первый шаг совместимости: экспорт файлов; производительность на целых клетках требует бенчмарка с указанным оборудованием.</p>
+<h3 id="lib-megane">megane</h3>
+<p><a href="https://github.com/megane-labs/megane">Официальный источник</a>. Ориентация на браузер/Jupyter; Python и GPU/браузерные бэкенды требуют проверки по ОС.</p>
+<table><thead><tr><th>Возможности</th><th>Статус в comp-chem / код</th></tr></thead><tbody>
+<tr><td>Интерактивный атомистический рендеринг</td><td>Нет</td></tr>
+<tr><td>Визуализация в Jupyter и браузере</td><td>Нет</td></tr>
+<tr><td>Рендеринг больших систем</td><td>Нет</td></tr>
+</tbody></table>
+<p>Добавить / проверить: Использовать экспорт координат и траекторий; заявленные миллион атомов/60 fps не являются результатом проверки comp-chem.</p>
+<h3 id="lib-atomes">atomes</h3>
+<p><a href="https://slookeur.github.io/atomes-doc/">Официальный источник</a>. Загрузки Linux и Windows документированы на https://atomes.ipcms.fr/download/. Локальная установка не выполнялась.</p>
+<p><a href="https://slookeur.github.io/atomes-doc/">Источник по платформам</a></p>
+<table><thead><tr><th>Возможности</th><th>Статус в comp-chem / код</th></tr></thead><tbody>
+<tr><td>Анализ атомистических моделей и графики</td><td>Нет</td></tr>
+<tr><td>Интерактивная визуализация, редактирование, построение кристаллов</td><td>Нет</td></tr>
+<tr><td>Помощники подготовки MD (покрытие upstream различается)</td><td>Нет</td></tr>
+</tbody></table>
+<p>Добавить / проверить: Сначала экспорт файлов; upstream предупреждает о незавершённых LAMMPS и QM-MM assistants — эти сценарии не обещать.</p>
+<h3 id="lib-vmd">VMD</h3>
+<p><a href="https://www.ks.uiuc.edu/Research/vmd/">Официальный источник</a>. Официальная страница перечисляет Unix/Linux и Windows; доступность платформ у alpha и стабильных версий различается.</p>
+<p><a href="https://www.ks.uiuc.edu/Research/vmd/">Источник по платформам</a></p>
+<table><thead><tr><th>Возможности</th><th>Статус в comp-chem / код</th></tr></thead><tbody>
+<tr><td>Визуализация молекул и траекторий</td><td>Нет</td></tr>
+<tr><td>Скрипты анализа</td><td>Нет</td></tr>
+<tr><td>Рендеринг и плагины</td><td>Нет</td></tr>
+</tbody></table>
+<p>Добавить / проверить: Начать с просмотра через файлы; до поставки проверить текущие загрузки, сборки для ОС и условия распространения.</p>
+<h3 id="lib-pymol">Open-Source PyMOL</h3>
+<p><a href="https://github.com/schrodinger/pymol-open-source">Официальный источник</a>. Поддержка Windows/Linux без WSL не установлена по изученному источнику; до выбора обязательным бэкендом нужен запуск на обеих ОС.</p>
+<table><thead><tr><th>Возможности</th><th>Статус в comp-chem / код</th></tr></thead><tbody>
+<tr><td>Молекулярные представления и выборки</td><td>Нет</td></tr>
+<tr><td>Изображения с трассировкой лучей</td><td>Нет</td></tr>
+<tr><td>Скрипты и молекулярная визуализация</td><td>Нет</td></tr>
+</tbody></table>
+<p>Добавить / проверить: Различать открытую и коммерческую сборки; сначала экспорт структур, затем проверка опционального рендера на обеих ОС.</p>
+<h3 id="lib-ovito">OVITO</h3>
+<p><a href="https://docs.ovito.org/">Официальный источник</a>. Документированы нативные Windows/Linux с требованиями к версиям и архитектуре; возможности Basic/Pro/Python различаются.</p>
+<p><a href="https://docs.ovito.org/installation.html">Источник по платформам</a></p>
+<table><thead><tr><th>Возможности</th><th>Статус в comp-chem / код</th></tr></thead><tbody>
+<tr><td>Визуализация частиц и материалов</td><td>Нет</td></tr>
+<tr><td>Конвейеры данных и структурный анализ</td><td>Нет</td></tr>
+<tr><td>Обработка траекторий и рендеринг</td><td>Нет</td></tr>
+</tbody></table>
+<p>Добавить / проверить: Проверять доступность функций Basic/Pro/Python отдельно; определить экспорт траекторий и проверить материаловедческий пример.</p>
+<h3 id="lib-mdanalysis">MDAnalysis</h3>
+<p><a href="https://docs.mdanalysis.org/stable/index.html">Официальный источник</a>. Поддержка Windows/Linux без WSL не установлена по изученному источнику; до выбора обязательным бэкендом нужен запуск на обеих ОС.</p>
+<table><thead><tr><th>Возможности</th><th>Статус в comp-chem / код</th></tr></thead><tbody>
+<tr><td>Только статические координаты и радиус инерции</td><td>Частично: <code>crates/core-chem/src/geometry.rs</code>, <code>crates/chem-descriptors/src/geometric.rs</code></td></tr>
+<tr><td>Universe / выборки / топология</td><td>Нет</td></tr>
+<tr><td>Чтение и преобразование траекторий</td><td>Нет</td></tr>
+<tr><td>RMSD / контакты / водородные связи / анализ</td><td>Нет</td></tr>
+</tbody></table>
+<p>Добавить / проверить: Общая модель траекторий с MDTraj вместо двух представлений; платформы проверить отдельно для ридеров.</p>
+<h3 id="lib-espresso">ESPResSo</h3>
+<p><a href="https://espressomd.github.io/doc/">Официальный источник</a>. Поддержка Windows/Linux без WSL не установлена по изученному источнику; до выбора обязательным бэкендом нужен запуск на обеих ОС.</p>
+<table><thead><tr><th>Возможности</th><th>Статус в comp-chem / код</th></tr></thead><tbody>
+<tr><td>Симуляция частиц мягкой материи</td><td>Нет</td></tr>
+<tr><td>Электростатика и гидродинамическая связь</td><td>Нет</td></tr>
+<tr><td>Крупнозернистые модели, сэмплирование, связь с визуализаторами</td><td>Нет</td></tr>
+</tbody></table>
+<p>Добавить / проверить: Отложить до модели состояния MD; установку и опциональную визуализацию проверять отдельно.</p>
+<h3 id="lib-mupif">MuPIF</h3>
+<p><a href="https://github.com/mupif/mupif">Официальный источник</a>. Поддержка Windows/Linux без WSL не установлена по изученному источнику; до выбора обязательным бэкендом нужен запуск на обеих ОС.</p>
+<table><thead><tr><th>Возможности</th><th>Статус в comp-chem / код</th></tr></thead><tbody>
+<tr><td>Распределённые мультифизические расчёты</td><td>Нет</td></tr>
+<tr><td>Контракты моделей, данных и единиц</td><td>Нет</td></tr>
+<tr><td>Удалённое исполнение и оркестрация вычислений</td><td>Нет</td></tr>
+</tbody></table>
+<p>Добавить / проверить: До распределённого исполнения нужны сериализуемые задачи, результаты и происхождение данных; локальные крейты не являются MuPIF-адаптерами.</p>
+<!-- library-registry:end -->
+
+<h2 id="core-correctness">14. Корректность ядра и внешние проверки</h2><div class="api"><p class="sig"><code>Descriptor::try_compute(&amp;self, mol: &amp;MolGraph) -&gt; ChemResult&lt;f64&gt;; DescriptorRegistry::try_compute_all(&amp;self, mol: &amp;MolGraph) -&gt; ChemResult&lt;HashMap&lt;&amp;&#x27;static str, f64&gt;&gt;</code></p><p>Строгие варианты вычисления дескрипторов. Для RadiusOfGyration необходим конформер. В отличие от f64 API, ошибки входа/типизации возвращаются вызывающему.</p></div>
+<div class="api"><p class="sig"><code>try_intramolecular_energy(mol: &amp;MolGraph, conformer: &amp;Conformer) -&gt; ChemResult&lt;f64&gt;; electrostatics::try_electrostatic_energy(mol: &amp;MolGraph, conformer: &amp;Conformer) -&gt; ChemResult&lt;f64&gt;</code></p><p>UFF отклоняет неизвестные параметры и непокрытые зарядовые/координационные/окисленные состояния. Десять расширений v1 описаны в реестре силовых полей; полной координационной модели металлов нет. Электростатика отдельно проверяет PEOE-типы, координаты явных H и совпадение несвязанных центров заряда. Энергия — ккал/моль, координаты — Å.</p></div>
+<div class="api"><p class="sig"><code>scoring::try_score_pose(receptor: &amp;MolGraph, receptor_coords: &amp;[Vec3], ligand: &amp;MolGraph, ligand_coords: &amp;[Vec3], weights: &amp;ScoreWeights) -&gt; ChemResult&lt;f64&gt;</code></p><p>Проверяет XS-типы и координаты. Неизвестный элемент больше не получает радиус C. H не участвуют в тяжелоатомном XS-скоринге; явные H сохраняют донорный статус N/O. Подготовка PDBQT остаётся отдельной задачей.</p></div>
+<div class="api"><p class="sig"><code>MolGraph::double_bond_stereo(bond: BondId) -&gt; Option&lt;DoubleBondStereo&gt;; MolGraph::validate_stereochemistry(coords: &amp;[Vec3]) -&gt; ChemResult&lt;()&gt;</code></p><p>DoubleBondStereo { left: AtomId, right: AtomId, opposite: bool } задаёт стороны относительно source/target двойной связи. Это относительная cis/trans-информация, без автоматических CIP E/Z-меток. Валидация проверяет знак тетраэдрального объёма и геометрию алкена. DG использует эти же ограничения и возвращает ошибку при нарушении.</p></div>
+<p>Независимые проверки: 231 основных случаев RDKit; расширенный набор 1217 случаев, включая первые 1000 NCI (два корректных строгих отказа для атомов вне таблицы Crippen); 30 восстановлений stereo из 3D. В расширенном наборе максимальное расхождение LogP &lt;9e-16, зарядов &lt;5e-16.</p><p><a href="../../reference/rdkit/nci-summary.json">RDKit results</a> · <a href="../../reference/rdkit/stereo-geometry.json">3D stereo results</a> · <a href="../../reference/qm/results.json">Psi4 results</a></p><table><tr><th>H2O / RHF</th><th>Psi4 (Ha)</th><th>Rust (Ha)</th><th>|Δ| (Ha)</th></tr><tr><td>sto-3g / 5D</td><td>-74.942079928192</td><td>-74.942079954043</td><td>2.59e-08</td></tr><tr><td>6-31g* / 5D</td><td>-76.009117302282</td><td>-76.009117300273</td><td>2.01e-09</td></tr><tr><td>6-31g* / 6D</td><td>-76.010514674922</td><td>-76.010514681980</td><td>7.06e-09</td></tr></table><p>Одинаковые геометрии в bohr, заряд 0, синглет RHF, conventional PK, один поток, явное 5D/6D. Допуск 1e-7 Ha учитывает точность встроенных параметров базиса. Сырые логи, входы, версии и точный список пакетов сохранены в reference/qm. Проверки выполнены на Windows; запуск Linux в этом проходе не выполнялся.</p>
+<h2 id="molecular-workflow">15. Молекулярный workflow, PDBQT и докинг</h2><p>SMILES → DG-кандидаты → минимизация → PDBQT → докинг → отчёт. Треугольное замыкание границ, поправки углов циклов 3/4/5 и контроль качества. SD/PR+ CG минимизирует существующие четыре терма UFF численными силами (шаг 10⁻⁵ Å); есть фиксированные атомы, проверка сходимости и стереохимии. Нет inversion, аналитических сил, полной параметризации UFF или ETKDG. Выбранные протонирование/таутомерия сохраняются, H явные; PDBQT поддерживает ROOT/BRANCH/TORSDOF и MODEL, PEOE-заряды. Обратное наложение требует точной исходной топологии. Координаты PDBQT округляются до 0,001 Å, заряды до 0,001 e.</p><p>Контрольный прогон предыдущей версии: RCSB 181L/BNZ и 4W53/MBN, три seed на комплекс: 6/6 лучших по скорингу поз с RMSD ≤2 Å (0,443–0,948 Å). Лиганд генерируется из SMILES, независимо от экспериментальной позы. RMSD по тяжёлым атомам учитывает автоморфизмы графа без совмещения поз; повторные запуски воспроизводятся в текущей сборке. Это два малых жёстких гидрофобных лиганда в одном белке, не общая оценка гибкого докинга. Рецептор фиксирован, без протонирования; скоринг собственный Vina-подобный.</p><p><a href="../../reference/docking/results.json">Docking results</a> · <a href="../molecular-workflow.md">Workflow guide / limits</a></p><pre><code>use chem_workflow::prepare_smiles;
+fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
+    let ligand = prepare_smiles(&quot;C1CCCCC1&quot;, 2, 42)?;
+    assert!(ligand.dg_quality.passed);
+    assert!(ligand.minimization.converged);
+    let models = chem_io::pdbqt::read_pdbqt_string(&amp;ligand.pdbqt)?;
+    let pose = chem_io::pdbqt::pose_on_template(&amp;models[0], &amp;ligand.molecule)?;
+    ligand.molecule.validate_stereochemistry(&amp;pose.coords)?;
+    Ok(())
+}</code></pre><h2 id="molecular-fields">16. Электростатические поля, плотность и орбитали</h2><p>RHF сохраняет C, P и заселённости. Wavefunction вычисляет ψ, ρ и QM ESP через гауссовы кулоновские интегралы; E = −∇V — центральной разностью. ChargeField отдельно вычисляет классическое вакуумное поле PEOE. QM: bohr, ψ в bohr⁻³ᐟ², ρ в e/bohr³, ESP в Ha/e, E в Ha/(e·bohr); классический режим: Å, V, V/Å. Cube использует bohr и z-fastest порядок. Автономный HTML/WebGL показывает реальные изоповерхности, срезы, векторы E, диаграмму MO и HOMO/LUMO. Цвета MO означают фазу, не заряд. Встроенные базисы CLI: STO-3G H/He/O и 6-31G* H/O, закрытая оболочка RHF; произвольной органической QM и DFT нет.</p><p>Живая сверка с Psi4 1.11, H₂O в двух базисах, по три точки: ρ &lt;8×10⁻¹⁰, ESP/E/|ψ|² &lt;3×10⁻⁹ в атомных единицах; энергии MO &lt;2×10⁻⁷ Ha. Поверхности ограничены шагом сетки; демо не предназначено для точных core MO. Для отображения QM ESP ограничивается ядерный член на 0,15 bohr; внешняя сверка выполняется без ограничения вдали от ядер. Векторы HTML имеют нормированную длину.</p><pre><code>use core_chem::Vec3;
+use quantum_chem::{rhf, sto3g, QmAtom, fields::Wavefunction};
+fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
+    let atoms = [QmAtom { charge: 1.0, position: Vec3::ZERO },
+                 QmAtom { charge: 1.0, position: Vec3::new(1.4, 0.0, 0.0) }];
+    let basis = vec![sto3g::hydrogen_1s(atoms[0].position),
+                     sto3g::hydrogen_1s(atoms[1].position)];
+    let scf = rhf(&amp;atoms, &amp;basis, 2, 100, 1e-12);
+    let wf = Wavefunction::new(&amp;atoms, &amp;basis, &amp;scf)?;
+    let point = Vec3::new(0.7, 0.0, 2.0); // bohr
+    assert!(wf.density(point) &gt; 0.0);
+    println!(&quot;HOMO={}, density={}, ESP={}, E={:?}&quot;,
+        scf.orbital_energies[0], wf.density(point),
+        wf.potential(point, 0.0)?, wf.electric_field(point, 1e-4)?);
+    Ok(())
+}</code></pre><pre><code>cargo run --release --locked -p chem-workflow -- fields water target/workflow/water
+cargo run --release --locked -p chem-workflow -- prepare CCO target/workflow/ethanol
+python tools/verify_workflow.py</code></pre><p><a href="../../reference/qm/fields-results.json">Psi4 field comparison</a> · <a href="../molecular-workflow.md">CLI / API / units / reproduction</a></p>
+<!-- integration-overview:start -->
+<h2 id="integration-workflows">17. Публичные benchmark, сценарии и дескрипторы</h2>
+<p>Добавлены загрузчики PoseBusters (фиксированные 308 ID), CASF-2016 (285 комплексов из авторского зеркала) и пяти полных targets DUDE-Z. PDBFixer/OpenMM подготавливает рецептор при pH 7,4; RDKit канонизирует таутомер без переноса эталонных координат. DG/UFF и докинг выполняет Rust-ядро. Рецептор фиксирован; неподдерживаемые металлы/типы пропускаются с причиной. Считаются Top-1/5/10 RMSD без выравнивания (пороги 2,5 и 2 Å), полные PoseBusters-проверки, ROC AUC и EF1/EF5. Пропуски и ошибки входят в знаменатель; метрики и фактическое покрытие приведены в отчёте.</p><p>Реестр содержит 21 исполняемый сценарий и 10 направлений реализации. Доступны молекулярные 2D/3D-дескрипторы RDKit, контакты комплексов, разложение docking score, reaction fingerprints и изменения mapped-связей, анализ входных спектров, TON/TOF, Arrhenius Ea и энергии реакций из заданных данных. PubChem/ChEMBL возвращают источники, условия и отдельные assay-записи. В перечне 131 дескрипторной позиции отсутствие модели или исходных данных отмечено явно; генерации спектров и TS нет.</p><p>Конвертер SDF/MOL/MOL2/XYZ/PDB/SMILES/InChI/CML пишет хеши, потери и проверку идентичности. PDBQT читается с точным молекулярным шаблоном; подготовка с торсионным деревом выполняется отдельным native workflow. Внешние RDKit MMFF94/MMFF94s/UFF не подменяют ограниченный native UFF, используемый в benchmark.</p><p><a href="../../BENCHMARK_REPORT.md">Benchmark report</a> · <a href="../../benchmarks/README.md">Benchmark protocol / commands</a> · <a href="../scenarios-and-descriptors.md">Scenario map / descriptors / conversion</a> · <a href="../user-scenarios.json">Executable registry</a> · <a href="../descriptor-registry.json">Descriptor registry</a> · <a href="../conversion-registry.json">Conversion registry</a></p>
+<!-- integration-overview:end -->
+<!-- native-v1-status --><p>Native v1: SD/PR+ CG, явный статус минимизатора и десять документированных расширений UFF. Baseline и полное сравнение v1: <a href="../../BENCHMARK_REPORT.md">BENCHMARK_REPORT.md</a>. Рецептор фиксирован, покрытие UFF ограничено.</p>
 <hr>
 <footer>
 Справочник по API крейтов <code>core-chem</code>, <code>chem-io</code>,
 <code>chem-descriptors</code>, <code>chem-scoring</code>, <code>docking</code> и
-<code>quantum-chem</code> репозитория <code>comp-chem</code>.
+<code>quantum-chem</code>, <code>force-field</code>, <code>chem-conformers</code> репозитория <code>comp-chem</code>.
 </footer>
 
 </div>

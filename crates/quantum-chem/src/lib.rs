@@ -101,6 +101,7 @@
 pub mod basis;
 pub mod integrals;
 pub mod scf;
+pub mod fields;
 
 pub use basis::{g631gstar, spherical, sto3g, ContractedGaussian, Primitive};
 pub use scf::{rhf, QmAtom, ScfResult};

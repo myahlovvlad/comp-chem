@@ -21,6 +21,7 @@ pub struct MolGraph {
     adjacency: Vec<Vec<BondId>>,
     metadata: HashMap<String, String>,
     conformers: Vec<Conformer>,
+    pub(crate) double_stereo: HashMap<BondId, crate::stereo::DoubleBondStereo>,
 }
 
 impl MolGraph {
@@ -49,9 +50,15 @@ impl MolGraph {
             return Err(ChemError::InvalidAtomId(bond.target));
         }
         if bond.source == bond.target {
-            return Err(ChemError::Graph(format!("atom {:?} bonded to itself", bond.source)));
+            return Err(ChemError::Graph(format!(
+                "atom {:?} bonded to itself",
+                bond.source
+            )));
         }
-        if self.neighbors(bond.source).any(|neighbor| neighbor == bond.target) {
+        if self
+            .neighbors(bond.source)
+            .any(|neighbor| neighbor == bond.target)
+        {
             return Err(ChemError::Graph(format!(
                 "duplicate bond between {:?} and {:?}",
                 bond.source, bond.target
@@ -69,16 +76,29 @@ impl MolGraph {
         &self.atoms[id.0 as usize]
     }
 
+    pub(crate) fn atom_mut(&mut self, id: AtomId) -> &mut Atom {
+        &mut self.atoms[id.0 as usize]
+    }
+    pub(crate) fn bond_mut(&mut self, id: BondId) -> &mut Bond {
+        &mut self.bonds[id.0 as usize]
+    }
+
     pub fn bond(&self, id: BondId) -> &Bond {
         &self.bonds[id.0 as usize]
     }
 
     pub fn atoms(&self) -> impl Iterator<Item = (AtomId, &Atom)> {
-        self.atoms.iter().enumerate().map(|(i, a)| (AtomId(i as u32), a))
+        self.atoms
+            .iter()
+            .enumerate()
+            .map(|(i, a)| (AtomId(i as u32), a))
     }
 
     pub fn bonds(&self) -> impl Iterator<Item = (BondId, &Bond)> {
-        self.bonds.iter().enumerate().map(|(i, b)| (BondId(i as u32), b))
+        self.bonds
+            .iter()
+            .enumerate()
+            .map(|(i, b)| (BondId(i as u32), b))
     }
 
     pub fn n_atoms(&self) -> usize {
@@ -139,6 +159,23 @@ impl MolGraph {
 
     pub fn conformer(&self, idx: usize) -> Option<&Conformer> {
         self.conformers.get(idx)
+    }
+
+    pub fn validate_coordinates(&self, coords: &[crate::Vec3]) -> ChemResult<()> {
+        if coords.len() != self.n_atoms() {
+            return Err(ChemError::Graph(format!(
+                "expected {} coordinates, got {}",
+                self.n_atoms(),
+                coords.len()
+            )));
+        }
+        if coords
+            .iter()
+            .any(|v| !v.x.is_finite() || !v.y.is_finite() || !v.z.is_finite())
+        {
+            return Err(ChemError::Graph("coordinates must be finite".into()));
+        }
+        Ok(())
     }
 
     pub fn conformers(&self) -> &[Conformer] {
@@ -232,6 +269,7 @@ impl MolGraph {
 /// sound intuitive for electronegative atoms.
 pub(crate) fn charge_delta(element: crate::types::Element, charge: i8) -> i16 {
     match element.atomic_number() {
+        5 => -(charge as i16),
         7 | 8 | 9 | 15 | 16 | 17 | 35 | 53 => charge as i16,
         _ => 0,
     }
@@ -239,6 +277,7 @@ pub(crate) fn charge_delta(element: crate::types::Element, charge: i8) -> i16 {
 
 #[cfg(test)]
 mod charge_delta_tests {
+    use super::*;
     use crate::smiles::parse_smiles;
 
     #[test]
@@ -250,13 +289,24 @@ mod charge_delta_tests {
     }
 
     #[test]
-    fn oxonium_cation_gets_two_implicit_h_to_reach_three_bonds() {
-        // C[O+] : charged O with one real bond (to C) and no explicit H
-        // given -- exercises the *implicit* path, expecting 2 implicit H
-        // to reach the cation's valence of 3 (as in H3O+), not 1.
+    fn bracket_atoms_do_not_invent_hydrogens() {
         let mol = parse_smiles("C[O+]").unwrap();
         let (o_id, _) = mol.atoms().nth(1).unwrap();
-        assert_eq!(mol.hydrogen_count(o_id), 2);
+        assert_eq!(mol.hydrogen_count(o_id), 0);
+        let mut inferred = mol.atom(o_id).clone();
+        inferred.explicit_h = None;
+        let mut graph = MolGraph::new();
+        let c = graph.add_atom(mol.atom(AtomId(0)).clone());
+        let o = graph.add_atom(inferred);
+        graph
+            .add_bond(Bond {
+                source: c,
+                target: o,
+                order: crate::BondOrder::Single,
+                stereo: crate::Stereo::None,
+            })
+            .unwrap();
+        assert_eq!(graph.hydrogen_count(o), 2);
         mol.validate().unwrap();
     }
 }
@@ -270,8 +320,14 @@ mod conformer_tests {
     #[test]
     fn conformer_with_matching_atom_count_is_accepted() {
         let mut mol = parse_smiles("CCO").unwrap();
-        let coords = vec![Vec3::new(0.0, 0.0, 0.0), Vec3::new(1.5, 0.0, 0.0), Vec3::new(2.3, 1.2, 0.0)];
-        let idx = mol.add_conformer(Conformer::new(coords, ConformerSource::Generated)).unwrap();
+        let coords = vec![
+            Vec3::new(0.0, 0.0, 0.0),
+            Vec3::new(1.5, 0.0, 0.0),
+            Vec3::new(2.3, 1.2, 0.0),
+        ];
+        let idx = mol
+            .add_conformer(Conformer::new(coords, ConformerSource::Generated))
+            .unwrap();
         assert_eq!(idx, 0);
         assert_eq!(mol.n_conformers(), 1);
         assert_eq!(mol.conformer(0).unwrap().coords.len(), 3);
@@ -281,7 +337,9 @@ mod conformer_tests {
     fn conformer_with_wrong_atom_count_is_rejected() {
         let mut mol = parse_smiles("CCO").unwrap();
         let coords = vec![Vec3::ZERO, Vec3::ZERO]; // only 2, molecule has 3 atoms
-        assert!(mol.add_conformer(Conformer::new(coords, ConformerSource::Generated)).is_err());
+        assert!(mol
+            .add_conformer(Conformer::new(coords, ConformerSource::Generated))
+            .is_err());
         assert_eq!(mol.n_conformers(), 0);
     }
 

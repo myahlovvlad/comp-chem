@@ -1,0 +1,182 @@
+{
+  "publication": "Vu, Fooladi, Kirchmair (2025), Integrating Machine Learning-Based Pose Sampling with Established Scoring Functions for Virtual Screening",
+  "doi": "10.1021/acs.jcim.5c00380",
+  "source": "https://zenodo.org/records/14905986/files/data.zip?download=1",
+  "archive_size": 8572145408,
+  "advertised_archive_md5": "baa1d2f4659c03a43eeb9bf82cc9681a",
+  "whole_archive_md5_verified": false,
+  "verification": "Every selected ZIP member CRC verified by ZipFile and SHA256 recorded; only byte ranges downloaded",
+  "downloaded_compressed_bytes": 313707264,
+  "author_code": "https://github.com/lan-codes/Benchmark_VS/blob/main/utils/analysis_utils.py",
+  "protocol": "Authors: RDKit, MMFF94, Meeko; Vina exhaustiveness 32; up to 30 poses. Best score per compound/protonation state, following lig_states=True in author analysis.",
+  "interpretation": "Contextual same-target comparison, not controlled head-to-head: protomer-level author population and preparation/budget differ from native molecule-level failed-bottom denominator. Author convention reconstructed from published raw outputs; tie-aware recomputation also supplied.",
+  "sources": [
+    {
+      "member": "data/dudez/AA2AR/ligands.teb.smi",
+      "size": 5476,
+      "zip_crc32": "9d9991a1",
+      "sha256": "6f4f6c6f5de00dc453d04c0c3a0d82e53dfe6266c6185cd9805a43684ccbe095"
+    },
+    {
+      "member": "data/dudez/AA2AR/decoys.teb.smi",
+      "size": 243884,
+      "zip_crc32": "cfb2418e",
+      "sha256": "8853cfcb6413a39a7d3ead4c300668fb058116e50c18b9438f9fb27436508015"
+    },
+    {
+      "member": "data/docking_poses/Vina/aa2ar/aa2ar_docked.sdf",
+      "size": 415849283,
+      "zip_crc32": "80dc4f10",
+      "sha256": "6bd2b87e8d20231fcdd610ef4082a42be8d7497784713884b0b9613fb2904528"
+    },
+    {
+      "member": "data/dudez/ABL1/ligands.teb.smi",
+      "size": 4038,
+      "zip_crc32": "f8899401",
+      "sha256": "cefc5c47698a16675661daf2c2dd3d07f48531fcd156bc0069ba3e4f5e2667b8"
+    },
+    {
+      "member": "data/dudez/ABL1/decoys.teb.smi",
+      "size": 179951,
+      "zip_crc32": "64547d9c",
+      "sha256": "68447b1df709704e57e336b8b76df390159a2d3d3c1995b48429dc7da9771bd8"
+    },
+    {
+      "member": "data/docking_poses/Vina/abl1/abl1_docked.sdf",
+      "size": 299779854,
+      "zip_crc32": "0a85c43c",
+      "sha256": "89bdf909bfc81feb1f4a3eea900e1f0f3d25194de738d68938e1126ba97f780d"
+    },
+    {
+      "member": "data/dudez/ACES/ligands.teb.smi",
+      "size": 6363,
+      "zip_crc32": "d2f67cc5",
+      "sha256": "3c5f0f34dbf5884a0459366cd0bc9509c2f26352302a1e6550cd73ce904a0549"
+    },
+    {
+      "member": "data/dudez/ACES/decoys.teb.smi",
+      "size": 289891,
+      "zip_crc32": "716bf287",
+      "sha256": "0d7f42eb346c6f0962b120a0abc959c5cd87f39f1a2b50b4e93af5d147a28fd1"
+    },
+    {
+      "member": "data/docking_poses/Vina/aces/aces_docked.sdf",
+      "size": 545723763,
+      "zip_crc32": "15d896a1",
+      "sha256": "53f13410fd9bbc0f2decd5fd381aca46f07fd98201840a995f0e717f78eadb51"
+    },
+    {
+      "member": "data/dudez/ADA/ligands.teb.smi",
+      "size": 3841,
+      "zip_crc32": "a35e67b9",
+      "sha256": "192c18625ef6b117c7c8fbf5774514404b19a74d8347092cd170b38dd3f3a3b1"
+    },
+    {
+      "member": "data/dudez/ADA/decoys.teb.smi",
+      "size": 182048,
+      "zip_crc32": "d0d1981c",
+      "sha256": "2262eb17ddda5b2284128fe09756245775157954f02be932a94f0c072df87c53"
+    },
+    {
+      "member": "data/docking_poses/Vina/ada/ada_docked.sdf",
+      "size": 317099708,
+      "zip_crc32": "0065d4f5",
+      "sha256": "be7854ddf2646e17d93fa2ea28abec8ce6d93dfe99f4e1b95ec40f1aa4e435c1"
+    },
+    {
+      "member": "data/dudez/ADRB2/ligands.teb.smi",
+      "size": 4195,
+      "zip_crc32": "749223e8",
+      "sha256": "03c864aaed5cbcf587f44c00c1072bc7b951547c9edc0e70deca09481ce35d49"
+    },
+    {
+      "member": "data/dudez/ADRB2/decoys.teb.smi",
+      "size": 189721,
+      "zip_crc32": "222f077f",
+      "sha256": "ee660652bb88f8ee1e9a95ab64403c404439285462ede7240d028e9bc841c1f2"
+    },
+    {
+      "member": "data/docking_poses/Vina/adrb2/adrb2_docked.sdf",
+      "size": 356458203,
+      "zip_crc32": "3cb81579",
+      "sha256": "3a86730a164fcc0bbb69ada0fc629b5425007efdad4393d6312814affec05140"
+    }
+  ],
+  "targets": [
+    {
+      "target": "AA2AR",
+      "author_states": 4590,
+      "author_active_states": 90,
+      "author_decoy_states": 4500,
+      "author_unique_label_ids": 4587,
+      "invalid_sdf_records": 0,
+      "pose_records": 135245,
+      "AUC_author_convention": 0.6587160493827005,
+      "EF1_author_convention": 0.0,
+      "EF5_author_convention": 1.7739130434782608,
+      "AUC_tie_aware": 0.6587135802469136,
+      "EF1_tie_aware": 0.0,
+      "EF5_tie_aware": 1.7739130434782608
+    },
+    {
+      "target": "ABL1",
+      "author_states": 3213,
+      "author_active_states": 63,
+      "author_decoy_states": 3150,
+      "author_unique_label_ids": 3199,
+      "invalid_sdf_records": 0,
+      "pose_records": 88696,
+      "AUC_author_convention": 0.65823633156966,
+      "EF1_author_convention": 0.0,
+      "EF5_author_convention": 2.5341614906832297,
+      "AUC_tie_aware": 0.6582287729906777,
+      "EF1_tie_aware": 0.0,
+      "EF5_tie_aware": 2.5341614906832297
+    },
+    {
+      "target": "ACES",
+      "author_states": 5047,
+      "author_active_states": 99,
+      "author_decoy_states": 4948,
+      "author_unique_label_ids": 5034,
+      "invalid_sdf_records": 0,
+      "pose_records": 146103,
+      "AUC_author_convention": 0.6766145692984846,
+      "EF1_author_convention": 2.9988116458704694,
+      "EF5_author_convention": 2.2165129556433905,
+      "AUC_tie_aware": 0.676604362133869,
+      "EF1_tie_aware": 2.9988116458704694,
+      "EF5_tie_aware": 2.2165129556433905
+    },
+    {
+      "target": "ADA",
+      "author_states": 3366,
+      "author_active_states": 66,
+      "author_decoy_states": 3300,
+      "author_unique_label_ids": 3362,
+      "invalid_sdf_records": 0,
+      "pose_records": 100372,
+      "AUC_author_convention": 0.6760697887970643,
+      "EF1_author_convention": 21.0,
+      "EF5_author_convention": 7.242603550295858,
+      "AUC_tie_aware": 0.6760491276400368,
+      "EF1_tie_aware": 21.0,
+      "EF5_tie_aware": 7.242603550295859
+    },
+    {
+      "target": "ADRB2",
+      "author_states": 3314,
+      "author_active_states": 65,
+      "author_decoy_states": 3249,
+      "author_unique_label_ids": 3305,
+      "invalid_sdf_records": 0,
+      "pose_records": 98825,
+      "AUC_author_convention": 0.7221298861187894,
+      "EF1_author_convention": 4.498642533936652,
+      "EF5_author_convention": 3.071362372567192,
+      "AUC_tie_aware": 0.7221251509340152,
+      "EF1_tie_aware": 4.498642533936652,
+      "EF5_tie_aware": 3.0713623725671915
+    }
+  ]
+}

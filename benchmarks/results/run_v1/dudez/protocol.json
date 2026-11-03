@@ -1,0 +1,52 @@
+{
+  "config": {
+    "seed": 42,
+    "ph": 7.4,
+    "threshold": 2.5,
+    "box_size": 20.0,
+    "steps": 4000,
+    "restarts": 10,
+    "candidates": 1,
+    "canonical_tautomer": true,
+    "timeout": 120.0
+  },
+  "engine_sha256": "4e25c4f1d9e1b5564edd04f9f57592b03197f813f2f1bf60a60d682e73bb97be",
+  "versions": {
+    "python": "3.12.10",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "rdkit": "2026.9.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "posebusters": "0.6.5",
+    "pdbfixer": "1.12.0",
+    "openmm": "8.6.1",
+    "pandas": "3.1.0"
+  },
+  "integration_sources": {
+    "benchmarks\\datasets.py": "8e999d7f0d9f5f53f41bc50f0a932b7de882f1084baabed345b9876c841281dd",
+    "benchmarks\\metrics.py": "59d43f06e6c0c0178e67fbf1358b618d675da6fee65fff0a1ce3746c3f0168a2",
+    "benchmarks\\preparation.py": "2f045c7caa9507f7b5d10e7201996ede94108753c4123baf68efbe393e542ca6",
+    "benchmarks\\runner.py": "18cc47cef68b0a083199c658e88478fd20e1eef187af066adcf92deacc9cbd49",
+    "benchmarks\\validity.py": "a73847db9f61eab432dac4e11d5246e8ee2398390af3ae61b699f3fdf4512ed8",
+    "benchmarks\\worker.py": "c2f3d00a0e1816519bc1c1fe49382d5720477574baa991a116e2541cf4411b74",
+    "benchmarks\\run_posebusters.py": "3b16380e10f4154d69c440d0695f56bada035e6ce73cf3dad7403cd388fa7fe5",
+    "benchmarks\\run_casf2016.py": "29831185d8b2a04a0ca07c2576d53fc48f53c373f58a26523aedbe29f78a27bd",
+    "crates\\chem-workflow\\src\\bin\\benchmark-bridge.rs": "85c0343aebd8979943cc0c76894489322512f3719de8a36a0acac2cc85feb120"
+  },
+  "engine_capabilities": {
+    "minimizer": {
+      "difference_step": 1e-05,
+      "energy_relative_tolerance": 1e-08,
+      "force_tolerance": 0.001,
+      "forces": "term-local central differences",
+      "max_iterations": 2000,
+      "method": "SD(8) + PR+ nonlinear CG; strong Wolfe search c1=1e-4,c2=0.4; Armijo fallback resets CG; restart on non-descent/3N",
+      "preserve_stereo": true
+    },
+    "status": "ok",
+    "version": "0.1.0"
+  },
+  "worker_model": "persistent_threads_private_molecules_native_subprocess_timeout",
+  "screening_source_sha256": "5480b18963eb25bdc74e94f3d37fd87be14cbd3f901c4ba06f61d4f2e8ebdd7c",
+  "preparation_reuse": "identical target graph and receptor-independent ligand preparation cached by engine hash, isomeric SMILES, seed and candidate count; no labels or reference poses in cache keys"
+}

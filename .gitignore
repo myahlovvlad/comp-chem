@@ -1,3 +1,15 @@
 /target
-Cargo.lock
+/.venv*/
 /examples_check
+/tools/__pycache__/
+**/__pycache__/
+
+/.playwright-cli/
+/output/playwright/
+
+/benchmarks/**/__pycache__/
+/benchmarks/results/**/cases/
+/benchmarks/results/**/targets/
+/benchmarks/results/**/ligand-cache/
+/benchmarks/results/**/reproducibility/
+/benchmarks/results/**/*.log

@@ -4,9 +4,12 @@ mod error;
 mod fingerprint;
 mod geometry;
 mod mol;
+mod perception;
 pub mod rings;
 mod smiles;
+pub mod stereo;
 mod types;
+pub mod volume;
 
 pub use canonical::{canonical_ranks, to_canonical_smiles};
 pub use error::{ChemError, ChemResult};

@@ -1,0 +1,57 @@
+[
+  {
+    "target": "AA2AR",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\dudez\\AA2AR\\protein.pdb",
+    "reference": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\dudez\\AA2AR\\reference.pdb",
+    "actives": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\dudez\\AA2AR\\ligands.smi",
+    "decoys": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\dudez\\AA2AR\\decoys.smi",
+    "protein_sha256": "5bcacd808739303c688a715ea2fa046b86df5374960789a4d810478259bc3d46",
+    "reference_sha256": "a6d935c76c6af193356a33eebd9182e03e2bbe2a464ae6e60ac10fcbe0b5c49c",
+    "actives_sha256": "5b61925f5fe0849e205243efe43ea7091a58586f49f41261271179da25f5a7c6",
+    "decoys_sha256": "9dffaa51192bb41370fb5b36c769e476e30b37ed779990e0b78d92ebf4713e27"
+  },
+  {
+    "target": "ABL1",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\dudez\\ABL1\\protein.pdb",
+    "reference": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\dudez\\ABL1\\reference.pdb",
+    "actives": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\dudez\\ABL1\\ligands.smi",
+    "decoys": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\dudez\\ABL1\\decoys.smi",
+    "protein_sha256": "fb1f002671b9b72d9c1e104297194471aec35a0534384fc510e53480f8e875bc",
+    "reference_sha256": "c38a74f24edb48ade5177655d75803f369482a373e7deb503b0e25bddf7771fa",
+    "actives_sha256": "b89235946ecc3d5b06486a3e295fa01787ad80be19062c73e3d932146ebd7b2e",
+    "decoys_sha256": "0292cd80dc9cd0016655adfea71428ce272bb3415f2138023a957243efb13890"
+  },
+  {
+    "target": "ACES",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\dudez\\ACES\\protein.pdb",
+    "reference": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\dudez\\ACES\\reference.pdb",
+    "actives": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\dudez\\ACES\\ligands.smi",
+    "decoys": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\dudez\\ACES\\decoys.smi",
+    "protein_sha256": "499148600b9e1c99c03d06e5c3d37f6d10e304cbcc07789173af62600614752d",
+    "reference_sha256": "6ca4e9ec66d3e17ab44aa93bcbddefcbeae27ca1544ce75c964a07eb7576fb13",
+    "actives_sha256": "044b79e719a5a3e5f0f1f31e7d5c550fd6a1f0b7a392b5cddd4272cbe661dd04",
+    "decoys_sha256": "7e1f68b2e13dcf1cc60891d88c2ce143d82a9ae19fde58a3a78b0cf82c24a268"
+  },
+  {
+    "target": "ADA",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\dudez\\ADA\\protein.pdb",
+    "reference": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\dudez\\ADA\\reference.pdb",
+    "actives": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\dudez\\ADA\\ligands.smi",
+    "decoys": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\dudez\\ADA\\decoys.smi",
+    "protein_sha256": "db4e23385fa4d7f631a1d8f9a12d1caad091f03bd5663a87c259ca6d5644d277",
+    "reference_sha256": "562f7e53e881c309f633a84a49aaec0f92fea760361bae3bfd3f2be76fc6d404",
+    "actives_sha256": "5becf5ed2a3ed5bfdcc2d15d4d9b72c4cb8350ca73f8528542e0c3680a998e85",
+    "decoys_sha256": "2bb0435e3f102507f01389257ad352ef3ad4122c971607089ed081740abb7f77"
+  },
+  {
+    "target": "ADRB2",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\dudez\\ADRB2\\protein.pdb",
+    "reference": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\dudez\\ADRB2\\reference.pdb",
+    "actives": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\dudez\\ADRB2\\ligands.smi",
+    "decoys": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\dudez\\ADRB2\\decoys.smi",
+    "protein_sha256": "fcda9446611ee00bfd7ca5251ea5ae715c4357d9bd7ddd95086aecdbe695dd8b",
+    "reference_sha256": "21305c63e180fd4a1251bcc55aac799cf63b2dbe0b4d7c908c5478d588ffaf0b",
+    "actives_sha256": "238b242b2767906d789d1c963ec11aaf5b7838cc19abf60cb8fe96b42b35d86d",
+    "decoys_sha256": "70143a6ae8b1b27c0e0f29cd359a8fc62e9bca218fe56c9099f079c06575bd66"
+  }
+]

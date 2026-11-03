@@ -6,15 +6,10 @@ use core_chem::{AtomId, Element, MolGraph};
 /// (`forlilab/AutoDock-Vina`, `src/lib/model.cpp::assign_types()` and
 /// `src/lib/atom_constants.h`) — not reconstructed from memory.
 ///
-/// **Simplification versus real Vina**: Vina determines donor/acceptor
-/// status from upstream PDBQT atom types (`NA`/`OA` vs plain `N`/`O`,
-/// assigned by AutoDockTools/Meeko during ligand preparation — rules this
-/// module does not reproduce) and from an explicit bonded "polar hydrogen"
-/// (`HD`) atom type. `core_chem::MolGraph` has neither distinction, so
-/// this module uses the closest available proxies: any N/O is a potential
-/// acceptor (permissive — real Vina excludes some, e.g. certain amide/
-/// aromatic nitrogens, via the upstream typing this doesn't have), and any
-/// N/O/metal with at least one hydrogen (implicit or explicit) is a donor.
+/// PDBQT labels stored as `pdbqt:type:{AtomId}` are honored for N/O
+/// acceptor typing. Without prepared labels, the legacy topology proxy
+/// treats N/O permissively as acceptors. Explicit bonded H establishes donor
+/// status; no receptor protonation or pH inference is performed here.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum DockingAtomType {
     Hydrophobic,
@@ -34,6 +29,21 @@ fn is_metal(atomic_number: u8) -> bool {
     METAL_ATOMIC_NUMBERS.contains(&atomic_number)
 }
 
+pub fn validate_types(mol: &MolGraph) -> core_chem::ChemResult<()> {
+    for (id, a) in mol.atoms() {
+        let z = a.element.atomic_number();
+        if !matches!(z, 1 | 6 | 7 | 8 | 9 | 15 | 16 | 17 | 35 | 53) && !is_metal(z) {
+            return Err(core_chem::ChemError::UnsupportedAtomType {
+                model: "Vina XS",
+                atom: id,
+                element: a.element,
+                detail: "no XS radius/type; carbon fallback disabled".into(),
+            });
+        }
+    }
+    Ok(())
+}
+
 pub fn classify(mol: &MolGraph, id: AtomId) -> DockingAtomType {
     let atom = mol.atom(id);
     let z = atom.element.atomic_number();
@@ -44,8 +54,14 @@ pub fn classify(mol: &MolGraph, id: AtomId) -> DockingAtomType {
     }
 
     let is_hetero_donor_acceptor = matches!(z, 7 | 8);
-    let is_donor = is_hetero_donor_acceptor && mol.hydrogen_count(id) > 0;
-    let is_acceptor = is_hetero_donor_acceptor;
+    let is_donor = is_hetero_donor_acceptor
+        && (mol.hydrogen_count(id) > 0
+            || mol.neighbors(id).any(|n| mol.atom(n).element == Element::H));
+    let is_acceptor = if let Some(t) = mol.metadata(&format!("pdbqt:type:{}", id.0)) {
+        matches!(t, "NA" | "OA")
+    } else {
+        is_hetero_donor_acceptor
+    };
 
     match (is_donor, is_acceptor) {
         (true, true) => DockingAtomType::DonorAcceptor,
@@ -65,7 +81,9 @@ fn is_hydrophobic(mol: &MolGraph, id: AtomId) -> bool {
     match mol.atom(id).element.atomic_number() {
         // C_H: carbon with no heteroatom neighbor (aromatic and aliphatic
         // carbon are not distinguished in Vina's XS scheme).
-        6 => !mol.neighbors(id).any(|nb| matches!(mol.atom(nb).element.atomic_number(), 7 | 8 | 15 | 16)),
+        6 => !mol
+            .neighbors(id)
+            .any(|nb| matches!(mol.atom(nb).element.atomic_number(), 7 | 8 | 15 | 16)),
         // F_H/Cl_H/Br_H/I_H: halogens are always hydrophobic-typed.
         9 | 17 | 35 | 53 => true,
         _ => false,
@@ -81,15 +99,15 @@ fn is_hydrophobic(mol: &MolGraph, id: AtomId) -> bool {
 /// radius.
 pub fn vdw_radius(element: Element) -> f64 {
     match element.atomic_number() {
-        6 => 1.9,  // C_H / C_P
-        7 => 1.8,  // N_P / N_D / N_A / N_DA
-        8 => 1.7,  // O_P / O_D / O_A / O_DA
-        16 => 2.0, // S_P
-        15 => 2.1, // P_P
-        9 => 1.5,  // F_H
-        17 => 1.8, // Cl_H
-        35 => 2.0, // Br_H
-        53 => 2.2, // I_H
+        6 => 1.9,                // C_H / C_P
+        7 => 1.8,                // N_P / N_D / N_A / N_DA
+        8 => 1.7,                // O_P / O_D / O_A / O_DA
+        16 => 2.0,               // S_P
+        15 => 2.1,               // P_P
+        9 => 1.5,                // F_H
+        17 => 1.8,               // Cl_H
+        35 => 2.0,               // Br_H
+        53 => 2.2,               // I_H
         z if is_metal(z) => 1.2, // Met_D
         _ => 1.9,
     }

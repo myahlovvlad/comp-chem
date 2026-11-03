@@ -75,13 +75,33 @@ pub fn score_pose(
     ligand_coords: &[Vec3],
     weights: &ScoreWeights,
 ) -> f64 {
+    try_score_pose(receptor, receptor_coords, ligand, ligand_coords, weights).unwrap_or(f64::NAN)
+}
+
+pub fn try_score_pose(
+    receptor: &MolGraph,
+    receptor_coords: &[Vec3],
+    ligand: &MolGraph,
+    ligand_coords: &[Vec3],
+    weights: &ScoreWeights,
+) -> core_chem::ChemResult<f64> {
+    receptor.validate_coordinates(receptor_coords)?;
+    ligand.validate_coordinates(ligand_coords)?;
+    crate::atom_type::validate_types(receptor)?;
+    crate::atom_type::validate_types(ligand)?;
     let mut total = 0.0;
     for (r_idx, &r_pos) in receptor_coords.iter().enumerate() {
         let r_id = AtomId(r_idx as u32);
+        if receptor.atom(r_id).element.atomic_number() == 1 {
+            continue;
+        }
         let r_type = classify(receptor, r_id);
         let r_radius = vdw_radius(receptor.atom(r_id).element);
 
         for (l_idx, &l_pos) in ligand_coords.iter().enumerate() {
+            if ligand.atom(AtomId(l_idx as u32)).element.atomic_number() == 1 {
+                continue;
+            }
             let center_distance = r_pos.distance(l_pos);
             if center_distance > weights.cutoff {
                 continue;
@@ -103,7 +123,19 @@ pub fn score_pose(
             }
         }
     }
-    total
+    if !total.is_finite() {
+        return Err(core_chem::ChemError::Graph(
+            "nonfinite docking score".into(),
+        ));
+    }
+    Ok(total)
+}
+
+pub(crate) fn pair_energy(a:DockingAtomType,ar:f64,b:DockingAtomType,br:f64,distance:f64,w:&ScoreWeights)->f64{
+    if distance>w.cutoff{return 0.0;}let d=distance-ar-br;
+    let mut e=w.gauss1_weight*gauss(d,0.0,0.5)+w.gauss2_weight*gauss(d,3.0,2.0)+w.repulsion_weight*repulsion(d);
+    if a==DockingAtomType::Hydrophobic&&b==DockingAtomType::Hydrophobic{e+=w.hydrophobic_weight*slope_step(1.5,0.5,d);}
+    if is_donor_acceptor_pair(a,b){e+=w.hbond_weight*slope_step(0.0,-0.7,d);}e
 }
 
 fn gauss(d: f64, offset: f64, width: f64) -> f64 {
@@ -232,11 +264,29 @@ mod tests {
 
         let clashing = score_pose(&receptor, &[Vec3::ZERO], &ligand, &[Vec3::ZERO], &weights);
         // vdW radii sum to 3.8 (1.9 + 1.9); surface contact (d=0) at that center distance.
-        let well_packed = score_pose(&receptor, &[Vec3::ZERO], &ligand, &[Vec3::new(3.8, 0.0, 0.0)], &weights);
-        let far_apart = score_pose(&receptor, &[Vec3::ZERO], &ligand, &[Vec3::new(20.0, 0.0, 0.0)], &weights);
+        let well_packed = score_pose(
+            &receptor,
+            &[Vec3::ZERO],
+            &ligand,
+            &[Vec3::new(3.8, 0.0, 0.0)],
+            &weights,
+        );
+        let far_apart = score_pose(
+            &receptor,
+            &[Vec3::ZERO],
+            &ligand,
+            &[Vec3::new(20.0, 0.0, 0.0)],
+            &weights,
+        );
 
-        assert!(clashing > well_packed, "complete overlap should score worse than surface contact");
-        assert!(well_packed < far_apart, "surface contact should score better than no contact at all");
+        assert!(
+            clashing > well_packed,
+            "complete overlap should score worse than surface contact"
+        );
+        assert!(
+            well_packed < far_apart,
+            "surface contact should score better than no contact at all"
+        );
     }
 
     #[test]
@@ -246,12 +296,25 @@ mod tests {
         let ligand_hydrophobic = parse_smiles("C").unwrap();
         let weights = ScoreWeights::default();
 
-        let polar_contact =
-            score_pose(&receptor, &[Vec3::ZERO], &ligand_donor_acceptor, &[Vec3::new(3.0, 0.0, 0.0)], &weights);
-        let nonpolar_contact =
-            score_pose(&receptor, &[Vec3::ZERO], &ligand_hydrophobic, &[Vec3::new(3.0, 0.0, 0.0)], &weights);
+        let polar_contact = score_pose(
+            &receptor,
+            &[Vec3::ZERO],
+            &ligand_donor_acceptor,
+            &[Vec3::new(3.0, 0.0, 0.0)],
+            &weights,
+        );
+        let nonpolar_contact = score_pose(
+            &receptor,
+            &[Vec3::ZERO],
+            &ligand_hydrophobic,
+            &[Vec3::new(3.0, 0.0, 0.0)],
+            &weights,
+        );
 
-        assert!(polar_contact < nonpolar_contact, "a donor/acceptor pair should score better than a non-matching pair");
+        assert!(
+            polar_contact < nonpolar_contact,
+            "a donor/acceptor pair should score better than a non-matching pair"
+        );
     }
 
     #[test]
@@ -259,12 +322,27 @@ mod tests {
         let receptor = parse_smiles("C").unwrap(); // hydrophobic C
         let ligand = parse_smiles("S").unwrap(); // S: never hydrophobic per Vina's XS scheme
         let weights = ScoreWeights::default();
-        let with_sulfur = score_pose(&receptor, &[Vec3::ZERO], &ligand, &[Vec3::new(3.9, 0.0, 0.0)], &weights);
+        let with_sulfur = score_pose(
+            &receptor,
+            &[Vec3::ZERO],
+            &ligand,
+            &[Vec3::new(3.9, 0.0, 0.0)],
+            &weights,
+        );
 
         let ligand_carbon = parse_smiles("C").unwrap();
-        let with_carbon = score_pose(&receptor, &[Vec3::ZERO], &ligand_carbon, &[Vec3::new(3.9, 0.0, 0.0)], &weights);
+        let with_carbon = score_pose(
+            &receptor,
+            &[Vec3::ZERO],
+            &ligand_carbon,
+            &[Vec3::new(3.9, 0.0, 0.0)],
+            &weights,
+        );
 
-        assert!(with_sulfur > with_carbon, "no hydrophobic bonus should make the S contact score worse than C-C");
+        assert!(
+            with_sulfur > with_carbon,
+            "no hydrophobic bonus should make the S contact score worse than C-C"
+        );
     }
 
     #[test]
@@ -283,7 +361,10 @@ mod tests {
     fn nrot_correction_shrinks_toward_zero_as_tors_grows() {
         let few = nrot_correction(1.0);
         let many = nrot_correction(10.0);
-        assert!(many < few, "more rotatable bonds should shrink the correction factor further");
+        assert!(
+            many < few,
+            "more rotatable bonds should shrink the correction factor further"
+        );
         assert!(many > 0.0);
     }
 }

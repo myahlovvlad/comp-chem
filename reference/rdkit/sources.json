@@ -1,0 +1,40 @@
+{
+  "revision": "f7d30a8eb1d00c94114aee13b2eacae023def615",
+  "files": [
+    {
+      "file": "Crippen.txt",
+      "source": "https://raw.githubusercontent.com/rdkit/rdkit/f7d30a8eb1d00c94114aee13b2eacae023def615/Data/Crippen.txt",
+      "sha256": "3ba3cdf38d611a4041ef0557ee8f5788b61524b8856dc07e1aded671f0a3388d"
+    },
+    {
+      "file": "Crippen.cpp",
+      "source": "https://raw.githubusercontent.com/rdkit/rdkit/f7d30a8eb1d00c94114aee13b2eacae023def615/Code/GraphMol/Descriptors/Crippen.cpp",
+      "sha256": "8f39e609a2d1c9207bfe0883987d7c4eafb57ceded47efa3f0847fb6ececc8e4"
+    },
+    {
+      "file": "GasteigerCharges.cpp",
+      "source": "https://raw.githubusercontent.com/rdkit/rdkit/f7d30a8eb1d00c94114aee13b2eacae023def615/Code/GraphMol/PartialCharges/GasteigerCharges.cpp",
+      "sha256": "c3a238ac3e8d831b7aef98e481fe708c7d1ac5e645b4825c9c65cfcc8fbb1b3b"
+    },
+    {
+      "file": "GasteigerParams.cpp",
+      "source": "https://raw.githubusercontent.com/rdkit/rdkit/f7d30a8eb1d00c94114aee13b2eacae023def615/Code/GraphMol/PartialCharges/GasteigerParams.cpp",
+      "sha256": "5a7da471ed03c8b92f2c6afccc5617cfe84c487970dcd4985c1e20cfee229270"
+    },
+    {
+      "file": "GasteigerParams.h",
+      "source": "https://raw.githubusercontent.com/rdkit/rdkit/f7d30a8eb1d00c94114aee13b2eacae023def615/Code/GraphMol/PartialCharges/GasteigerParams.h",
+      "sha256": "dd4f90378585cecdeb1705c36c1269e8eee794f9f7238330fce314e4dc041a67"
+    },
+    {
+      "file": "LICENSE",
+      "source": "https://raw.githubusercontent.com/rdkit/rdkit/f7d30a8eb1d00c94114aee13b2eacae023def615/license.txt",
+      "sha256": "daeb8d194502cbcf34c05c39541a0d02be65bc9bada5b891c1974cd24e9fca30"
+    },
+    {
+      "file": "Crippen.runtime.tsv",
+      "source": "extracted from Crippen.cpp defaultParamData",
+      "sha256": "0bf02a544b83a546d77fbb9903d1aba1733577a30f0edaca981626bb8f396d80"
+    }
+  ]
+}

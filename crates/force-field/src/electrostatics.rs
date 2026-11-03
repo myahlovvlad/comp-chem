@@ -1,24 +1,9 @@
-//! Optional Coulomb electrostatics, deliberately **not** included in
-//! [`crate::intramolecular_energy`] by default (see the crate-level doc
-//! comment for why).
-//!
-//! Charges come straight from `chem_descriptors::charges::partial_charges_approx`
-//! — that module's own doc comment already states plainly that it is an
-//! electronegativity-equalization *approximation*, not a reproduction of
-//! Gasteiger-Marsili's published per-hybridization-type table. This module
-//! does not attempt to improve on that; it is simply a consumer, and this
-//! doc comment exists so that limitation is visible from here too, not just
-//! from `chem-descriptors`.
-//!
-//! Coulomb's law: `E_ij = 332.0637 * q_i * q_j / r_ij` (kcal/mol, with `q`
-//! in electron charges and `r` in Angstrom) — `332.0637` is the standard
-//! charge-to-energy conversion constant used across classical force fields
-//! (AMBER, CHARMM, etc.; numerically close to, but a distinct physical
-//! constant from, UFF's own bond/angle prefactor `G = 332.06` in
-//! `params.rs` — both trace back to the same `e^2 / (4*pi*epsilon_0)`
-//! combination in these units, which is why they're so close). Summed over
-//! the same 1-4-or-further pairs the van der Waals term uses, for
-//! consistency with that term's exclusions.
+//! Optional Coulomb electrostatics using Gasteiger-Marsili PEOE charges.
+//! Not included in intramolecular_energy. All hydrogens must be graph atoms
+//! with coordinates; try_electrostatic_energy diagnoses missing H sites,
+//! unsupported PEOE types and coincident nonbonded charge sites. Legacy f64
+//! entry points return NaN on error. Excludes 1-2 and 1-3 atom pairs.
+//! Coulomb factor: 332.0637 kcal*Angstrom/(mol*electron_charge^2).
 
 use core_chem::{AtomId, Conformer, MolGraph};
 
@@ -29,24 +14,45 @@ pub const COULOMB_CONSTANT: f64 = 332.0637;
 /// pair, using `chem_descriptors::charges::partial_charges_approx` charges.
 /// See module docs for why this is opt-in and what it inherits.
 pub fn electrostatic_energy(mol: &MolGraph, conformer: &Conformer) -> f64 {
-    let charges = chem_descriptors::charges::partial_charges_approx(mol);
+    try_electrostatic_energy(mol, conformer).unwrap_or(f64::NAN)
+}
+
+/// Atom-centered Coulomb energy using real PEOE charges. All hydrogens must
+/// have coordinates; missing H sites must not silently lose their charge.
+pub fn try_electrostatic_energy(
+    mol: &MolGraph,
+    conformer: &Conformer,
+) -> core_chem::ChemResult<f64> {
+    mol.validate_coordinates(&conformer.coords)?;
+    if mol.atoms().any(|(id, _)| mol.hydrogen_count(id) > 0) {
+        return Err(core_chem::ChemError::Graph(
+            "electrostatics requires explicit hydrogen coordinates".into(),
+        ));
+    }
+    let charges = chem_descriptors::gasteiger_charges(mol)?.atoms;
     let mut total = 0.0;
     let n = mol.n_atoms();
     for i in 0..n {
         let a = AtomId(i as u32);
         for j in (i + 1)..n {
             let b = AtomId(j as u32);
-            if mol.bond_between(a, b).is_some() || mol.neighbors(a).any(|mid| mol.bond_between(mid, b).is_some()) {
+            if mol.bond_between(a, b).is_some()
+                || mol
+                    .neighbors(a)
+                    .any(|mid| mol.bond_between(mid, b).is_some())
+            {
                 continue;
             }
             let r = conformer.coords[i].distance(conformer.coords[j]);
             if r <= 1e-6 {
-                continue;
+                return Err(core_chem::ChemError::Graph(
+                    "coincident nonbonded charge sites".into(),
+                ));
             }
             total += COULOMB_CONSTANT * charges[i] * charges[j] / r;
         }
     }
-    total
+    Ok(total)
 }
 
 #[cfg(test)]
@@ -58,9 +64,14 @@ mod tests {
     fn opposite_charges_attract_same_charges_repel() {
         // Two point charges far enough apart to not be bonded/angled; sign
         // of the energy should follow Coulomb's law directly.
-        let mol = parse_smiles("CCCC").unwrap(); // enough atoms for a real 1-4 pair
+        let mol = parse_smiles("CCCC")
+            .unwrap()
+            .with_explicit_hydrogens()
+            .unwrap();
         let n = mol.n_atoms();
-        let coords: Vec<Vec3> = (0..n).map(|i| Vec3::new(i as f64 * 3.0, 0.0, 0.0)).collect();
+        let coords: Vec<Vec3> = (0..n)
+            .map(|i| Vec3::new(i as f64 * 3.0, 0.0, 0.0))
+            .collect();
         let conformer = Conformer::new(coords, ConformerSource::Generated);
         // Just confirm it runs and produces a finite number -- the sign
         // depends on the approximate charge distribution, which is exactly

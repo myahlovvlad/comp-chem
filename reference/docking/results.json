@@ -1,0 +1,352 @@
+{
+  "limitations": [
+    "Two related small hydrophobic ligands in T4 lysozyme; not a general docking benchmark",
+    "Protein PDB heavy atoms within 12 Angstrom of reference ligand centroid; inferred connectivity, no receptor protonation, waters or cofactors",
+    "Site centroid is known; this tests redocking, not blind site discovery",
+    "Native Vina-like empirical score is not AutoDock Vina or a binding free energy",
+    "Identical seed reproduces on this build; no cross-platform bitwise guarantee"
+  ],
+  "protocol": "Independent SMILES DG + UFF; PDBQT roundtrip; random initial orientations; fixed pocket; no reference-pose initialization. Receptor-frame heavy-atom graph-symmetry RMSD, no pose alignment.",
+  "results": [
+    {
+      "best_sampled_rmsd_angstrom": 0.8617439346417425,
+      "bitwise_reproducible_same_build": true,
+      "box_center_angstrom": [
+        26.911333333333335,
+        6.126166666666666,
+        4.178999999999999
+      ],
+      "box_size_angstrom": [
+        8,
+        8,
+        8
+      ],
+      "dg_seed": 2026,
+      "ligand": "BNZ",
+      "pdb": "181l",
+      "poses": [
+        {
+          "rmsd_angstrom": 0.9380291241384979,
+          "score": -5.469908598854537,
+          "seed": 523656
+        },
+        {
+          "rmsd_angstrom": 0.9498493141494002,
+          "score": -5.4677331529904984,
+          "seed": 104740
+        },
+        {
+          "rmsd_angstrom": 0.8617439346417425,
+          "score": -5.467267540754242,
+          "seed": 11
+        },
+        {
+          "rmsd_angstrom": 0.86683383087122,
+          "score": -5.467077886231108,
+          "seed": 314198
+        },
+        {
+          "rmsd_angstrom": 0.9212996141768985,
+          "score": -5.4668826211019015,
+          "seed": 418927
+        },
+        {
+          "rmsd_angstrom": 0.9469730542705281,
+          "score": -5.463141307436521,
+          "seed": 209469
+        }
+      ],
+      "receptor_atoms": 358,
+      "restarts": 6,
+      "seed": 11,
+      "smiles": "c1ccccc1",
+      "steps": 4000,
+      "top_rmsd_angstrom": 0.9380291241384979,
+      "top_success": true
+    },
+    {
+      "best_sampled_rmsd_angstrom": 0.8618821356119947,
+      "bitwise_reproducible_same_build": true,
+      "box_center_angstrom": [
+        26.911333333333335,
+        6.126166666666666,
+        4.178999999999999
+      ],
+      "box_size_angstrom": [
+        8,
+        8,
+        8
+      ],
+      "dg_seed": 2026,
+      "ligand": "BNZ",
+      "pdb": "181l",
+      "poses": [
+        {
+          "rmsd_angstrom": 0.9477494048994165,
+          "score": -5.4705778099189795,
+          "seed": 104758
+        },
+        {
+          "rmsd_angstrom": 0.9530673292144988,
+          "score": -5.4685343577885215,
+          "seed": 523674
+        },
+        {
+          "rmsd_angstrom": 0.8776870237898006,
+          "score": -5.466773171149637,
+          "seed": 314216
+        },
+        {
+          "rmsd_angstrom": 0.9379133303052885,
+          "score": -5.4663196995328205,
+          "seed": 209487
+        },
+        {
+          "rmsd_angstrom": 1.0191293097584893,
+          "score": -5.465641277607574,
+          "seed": 29
+        },
+        {
+          "rmsd_angstrom": 0.8618821356119947,
+          "score": -5.457431052091087,
+          "seed": 418945
+        }
+      ],
+      "receptor_atoms": 358,
+      "restarts": 6,
+      "seed": 29,
+      "smiles": "c1ccccc1",
+      "steps": 4000,
+      "top_rmsd_angstrom": 0.9477494048994165,
+      "top_success": true
+    },
+    {
+      "best_sampled_rmsd_angstrom": 0.8651661019688974,
+      "bitwise_reproducible_same_build": true,
+      "box_center_angstrom": [
+        26.911333333333335,
+        6.126166666666666,
+        4.178999999999999
+      ],
+      "box_size_angstrom": [
+        8,
+        8,
+        8
+      ],
+      "dg_seed": 2026,
+      "ligand": "BNZ",
+      "pdb": "181l",
+      "poses": [
+        {
+          "rmsd_angstrom": 0.9440408908191934,
+          "score": -5.470522136402661,
+          "seed": 47
+        },
+        {
+          "rmsd_angstrom": 0.8699590912976692,
+          "score": -5.468953388261772,
+          "seed": 209505
+        },
+        {
+          "rmsd_angstrom": 0.9433303325569952,
+          "score": -5.468586650376892,
+          "seed": 104776
+        },
+        {
+          "rmsd_angstrom": 0.9496880601864237,
+          "score": -5.46856707250407,
+          "seed": 523692
+        },
+        {
+          "rmsd_angstrom": 0.938652701208443,
+          "score": -5.467713784507036,
+          "seed": 418963
+        },
+        {
+          "rmsd_angstrom": 0.8651661019688974,
+          "score": -5.465961975875359,
+          "seed": 314234
+        }
+      ],
+      "receptor_atoms": 358,
+      "restarts": 6,
+      "seed": 47,
+      "smiles": "c1ccccc1",
+      "steps": 4000,
+      "top_rmsd_angstrom": 0.9440408908191934,
+      "top_success": true
+    },
+    {
+      "best_sampled_rmsd_angstrom": 0.4433744097858636,
+      "bitwise_reproducible_same_build": true,
+      "box_center_angstrom": [
+        -33.71557142857142,
+        6.191714285714286,
+        4.011857142857142
+      ],
+      "box_size_angstrom": [
+        8,
+        8,
+        8
+      ],
+      "dg_seed": 2026,
+      "ligand": "MBN",
+      "pdb": "4w53",
+      "poses": [
+        {
+          "rmsd_angstrom": 0.4433744097858636,
+          "score": -6.401046177400116,
+          "seed": 418927
+        },
+        {
+          "rmsd_angstrom": 0.4680248068236456,
+          "score": -6.398586224384722,
+          "seed": 104740
+        },
+        {
+          "rmsd_angstrom": 2.7594244599992885,
+          "score": -5.713510713828704,
+          "seed": 11
+        },
+        {
+          "rmsd_angstrom": 2.7621818416681596,
+          "score": -5.662463738135024,
+          "seed": 314198
+        },
+        {
+          "rmsd_angstrom": 2.569201801707023,
+          "score": -5.610726473630193,
+          "seed": 523656
+        },
+        {
+          "rmsd_angstrom": 2.557662308101241,
+          "score": -5.605758573459725,
+          "seed": 209469
+        }
+      ],
+      "receptor_atoms": 363,
+      "restarts": 6,
+      "seed": 11,
+      "smiles": "Cc1ccccc1",
+      "steps": 4000,
+      "top_rmsd_angstrom": 0.4433744097858636,
+      "top_success": true
+    },
+    {
+      "best_sampled_rmsd_angstrom": 0.45206791237407545,
+      "bitwise_reproducible_same_build": true,
+      "box_center_angstrom": [
+        -33.71557142857142,
+        6.191714285714286,
+        4.011857142857142
+      ],
+      "box_size_angstrom": [
+        8,
+        8,
+        8
+      ],
+      "dg_seed": 2026,
+      "ligand": "MBN",
+      "pdb": "4w53",
+      "poses": [
+        {
+          "rmsd_angstrom": 0.45206791237407545,
+          "score": -6.400799147319874,
+          "seed": 209487
+        },
+        {
+          "rmsd_angstrom": 0.45302336883688266,
+          "score": -6.400491648024549,
+          "seed": 104758
+        },
+        {
+          "rmsd_angstrom": 1.5857094749076763,
+          "score": -6.096924998575863,
+          "seed": 418945
+        },
+        {
+          "rmsd_angstrom": 1.5931259759304508,
+          "score": -6.046427166709987,
+          "seed": 523674
+        },
+        {
+          "rmsd_angstrom": 2.7479680103457795,
+          "score": -5.709799048939722,
+          "seed": 29
+        },
+        {
+          "rmsd_angstrom": 2.742435987045719,
+          "score": -5.706636452419354,
+          "seed": 314216
+        }
+      ],
+      "receptor_atoms": 363,
+      "restarts": 6,
+      "seed": 29,
+      "smiles": "Cc1ccccc1",
+      "steps": 4000,
+      "top_rmsd_angstrom": 0.45206791237407545,
+      "top_success": true
+    },
+    {
+      "best_sampled_rmsd_angstrom": 0.4506193538343499,
+      "bitwise_reproducible_same_build": true,
+      "box_center_angstrom": [
+        -33.71557142857142,
+        6.191714285714286,
+        4.011857142857142
+      ],
+      "box_size_angstrom": [
+        8,
+        8,
+        8
+      ],
+      "dg_seed": 2026,
+      "ligand": "MBN",
+      "pdb": "4w53",
+      "poses": [
+        {
+          "rmsd_angstrom": 0.4506193538343499,
+          "score": -6.398841057238018,
+          "seed": 47
+        },
+        {
+          "rmsd_angstrom": 0.4927686901441049,
+          "score": -6.38892937573108,
+          "seed": 314234
+        },
+        {
+          "rmsd_angstrom": 0.4792216869020127,
+          "score": -6.381572787235802,
+          "seed": 418963
+        },
+        {
+          "rmsd_angstrom": 1.6062741428586744,
+          "score": -6.036815966024005,
+          "seed": 104776
+        },
+        {
+          "rmsd_angstrom": 2.7636649073920676,
+          "score": -5.714824751134952,
+          "seed": 523692
+        },
+        {
+          "rmsd_angstrom": 2.7439391056145257,
+          "score": -5.706180895448332,
+          "seed": 209505
+        }
+      ],
+      "receptor_atoms": 363,
+      "restarts": 6,
+      "seed": 47,
+      "smiles": "Cc1ccccc1",
+      "steps": 4000,
+      "top_rmsd_angstrom": 0.4506193538343499,
+      "top_success": true
+    }
+  ],
+  "success_rate": 1.0,
+  "threshold_angstrom": 2.0,
+  "top_successes": 6,
+  "trials": 6
+}

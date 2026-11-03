@@ -1,0 +1,8 @@
+{
+  "poses_checked": 340,
+  "cases": 35,
+  "max_rmsd_difference_angstrom": 2.3863494318376866e-05,
+  "tolerance_angstrom": 0.0001,
+  "reason": "All physical H including isotopes excluded; no alignment; SDF export precision accounted for",
+  "metrics_source_sha256": "59d43f06e6c0c0178e67fbf1358b618d675da6fee65fff0a1ce3746c3f0168a2"
+}

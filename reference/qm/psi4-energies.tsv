@@ -1,0 +1,4 @@
+# Psi4 1.11; case / total energy (hartree) / tolerance
+water_sto3g	-74.942079928192214	1e-7
+water_631g_5d	-76.009117302281567	1e-7
+water_631g_6d	-76.01051467492249	1e-7

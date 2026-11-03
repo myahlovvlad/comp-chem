@@ -45,7 +45,10 @@ impl Pose {
         let step = rng.random_range(0.0..=translation_step);
         let delta_translation = Translation3::new(offset[0] * step, offset[1] * step, offset[2] * step);
 
-        Self { isometry: Isometry3::from_parts(delta_translation, delta_rotation) * self.isometry }
+        // Rotate about the ligand's local origin, not the world's origin.
+        // Left-multiplying whole isometries also rotated the translation,
+        // making searches far from (0,0,0) jump out of the binding pocket.
+        Self { isometry: Isometry3::from_parts(Translation3::from(self.isometry.translation.vector+delta_translation.vector),delta_rotation*self.isometry.rotation) }
     }
 
     pub fn apply(&self, points: &[Vec3]) -> Vec<Vec3> {

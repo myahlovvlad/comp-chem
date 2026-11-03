@@ -1,17 +1,9 @@
-//! Molecular descriptors computed directly on `core_chem::MolGraph`.
-//!
-//! `MolWt`, the H-donor/acceptor counts, `NumRotatableBonds`, and `NumRings`
-//! are exact, well-defined structural quantities. `tpsa::Tpsa` is a full,
-//! verified reimplementation of Ertl's published table (fetched directly
-//! from RDKit's reference source, not reconstructed from memory).
-//! `crippen::MolLogP` is grounded in the same verified Wildman-Crippen
-//! numbers but has partial atom-type coverage — see its module doc for
-//! exactly what that means. `charges::partial_charges_approx` is **not**
-//! verified against a published table (Gasteiger-Marsili's per-type
-//! parameters aren't reproduced here with confidence) — see its doc
-//! comment. Reproducing scientific constants from memory risks silently
-//! wrong numbers in a drug-design tool, which is worse than not having the
-//! descriptor; each module says plainly which category it's in.
+//! Molecular descriptors on core_chem::MolGraph.
+//! Crippen evaluates the complete 110-pattern RDKit runtime table. Gasteiger
+//! PEOE uses the upstream per-type parameters and returns attached-H charges
+//! separately. try_* APIs return explicit diagnostics; legacy f64 entry points
+//! use NaN for unsupported chemistry. charges::partial_charges_approx is kept
+//! only as an explicitly named historical heuristic, not a default descriptor.
 
 use std::collections::HashMap;
 
@@ -19,17 +11,32 @@ use core_chem::{BondOrder, Element, MolGraph};
 
 pub mod charges;
 pub mod crippen;
+pub mod gasteiger;
 pub mod geometric;
 pub mod tpsa;
+pub mod typed;
 
 pub use charges::partial_charges_approx;
+pub use crippen::try_calc_logp;
 pub use crippen::{calc_logp, MolLogP};
+pub use gasteiger::{gasteiger_charges, GasteigerCharges};
 pub use geometric::RadiusOfGyration;
 pub use tpsa::{calc_tpsa, Tpsa};
 
 pub trait Descriptor {
     fn name(&self) -> &'static str;
     fn compute(&self, mol: &MolGraph) -> f64;
+    fn try_compute(&self, mol: &MolGraph) -> core_chem::ChemResult<f64> {
+        let value = self.compute(mol);
+        if value.is_finite() {
+            Ok(value)
+        } else {
+            Err(core_chem::ChemError::Graph(format!(
+                "{}: missing input or unsupported chemistry",
+                self.name()
+            )))
+        }
+    }
 }
 
 #[derive(Default)]
@@ -63,7 +70,19 @@ impl DescriptorRegistry {
     }
 
     pub fn compute_all(&self, mol: &MolGraph) -> HashMap<&'static str, f64> {
-        self.descriptors.iter().map(|d| (d.name(), d.compute(mol))).collect()
+        self.descriptors
+            .iter()
+            .map(|d| (d.name(), d.compute(mol)))
+            .collect()
+    }
+    pub fn try_compute_all(
+        &self,
+        mol: &MolGraph,
+    ) -> core_chem::ChemResult<HashMap<&'static str, f64>> {
+        self.descriptors
+            .iter()
+            .map(|d| Ok((d.name(), d.try_compute(mol)?)))
+            .collect()
     }
 }
 
@@ -76,7 +95,10 @@ impl Descriptor for MolWt {
     fn compute(&self, mol: &MolGraph) -> f64 {
         mol.atoms()
             .map(|(id, atom)| {
-                atom.element.atomic_weight() + mol.hydrogen_count(id) as f64 * Element::H.atomic_weight()
+                // Если атом H явный, его вес уже учтен в atom.element.atomic_weight().
+                // Если неявный — мы добавляем его вес через hydrogen_count.
+                atom.element.atomic_weight()
+                    + mol.hydrogen_count(id) as f64 * Element::H.atomic_weight()
             })
             .sum()
     }
@@ -103,7 +125,16 @@ impl Descriptor for NumHDonors {
     fn compute(&self, mol: &MolGraph) -> f64 {
         mol.atoms()
             .filter(|(_, a)| a.element == Element::N || a.element == Element::O)
-            .map(|(id, _)| mol.hydrogen_count(id) as f64)
+            .map(|(id, _)| {
+                // Учитываем как явные водороды (соседи), так и неявные (hydrogen_count)
+                let explicit_h = mol
+                    .neighbors(id)
+                    .filter(|&n| mol.atom(n).element == Element::H)
+                    .count();
+
+                // Оба значения приводим к f64, чтобы избежать ошибки сложения u8 и usize
+                mol.hydrogen_count(id) as f64 + explicit_h as f64
+            })
             .sum()
     }
 }
@@ -118,7 +149,9 @@ impl Descriptor for NumHAcceptors {
         "NumHAcceptors"
     }
     fn compute(&self, mol: &MolGraph) -> f64 {
-        mol.atoms().filter(|(_, a)| a.element == Element::N || a.element == Element::O).count() as f64
+        mol.atoms()
+            .filter(|(_, a)| a.element == Element::N || a.element == Element::O)
+            .count() as f64
     }
 }
 
@@ -130,9 +163,27 @@ impl Descriptor for NumHAcceptors {
 /// never silently diverge.
 pub fn is_rotatable_bond(mol: &MolGraph, bond: &core_chem::Bond, in_ring: &[bool]) -> bool {
     bond.order == BondOrder::Single
-        && mol.neighbors(bond.source).count() > 1
-        && mol.neighbors(bond.target).count() > 1
+        && mol
+            .neighbors(bond.source)
+            .filter(|&n| mol.atom(n).element != Element::H)
+            .count()
+            > 1
+        && mol
+            .neighbors(bond.target)
+            .filter(|&n| mol.atom(n).element != Element::H)
+            .count()
+            > 1
         && !core_chem::rings::bond_in_ring(mol, bond.source, bond.target, in_ring)
+        && ![(bond.source, bond.target), (bond.target, bond.source)]
+            .iter()
+            .any(|&(n, c)| {
+                mol.atom(n).element == Element::N
+                    && mol.atom(c).element == Element::C
+                    && mol.neighbors(c).any(|o| {
+                        matches!(mol.atom(o).element, Element::O | Element::S)
+                            && mol.bond_between(c, o).unwrap().order == BondOrder::Double
+                    })
+            })
 }
 
 /// Single, non-ring bonds between two atoms that each have more than one
@@ -144,7 +195,9 @@ impl Descriptor for NumRotatableBonds {
     }
     fn compute(&self, mol: &MolGraph) -> f64 {
         let in_ring = core_chem::rings::atom_in_ring(mol);
-        mol.bonds().filter(|(_, b)| is_rotatable_bond(mol, b, &in_ring)).count() as f64
+        mol.bonds()
+            .filter(|(_, b)| is_rotatable_bond(mol, b, &in_ring))
+            .count() as f64
     }
 }
 
@@ -180,26 +233,41 @@ impl Descriptor for NumRings {
     }
 }
 
-/// Highest atomic partial charge from [`partial_charges_approx`] — see that
-/// function's doc comment for what it is and isn't.
+/// Maximum PEOE atom charge (attached-H charges are separate).
 pub struct MaxPartialCharge;
 impl Descriptor for MaxPartialCharge {
     fn name(&self) -> &'static str {
-        "MaxPartialCharge_approx"
+        "MaxPartialCharge"
     }
     fn compute(&self, mol: &MolGraph) -> f64 {
-        partial_charges_approx(mol).into_iter().fold(f64::NEG_INFINITY, f64::max)
+        gasteiger_charges(mol)
+            .map(|r| r.atoms.into_iter().fold(f64::NEG_INFINITY, f64::max))
+            .unwrap_or(f64::NAN)
+    }
+    fn try_compute(&self, mol: &MolGraph) -> core_chem::ChemResult<f64> {
+        Ok(gasteiger_charges(mol)?
+            .atoms
+            .into_iter()
+            .fold(f64::NEG_INFINITY, f64::max))
     }
 }
 
-/// Lowest atomic partial charge from [`partial_charges_approx`].
+/// Minimum PEOE atom charge (attached-H charges are separate).
 pub struct MinPartialCharge;
 impl Descriptor for MinPartialCharge {
     fn name(&self) -> &'static str {
-        "MinPartialCharge_approx"
+        "MinPartialCharge"
     }
     fn compute(&self, mol: &MolGraph) -> f64 {
-        partial_charges_approx(mol).into_iter().fold(f64::INFINITY, f64::min)
+        gasteiger_charges(mol)
+            .map(|r| r.atoms.into_iter().fold(f64::INFINITY, f64::min))
+            .unwrap_or(f64::NAN)
+    }
+    fn try_compute(&self, mol: &MolGraph) -> core_chem::ChemResult<f64> {
+        Ok(gasteiger_charges(mol)?
+            .atoms
+            .into_iter()
+            .fold(f64::INFINITY, f64::min))
     }
 }
 
@@ -208,10 +276,9 @@ pub mod lipinski {
 
     use crate::{Descriptor, MolLogP, MolWt, NumHAcceptors, NumHDonors};
 
-    /// Lipinski's Rule of Five, evaluated against [`MolLogP`] (verified
-    /// Wildman-Crippen values, partial atom-type coverage — see that
-    /// module's doc comment). Treat `violations` as a reasonable estimate,
-    /// not an authoritative result, until `MolLogP`'s coverage is extended.
+    /// Lipinski thresholds using complete Crippen typing. For unsupported
+    /// chemistry use try_evaluate; legacy evaluate returns NaN LogP and
+    /// violations=u8::MAX, so unsupported compounds cannot pass a filter.
     #[derive(Debug, Clone, Copy)]
     pub struct RuleOfFive {
         pub mol_wt: f64,
@@ -223,7 +290,7 @@ pub mod lipinski {
 
     impl RuleOfFive {
         pub fn passes(&self) -> bool {
-            self.violations == 0
+            self.violations == 0 && self.log_p.is_finite()
         }
     }
 
@@ -246,8 +313,21 @@ pub mod lipinski {
         if log_p > 5.0 {
             violations += 1;
         }
+        if !log_p.is_finite() {
+            violations = u8::MAX;
+        }
 
-        RuleOfFive { mol_wt, hbd, hba, log_p, violations }
+        RuleOfFive {
+            mol_wt,
+            hbd,
+            hba,
+            log_p,
+            violations,
+        }
+    }
+    pub fn try_evaluate(mol: &MolGraph) -> core_chem::ChemResult<RuleOfFive> {
+        crate::try_calc_logp(mol)?;
+        Ok(evaluate(mol))
     }
 }
 
@@ -318,8 +398,8 @@ mod tests {
             "NumRings",
             "MolLogP",
             "TPSA",
-            "MaxPartialCharge_approx",
-            "MinPartialCharge_approx",
+            "MaxPartialCharge",
+            "MinPartialCharge",
             "RadiusOfGyration",
         ] {
             assert!(values.contains_key(name), "missing descriptor {name}");

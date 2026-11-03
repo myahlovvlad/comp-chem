@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "comp-chem.descriptor-result.v1",
+  "title": "One explicitly attributed descriptor value",
+  "type": "object",
+  "required": ["id", "status", "value", "value_type", "unit", "provider", "method", "reason"],
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "status": {"enum": ["available", "unavailable"]},
+    "value": {},
+    "value_type": {"enum": [null, "number", "integer", "boolean", "text", "vector", "text_vector", "record", "records"]},
+    "unit": {"type": "string"},
+    "provider": {"type": "string"},
+    "method": {"type": "string"},
+    "reason": {"type": ["string", "null"]},
+    "components": {"type": "array", "items": {"type": "string"}},
+    "source": {},
+    "conditions": {"type": "object"}
+  },
+  "allOf": [
+    {"if": {"properties": {"status": {"const": "unavailable"}}}, "then": {"properties": {"value": {"type": "null"}, "value_type": {"type": "null"}, "reason": {"type": "string", "minLength": 1}}}},
+    {"if": {"properties": {"status": {"const": "available"}}}, "then": {"properties": {"value": {"not": {"type": "null"}}, "value_type": {"type": "string"}}}},
+    {"if": {"properties": {"value_type": {"const": "number"}}}, "then": {"properties": {"value": {"type": "number"}}}},
+    {"if": {"properties": {"value_type": {"const": "integer"}}}, "then": {"properties": {"value": {"type": "integer"}}}},
+    {"if": {"properties": {"value_type": {"const": "text"}}}, "then": {"properties": {"value": {"type": "string"}}}},
+    {"if": {"properties": {"value_type": {"const": "vector"}}}, "then": {"properties": {"value": {"type": "array", "items": {"type": "number"}}}}},
+    {"if": {"properties": {"value_type": {"const": "text_vector"}}}, "then": {"properties": {"value": {"type": "array", "items": {"type": "string"}}}}},
+    {"if": {"properties": {"value_type": {"const": "boolean"}}}, "then": {"properties": {"value": {"type": "boolean"}}}},
+    {"if": {"properties": {"value_type": {"const": "record"}}}, "then": {"properties": {"value": {"type": "object"}}}},
+    {"if": {"properties": {"value_type": {"const": "records"}}}, "then": {"properties": {"value": {"type": "array"}}}}
+  ]
+}

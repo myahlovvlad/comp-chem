@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "fields": [
+    {
+      "id": "native-uff",
+      "backend": "force-field",
+      "status": "partial",
+      "terms": [
+        "bond",
+        "angle",
+        "torsion",
+        "vdw"
+      ],
+      "forces": "Term-local central differences, 1e-5 Angstrom; verified against whole-energy differentiation",
+      "optimizer": "8 SD steps + Polak-Ribiere+ nonlinear CG; strong-Wolfe search / Armijo fallback with CG reset; 2000 accepted steps maximum",
+      "limitations": "Four terms; no inversion/electrostatics. Five isolated-ion rows; bonded metal coordination is rejected for ligand minimization. Static receptor ions retain coordinates and use the existing Vina Met_D type; oxidation/coordination energies are not inferred.",
+      "coverage_v1": [
+        {
+          "id": "Na",
+          "element": 11,
+          "formal_charge": 1,
+          "scope": "Isolated-ion UFF parameters; fixed receptor presence gate; no bonded coordination model",
+          "source": "reference/uff/Params.cpp"
+        },
+        {
+          "id": "Mg3+2",
+          "element": 12,
+          "formal_charge": 2,
+          "scope": "Isolated-ion UFF parameters; fixed receptor presence gate; no bonded coordination model",
+          "source": "reference/uff/Params.cpp"
+        },
+        {
+          "id": "Ca6+2",
+          "element": 20,
+          "formal_charge": 2,
+          "scope": "Isolated-ion UFF parameters; fixed receptor presence gate; no bonded coordination model",
+          "source": "reference/uff/Params.cpp"
+        },
+        {
+          "id": "Fe6+2",
+          "element": 26,
+          "formal_charge": 2,
+          "scope": "Isolated-ion UFF parameters; fixed receptor presence gate; no bonded coordination model",
+          "source": "reference/uff/Params.cpp"
+        },
+        {
+          "id": "Zn3+2",
+          "element": 30,
+          "formal_charge": 2,
+          "scope": "Isolated-ion UFF parameters; fixed receptor presence gate; no bonded coordination model",
+          "source": "reference/uff/Params.cpp"
+        },
+        {
+          "id": "S_3+6",
+          "rule": "Neutral sulfur, four neighbours, exactly two double-bonded oxygens",
+          "scope": "Ligand typing without changing formal charge",
+          "source": "reference/uff/AtomTyper.cpp and Params.cpp"
+        },
+        {
+          "id": "N_3(+1)",
+          "rule": "Nonaromatic sp3 nitrogen, valence 4, charge +1; existing N_3 row",
+          "scope": "Ligand typing without changing formal charge",
+          "source": "reference/uff/AtomTyper.cpp and Params.cpp"
+        },
+        {
+          "id": "N_2(+1)",
+          "rule": "Nonaromatic local sp2 nitrogen, valence 4, charge +1; existing N_2 row; general amidinium conjugation remains approximated",
+          "scope": "Ligand typing without changing formal charge",
+          "source": "reference/uff/AtomTyper.cpp and Params.cpp"
+        },
+        {
+          "id": "N_R(+1)",
+          "rule": "Aromatic nitrogen or the explicit nitro oxyanion-resonance center, valence 4, charge +1; existing N_R row",
+          "scope": "Ligand typing without changing formal charge",
+          "source": "reference/uff/AtomTyper.cpp and Params.cpp"
+        },
+        {
+          "id": "O_R(-1)",
+          "rule": "Singly bound O(-1) in carboxylate/nitro resonance; existing O_R row",
+          "scope": "Ligand typing without changing formal charge",
+          "source": "reference/uff/AtomTyper.cpp and Params.cpp"
+        }
+      ],
+      "source_urls": [
+        "https://doi.org/10.1021/ja00051a040",
+        "https://raw.githubusercontent.com/rdkit/rdkit/master/Code/ForceField/UFF/Params.cpp",
+        "https://raw.githubusercontent.com/rdkit/rdkit/master/Code/GraphMol/ForceFieldHelpers/UFF/AtomTyper.cpp"
+      ],
+      "source_sha256": {
+        "reference\\uff\\AtomTyper.cpp": "f2e5c625891e55d505713a73c0c941b614986bfda2706bc86906b5eae3d55715",
+        "reference\\uff\\Params.cpp": "c2e3fedb28233258a5277dcfddd0e163c55bd4cc9e83b2e242fefb0cb96f787e"
+      },
+      "tests": "crates/force-field/tests/coverage_v1.rs; reference/uff/fragments.tsv (independent RDKit bond constants/geometries)",
+      "convergence": {
+        "max_component_gradient_kcal_mol_A": 0.001,
+        "relative_energy_change": 1e-08,
+        "both_required": true,
+        "statuses": [
+          "converged",
+          "max_steps",
+          "stalled"
+        ]
+      },
+      "atom_typing_approximation": "Local bond-order/aromatic typing, with the explicitly implemented carboxylate/nitro resonance rule. General amide/amidinium conjugation perception is absent; nonaromatic conjugated N can retain the local N_2/N_3 proxy instead of the upstream R type. Exact parameter rows do not imply complete upstream chemical perception."
+    },
+    {
+      "id": "rdkit-mmff94",
+      "backend": "RDKit",
+      "status": "executable",
+      "variants": [
+        "MMFF94",
+        "MMFF94s"
+      ],
+      "command": "tools/chemistry.py optimize INPUT.sdf OUT.sdf --forcefield MMFF94",
+      "limitations": "External provider; parameter availability checked, convergence flag retained."
+    },
+    {
+      "id": "rdkit-uff",
+      "backend": "RDKit",
+      "status": "executable",
+      "command": "tools/chemistry.py optimize INPUT.sdf OUT.sdf --forcefield UFF",
+      "limitations": "External provider, distinct from native four-term model; unsupported parameters reject."
+    },
+    {
+      "id": "DREIDING",
+      "backend": "external",
+      "status": "requires_provider_integration",
+      "limitations": "No provider configured"
+    },
+    {
+      "id": "GAFF/GAFF2",
+      "backend": "AmberTools/Antechamber",
+      "status": "requires_provider_integration",
+      "limitations": "Parameterization and compatible AMBER receptor required"
+    },
+    {
+      "id": "CGenFF",
+      "backend": "CHARMM/ParamChem",
+      "status": "requires_provider_integration",
+      "limitations": "External parameter generation and penalty audit required"
+    },
+    {
+      "id": "OPLS-AA",
+      "backend": "external/LigParGen",
+      "status": "requires_provider_integration",
+      "limitations": "Provider/parameter license and compatibility need verification"
+    },
+    {
+      "id": "OPLS3/OPLS4",
+      "backend": "commercial",
+      "status": "requires_provider_integration",
+      "limitations": "No licensed provider; parameters are not fabricated"
+    },
+    {
+      "id": "AMBER ff14SB/ff19SB",
+      "backend": "OpenMM/AmberTools",
+      "status": "requires_provider_integration",
+      "limitations": "PDBFixer H repair is not an AMBER receptor energy model or MD pipeline"
+    },
+    {
+      "id": "CHARMM",
+      "backend": "OpenMM/CHARMM",
+      "status": "requires_provider_integration",
+      "limitations": "No validated protein-ligand energy pipeline"
+    },
+    {
+      "id": "GROMOS",
+      "backend": "external",
+      "status": "requires_provider_integration",
+      "limitations": "No configured parameterizer/runner"
+    },
+    {
+      "id": "Drude/other polarizable",
+      "backend": "external",
+      "status": "requires_provider_integration",
+      "limitations": "No polarizable native model/runner"
+    }
+  ]
+}

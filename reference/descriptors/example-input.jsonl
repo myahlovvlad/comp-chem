@@ -1,0 +1,6 @@
+{"id":"ethanol","smiles":"CCO"}
+{"id":"pyridine","smiles":"c1ccncc1"}
+{"id":"cyclohexane","smiles":"C1CCCCC1"}
+{"id":"cubane","smiles":"C12C3C4C1C5C2C3C45"}
+{"id":"ammonium","smiles":"[NH4+]"}
+{"id":"sodium","smiles":"[Na+]"}

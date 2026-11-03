@@ -1,0 +1,63 @@
+{
+  "schema": "comp-chem.descriptor-performance.v1",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "logical_cpus": 12,
+  "records": 1200,
+  "descriptors": [
+    "formula",
+    "molecular_weight",
+    "crippen_logp",
+    "tpsa",
+    "rings.total",
+    "topology.wiener",
+    "topology.balaban_unweighted",
+    "topology.hosoya",
+    "gasteiger_atoms"
+  ],
+  "input_sha256": "18ac8b070966ca7fcea2eb0277e085b756ed7c47ab68bfc1237866af8193127c",
+  "provenance": {
+    "schema": "comp-chem.descriptors.v1",
+    "backend": "native",
+    "api": "comp_chem/api.py",
+    "api_sha256": "a8c2877c1a3ca73d6f5269cf1e22764ea350dfe24fa8af323f3a8e1c91c0f134",
+    "engine_sha256": "acdcf9de0c035cc747d3e3127b69a9286d99e965bf098b4a4fbfafa31e3e0303"
+  },
+  "repeats": 3,
+  "ordered_results_identical": true,
+  "experiments": [
+    {
+      "workers": 1,
+      "wall_seconds": [
+        1.009763399953954,
+        1.0115969000034966,
+        1.025396000011824
+      ],
+      "median_wall_seconds": 1.0115969000034966,
+      "compute_seconds": [
+        0.9359611,
+        0.9389486,
+        0.949522
+      ],
+      "median_compute_seconds": 0.9389486
+    },
+    {
+      "workers": 8,
+      "wall_seconds": [
+        0.30662559997290373,
+        0.2887081999797374,
+        0.2987499000155367
+      ],
+      "median_wall_seconds": 0.2987499000155367,
+      "compute_seconds": [
+        0.2250854,
+        0.2159293,
+        0.2249953
+      ],
+      "median_compute_seconds": 0.2249953
+    }
+  ],
+  "speedup_wall": 3.3860995432998897,
+  "speedup_compute": 4.173192062234189,
+  "limitations": "Synthetic six-molecule CPU workload; JSON serialization and subprocess start included in wall time. Not docking throughput or a guarantee for other inputs."
+}

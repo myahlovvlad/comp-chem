@@ -1,0 +1,77 @@
+{
+  "benchmark": "casf2016",
+  "expected_dataset_size": 285,
+  "selected": 285,
+  "recorded": 285,
+  "full_dataset_attempted": true,
+  "counts": {
+    "ok": 72,
+    "skipped": 16,
+    "failed": 195,
+    "timeout": 2
+  },
+  "success_denominator": "all recorded cases, including skips/failures/timeouts; full claim requires full_dataset_attempted",
+  "rates": {
+    "success_top1_requested": 0.1368421052631579,
+    "valid_success_top1_requested": 0.1368421052631579,
+    "success_top5_requested": 0.1824561403508772,
+    "valid_success_top5_requested": 0.17894736842105263,
+    "success_top10_requested": 0.18596491228070175,
+    "valid_success_top10_requested": 0.18596491228070175,
+    "success_top1_published_2A": 0.11929824561403508,
+    "valid_success_top1_published_2A": 0.11929824561403508,
+    "success_top5_published_2A": 0.15087719298245614,
+    "valid_success_top5_published_2A": 0.14736842105263157,
+    "success_top10_published_2A": 0.16140350877192983,
+    "valid_success_top10_published_2A": 0.16140350877192983
+  },
+  "mean_rmsd_top1_completed": 2.6680800083144414,
+  "rmsd_available": 68,
+  "posebusters_pass_top1_all": 0.24210526315789474,
+  "posebusters_pass_top1_completed": 0.9583333333333334,
+  "receptor_fallback_count": 0,
+  "protocol": {
+    "config": {
+      "seed": 42,
+      "ph": 7.4,
+      "threshold": 2.5,
+      "box_size": 20.0,
+      "steps": 4000,
+      "restarts": 10,
+      "candidates": 1,
+      "canonical_tautomer": true,
+      "timeout": 120.0
+    },
+    "engine_sha256": "bf573956cc3ce50387c314d4f2e69dba6bfb110ea36dbda9ec016c40ccfc46f4",
+    "versions": {
+      "python": "3.12.10",
+      "platform": "Windows-10-10.0.19045-SP0",
+      "rdkit": "2026.9.1",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "posebusters": "0.6.5",
+      "pdbfixer": "1.12.0",
+      "openmm": "8.6.1",
+      "pandas": "3.1.0"
+    },
+    "integration_sources": {
+      "benchmarks\\datasets.py": "8e999d7f0d9f5f53f41bc50f0a932b7de882f1084baabed345b9876c841281dd",
+      "benchmarks\\metrics.py": "59d43f06e6c0c0178e67fbf1358b618d675da6fee65fff0a1ce3746c3f0168a2",
+      "benchmarks\\preparation.py": "2f045c7caa9507f7b5d10e7201996ede94108753c4123baf68efbe393e542ca6",
+      "benchmarks\\runner.py": "4202fe14591dd7c40c3da34144a222751cfdcea3a1453f398ac9abd6220499d3",
+      "benchmarks\\validity.py": "a73847db9f61eab432dac4e11d5246e8ee2398390af3ae61b699f3fdf4512ed8",
+      "benchmarks\\worker.py": "c2f3d00a0e1816519bc1c1fe49382d5720477574baa991a116e2541cf4411b74",
+      "benchmarks\\run_posebusters.py": "3b16380e10f4154d69c440d0695f56bada035e6ce73cf3dad7403cd388fa7fe5",
+      "benchmarks\\run_casf2016.py": "29831185d8b2a04a0ca07c2576d53fc48f53c373f58a26523aedbe29f78a27bd",
+      "crates\\chem-workflow\\src\\bin\\benchmark-bridge.rs": "cabfe16b279373520d7315b444f296b143388c015fb84c9471517ca647cfa7ff"
+    }
+  },
+  "limitations": [
+    "Fixed receptor; PDBFixer H/missing-atom repair does not provide receptor conformational relaxation. Rigid-receptor redocking is permitted by these datasets, but cannot test induced fit.",
+    "Native four-term UFF, numerical-force minimization, limited atom/charge coverage. Retained unsupported metals cause explicit skips.",
+    "Canonical ligand tautomers may differ from reference; changes and resulting identity/RMSD failures remain in the report. AddHs is not ligand pH titration.",
+    "Native Vina-like engine is not AutoDock Vina. No benchmark-specific weight tuning or reference-pose initialization. Known ligand centroid defines site box only.",
+    "Seed reproduces within this build; PDBFixer/OpenMM coordinates and results are not guaranteed bitwise identical across platforms.",
+    "Fallback validity checks are labelled minimal and are not counted as full PoseBusters passes."
+  ]
+}

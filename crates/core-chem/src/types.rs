@@ -14,6 +14,7 @@ struct ElementData {
 }
 
 /// Indexed by (atomic_number - 1).
+#[rustfmt::skip]
 static PERIODIC_TABLE: [ElementData; 118] = [
     ElementData { symbol: "H", atomic_weight: 1.008 },
     ElementData { symbol: "He", atomic_weight: 4.002602 },
@@ -179,16 +180,17 @@ impl Element {
 
     /// Valid valences for this element in ascending order, per the OpenSMILES
     /// organic-subset default valence model. Empty when the element has no
-    /// single conventional valence (e.g. metals) — implicit-hydrogen and
+    /// single conventional valence (e.g. metals) вЂ” implicit-hydrogen and
     /// valence-validation logic should skip such atoms.
     pub fn default_valences(self) -> &'static [u8] {
         match self.0 {
-            5 => &[3],         // B
-            6 => &[4],         // C
-            7 | 15 => &[3, 5], // N, P
-            8 => &[2],         // O
-            16 => &[2, 4, 6],  // S
-            9 | 17 | 35 | 53 => &[1], // F, Cl, Br, I
+            5 => &[3],           // B
+            6 => &[4],           // C
+            7 | 15 => &[3, 5],   // N, P
+            8 => &[2],           // O
+            16 => &[2, 4, 6],    // S
+            9 | 17 | 35 => &[1], // F, Cl, Br
+            53 => &[1, 3, 5],    // hypervalent iodine must be bracketed in SMILES
             _ => &[],
         }
     }
@@ -212,7 +214,7 @@ pub enum BondOrder {
 impl BondOrder {
     /// Bond order expressed as electron-pair count, used for valence bookkeeping.
     /// Aromatic bonds use the conventional 1.5 (e.g. benzene: 2 x 1.5 = 3 => one
-    /// implicit hydrogen per ring carbon, matching the Kekulé-free SMILES model).
+    /// implicit hydrogen per ring carbon, matching the KekulГ©-free SMILES model).
     pub fn electrons(self) -> f64 {
         match self {
             BondOrder::Single => 1.0,
@@ -230,9 +232,16 @@ pub enum Stereo {
     Up,
     Down,
     Unspecified,
+    /// Tetrahedral parity relative to ascending neighboring AtomIds, with
+    /// a non-graph hydrogen last. These are not CIP R/S labels.
+    TetrahedralAnticlockwise,
+    TetrahedralClockwise,
+    /// SMILES slash direction, oriented from Bond.source to Bond.target.
+    Forward,
+    Backward,
 }
 
-/// An atom's chemistry: element, charge, isotope, aromaticity. No coordinates —
+/// An atom's chemistry: element, charge, isotope, aromaticity. No coordinates вЂ”
 /// those live in a separate conformer/geometry layer built on top of `MolGraph`.
 #[derive(Debug, Clone)]
 pub struct Atom {

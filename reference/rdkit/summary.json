@@ -1,0 +1,9 @@
+{
+  "rdkit": "2026.09.1",
+  "cases": 231,
+  "nci_first": 0,
+  "strict_crippen_rejections": 1,
+  "max_logp_error": 4.440892098500626e-16,
+  "max_charge_error": 4.996003610813204e-16,
+  "mismatches": []
+}

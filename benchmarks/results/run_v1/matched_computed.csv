@@ -1,0 +1,5 @@
+benchmark,from_run,to_run,common_computed,old_successes,new_successes,old_success_computed,new_success_computed,lost_computed,newly_computed
+posebusters,baseline_v0,run_v1,35,15,18,0.42857142857142855,0.5142857142857142,0,76
+casf2016,baseline_v0,run_v1,14,6,5,0.42857142857142855,0.35714285714285715,1,98
+posebusters,parameter_only,run_v1,71,32,36,0.4507042253521127,0.5070422535211268,1,40
+casf2016,parameter_only,run_v1,71,38,32,0.5352112676056338,0.4507042253521127,1,41

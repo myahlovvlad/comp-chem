@@ -1,0 +1,17 @@
+{
+  "run": "baseline_v0",
+  "top_five_elements": [
+    "Mg",
+    "Zn",
+    "Ca",
+    "Fe",
+    "Na"
+  ],
+  "receptor_block_upper_bound": {
+    "posebusters": 94,
+    "casf2016": 25
+  },
+  "interpretation": "Only the current receptor-element gate would be removed. This is an upper bound, not a prediction of computed complexes: ligand typing, DG and minimization can still fail.",
+  "baseline_gradient_note": "Baseline did not record gradients/iterations for rejected candidates. Empty fields are unknown, never zero; v1 instruments every minimization.",
+  "inspection_errors": []
+}

@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "entrypoint": "tools/chemistry.py convert SOURCE DEST",
+  "providers": [
+    "Open Babel wheel",
+    "RDKit InChI",
+    "RDKit CML writer + strict own-profile reader",
+    "RDKit native PDBQT template mapping"
+  ],
+  "formats": {
+    "sdf": {
+      "read": true,
+      "write": true,
+      "limitations": "Multi-record, typed topology and 3D; exact arbitrary downstream conventions still need validation."
+    },
+    "mol": {
+      "read": true,
+      "write": true,
+      "limitations": "Single record."
+    },
+    "mol2": {
+      "read": true,
+      "write": true,
+      "limitations": "MOL2 atom types and isotope/metadata portability limited; explicit loss acknowledgement."
+    },
+    "xyz": {
+      "read": true,
+      "write": true,
+      "limitations": "Coordinates/elements only; inferred bonds/charges cannot be treated as recovered truth."
+    },
+    "pdb": {
+      "read": true,
+      "write": true,
+      "limitations": "Residue coordinates, incomplete general bond-order/stereo encoding."
+    },
+    "pdbqt": {
+      "read": true,
+      "write": false,
+      "limitations": "Read requires exact native SMILES-order or SDF/MOL2 template; write through native preparation/docking, not generic conversion."
+    },
+    "smi": {
+      "read": true,
+      "write": true,
+      "limitations": "No 3D/properties; preserves supported isomeric graph."
+    },
+    "can": {
+      "read": true,
+      "write": true,
+      "limitations": "Canonical SMILES, not native canonicalization parity."
+    },
+    "inchi": {
+      "read": true,
+      "write": true,
+      "limitations": "RDKit standard InChI; no 3D/properties, normalization may affect tautomers."
+    },
+    "cml": {
+      "read": true,
+      "write": true,
+      "limitations": "Explicit atom/bond arrays; own embedded SDF profile preserves stereo/properties; unsupported generic stereo rejected; XML entities disabled."
+    }
+  },
+  "loss_control": "--allow-loss is explicit; every written file receives .conversion.json with source/output hashes and roundtrip identity checks. Native PDBQT charges retained as SDF atom properties.",
+  "tests": "benchmarks/tests/test_integration.py"
+}

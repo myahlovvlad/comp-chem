@@ -1,0 +1,7 @@
+{
+  "rdkit": "2026.09.1",
+  "seed": 42,
+  "method": "ETKDGv3 + independent RDKit UFF Optimize, maxIters 2000",
+  "sha256": "589d29dfea5f5d12db04f2eabe2d9f40385e99ba0dfd349bd722c7eb12d50aff",
+  "source": "tools/generate_uff_fixtures.py"
+}

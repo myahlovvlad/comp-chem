@@ -1,0 +1,660 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-02",
+  "scope": "Executable workflows and explicit future scenarios; execute by ID via tools/run_scenario.py. Commands are structured argv, never shell strings.",
+  "scenarios": [
+    {
+      "id": "ligand.prepare",
+      "area": "ligands",
+      "title": "SMILES → native DG/UFF → PDBQT",
+      "status": "executable",
+      "inputs": {
+        "smiles": "CCO"
+      },
+      "outputs": [
+        "ligand.pdbqt",
+        "preparation.json",
+        "electrostatic-field.html"
+      ],
+      "steps": [
+        [
+          "cargo",
+          "run",
+          "--release",
+          "--locked",
+          "-p",
+          "chem-workflow",
+          "--bin",
+          "chem-workflow",
+          "--",
+          "prepare",
+          "{smiles}",
+          "{out}"
+        ]
+      ],
+      "limitations": "Ограниченное покрытие типов/зарядов UFF; сходимость обязательна."
+    },
+    {
+      "id": "fields.water",
+      "area": "qm",
+      "title": "RHF H₂O → плотность/MO/ESP/E → HTML/cube",
+      "status": "executable",
+      "inputs": {},
+      "outputs": [
+        "orbitals.html",
+        "qm-report.json",
+        "density.cube"
+      ],
+      "steps": [
+        [
+          "cargo",
+          "run",
+          "--release",
+          "--locked",
+          "-p",
+          "chem-workflow",
+          "--bin",
+          "chem-workflow",
+          "--",
+          "fields",
+          "water",
+          "{out}"
+        ]
+      ],
+      "limitations": "RHF; встроенные H/He/O, без DFT и генератора спектров."
+    },
+    {
+      "id": "docking.site",
+      "area": "docking",
+      "title": "SMILES + receptor PDB + box → ranked poses",
+      "status": "executable",
+      "inputs": {
+        "smiles": "CCO",
+        "protein": null,
+        "cx": null,
+        "cy": null,
+        "cz": null,
+        "box": "20"
+      },
+      "outputs": [
+        "docked.pdbqt",
+        "docking.json"
+      ],
+      "steps": [
+        [
+          "cargo",
+          "run",
+          "--release",
+          "--locked",
+          "-p",
+          "chem-workflow",
+          "--bin",
+          "chem-workflow",
+          "--",
+          "dock",
+          "{smiles}",
+          "{protein}",
+          "{cx}",
+          "{cy}",
+          "{cz}",
+          "{box}",
+          "{out}"
+        ]
+      ],
+      "limitations": "Фиксированный рецептор; для подготовленного benchmark используйте benchmark-сценарии."
+    },
+    {
+      "id": "benchmark.posebusters",
+      "area": "benchmarks",
+      "title": "308 PoseBusters: подготовка → native docking → RMSD/PB",
+      "status": "executable",
+      "inputs": {},
+      "outputs": [
+        "posebusters_results.csv",
+        "skipped.csv",
+        "poses.csv",
+        "summary.json"
+      ],
+      "steps": [
+        [
+          "{python}",
+          "benchmarks/run_posebusters.py",
+          "--download",
+          "--data",
+          "target/benchmark-data",
+          "--out",
+          "{out}",
+          "--resume"
+        ]
+      ],
+      "limitations": "Все пропуски/ошибки остаются в знаменателе. Пороги 2.5 Å и 2.0 Å раздельно."
+    },
+    {
+      "id": "benchmark.casf.fetch",
+      "area": "benchmarks",
+      "title": "Загрузка CASF coreset из указанного Zenodo-зеркала",
+      "status": "executable",
+      "inputs": {},
+      "outputs": [
+        "source.json",
+        "CASF-2016/coreset"
+      ],
+      "steps": [
+        [
+          "{python}",
+          "benchmarks/fetch_casf_mirror.py",
+          "{out}"
+        ]
+      ],
+      "limitations": "Зеркало DESPOT CC-BY; извлекается только coreset, не готовые poses/scores."
+    },
+    {
+      "id": "benchmark.casf.run",
+      "area": "benchmarks",
+      "title": "285 CASF: self-docking",
+      "status": "executable",
+      "inputs": {
+        "data": null
+      },
+      "outputs": [
+        "casf2016_results.csv",
+        "summary.json"
+      ],
+      "steps": [
+        [
+          "{python}",
+          "benchmarks/run_casf2016.py",
+          "--data",
+          "{data}",
+          "--out",
+          "{out}",
+          "--resume"
+        ]
+      ],
+      "limitations": ""
+    },
+    {
+      "id": "benchmark.dudez",
+      "area": "benchmarks",
+      "title": "Пять полных DUDE-Z targets: ranking → AUC/EF",
+      "status": "executable",
+      "inputs": {},
+      "outputs": [
+        "dudez_results.csv",
+        "dudez_metrics.csv",
+        "summary.json"
+      ],
+      "steps": [
+        [
+          "{python}",
+          "benchmarks/run_dudez.py",
+          "--download",
+          "--data",
+          "target/benchmark-data/dudez",
+          "--out",
+          "{out}",
+          "--resume"
+        ]
+      ],
+      "limitations": "Полный запуск длительный; проверенный smoke — отдельные 2 active + 8 decoy на target, без заявления о полном VS benchmark."
+    },
+    {
+      "id": "descriptor.molecule",
+      "area": "descriptors",
+      "title": "2D/топологические/фрагментные дескрипторы",
+      "status": "executable",
+      "inputs": {
+        "smiles": "CC(=O)Oc1ccccc1C(=O)O"
+      },
+      "outputs": [
+        "molecule.json"
+      ],
+      "steps": [
+        [
+          "{python}",
+          "tools/chemistry.py",
+          "molecule",
+          "--smiles",
+          "{smiles}",
+          "--out",
+          "{out}/molecule.json"
+        ]
+      ],
+      "limitations": ""
+    },
+    {
+      "id": "descriptor.geometry",
+      "area": "descriptors",
+      "title": "3D-дескрипторы заданного конформера",
+      "status": "executable",
+      "inputs": {
+        "molecule": null
+      },
+      "outputs": [
+        "geometry.json"
+      ],
+      "steps": [
+        [
+          "{python}",
+          "tools/chemistry.py",
+          "molecule",
+          "--input",
+          "{molecule}",
+          "--out",
+          "{out}/geometry.json"
+        ]
+      ],
+      "limitations": "SASA, объём, PMI, WHIM, GETAWAY, MoRSE, RDF требуют настоящих 3D-координат."
+    },
+    {
+      "id": "descriptor.reaction",
+      "area": "reactions",
+      "title": "Reaction SMILES → fingerprint / mapped bond changes",
+      "status": "executable",
+      "inputs": {
+        "reaction": "[CH3:1][OH:2]>>[CH2:1]=[O:2]"
+      },
+      "outputs": [
+        "reaction.json"
+      ],
+      "steps": [
+        [
+          "{python}",
+          "tools/chemistry.py",
+          "reaction",
+          "{reaction}",
+          "--out",
+          "{out}/reaction.json"
+        ]
+      ],
+      "limitations": "Нет предсказания механизма/барьера; соответствие атомов не изобретается."
+    },
+    {
+      "id": "descriptor.spectrum",
+      "area": "spectra",
+      "title": "CSV x/intensity → пики/FWHM/интеграл",
+      "status": "executable",
+      "inputs": {
+        "spectrum": null,
+        "axis_unit": "nm",
+        "intensity_unit": "absorbance",
+        "kind": "uvvis"
+      },
+      "outputs": [
+        "spectrum.json"
+      ],
+      "steps": [
+        [
+          "{python}",
+          "tools/chemistry.py",
+          "spectrum",
+          "{spectrum}",
+          "--axis-unit",
+          "{axis_unit}",
+          "--intensity-unit",
+          "{intensity_unit}",
+          "--kind",
+          "{kind}",
+          "--out",
+          "{out}/spectrum.json"
+        ]
+      ],
+      "limitations": "Анализирует заданный экспериментальный или сгенерированный спектр; не генерирует спектр из структуры."
+    },
+    {
+      "id": "descriptor.complex",
+      "area": "complexes",
+      "title": "Protein + ligand → контакты в общей системе координат",
+      "status": "executable",
+      "inputs": {
+        "protein": null,
+        "ligand": null
+      },
+      "outputs": [
+        "complex.json"
+      ],
+      "steps": [
+        [
+          "{python}",
+          "tools/chemistry.py",
+          "complex",
+          "--protein",
+          "{protein}",
+          "--ligand",
+          "{ligand}",
+          "--out",
+          "{out}/complex.json"
+        ]
+      ],
+      "limitations": "Контакты — геометрия, не доказанные H-bonds или ΔG."
+    },
+    {
+      "id": "descriptor.docking",
+      "area": "docking",
+      "title": "Docking report → score/strain/intermolecular descriptors",
+      "status": "executable",
+      "inputs": {
+        "report": null
+      },
+      "outputs": [
+        "docking-descriptors.json"
+      ],
+      "steps": [
+        [
+          "{python}",
+          "tools/chemistry.py",
+          "docking",
+          "--report",
+          "{report}",
+          "--out",
+          "{out}/docking-descriptors.json"
+        ]
+      ],
+      "limitations": ""
+    },
+    {
+      "id": "database.pubchem",
+      "area": "data",
+      "title": "PubChem CID → properties + sourced experimental sections",
+      "status": "executable",
+      "inputs": {
+        "cid": "2244"
+      },
+      "outputs": [
+        "pubchem.json"
+      ],
+      "steps": [
+        [
+          "{python}",
+          "tools/chemistry.py",
+          "properties",
+          "{cid}",
+          "--namespace",
+          "cid",
+          "--out",
+          "{out}/pubchem.json"
+        ]
+      ],
+      "limitations": "Сохраняются разные условия и противоречивые записи; отсутствующие свойства не выдумываются."
+    },
+    {
+      "id": "database.chembl",
+      "area": "data",
+      "title": "ChEMBL ID → molecule + assay activity records",
+      "status": "executable",
+      "inputs": {
+        "chembl_id": "CHEMBL25"
+      },
+      "outputs": [
+        "chembl.json"
+      ],
+      "steps": [
+        [
+          "{python}",
+          "tools/chemistry.py",
+          "properties",
+          "{chembl_id}",
+          "--provider",
+          "chembl",
+          "--out",
+          "{out}/chembl.json"
+        ]
+      ],
+      "limitations": "Первая страница 100 активностей с page_meta.next; измерения относятся к заданным assay/target."
+    },
+    {
+      "id": "convert.molecule",
+      "area": "formats",
+      "title": "SDF/MOL/MOL2/XYZ/PDB/SMILES/InChI/CML конвертация",
+      "status": "executable",
+      "inputs": {
+        "source": null,
+        "format": "sdf"
+      },
+      "outputs": [
+        "converted.FORMAT",
+        "converted.FORMAT.conversion.json"
+      ],
+      "steps": [
+        [
+          "{python}",
+          "tools/chemistry.py",
+          "convert",
+          "{source}",
+          "{out}/converted.{format}",
+          "--allow-loss"
+        ]
+      ],
+      "limitations": "Отчёт о потерях обязателен; XYZ/PDB не восстанавливают точную химию. CML — проверяемый профиль, generic stereo ограничено."
+    },
+    {
+      "id": "convert.native-pdbqt",
+      "area": "formats",
+      "title": "Native PDBQT + исходный SMILES-шаблон → SDF",
+      "status": "executable",
+      "inputs": {
+        "pdbqt": null,
+        "smiles": "CCO"
+      },
+      "outputs": [
+        "poses.sdf"
+      ],
+      "steps": [
+        [
+          "{python}",
+          "tools/chemistry.py",
+          "convert",
+          "{pdbqt}",
+          "{out}/poses.sdf",
+          "--template",
+          "smiles:{smiles}"
+        ]
+      ],
+      "limitations": "Только точный native AtomId/explicit-H порядок. Для внешнего PDBQT нужен точный исходный SDF/MOL2-шаблон."
+    },
+    {
+      "id": "optimize.mmff94",
+      "area": "force_fields",
+      "title": "Оптимизация лиганда внешним RDKit MMFF94",
+      "status": "executable",
+      "inputs": {
+        "molecule": null
+      },
+      "outputs": [
+        "optimized.sdf",
+        "optimized.sdf.optimization.json"
+      ],
+      "steps": [
+        [
+          "{python}",
+          "tools/chemistry.py",
+          "optimize",
+          "{molecule}",
+          "{out}/optimized.sdf",
+          "--forcefield",
+          "MMFF94"
+        ]
+      ],
+      "limitations": "Внешний RDKit provider, не подмена native UFF в benchmark."
+    },
+    {
+      "id": "md.simulate",
+      "area": "md",
+      "title": "MD и анализ траекторий",
+      "status": "needs_implementation",
+      "inputs": {},
+      "outputs": [],
+      "steps": [],
+      "limitations": "Нет интегратора/термостата/баростата и траекторного pipeline."
+    },
+    {
+      "id": "qm.dft",
+      "area": "qm",
+      "title": "DFT/post-HF для органики",
+      "status": "needs_implementation",
+      "inputs": {},
+      "outputs": [],
+      "steps": [],
+      "limitations": "Нужен дополнительный QM backend и проверенный импорт результатов."
+    },
+    {
+      "id": "spectra.predict",
+      "area": "spectra",
+      "title": "Расчёт IR/Raman/NMR/UV-Vis из структуры",
+      "status": "needs_implementation",
+      "inputs": {},
+      "outputs": [],
+      "steps": [],
+      "limitations": "Нет Hessian/TDDFT/NMR shielding или обученного спектрального backend."
+    },
+    {
+      "id": "reaction.predict",
+      "area": "reactions",
+      "title": "Предсказание продуктов/механизмов",
+      "status": "needs_implementation",
+      "inputs": {},
+      "outputs": [],
+      "steps": [],
+      "limitations": "Нет обученного/правилового predictor и atom mapper."
+    },
+    {
+      "id": "retrosynthesis.search",
+      "area": "reactions",
+      "title": "Полное ретросинтетическое дерево",
+      "status": "needs_implementation",
+      "inputs": {},
+      "outputs": [],
+      "steps": [],
+      "limitations": "BRICS/RECAP не заменяют поиск маршрутов и каталог реагентов."
+    },
+    {
+      "id": "protein.relax",
+      "area": "complexes",
+      "title": "Релаксация рецептора / induced fit",
+      "status": "needs_implementation",
+      "inputs": {},
+      "outputs": [],
+      "steps": [],
+      "limitations": "Нужны согласованная белковая параметризация и отдельная проверка протокола."
+    },
+    {
+      "id": "service.mcp",
+      "area": "interfaces",
+      "title": "MCP-сервер химических операций",
+      "status": "needs_implementation",
+      "inputs": {},
+      "outputs": [],
+      "steps": [],
+      "limitations": "CLI/API операции есть; MCP transport/schema/server не реализованы."
+    },
+    {
+      "id": "forcefield.gaff2",
+      "area": "force_fields",
+      "title": "GAFF2 + AMBER параметризация",
+      "status": "needs_implementation",
+      "inputs": {},
+      "outputs": [],
+      "steps": [],
+      "limitations": "Требуются AmberTools/Antechamber и верифицированная совместимость белка/лиганда."
+    },
+    {
+      "id": "descriptor.catalysis",
+      "area": "descriptors",
+      "title": "TON и средняя TOF из измеренных количеств и времени",
+      "status": "executable",
+      "inputs": {
+        "product_mol": null,
+        "active_site_mol": null,
+        "time_sec": null,
+        "source": null
+      },
+      "outputs": [
+        "catalysis.json"
+      ],
+      "steps": [
+        [
+          "{python}",
+          "tools/chemistry.py",
+          "catalysis",
+          "--product-mol",
+          "{product_mol}",
+          "--active-site-mol",
+          "{active_site_mol}",
+          "--time-sec",
+          "{time_sec}",
+          "--source",
+          "{source}",
+          "--out",
+          "{out}/catalysis.json"
+        ]
+      ],
+      "limitations": "Число активных центров задаётся; механизм не определяется."
+    },
+    {
+      "id": "descriptor.arrhenius",
+      "area": "descriptors",
+      "title": "Кажущаяся Ea из температурной зависимости k",
+      "status": "executable",
+      "inputs": {
+        "measurements": null
+      },
+      "outputs": [
+        "arrhenius.json"
+      ],
+      "steps": [
+        [
+          "{python}",
+          "tools/chemistry.py",
+          "arrhenius",
+          "{measurements}",
+          "--out",
+          "{out}/arrhenius.json"
+        ]
+      ],
+      "limitations": "Минимум три температуры; аппроксимация Аррениуса, не расчёт переходного состояния."
+    },
+    {
+      "id": "descriptor.reaction-energy",
+      "area": "descriptors",
+      "title": "ΔH/ΔG/ΔE из атрибутированных энергий компонентов",
+      "status": "executable",
+      "inputs": {
+        "components": null
+      },
+      "outputs": [
+        "reaction-energy.json"
+      ],
+      "steps": [
+        [
+          "{python}",
+          "tools/chemistry.py",
+          "reaction-energy",
+          "{components}",
+          "--out",
+          "{out}/reaction-energy.json"
+        ]
+      ],
+      "limitations": "Проверяются единицы и температура; согласованность энергетических нулей и стехиометрии задаётся входом."
+    },
+    {
+      "id": "interfaces.python-native",
+      "area": "interfaces",
+      "title": "Стабильные Python bindings к Rust-ядру",
+      "status": "needs_implementation",
+      "inputs": {},
+      "outputs": [],
+      "steps": [],
+      "limitations": "Python orchestration и внешние providers добавлены; PyO3/FFI API к Rust не реализован."
+    },
+    {
+      "id": "data.federated",
+      "area": "data",
+      "title": "Федеративный поиск по химическим источникам",
+      "status": "needs_implementation",
+      "inputs": {},
+      "outputs": [],
+      "steps": [],
+      "limitations": "Есть отдельные PubChem/ChEMBL-запросы; общего federated resolver с разрешением конфликтов нет."
+    }
+  ]
+}

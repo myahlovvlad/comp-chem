@@ -1,0 +1,6 @@
+target,source_actives,source_decoys,selected_actives,selected_decoys,completed,attempted,full_target_attempted,all_selected_scored,AUC_ROC,EF1,EF5,AUC_failed_bottom_ties,EF1_failed_bottom_ties,EF5_failed_bottom_ties,scoring_coverage
+AA2AR,90,4500,2,8,3,10,False,False,,,,0.6875,5.0,5.0,0.3
+ABL1,63,3150,2,8,0,10,False,False,,,,0.5,1.0,1.0,0.0
+ACES,99,4950,2,8,0,10,False,False,,,,0.5,1.0,1.0,0.0
+ADA,66,3300,2,8,0,10,False,False,,,,0.5,1.0,1.0,0.0
+ADRB2,65,3250,2,8,0,10,False,False,,,,0.5,1.0,1.0,0.0

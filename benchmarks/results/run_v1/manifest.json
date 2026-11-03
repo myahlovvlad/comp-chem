@@ -1,0 +1,264 @@
+{
+  "run": "run_v1",
+  "status": "complete",
+  "started_utc": "2026-11-02T12:27:47.896616+00:00",
+  "engine_sha256": "4e25c4f1d9e1b5564edd04f9f57592b03197f813f2f1bf60a60d682e73bb97be",
+  "engine_snapshot": "target\\benchmark-engine-snapshots\\4e25c4f1d9e1b5564edd04f9f57592b03197f813f2f1bf60a60d682e73bb97be\\benchmark-bridge.exe",
+  "git_commit": "50df87678ef8d763522b9034cdbb54a56b2e3c7d",
+  "git_dirty": true,
+  "files": {
+    "Cargo.lock": "4823809cc1c5494bceb8f3bacf21190970a452afa9f41a38bcba454f4e4d4f93",
+    "requirements-benchmark.txt": "e9d041b6e714cfaf5f65a4eaac308ea993d81ec98fead18a120d6d1c6dd52142",
+    "benchmarks/sources.json": "a65fa6eb66b0b323250bfe8f4afb7e078be78a320ab84c8d1867d93022befc6d"
+  },
+  "seed": 42,
+  "ph": 7.4,
+  "box_size": 20,
+  "candidates": 1,
+  "restarts": 10,
+  "steps": 4000,
+  "timeout": 120,
+  "subruns": {
+    "posebusters": {
+      "full_dataset_attempted": true,
+      "manifest_sha256": "a7a5e852593e1452e5f9c78f1667d4a9e95b3e93d5ee840a342855dea095bc34",
+      "protocol": {
+        "config": {
+          "seed": 42,
+          "ph": 7.4,
+          "threshold": 2.5,
+          "box_size": 20.0,
+          "steps": 4000,
+          "restarts": 10,
+          "candidates": 1,
+          "canonical_tautomer": true,
+          "timeout": 120.0
+        },
+        "engine_sha256": "4e25c4f1d9e1b5564edd04f9f57592b03197f813f2f1bf60a60d682e73bb97be",
+        "versions": {
+          "python": "3.12.10",
+          "platform": "Windows-10-10.0.19045-SP0",
+          "rdkit": "2026.9.1",
+          "numpy": "2.5.4",
+          "scipy": "1.18.1",
+          "posebusters": "0.6.5",
+          "pdbfixer": "1.12.0",
+          "openmm": "8.6.1",
+          "pandas": "3.1.0"
+        },
+        "integration_sources": {
+          "benchmarks\\datasets.py": "8e999d7f0d9f5f53f41bc50f0a932b7de882f1084baabed345b9876c841281dd",
+          "benchmarks\\metrics.py": "59d43f06e6c0c0178e67fbf1358b618d675da6fee65fff0a1ce3746c3f0168a2",
+          "benchmarks\\preparation.py": "2f045c7caa9507f7b5d10e7201996ede94108753c4123baf68efbe393e542ca6",
+          "benchmarks\\runner.py": "18cc47cef68b0a083199c658e88478fd20e1eef187af066adcf92deacc9cbd49",
+          "benchmarks\\validity.py": "a73847db9f61eab432dac4e11d5246e8ee2398390af3ae61b699f3fdf4512ed8",
+          "benchmarks\\worker.py": "c2f3d00a0e1816519bc1c1fe49382d5720477574baa991a116e2541cf4411b74",
+          "benchmarks\\run_posebusters.py": "3b16380e10f4154d69c440d0695f56bada035e6ce73cf3dad7403cd388fa7fe5",
+          "benchmarks\\run_casf2016.py": "29831185d8b2a04a0ca07c2576d53fc48f53c373f58a26523aedbe29f78a27bd",
+          "crates\\chem-workflow\\src\\bin\\benchmark-bridge.rs": "85c0343aebd8979943cc0c76894489322512f3719de8a36a0acac2cc85feb120"
+        },
+        "engine_capabilities": {
+          "minimizer": {
+            "difference_step": 1e-05,
+            "energy_relative_tolerance": 1e-08,
+            "force_tolerance": 0.001,
+            "forces": "term-local central differences",
+            "max_iterations": 2000,
+            "method": "SD(8) + PR+ nonlinear CG; strong Wolfe search c1=1e-4,c2=0.4; Armijo fallback resets CG; restart on non-descent/3N",
+            "preserve_stereo": true
+          },
+          "status": "ok",
+          "version": "0.1.0"
+        }
+      }
+    },
+    "casf2016": {
+      "full_dataset_attempted": true,
+      "manifest_sha256": "9a4bf6448ffb293e6804501363e2ffbe93923d5e2e0bff3286bca34b5fcef4c6",
+      "protocol": {
+        "config": {
+          "seed": 42,
+          "ph": 7.4,
+          "threshold": 2.5,
+          "box_size": 20.0,
+          "steps": 4000,
+          "restarts": 10,
+          "candidates": 1,
+          "canonical_tautomer": true,
+          "timeout": 120.0
+        },
+        "engine_sha256": "4e25c4f1d9e1b5564edd04f9f57592b03197f813f2f1bf60a60d682e73bb97be",
+        "versions": {
+          "python": "3.12.10",
+          "platform": "Windows-10-10.0.19045-SP0",
+          "rdkit": "2026.9.1",
+          "numpy": "2.5.4",
+          "scipy": "1.18.1",
+          "posebusters": "0.6.5",
+          "pdbfixer": "1.12.0",
+          "openmm": "8.6.1",
+          "pandas": "3.1.0"
+        },
+        "integration_sources": {
+          "benchmarks\\datasets.py": "8e999d7f0d9f5f53f41bc50f0a932b7de882f1084baabed345b9876c841281dd",
+          "benchmarks\\metrics.py": "59d43f06e6c0c0178e67fbf1358b618d675da6fee65fff0a1ce3746c3f0168a2",
+          "benchmarks\\preparation.py": "2f045c7caa9507f7b5d10e7201996ede94108753c4123baf68efbe393e542ca6",
+          "benchmarks\\runner.py": "18cc47cef68b0a083199c658e88478fd20e1eef187af066adcf92deacc9cbd49",
+          "benchmarks\\validity.py": "a73847db9f61eab432dac4e11d5246e8ee2398390af3ae61b699f3fdf4512ed8",
+          "benchmarks\\worker.py": "c2f3d00a0e1816519bc1c1fe49382d5720477574baa991a116e2541cf4411b74",
+          "benchmarks\\run_posebusters.py": "3b16380e10f4154d69c440d0695f56bada035e6ce73cf3dad7403cd388fa7fe5",
+          "benchmarks\\run_casf2016.py": "29831185d8b2a04a0ca07c2576d53fc48f53c373f58a26523aedbe29f78a27bd",
+          "crates\\chem-workflow\\src\\bin\\benchmark-bridge.rs": "85c0343aebd8979943cc0c76894489322512f3719de8a36a0acac2cc85feb120"
+        },
+        "engine_capabilities": {
+          "minimizer": {
+            "difference_step": 1e-05,
+            "energy_relative_tolerance": 1e-08,
+            "force_tolerance": 0.001,
+            "forces": "term-local central differences",
+            "max_iterations": 2000,
+            "method": "SD(8) + PR+ nonlinear CG; strong Wolfe search c1=1e-4,c2=0.4; Armijo fallback resets CG; restart on non-descent/3N",
+            "preserve_stereo": true
+          },
+          "status": "ok",
+          "version": "0.1.0"
+        }
+      }
+    },
+    "dudez": {
+      "full_dataset_attempted": true,
+      "manifest_sha256": "0883ce84434f725557c90eeaa8a0311d7ba753d2853571d490e06605e6887565",
+      "protocol": {
+        "config": {
+          "seed": 42,
+          "ph": 7.4,
+          "threshold": 2.5,
+          "box_size": 20.0,
+          "steps": 4000,
+          "restarts": 10,
+          "candidates": 1,
+          "canonical_tautomer": true,
+          "timeout": 120.0
+        },
+        "engine_sha256": "4e25c4f1d9e1b5564edd04f9f57592b03197f813f2f1bf60a60d682e73bb97be",
+        "versions": {
+          "python": "3.12.10",
+          "platform": "Windows-10-10.0.19045-SP0",
+          "rdkit": "2026.9.1",
+          "numpy": "2.5.4",
+          "scipy": "1.18.1",
+          "posebusters": "0.6.5",
+          "pdbfixer": "1.12.0",
+          "openmm": "8.6.1",
+          "pandas": "3.1.0"
+        },
+        "integration_sources": {
+          "benchmarks\\datasets.py": "8e999d7f0d9f5f53f41bc50f0a932b7de882f1084baabed345b9876c841281dd",
+          "benchmarks\\metrics.py": "59d43f06e6c0c0178e67fbf1358b618d675da6fee65fff0a1ce3746c3f0168a2",
+          "benchmarks\\preparation.py": "2f045c7caa9507f7b5d10e7201996ede94108753c4123baf68efbe393e542ca6",
+          "benchmarks\\runner.py": "18cc47cef68b0a083199c658e88478fd20e1eef187af066adcf92deacc9cbd49",
+          "benchmarks\\validity.py": "a73847db9f61eab432dac4e11d5246e8ee2398390af3ae61b699f3fdf4512ed8",
+          "benchmarks\\worker.py": "c2f3d00a0e1816519bc1c1fe49382d5720477574baa991a116e2541cf4411b74",
+          "benchmarks\\run_posebusters.py": "3b16380e10f4154d69c440d0695f56bada035e6ce73cf3dad7403cd388fa7fe5",
+          "benchmarks\\run_casf2016.py": "29831185d8b2a04a0ca07c2576d53fc48f53c373f58a26523aedbe29f78a27bd",
+          "crates\\chem-workflow\\src\\bin\\benchmark-bridge.rs": "85c0343aebd8979943cc0c76894489322512f3719de8a36a0acac2cc85feb120"
+        },
+        "engine_capabilities": {
+          "minimizer": {
+            "difference_step": 1e-05,
+            "energy_relative_tolerance": 1e-08,
+            "force_tolerance": 0.001,
+            "forces": "term-local central differences",
+            "max_iterations": 2000,
+            "method": "SD(8) + PR+ nonlinear CG; strong Wolfe search c1=1e-4,c2=0.4; Armijo fallback resets CG; restart on non-descent/3N",
+            "preserve_stereo": true
+          },
+          "status": "ok",
+          "version": "0.1.0"
+        },
+        "worker_model": "persistent_threads_private_molecules_native_subprocess_timeout",
+        "screening_source_sha256": "5480b18963eb25bdc74e94f3d37fd87be14cbd3f901c4ba06f61d4f2e8ebdd7c",
+        "preparation_reuse": "identical target graph and receptor-independent ligand preparation cached by engine hash, isomeric SMILES, seed and candidate count; no labels or reference poses in cache keys"
+      }
+    }
+  },
+  "completed_utc": "2026-11-02T15:07:07.047719+00:00",
+  "execution": {
+    "redocking_workers": 4,
+    "screening_workers": 8,
+    "native_cpu": true,
+    "openmm_platform": "automatic; no cross-platform bitwise preparation guarantee"
+  },
+  "validation": {
+    "rust_tests_passed": 217,
+    "python_tests_passed": 26,
+    "docs_examples_passed": 58,
+    "real_complex_reproducibility_count": 20,
+    "sanity": {
+      "cases": 20,
+      "source_run": "benchmarks\\results",
+      "within_0_3A": 13,
+      "failed": 0,
+      "optimizer_status_counts": {
+        "converged": 19,
+        "max_steps": 1,
+        "stalled": 0
+      },
+      "engine_sha256": "4e25c4f1d9e1b5564edd04f9f57592b03197f813f2f1bf60a60d682e73bb97be",
+      "selection": "Hash-selected computed cases; no outcome selection",
+      "scope": "Isolated ligand UFF minimization of reference for evaluation only. Crystal contacts and inversion terms are absent; a failed threshold remains a failed sanity check."
+    },
+    "audit": "RMSD rechecked from every available exported pose; DUDE-Z AUC independently verified by active/decoy pairs",
+    "status": "passed_software_checks; scientific target failures remain explicitly reported"
+  },
+  "archive_restored_historical_files": [
+    "crates\\chem-descriptors\\src\\lib.rs"
+  ],
+  "snapshot_note": "Native Rust files match the recorded run hashes; later working-tree edits are preserved in the workspace. Other tools/docs are observed at sealing time. The immutable engine executable is authoritative.",
+  "source_archive_sha256": "bf7dc40c28532a8943fcc6d33e52f871e7151da4293706dcabd42e1d0d785aee",
+  "report_sha256": "ccab457efb3a30da293098432a07adebc541fb196a5efdeff3928aa05b16ad30",
+  "artifact_sha256": {
+    "casf2016\\casf2016_results.csv": "b9841105591dd1f8d562f922fbfc5866bce7469a08582bc936bf8fbf7dabe27f",
+    "casf2016\\dataset-manifest.json": "4459fb6ee02f17af9e3a1a212b243ecce69d940baa0f76f2d197a403e49f80e6",
+    "casf2016\\manifest.json": "9a4bf6448ffb293e6804501363e2ffbe93923d5e2e0bff3286bca34b5fcef4c6",
+    "casf2016\\poses.csv": "455565a33e96dd09983321b17f35b78fb837e61c8451b41f279f6027ec2a1738",
+    "casf2016\\protocol.json": "ae71af769983ded65f0e5e1ab19b4419e30939667a2d42ac0026f416a454ee79",
+    "casf2016\\rmsd-audit.json": "8bb61eed7ef1af44da6c53d76d577b49e1af5141810083a7bea30fd1dfe98707",
+    "casf2016\\skipped.csv": "3cf2875fa9b27af72baccb6c95d57fbf278e932925dcfc1146bb6ceb5be14bc9",
+    "casf2016\\summary.json": "5343b17c46d6879db972205e54fb12495c2156f67ee27658d7b1bdf079a580dc",
+    "comparison.csv": "0d4a3f98aac17163490d7bb53745f199e6578a4e7bfc73d62cec65b1de681412",
+    "comparison.json": "48172273540ea6613863543700cbe4e47859e2d04fdc92a22daeb032ae1d14ac",
+    "crystal-sanity\\crystal_minimization.csv": "1ba2720738b6b3894cba87298113c1235caf3b5cde25e5b1e78c9b389307fe38",
+    "crystal-sanity\\summary.json": "c4f83ae3450841e237d35dd3e6fefe2d1177d8ef6a4406e502aed902db8524c4",
+    "diagnostics\\convergence_report.csv": "8fdbcb0be3ed011f08352829bace6ed6f4dc574da400178a28ab9f6e2b2826ce",
+    "diagnostics\\element_frequency.csv": "ec108a31b0f1ed6d8628ba1825f3fe59d929218d80c7d86085e336cc0a8bef57",
+    "diagnostics\\final-gradient-histogram.csv": "3dd32e66de7ba9d95cf5d1e01fc64290443d21db50eab3b2700c18345fb4e232",
+    "diagnostics\\final-gradient.png": "12ce70e35a6b349986741ec4e8b5f192338b94bca4becd4d76be5c3112587783",
+    "diagnostics\\final-gradient.svg": "84d66a7205a3ac0020e899e9b7a78b956e41be10a2fcd80ea961c65a93ede0b1",
+    "diagnostics\\iterations.png": "2df574f3185c4fcbff77d374405b26e08a2499b73b736dbd4d80ad9d805b5f41",
+    "diagnostics\\ligand_type_frequency.csv": "3427da3f474d65fa2fa1feedd666887589dabb84dc7140cb04fb7d8116714711",
+    "diagnostics\\plot-manifest.json": "dfa889844a0fc233279a47d6e1299c32ddb85d5a8f85fc62c3c76b07787437bd",
+    "diagnostics\\skip_breakdown.csv": "c884a0b681d9f680f4467d9d665163b020bde4e32c52ea4eebdcca4ac38dc0ee",
+    "diagnostics\\success_on_computed.csv": "01f49cf1c6a94b365d3bd69474ba5a5fca35a3ea3bcb3e2418e605c5db5a9c5f",
+    "diagnostics\\summary.json": "ce875fa2549a5ee22bf42099e4b29d98680ebdc21ff3fdfc2d81459ebd454b44",
+    "dudez\\dataset-manifest.json": "71d20afb49d6f53303612da8a1af368d511c7040770bca26157cd9da28265a11",
+    "dudez\\dudez_metrics.csv": "f89c2b5b8589cb831ecda7799a33e85e8d6a568821f0a2a981314e6828f19e14",
+    "dudez\\dudez_results.csv": "2956c671a509d07c6f967fc1082c59b1481f9c61188e6ee46d218e7fedc19312",
+    "dudez\\manifest.json": "0883ce84434f725557c90eeaa8a0311d7ba753d2853571d490e06605e6887565",
+    "dudez\\protocol.json": "1aee8a29696b633cdd51b3553841f07d0e91e422584c40b2413cd667eb2938f5",
+    "dudez\\random_baseline.json": "6c14e7508fe4337f151d7a6584aee8fa33882898b378e7d6669cb4960932550a",
+    "dudez\\skipped.csv": "2e517b8c69d1555245c5fcdeb99a65e470abb6d71595a6b91ceaee35dfdc6f74",
+    "dudez\\summary.json": "de2350dbc3e3f0d3d10f67d1e2a42347e90d59578bdc2281e97ecc5db9764769",
+    "matched_computed.csv": "251b8eced317050afdb639b99ab172331a6f1bdf0e1628374786c60854047ab7",
+    "posebusters\\dataset-manifest.json": "6bd035916a3afda25a64d5dec33603d14c0b4148b42bdf9586d8b181f7d2843c",
+    "posebusters\\manifest.json": "a7a5e852593e1452e5f9c78f1667d4a9e95b3e93d5ee840a342855dea095bc34",
+    "posebusters\\posebusters_results.csv": "92b2a52692f826035a5ee4459ba8936b3177d7dd8603f9f30ff76e1fa61c1ffd",
+    "posebusters\\poses.csv": "1b12c85b74bc10fd6de73dd2f3a2b9b18fb816a78bd2707f3f4f9e9218d1987a",
+    "posebusters\\protocol.json": "ae71af769983ded65f0e5e1ab19b4419e30939667a2d42ac0026f416a454ee79",
+    "posebusters\\rmsd-audit.json": "3a81cd134268258cf00e34364d460b6a36a40e52045fa8ff6730720e13f69f5d",
+    "posebusters\\skipped.csv": "ee9004cfe7ec8a73059fb2a76d58f68ecfccc851038c79a2c40cdcf78ee3c47e",
+    "posebusters\\summary.json": "bdba4309f9680a6e2188333b5678b85ce02ea76dac9f9280330feb7739856148",
+    "reproducibility.json": "0b4d79302d1aaf92cb05d1f90c5682c8c3bab0d84d65326fdb05304a7f22e4cd",
+    "source.zip": "bf7dc40c28532a8943fcc6d33e52f871e7151da4293706dcabd42e1d0d785aee"
+  }
+}

@@ -1,0 +1,589 @@
+{
+  "schema": "comp-chem.requirement-coverage.v1",
+  "system": "descriptor-engine",
+  "policy": "Coverage is scoped to this increment; linked evidence is not whole-requirement acceptance",
+  "requirements": [
+    {
+      "id": "FR-CORE-01",
+      "source": "technical-srd",
+      "line": 172,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-CORE-02",
+      "source": "technical-srd",
+      "line": 173,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-IO-01",
+      "source": "technical-srd",
+      "line": 174,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-IO-02",
+      "source": "technical-srd",
+      "line": 175,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-IO-03",
+      "source": "technical-srd",
+      "line": 176,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-CONV-01",
+      "source": "technical-srd",
+      "line": 177,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-CONV-02",
+      "source": "technical-srd",
+      "line": 178,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-CONV-03",
+      "source": "technical-srd",
+      "line": 179,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-META-01",
+      "source": "technical-srd",
+      "line": 180,
+      "status": "partial",
+      "evidence": [
+        "comp_chem/api.py",
+        "comp_chem/compute.py"
+      ],
+      "scope": "Input/engine/provider hashes, versions and parameters for this slice; not a project-wide manifest standard"
+    },
+    {
+      "id": "FR-DESC-01",
+      "source": "technical-srd",
+      "line": 186,
+      "status": "partial",
+      "evidence": [
+        "crates/chem-descriptors/src/typed.rs",
+        "comp_chem/providers.py"
+      ],
+      "scope": "Molecule/atom registry delivered; unified reaction descriptor registry remains separate"
+    },
+    {
+      "id": "FR-DESC-02",
+      "source": "technical-srd",
+      "line": 187,
+      "status": "partial",
+      "evidence": [
+        "docs/descriptor-capabilities.json"
+      ],
+      "scope": "2D/3D and existing RHF data import; general QC/MD models absent"
+    },
+    {
+      "id": "FR-DESC-03",
+      "source": "technical-srd",
+      "line": 188,
+      "status": "partial",
+      "evidence": [
+        "reference/descriptors/performance.json"
+      ],
+      "scope": "Ordered Rayon batch: measured 4.17x computation, 3.39x full-call speedup on 8 logical threads; not validated on eight independent physical cores"
+    },
+    {
+      "id": "FR-DESC-04",
+      "source": "technical-srd",
+      "line": 189,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-FP-01",
+      "source": "technical-srd",
+      "line": 190,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-STD-01",
+      "source": "technical-srd",
+      "line": 191,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-CLASS-01",
+      "source": "technical-srd",
+      "line": 192,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-CLASS-02",
+      "source": "technical-srd",
+      "line": 193,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-DB-01",
+      "source": "technical-srd",
+      "line": 199,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-DB-02",
+      "source": "technical-srd",
+      "line": 200,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-DB-03",
+      "source": "technical-srd",
+      "line": 201,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-DB-04",
+      "source": "technical-srd",
+      "line": 202,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-DB-05",
+      "source": "technical-srd",
+      "line": 203,
+      "status": "partial",
+      "evidence": [
+        "benchmarks/properties.py"
+      ],
+      "scope": "Explicit offline cache reading; ETag/version negotiation still pending"
+    },
+    {
+      "id": "FR-CONF-01",
+      "source": "technical-srd",
+      "line": 209,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-FF-01",
+      "source": "technical-srd",
+      "line": 210,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-QC-01",
+      "source": "technical-srd",
+      "line": 211,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-MD-01",
+      "source": "technical-srd",
+      "line": 212,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-MD-02",
+      "source": "technical-srd",
+      "line": 213,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-PES-01",
+      "source": "technical-srd",
+      "line": 214,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-QC-02",
+      "source": "technical-srd",
+      "line": 215,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-BIO-01",
+      "source": "technical-srd",
+      "line": 221,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-BIO-02",
+      "source": "technical-srd",
+      "line": 222,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-DOCK-01",
+      "source": "technical-srd",
+      "line": 223,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-SCORE-01",
+      "source": "technical-srd",
+      "line": 224,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-REACT-01",
+      "source": "technical-srd",
+      "line": 230,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-REACT-02",
+      "source": "technical-srd",
+      "line": 231,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-RETRO-01",
+      "source": "technical-srd",
+      "line": 232,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-RETRO-02",
+      "source": "technical-srd",
+      "line": 233,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-RETRO-03",
+      "source": "technical-srd",
+      "line": 234,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-KIN-01",
+      "source": "technical-srd",
+      "line": 235,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-CHEMOMETRICS-01",
+      "source": "technical-srd",
+      "line": 236,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-REACTOR-01",
+      "source": "technical-srd",
+      "line": 237,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-REACTOR-02",
+      "source": "technical-srd",
+      "line": 238,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-ML-01",
+      "source": "technical-srd",
+      "line": 244,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-COMPUTE-01",
+      "source": "technical-srd",
+      "line": 245,
+      "status": "partial",
+      "evidence": [
+        "comp_chem/compute.py",
+        "reference/descriptors/integration/receipt.json"
+      ],
+      "scope": "Rayon plus Python SQLite job controller; not a separate native chem-compute crate"
+    },
+    {
+      "id": "FR-COMPUTE-02",
+      "source": "technical-srd",
+      "line": 246,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-VIZ-01",
+      "source": "technical-srd",
+      "line": 247,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-REPORT-01",
+      "source": "technical-srd",
+      "line": 248,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-CALC-01",
+      "source": "technical-srd",
+      "line": 249,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-MIG-01",
+      "source": "technical-srd",
+      "line": 268,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-MIG-02",
+      "source": "technical-srd",
+      "line": 269,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-MIG-03",
+      "source": "technical-srd",
+      "line": 270,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-MIG-04",
+      "source": "technical-srd",
+      "line": 271,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-MIG-05",
+      "source": "technical-srd",
+      "line": 272,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-CLI-01",
+      "source": "technical-srd",
+      "line": 278,
+      "status": "partial",
+      "evidence": [
+        "tools/descriptors.py"
+      ],
+      "scope": "Descriptor catalog/compute/batch/status/properties; no unified whole-project CLI"
+    },
+    {
+      "id": "FR-PY-01",
+      "source": "technical-srd",
+      "line": 279,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-PY-02",
+      "source": "technical-srd",
+      "line": 280,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-WASM-01",
+      "source": "technical-srd",
+      "line": 281,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-TAURI-01",
+      "source": "technical-srd",
+      "line": 282,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-DOCS-01",
+      "source": "technical-srd",
+      "line": 283,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "NFR-PLAT-01",
+      "source": "technical-srd",
+      "line": 407,
+      "status": "partial",
+      "evidence": [
+        "reference/descriptors/integration/receipt.json"
+      ],
+      "scope": "Windows tested; Linux matrix not executed"
+    },
+    {
+      "id": "NFR-PLAT-02",
+      "source": "technical-srd",
+      "line": 408,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "NFR-PERF-01",
+      "source": "technical-srd",
+      "line": 409,
+      "status": "measured_for_slice",
+      "evidence": [
+        "reference/descriptors/performance.json"
+      ],
+      "scope": "Fixed synthetic batch only; throughput is reproducible, broad chemistry/docking performance remains separate"
+    },
+    {
+      "id": "NFR-PERF-02",
+      "source": "technical-srd",
+      "line": 410,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "NFR-REL-01",
+      "source": "technical-srd",
+      "line": 411,
+      "status": "validated_for_slice",
+      "evidence": [
+        "reference/descriptors/integration/receipt.json"
+      ],
+      "scope": "Exact ordered equality plus resume/error/timeout checks; not all stochastic subsystems"
+    },
+    {
+      "id": "NFR-SEC-01",
+      "source": "technical-srd",
+      "line": 412,
+      "status": "partial",
+      "evidence": [
+        "comp_chem/compute.py",
+        "crates/chem-workflow/src/bin/descriptor-bridge.rs"
+      ],
+      "scope": "Size/atom/CPU/time budgets and worker isolation; no OS memory sandbox or completed fuzz campaign"
+    },
+    {
+      "id": "NFR-SEC-02",
+      "source": "technical-srd",
+      "line": 413,
+      "status": "partial",
+      "evidence": [
+        "tests/test_descriptors.py"
+      ],
+      "scope": "New facade network access is opt-in and tested; rate limiter still pending"
+    },
+    {
+      "id": "NFR-OBS-01",
+      "source": "technical-srd",
+      "line": 414,
+      "status": "partial",
+      "evidence": [
+        "comp_chem/compute.py"
+      ],
+      "scope": "Structured states, reasons and run manifests; project-wide tracing/thiserror migration pending"
+    },
+    {
+      "id": "NFR-DOC-01",
+      "source": "technical-srd",
+      "line": 415,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "NFR-LIC-01",
+      "source": "technical-srd",
+      "line": 416,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    }
+  ]
+}

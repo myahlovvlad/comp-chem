@@ -1,0 +1,14 @@
+test_geometry_is_not_generated_from_smiles (test_descriptors.Native.test_geometry_is_not_generated_from_smiles) ... ok
+test_native_ring_definition_is_explicit (test_descriptors.Native.test_native_ring_definition_is_explicit) ... ok
+test_typed_native_values_and_failure_isolation (test_descriptors.Native.test_typed_native_values_and_failure_isolation) ... ok
+test_2d_file_is_not_treated_as_3d_by_native (test_descriptors.Reference.test_2d_file_is_not_treated_as_3d_by_native) ... ok
+test_all_vector_families_on_supplied_3d_and_indexed_access (test_descriptors.Reference.test_all_vector_families_on_supplied_3d_and_indexed_access) ... ok
+test_cube_ring_difference_is_a_definition_difference (test_descriptors.Reference.test_cube_ring_difference_is_a_definition_difference) ... ok
+test_database_access_is_offline_by_default (test_descriptors.Reference.test_database_access_is_offline_by_default) ... ok
+test_inchi_is_text_not_an_exception_and_components_have_ids (test_descriptors.Reference.test_inchi_is_text_not_an_exception_and_components_have_ids) ... ok
+test_scalar_parity_on_independent_rdkit_definitions (test_descriptors.Reference.test_scalar_parity_on_independent_rdkit_definitions) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.468s
+
+OK

@@ -1,0 +1,544 @@
+benchmark,pdb_id,ligand_id,status,reason,element_or_type,stage,stage_detail
+posebusters,5SB2,1K2,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,5SD5,HWI,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,5SIS,JSM,skipped,"No native UFF receptor parameterization for retained element(s): Mg,Zn","Mg,Zn",uff_param,receptor_types
+posebusters,6M2B,EZO,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,6M73,FNR,failed,"PreparationError: Receptor chemistry/sanitization failed after topology repair: Explicit valence for atom # 3096 O, 3, is greater than permitted",,parse,receptor_types
+posebusters,6T88,MWQ,skipped,No native UFF receptor parameterization for retained element(s): Na,Na,uff_param,receptor_types
+posebusters,6TW5,9M2,skipped,No native UFF receptor parameterization for retained element(s): Mg,Mg,uff_param,receptor_types
+posebusters,6TW7,NZB,skipped,No native UFF receptor parameterization for retained element(s): Mg,Mg,uff_param,receptor_types
+posebusters,6VTA,AKN,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,6WTN,RXT,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,6XBO,5MC,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,6XCT,478,skipped,"UFF: unsupported atom AtomId(25) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+posebusters,6XG5,TOP,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,6XHT,V2V,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,6XM9,V55,skipped,"No native UFF receptor parameterization for retained element(s): Co,Mg","Co,Mg",uff_param,receptor_types
+posebusters,6YJA,2BA,skipped,No native UFF receptor parameterization for retained element(s): Ca,Ca,uff_param,receptor_types
+posebusters,6YMS,OZH,skipped,"No native UFF receptor parameterization for retained element(s): Ca,Zn","Ca,Zn",uff_param,receptor_types
+posebusters,6YQV,8K2,skipped,"UFF: unsupported atom AtomId(1) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+posebusters,6YR2,T1C,skipped,"UFF: unsupported atom AtomId(1) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+posebusters,6YRV,PJ8,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,6YSP,PAL,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,6YT6,PKE,skipped,"UFF: unsupported atom AtomId(27) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+posebusters,6YYO,Q1K,skipped,"UFF: unsupported atom AtomId(1) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+posebusters,6Z14,Q4Z,skipped,"UFF: unsupported atom AtomId(2) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=3, charge=1)",N:degree=3:charge=1,uff_param,ligand_preflight
+posebusters,6Z1C,7EY,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,6Z2C,Q5E,failed,RuntimeError: invalid molecule graph: DG quality rejected: maximum violation 0.0993 Angstrom,,dg,dg_uff_pdbqt
+posebusters,6Z4N,Q7B,skipped,No native UFF receptor parameterization for retained element(s): Co,Co,uff_param,receptor_types
+posebusters,6ZAE,ACV,skipped,No native UFF receptor parameterization for retained element(s): Fe,Fe,uff_param,receptor_types
+posebusters,6ZC3,JOR,skipped,"UFF: unsupported atom AtomId(1) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+posebusters,6ZCY,QF8,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,6ZK5,IMH,skipped,No native UFF receptor parameterization for retained element(s): Ca,Ca,uff_param,receptor_types
+posebusters,6ZPB,3D1,skipped,No native UFF receptor parameterization for retained element(s): Co,Co,uff_param,receptor_types
+posebusters,7A1P,QW2,skipped,No native UFF receptor parameterization for retained element(s): Zn,Zn,uff_param,receptor_types
+posebusters,7A9E,R4W,skipped,"UFF: unsupported atom AtomId(2) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+posebusters,7A9H,TPP,skipped,"UFF: unsupported atom AtomId(6) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=3, charge=1)",N:degree=3:charge=1,uff_param,ligand_preflight
+posebusters,7AFX,R9K,skipped,No native UFF receptor parameterization for retained element(s): Zn,Zn,uff_param,receptor_types
+posebusters,7AKL,RK5,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7B2C,TP7,skipped,"No native UFF receptor parameterization for retained element(s): K,Mg,Na,Ni,Xe","K,Mg,Na,Ni,Xe",uff_param,receptor_types
+posebusters,7B94,ANP,skipped,No native UFF receptor parameterization for retained element(s): Mg,Mg,uff_param,receptor_types
+posebusters,7BKA,4JC,skipped,"UFF: unsupported atom AtomId(6) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+posebusters,7BMI,U4B,skipped,No native UFF receptor parameterization for retained element(s): Mn,Mn,uff_param,receptor_types
+posebusters,7BNH,BEZ,skipped,No native UFF receptor parameterization for retained element(s): Na,Na,uff_param,receptor_types
+posebusters,7BTT,F8R,skipped,"UFF: unsupported atom AtomId(19) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+posebusters,7C0U,FGO,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7C3U,AZG,skipped,No native UFF receptor parameterization for retained element(s): Zn,Zn,uff_param,receptor_types
+posebusters,7C8Q,DSG,skipped,No native UFF receptor parameterization for retained element(s): Mg,Mg,uff_param,receptor_types
+posebusters,7CD9,FVR,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7CIJ,G0C,failed,RuntimeError: invalid molecule graph: DG failed stereo validation,,dg,dg_uff_pdbqt
+posebusters,7CL8,TES,skipped,No native UFF receptor parameterization for retained element(s): Fe,Fe,uff_param,receptor_types
+posebusters,7CNQ,G8X,skipped,No native UFF receptor parameterization for retained element(s): Fe,Fe,uff_param,receptor_types
+posebusters,7CNS,PMV,skipped,No native UFF receptor parameterization for retained element(s): Fe,Fe,uff_param,receptor_types
+posebusters,7D5C,GV6,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7D6O,MTE,skipped,"No native UFF receptor parameterization for retained element(s): Ca,Fe,Mo","Ca,Fe,Mo",uff_param,receptor_types
+posebusters,7DKT,GLF,skipped,No native UFF receptor parameterization for retained element(s): Ca,Ca,uff_param,receptor_types
+posebusters,7DUA,HJ0,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7E4L,MDN,skipped,No native UFF receptor parameterization for retained element(s): Mg,Mg,uff_param,receptor_types
+posebusters,7EBG,J0L,skipped,No native UFF receptor parameterization for retained element(s): Mg,Mg,uff_param,receptor_types
+posebusters,7ED2,A3P,skipped,No native UFF receptor parameterization for retained element(s): Mg,Mg,uff_param,receptor_types
+posebusters,7ELT,TYM,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7EPV,FDA,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7ES1,UDP,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7F51,BA7,skipped,No native UFF receptor parameterization for retained element(s): Zn,Zn,uff_param,receptor_types
+posebusters,7F5D,EUO,skipped,"UFF: unsupported atom AtomId(16) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+posebusters,7F8T,FAD,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7FB7,8NF,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7FHA,ADX,skipped,"UFF: unsupported atom AtomId(19) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+posebusters,7FRX,O88,skipped,"UFF: unsupported atom AtomId(1) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+posebusters,7FT9,4MB,skipped,"UFF: unsupported atom AtomId(1) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+posebusters,7JG0,GAR,skipped,"UFF: unsupported atom AtomId(12) (Element(O)): unparameterized element, charge, oxidation state or coordination (degree=1, charge=-1)",O:degree=1:charge=-1,uff_param,ligand_preflight
+posebusters,7JHQ,VAJ,skipped,No native UFF receptor parameterization for retained element(s): Na,Na,uff_param,receptor_types
+posebusters,7JMV,4NC,skipped,"UFF: unsupported atom AtomId(1) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=3, charge=1)",N:degree=3:charge=1,uff_param,ligand_preflight
+posebusters,7JXX,VP7,skipped,No native UFF receptor parameterization for retained element(s): Na,Na,uff_param,receptor_types
+posebusters,7JY3,VUD,skipped,No native UFF receptor parameterization for retained element(s): Fe,Fe,uff_param,receptor_types
+posebusters,7K0V,VQP,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7KB1,WBJ,skipped,"No native UFF receptor parameterization for retained element(s): Mg,Na","Mg,Na",uff_param,receptor_types
+posebusters,7KC5,BJZ,skipped,No native UFF receptor parameterization for retained element(s): Mg,Mg,uff_param,receptor_types
+posebusters,7KM8,WPD,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7KQU,YOF,skipped,No native UFF receptor parameterization for retained element(s): Fe,Fe,uff_param,receptor_types
+posebusters,7KRU,ATP,skipped,No native UFF receptor parameterization for retained element(s): Mg,Mg,uff_param,receptor_types
+posebusters,7L00,XCJ,skipped,"UFF: unsupported atom AtomId(1) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+posebusters,7L03,F9F,skipped,"UFF: unsupported atom AtomId(8) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+posebusters,7L5F,XNG,skipped,No native UFF receptor parameterization for retained element(s): Co,Co,uff_param,receptor_types
+posebusters,7L7C,XQ1,skipped,No native UFF receptor parameterization for retained element(s): Cu,Cu,uff_param,receptor_types
+posebusters,7LCU,XTA,skipped,No native UFF receptor parameterization for retained element(s): Ca,Ca,uff_param,receptor_types
+posebusters,7LEV,0JO,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7LJN,GTP,skipped,No native UFF receptor parameterization for retained element(s): Mg,Mg,uff_param,receptor_types
+posebusters,7LMO,NYO,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7LOU,IFM,skipped,No native UFF receptor parameterization for retained element(s): Mn,Mn,uff_param,receptor_types
+posebusters,7LT0,ONJ,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7LZD,YHY,skipped,No native UFF receptor parameterization for retained element(s): Zn,Zn,uff_param,receptor_types
+posebusters,7M31,TDR,skipped,No native UFF receptor parameterization for retained element(s): Fe,Fe,uff_param,receptor_types
+posebusters,7M3H,YPV,skipped,"UFF: unsupported atom AtomId(9) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+posebusters,7M6K,YRJ,skipped,"UFF: unsupported atom AtomId(8) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=3, charge=1)",N:degree=3:charge=1,uff_param,ligand_preflight
+posebusters,7MFP,Z7P,skipped,No native UFF receptor parameterization for retained element(s): Na,Na,uff_param,receptor_types
+posebusters,7MGT,ZD4,skipped,No native UFF receptor parameterization for retained element(s): Mg,Mg,uff_param,receptor_types
+posebusters,7MGY,ZD1,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7MMH,ZJY,skipped,"UFF: unsupported atom AtomId(21) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+posebusters,7MSR,DCA,skipped,No native UFF receptor parameterization for retained element(s): Mg,Mg,uff_param,receptor_types
+posebusters,7MWN,WI5,skipped,No native UFF receptor parameterization for retained element(s): Mg,Mg,uff_param,receptor_types
+posebusters,7MY1,IPE,skipped,No native UFF receptor parameterization for retained element(s): Mg,Mg,uff_param,receptor_types
+posebusters,7MYU,ZR7,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7N03,ZRP,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7N4N,0BK,skipped,"UFF: unsupported atom AtomId(21) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+posebusters,7N6F,0I1,skipped,No native UFF receptor parameterization for retained element(s): Fe,Fe,uff_param,receptor_types
+posebusters,7N7B,T3F,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7N7H,CTP,skipped,"No native UFF receptor parameterization for retained element(s): Fe,Na","Fe,Na",uff_param,receptor_types
+posebusters,7NF0,BYN,skipped,"No native UFF receptor parameterization for retained element(s): K,Mn","K,Mn",uff_param,receptor_types
+posebusters,7NF3,4LU,skipped,"UFF: unsupported atom AtomId(13) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=3, charge=1)",N:degree=3:charge=1,uff_param,ligand_preflight
+posebusters,7NFB,GEN,skipped,No native UFF receptor parameterization for retained element(s): Na,Na,uff_param,receptor_types
+posebusters,7NGW,UAW,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7NLV,UJE,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7NP6,UK8,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7NPL,UKZ,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7NR8,UOE,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7NSW,HC4,skipped,No native UFF receptor parameterization for retained element(s): Mg,Mg,uff_param,receptor_types
+posebusters,7NU0,DCL,skipped,"No native UFF receptor parameterization for retained element(s): Mg,Zn","Mg,Zn",uff_param,receptor_types
+posebusters,7NUT,GLP,skipped,No native UFF receptor parameterization for retained element(s): Zn,Zn,uff_param,receptor_types
+posebusters,7NXO,UU8,skipped,"UFF: unsupported atom AtomId(16) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+posebusters,7O0N,CDP,skipped,No native UFF receptor parameterization for retained element(s): Mg,Mg,uff_param,receptor_types
+posebusters,7O1T,5X8,skipped,No native UFF receptor parameterization for retained element(s): Fe,Fe,uff_param,receptor_types
+posebusters,7ODY,DGI,skipped,No native UFF receptor parameterization for retained element(s): Mn,Mn,uff_param,receptor_types
+posebusters,7OEO,V9Z,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7OFF,VCB,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7OFK,VCH,skipped,"UFF: unsupported atom AtomId(8) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+posebusters,7OLI,8HG,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7OMX,CNA,skipped,"UFF: unsupported atom AtomId(7) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=3, charge=1)",N:degree=3:charge=1,uff_param,ligand_preflight
+posebusters,7OP9,06K,skipped,No native UFF receptor parameterization for retained element(s): Mg,Mg,uff_param,receptor_types
+posebusters,7OPG,06N,failed,RuntimeError: invalid molecule graph: DG quality rejected: maximum violation 0.0833 Angstrom,,dg,dg_uff_pdbqt
+posebusters,7OSO,0V1,skipped,No native UFF receptor parameterization for retained element(s): Zn,Zn,uff_param,receptor_types
+posebusters,7OZ9,NGK,skipped,"UFF: unsupported atom AtomId(9) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+posebusters,7OZC,G6S,skipped,"UFF: unsupported atom AtomId(1) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+posebusters,7P1F,KFN,skipped,No native UFF receptor parameterization for retained element(s): Ca,Ca,uff_param,receptor_types
+posebusters,7P1M,4IU,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7P4C,5OV,skipped,"UFF: unsupported atom AtomId(1) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+posebusters,7P5T,5YG,skipped,"No native UFF receptor parameterization for retained element(s): Fe,K","Fe,K",uff_param,receptor_types
+posebusters,7PGX,FMN,skipped,No native UFF receptor parameterization for retained element(s): Ca,Ca,uff_param,receptor_types
+posebusters,7PIH,7QW,failed,"KeyError: ('A', '-2', '', 'GLY', 'H')",,parse,receptor_types
+posebusters,7PK0,BYC,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7PL1,SFG,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7POM,7VZ,skipped,"UFF: unsupported atom AtomId(7) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+posebusters,7PRI,7TI,skipped,"UFF: unsupported atom AtomId(10) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+posebusters,7PRM,81I,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7PT3,3KK,skipped,No native UFF receptor parameterization for retained element(s): Mg,Mg,uff_param,receptor_types
+posebusters,7PUV,84Z,skipped,"UFF: unsupported atom AtomId(7) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+posebusters,7Q25,8J9,skipped,"No native UFF receptor parameterization for retained element(s): Mg,Zn","Mg,Zn",uff_param,receptor_types
+posebusters,7Q27,8KC,skipped,No native UFF receptor parameterization for retained element(s): Zn,Zn,uff_param,receptor_types
+posebusters,7Q2B,M6H,skipped,No native UFF receptor parameterization for retained element(s): Mg,Mg,uff_param,receptor_types
+posebusters,7Q5I,I0F,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7QE4,NGA,skipped,No native UFF receptor parameterization for retained element(s): Na,Na,uff_param,receptor_types
+posebusters,7QF4,RBF,skipped,No native UFF receptor parameterization for retained element(s): Co,Co,uff_param,receptor_types
+posebusters,7QFM,AY3,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7QGP,DJ8,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7QHG,T3B,skipped,"UFF: unsupported atom AtomId(29) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+posebusters,7QHL,D5P,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7QPP,VDX,failed,RuntimeError: invalid molecule graph: DG quality rejected: maximum violation 0.5400 Angstrom,,dg,dg_uff_pdbqt
+posebusters,7QTA,URI,skipped,"No native UFF receptor parameterization for retained element(s): Na,Zn","Na,Zn",uff_param,receptor_types
+posebusters,7R3D,APR,skipped,No native UFF receptor parameterization for retained element(s): Fe,Fe,uff_param,receptor_types
+posebusters,7R6J,2I7,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7R7R,AWJ,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7R9N,F97,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7RC3,SAH,skipped,"No native UFF receptor parameterization for retained element(s): Ca,Na","Ca,Na",uff_param,receptor_types
+posebusters,7RH3,59O,skipped,"UFF: unsupported atom AtomId(31) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=3, charge=1)",N:degree=3:charge=1,uff_param,ligand_preflight
+posebusters,7RKW,5TV,skipped,No native UFF receptor parameterization for retained element(s): Fe,Fe,uff_param,receptor_types
+posebusters,7RNI,60I,skipped,"No native UFF receptor parameterization for retained element(s): Mg,Zn","Mg,Zn",uff_param,receptor_types
+posebusters,7ROR,69X,skipped,No native UFF receptor parameterization for retained element(s): Mg,Mg,uff_param,receptor_types
+posebusters,7ROU,66I,skipped,"UFF: unsupported atom AtomId(19) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+posebusters,7RSV,7IQ,skipped,No native UFF receptor parameterization for retained element(s): Na,Na,uff_param,receptor_types
+posebusters,7RWS,4UR,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7RZL,NPO,skipped,"UFF: unsupported atom AtomId(1) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=3, charge=1)",N:degree=3:charge=1,uff_param,ligand_preflight
+posebusters,7SCW,GSP,skipped,No native UFF receptor parameterization for retained element(s): Mg,Mg,uff_param,receptor_types
+posebusters,7SDD,4IP,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7SFO,98L,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7SIU,9ID,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7SUC,COM,skipped,"UFF: unsupported atom AtomId(1) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+posebusters,7T0D,FPP,skipped,No native UFF receptor parameterization for retained element(s): Zn,Zn,uff_param,receptor_types
+posebusters,7T1D,E7K,skipped,No native UFF receptor parameterization for retained element(s): Zn,Zn,uff_param,receptor_types
+posebusters,7T3E,SLB,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7TB0,UD1,skipped,"No native UFF receptor parameterization for retained element(s): K,Na","K,Na",uff_param,receptor_types
+posebusters,7TE8,P0T,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7TH4,FFO,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7TM6,GPJ,skipped,"UFF: unsupported atom AtomId(4) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+posebusters,7TOM,5AD,skipped,No native UFF receptor parameterization for retained element(s): Fe,Fe,uff_param,receptor_types
+posebusters,7TS6,KMI,skipped,"No native UFF receptor parameterization for retained element(s): Fe,Zn","Fe,Zn",uff_param,receptor_types
+posebusters,7TSF,H4B,skipped,"No native UFF receptor parameterization for retained element(s): Fe,Zn","Fe,Zn",uff_param,receptor_types
+posebusters,7TUO,KL9,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7TXK,LW8,skipped,"UFF: unsupported atom AtomId(1) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+posebusters,7TYP,KUR,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7U0U,FK5,skipped,No native UFF receptor parameterization for retained element(s): Ca,Ca,uff_param,receptor_types
+posebusters,7U3J,L6U,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7UAS,MBU,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7UAW,MF6,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7UJ4,OQ4,skipped,"UFF: unsupported atom AtomId(31) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+posebusters,7UJF,R3V,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7ULC,56B,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7UMW,NAD,skipped,"UFF: unsupported atom AtomId(7) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=3, charge=1)",N:degree=3:charge=1,uff_param,ligand_preflight
+posebusters,7UQ3,O2U,skipped,No native UFF receptor parameterization for retained element(s): Mn,Mn,uff_param,receptor_types
+posebusters,7USH,82V,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7UTW,NAI,skipped,"No native UFF receptor parameterization for retained element(s): Cd,Zn","Cd,Zn",uff_param,receptor_types
+posebusters,7UXS,OJC,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7UY4,SMI,skipped,No native UFF receptor parameterization for retained element(s): Mg,Mg,uff_param,receptor_types
+posebusters,7UYB,OK0,skipped,"UFF: unsupported atom AtomId(1) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+posebusters,7V14,ORU,skipped,"UFF: unsupported atom AtomId(0) (Element(O)): unparameterized element, charge, oxidation state or coordination (degree=1, charge=-1)",O:degree=1:charge=-1,uff_param,ligand_preflight
+posebusters,7V3N,AKG,skipped,No native UFF receptor parameterization for retained element(s): Fe,Fe,uff_param,receptor_types
+posebusters,7V3S,5I9,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7V43,C4O,skipped,No native UFF receptor parameterization for retained element(s): Fe,Fe,uff_param,receptor_types
+posebusters,7VBU,6I4,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7VC5,9SF,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7VKZ,NOJ,skipped,No native UFF receptor parameterization for retained element(s): Ca,Ca,uff_param,receptor_types
+posebusters,7VQ9,ISY,skipped,No native UFF receptor parameterization for retained element(s): Mg,Mg,uff_param,receptor_types
+posebusters,7VWF,K55,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7VYJ,CA0,skipped,No native UFF receptor parameterization for retained element(s): Fe,Fe,uff_param,receptor_types
+posebusters,7W06,ITN,skipped,No native UFF receptor parameterization for retained element(s): Se,Se,uff_param,receptor_types
+posebusters,7WCF,ACP,skipped,No native UFF receptor parameterization for retained element(s): Mg,Mg,uff_param,receptor_types
+posebusters,7WDT,NGS,skipped,"UFF: unsupported atom AtomId(12) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+posebusters,7WKL,CAQ,skipped,No native UFF receptor parameterization for retained element(s): Mg,Mg,uff_param,receptor_types
+posebusters,7WL4,JFU,skipped,"UFF: unsupported atom AtomId(19) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+posebusters,7WPW,F15,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7WQQ,5Z6,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7WUX,6OI,skipped,"UFF: unsupported atom AtomId(10) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+posebusters,7WUY,76N,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7WY1,D0L,skipped,No native UFF receptor parameterization for retained element(s): Mo,Mo,uff_param,receptor_types
+posebusters,7X5N,5M5,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7X9K,8OG,skipped,"No native UFF receptor parameterization for retained element(s): Mn,Na","Mn,Na",uff_param,receptor_types
+posebusters,7XBV,APC,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7XFA,D9J,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7XG5,PLP,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7XI7,4RI,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7XPO,UPG,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7XQZ,FPF,skipped,No native UFF receptor parameterization for retained element(s): Mg,Mg,uff_param,receptor_types
+posebusters,7XRL,FWK,skipped,"No native UFF receptor parameterization for retained element(s): Ca,Co,K","Ca,Co,K",uff_param,receptor_types
+posebusters,7YZU,DO7,skipped,"UFF: unsupported atom AtomId(6) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+posebusters,7Z7F,IF3,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7ZCC,OGA,skipped,No native UFF receptor parameterization for retained element(s): Mn,Mn,uff_param,receptor_types
+posebusters,7ZHP,IQY,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,7ZL5,IWE,skipped,"UFF: unsupported atom AtomId(1) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+posebusters,7ZOC,T8E,skipped,"No native UFF receptor parameterization for retained element(s): Ca,Zn","Ca,Zn",uff_param,receptor_types
+posebusters,7ZTL,BCN,skipped,"No native UFF receptor parameterization for retained element(s): Mg,Na","Mg,Na",uff_param,receptor_types
+posebusters,7ZXV,45D,failed,RuntimeError: invalid molecule graph: DG failed stereo validation,,dg,dg_uff_pdbqt
+posebusters,7ZZW,KKW,skipped,"No native UFF receptor parameterization for retained element(s): Ca,Na,Zn","Ca,Na,Zn",uff_param,receptor_types
+posebusters,8A1H,DLZ,skipped,"No native UFF receptor parameterization for retained element(s): Fe,Na","Fe,Na",uff_param,receptor_types
+posebusters,8A2D,KXY,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,8AAU,LH0,skipped,No native UFF receptor parameterization for retained element(s): Mg,Mg,uff_param,receptor_types
+posebusters,8AIE,M7L,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,8AP0,PRP,skipped,"No native UFF receptor parameterization for retained element(s): K,Mg","K,Mg",uff_param,receptor_types
+posebusters,8AQL,PLG,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,8AY3,OE3,skipped,"UFF: unsupported atom AtomId(13) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+posebusters,8B8H,OJQ,skipped,"UFF: unsupported atom AtomId(13) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+posebusters,8BOM,QU6,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,8BTI,RFO,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,8C3N,ADP,skipped,No native UFF receptor parameterization for retained element(s): Mg,Mg,uff_param,receptor_types
+posebusters,8C5M,MTA,skipped,No native UFF receptor parameterization for retained element(s): Zn,Zn,uff_param,receptor_types
+posebusters,8CNH,V6U,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,8CSD,C5P,skipped,No native UFF receptor parameterization for retained element(s): Na,Na,uff_param,receptor_types
+posebusters,8D19,GSH,skipped,No native UFF receptor parameterization for retained element(s): Zn,Zn,uff_param,receptor_types
+posebusters,8D39,QDB,skipped,"No native UFF receptor parameterization for retained element(s): Fe,Mg","Fe,Mg",uff_param,receptor_types
+posebusters,8D5D,5DK,skipped,No native UFF receptor parameterization for retained element(s): Na,Na,uff_param,receptor_types
+posebusters,8DHG,T78,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,8DP2,UMA,skipped,No native UFF receptor parameterization for retained element(s): Mg,Mg,uff_param,receptor_types
+posebusters,8DSC,NCA,skipped,No native UFF receptor parameterization for retained element(s): Na,Na,uff_param,receptor_types
+posebusters,8EAB,VN2,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,8EXL,799,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,8EYE,X4I,skipped,"No native UFF receptor parameterization for retained element(s): Mg,Zn","Mg,Zn",uff_param,receptor_types
+posebusters,8F4J,PHO,skipped,"No native UFF receptor parameterization for retained element(s): Ca,Fe,Mg,Mn","Ca,Fe,Mg,Mn",uff_param,receptor_types
+posebusters,8F8E,XJI,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,8FAV,4Y5,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,8FLV,ZB9,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,8FO5,Y4U,skipped,"UFF: unsupported atom AtomId(7) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+posebusters,8G0V,YHT,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,8G6P,API,skipped,No native UFF receptor parameterization for retained element(s): Mg,Mg,uff_param,receptor_types
+posebusters,8GFD,ZHR,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+posebusters,8HFN,XGC,skipped,"UFF: unsupported atom AtomId(11) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+posebusters,8HO0,3ZI,skipped,"No native UFF receptor parameterization for retained element(s): Ca,Fe","Ca,Fe",uff_param,receptor_types
+posebusters,8SLG,G5A,skipped,"UFF: unsupported atom AtomId(5) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+casf2016,1a30,1a30,skipped,"UFF: unsupported atom AtomId(12) (Element(O)): unparameterized element, charge, oxidation state or coordination (degree=1, charge=-1)",O:degree=1:charge=-1,uff_param,ligand_preflight
+casf2016,1bzc,1bzc,skipped,"UFF: unsupported atom AtomId(8) (Element(O)): unparameterized element, charge, oxidation state or coordination (degree=1, charge=-1)",O:degree=1:charge=-1,uff_param,ligand_preflight
+casf2016,1c5z,1c5z,skipped,"UFF: unsupported atom AtomId(2) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=3, charge=1)",N:degree=3:charge=1,uff_param,ligand_preflight
+casf2016,1eby,1eby,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+casf2016,1g2k,1g2k,skipped,"UFF: unsupported atom AtomId(41) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+casf2016,1gpk,1gpk,skipped,"UFF: unsupported atom AtomId(9) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,1gpn,1gpn,skipped,"UFF: unsupported atom AtomId(14) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,1h22,1h22,skipped,"UFF: unsupported atom AtomId(11) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,1h23,1h23,skipped,"UFF: unsupported atom AtomId(11) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,1k1i,1k1i,skipped,"UFF: unsupported atom AtomId(2) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=3, charge=1)",N:degree=3:charge=1,uff_param,ligand_preflight
+casf2016,1lpg,1lpg,skipped,"UFF: unsupported atom AtomId(1) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,1mq6,1mq6,skipped,No native UFF receptor parameterization for retained element(s): Ca,Ca,uff_param,receptor_types
+casf2016,1nc1,1nc1,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+casf2016,1nc3,1nc3,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+casf2016,1nvq,1nvq,skipped,"UFF: unsupported atom AtomId(1) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,1o0h,1o0h,skipped,"UFF: unsupported atom AtomId(17) (Element(O)): unparameterized element, charge, oxidation state or coordination (degree=1, charge=-1)",O:degree=1:charge=-1,uff_param,ligand_preflight
+casf2016,1o3f,1o3f,skipped,"UFF: unsupported atom AtomId(2) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=3, charge=1)",N:degree=3:charge=1,uff_param,ligand_preflight
+casf2016,1o5b,1o5b,skipped,"UFF: unsupported atom AtomId(2) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=3, charge=1)",N:degree=3:charge=1,uff_param,ligand_preflight
+casf2016,1owh,1owh,skipped,"UFF: unsupported atom AtomId(2) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=3, charge=1)",N:degree=3:charge=1,uff_param,ligand_preflight
+casf2016,1oyt,1oyt,skipped,"UFF: unsupported atom AtomId(2) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=3, charge=1)",N:degree=3:charge=1,uff_param,ligand_preflight
+casf2016,1p1n,1p1n,skipped,"UFF: unsupported atom AtomId(5) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,1p1q,1p1q,skipped,"UFF: unsupported atom AtomId(9) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,1ps3,1ps3,skipped,No native UFF receptor parameterization for retained element(s): Zn,Zn,uff_param,receptor_types
+casf2016,1pxn,1pxn,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+casf2016,1q8t,1q8t,skipped,"UFF: unsupported atom AtomId(2) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,1q8u,1q8u,skipped,"UFF: unsupported atom AtomId(10) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+casf2016,1qf1,1qf1,skipped,"UFF: unsupported atom AtomId(25) (Element(O)): unparameterized element, charge, oxidation state or coordination (degree=1, charge=-1)",O:degree=1:charge=-1,uff_param,ligand_preflight
+casf2016,1r5y,1r5y,skipped,No native UFF receptor parameterization for retained element(s): Zn,Zn,uff_param,receptor_types
+casf2016,1s38,1s38,skipped,No native UFF receptor parameterization for retained element(s): Zn,Zn,uff_param,receptor_types
+casf2016,1sqa,1sqa,skipped,"UFF: unsupported atom AtomId(2) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=3, charge=1)",N:degree=3:charge=1,uff_param,ligand_preflight
+casf2016,1syi,1syi,skipped,"UFF: unsupported atom AtomId(0) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,1u1b,1u1b,skipped,"UFF: unsupported atom AtomId(10) (Element(O)): unparameterized element, charge, oxidation state or coordination (degree=1, charge=-1)",O:degree=1:charge=-1,uff_param,ligand_preflight
+casf2016,1uto,1uto,skipped,"UFF: unsupported atom AtomId(0) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,1vso,1vso,skipped,"UFF: unsupported atom AtomId(12) (Element(O)): unparameterized element, charge, oxidation state or coordination (degree=1, charge=-1)",O:degree=1:charge=-1,uff_param,ligand_preflight
+casf2016,1w4o,1w4o,skipped,"UFF: unsupported atom AtomId(14) (Element(O)): unparameterized element, charge, oxidation state or coordination (degree=1, charge=-1)",O:degree=1:charge=-1,uff_param,ligand_preflight
+casf2016,1y6r,1y6r,skipped,"UFF: unsupported atom AtomId(4) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,1yc1,1yc1,skipped,"UFF: unsupported atom AtomId(11) (Element(O)): unparameterized element, charge, oxidation state or coordination (degree=1, charge=-1)",O:degree=1:charge=-1,uff_param,ligand_preflight
+casf2016,1ydr,1ydr,skipped,"UFF: unsupported atom AtomId(3) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,1ydt,1ydt,skipped,"UFF: unsupported atom AtomId(1) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+casf2016,1z6e,1z6e,skipped,"UFF: unsupported atom AtomId(1) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,1z95,1z95,skipped,"UFF: unsupported atom AtomId(4) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+casf2016,1z9g,1z9g,skipped,"UFF: unsupported atom AtomId(2) (Element(O)): unparameterized element, charge, oxidation state or coordination (degree=1, charge=-1)",O:degree=1:charge=-1,uff_param,ligand_preflight
+casf2016,2al5,2al5,skipped,"UFF: unsupported atom AtomId(0) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,2br1,2br1,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+casf2016,2brb,2brb,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+casf2016,2c3i,2c3i,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+casf2016,2cbv,2cbv,skipped,"UFF: unsupported atom AtomId(11) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,2cet,2cet,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+casf2016,2fvd,2fvd,skipped,"UFF: unsupported atom AtomId(21) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+casf2016,2fxs,2fxs,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+casf2016,2hb1,2hb1,skipped,"UFF: unsupported atom AtomId(2) (Element(O)): unparameterized element, charge, oxidation state or coordination (degree=1, charge=-1)",O:degree=1:charge=-1,uff_param,ligand_preflight
+casf2016,2iwx,2iwx,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+casf2016,2j78,2j78,skipped,No native UFF receptor parameterization for retained element(s): Ca,Ca,uff_param,receptor_types
+casf2016,2j7h,2j7h,skipped,"UFF: unsupported atom AtomId(3) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,2p15,2p15,failed,RuntimeError: invalid molecule graph: DG quality rejected: maximum violation 0.6385 Angstrom,,dg,dg_uff_pdbqt
+casf2016,2p4y,2p4y,skipped,"UFF: unsupported atom AtomId(20) (Element(O)): unparameterized element, charge, oxidation state or coordination (degree=1, charge=-1)",O:degree=1:charge=-1,uff_param,ligand_preflight
+casf2016,2qbp,2qbp,skipped,"UFF: unsupported atom AtomId(2) (Element(O)): unparameterized element, charge, oxidation state or coordination (degree=1, charge=-1)",O:degree=1:charge=-1,uff_param,ligand_preflight
+casf2016,2qbq,2qbq,skipped,"UFF: unsupported atom AtomId(16) (Element(O)): unparameterized element, charge, oxidation state or coordination (degree=1, charge=-1)",O:degree=1:charge=-1,uff_param,ligand_preflight
+casf2016,2qbr,2qbr,skipped,"UFF: unsupported atom AtomId(2) (Element(O)): unparameterized element, charge, oxidation state or coordination (degree=1, charge=-1)",O:degree=1:charge=-1,uff_param,ligand_preflight
+casf2016,2qe4,2qe4,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+casf2016,2qnq,2qnq,skipped,"UFF: unsupported atom AtomId(1) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+casf2016,2r9w,2r9w,skipped,"UFF: unsupported atom AtomId(2) (Element(O)): unparameterized element, charge, oxidation state or coordination (degree=1, charge=-1)",O:degree=1:charge=-1,uff_param,ligand_preflight
+casf2016,2v7a,2v7a,skipped,"UFF: unsupported atom AtomId(21) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,2vkm,2vkm,skipped,"UFF: unsupported atom AtomId(8) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,2vw5,2vw5,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+casf2016,2w4x,2w4x,skipped,No native UFF receptor parameterization for retained element(s): Ca,Ca,uff_param,receptor_types
+casf2016,2w66,2w66,skipped,"UFF: unsupported atom AtomId(12) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,2wbg,2wbg,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+casf2016,2wca,2wca,skipped,No native UFF receptor parameterization for retained element(s): Ca,Ca,uff_param,receptor_types
+casf2016,2weg,2weg,skipped,"UFF: unsupported atom AtomId(1) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+casf2016,2wer,2wer,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+casf2016,2wn9,2wn9,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+casf2016,2wnc,2wnc,skipped,"UFF: unsupported atom AtomId(1) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,2wtv,2wtv,skipped,"UFF: unsupported atom AtomId(2) (Element(O)): unparameterized element, charge, oxidation state or coordination (degree=1, charge=-1)",O:degree=1:charge=-1,uff_param,ligand_preflight
+casf2016,2wvt,2wvt,skipped,"UFF: unsupported atom AtomId(3) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,2x00,2x00,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+casf2016,2xb8,2xb8,skipped,"UFF: unsupported atom AtomId(19) (Element(O)): unparameterized element, charge, oxidation state or coordination (degree=1, charge=-1)",O:degree=1:charge=-1,uff_param,ligand_preflight
+casf2016,2xbv,2xbv,skipped,"UFF: unsupported atom AtomId(12) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,2xdl,2xdl,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+casf2016,2xii,2xii,skipped,"UFF: unsupported atom AtomId(2) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,2xj7,2xj7,skipped,"UFF: unsupported atom AtomId(6) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,2xnb,2xnb,skipped,"UFF: unsupported atom AtomId(16) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,2xys,2xys,skipped,"UFF: unsupported atom AtomId(9) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,2y5h,2y5h,skipped,"UFF: unsupported atom AtomId(1) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,2yfe,2yfe,skipped,"UFF: unsupported atom AtomId(16) (Element(O)): unparameterized element, charge, oxidation state or coordination (degree=1, charge=-1)",O:degree=1:charge=-1,uff_param,ligand_preflight
+casf2016,2yge,2yge,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+casf2016,2yki,2yki,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+casf2016,2ymd,2ymd,skipped,"UFF: unsupported atom AtomId(0) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,2zb1,2zb1,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+casf2016,2zcq,2zcq,skipped,"UFF: unsupported atom AtomId(2) (Element(O)): unparameterized element, charge, oxidation state or coordination (degree=1, charge=-1)",O:degree=1:charge=-1,uff_param,ligand_preflight
+casf2016,2zcr,2zcr,skipped,"UFF: unsupported atom AtomId(18) (Element(O)): unparameterized element, charge, oxidation state or coordination (degree=1, charge=-1)",O:degree=1:charge=-1,uff_param,ligand_preflight
+casf2016,2zda,2zda,skipped,"UFF: unsupported atom AtomId(2) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=3, charge=1)",N:degree=3:charge=1,uff_param,ligand_preflight
+casf2016,2zy1,2zy1,skipped,"UFF: unsupported atom AtomId(5) (Element(O)): unparameterized element, charge, oxidation state or coordination (degree=1, charge=-1)",O:degree=1:charge=-1,uff_param,ligand_preflight
+casf2016,3acw,3acw,skipped,"UFF: unsupported atom AtomId(15) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,3ag9,3ag9,skipped,"UFF: unsupported atom AtomId(2) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=3, charge=1)",N:degree=3:charge=1,uff_param,ligand_preflight
+casf2016,3arp,3arp,skipped,"UFF: unsupported atom AtomId(11) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=3, charge=1)",N:degree=3:charge=1,uff_param,ligand_preflight
+casf2016,3arq,3arq,skipped,"UFF: unsupported atom AtomId(29) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,3aru,3aru,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+casf2016,3arv,3arv,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+casf2016,3b1m,3b1m,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+casf2016,3b5r,3b5r,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+casf2016,3b65,3b65,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+casf2016,3b68,3b68,skipped,"UFF: unsupported atom AtomId(20) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=3, charge=1)",N:degree=3:charge=1,uff_param,ligand_preflight
+casf2016,3bgz,3bgz,skipped,"UFF: unsupported atom AtomId(2) (Element(O)): unparameterized element, charge, oxidation state or coordination (degree=1, charge=-1)",O:degree=1:charge=-1,uff_param,ligand_preflight
+casf2016,3bv9,3bv9,skipped,"UFF: unsupported atom AtomId(34) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,3cj4,3cj4,skipped,"UFF: unsupported atom AtomId(23) (Element(O)): unparameterized element, charge, oxidation state or coordination (degree=1, charge=-1)",O:degree=1:charge=-1,uff_param,ligand_preflight
+casf2016,3coy,3coy,skipped,"UFF: unsupported atom AtomId(5) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,3coz,3coz,skipped,"UFF: unsupported atom AtomId(4) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,3d4z,3d4z,skipped,No native UFF receptor parameterization for retained element(s): Zn,Zn,uff_param,receptor_types
+casf2016,3d6q,3d6q,skipped,"UFF: unsupported atom AtomId(9) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,3dd0,3dd0,skipped,"UFF: unsupported atom AtomId(9) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+casf2016,3dx1,3dx1,skipped,"UFF: unsupported atom AtomId(0) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,3dx2,3dx2,skipped,parse error in smiles: tetrahedral stereo requires four neighbors (including one bracket H),,parse,ligand_preflight
+casf2016,3dxg,3dxg,skipped,"UFF: unsupported atom AtomId(12) (Element(O)): unparameterized element, charge, oxidation state or coordination (degree=1, charge=-1)",O:degree=1:charge=-1,uff_param,ligand_preflight
+casf2016,3e5a,3e5a,skipped,"UFF: unsupported atom AtomId(11) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,3e92,3e92,failed,"PreparationError: Receptor chemistry/sanitization failed after topology repair: Explicit valence for atom # 2606 C, 5, is greater than permitted",,parse,receptor_types
+casf2016,3e93,3e93,skipped,"UFF: unsupported atom AtomId(30) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,3ebp,3ebp,skipped,"UFF: unsupported atom AtomId(1) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,3ehy,3ehy,skipped,"UFF: unsupported atom AtomId(6) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+casf2016,3ejr,3ejr,skipped,"UFF: unsupported atom AtomId(22) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,3f3a,3f3a,skipped,"UFF: unsupported atom AtomId(0) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,3f3c,3f3c,skipped,"UFF: unsupported atom AtomId(0) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,3f3d,3f3d,skipped,"UFF: unsupported atom AtomId(5) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,3f3e,3f3e,skipped,"UFF: unsupported atom AtomId(5) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,3fcq,3fcq,skipped,"UFF: unsupported atom AtomId(13) (Element(O)): unparameterized element, charge, oxidation state or coordination (degree=1, charge=-1)",O:degree=1:charge=-1,uff_param,ligand_preflight
+casf2016,3fur,3fur,skipped,"UFF: unsupported atom AtomId(1) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+casf2016,3fv1,3fv1,skipped,"UFF: unsupported atom AtomId(1) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,3fv2,3fv2,skipped,"UFF: unsupported atom AtomId(0) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,3g0w,3g0w,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+casf2016,3g2n,3g2n,failed,"PreparationError: Receptor chemistry/sanitization failed after topology repair: Explicit valence for atom # 10654 C, 5, is greater than permitted",,parse,receptor_types
+casf2016,3g31,3g31,skipped,"UFF: unsupported atom AtomId(4) (Element(O)): unparameterized element, charge, oxidation state or coordination (degree=1, charge=-1)",O:degree=1:charge=-1,uff_param,ligand_preflight
+casf2016,3gbb,3gbb,skipped,"UFF: unsupported atom AtomId(0) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,3gc5,3gc5,skipped,"UFF: unsupported atom AtomId(8) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,3ge7,3ge7,skipped,"UFF: unsupported atom AtomId(8) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,3gnw,3gnw,skipped,"UFF: unsupported atom AtomId(23) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+casf2016,3gr2,3gr2,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+casf2016,3gv9,3gv9,skipped,"UFF: unsupported atom AtomId(11) (Element(O)): unparameterized element, charge, oxidation state or coordination (degree=1, charge=-1)",O:degree=1:charge=-1,uff_param,ligand_preflight
+casf2016,3gy4,3gy4,skipped,"UFF: unsupported atom AtomId(2) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=3, charge=1)",N:degree=3:charge=1,uff_param,ligand_preflight
+casf2016,3ivg,3ivg,skipped,"UFF: unsupported atom AtomId(12) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+casf2016,3jvr,3jvr,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+casf2016,3jvs,3jvs,skipped,"UFF: unsupported atom AtomId(27) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=3, charge=1)",N:degree=3:charge=1,uff_param,ligand_preflight
+casf2016,3k5v,3k5v,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+casf2016,3kgp,3kgp,skipped,"UFF: unsupported atom AtomId(0) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,3kr8,3kr8,skipped,No native UFF receptor parameterization for retained element(s): Zn,Zn,uff_param,receptor_types
+casf2016,3kwa,3kwa,skipped,"UFF: unsupported atom AtomId(0) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,3l7b,3l7b,failed,"PreparationError: Receptor chemistry/sanitization failed after topology repair: Explicit valence for atom # 10554 C, 5, is greater than permitted",,parse,receptor_types
+casf2016,3lka,3lka,skipped,"UFF: unsupported atom AtomId(6) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+casf2016,3mss,3mss,skipped,"UFF: unsupported atom AtomId(5) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,3myg,3myg,skipped,"UFF: unsupported atom AtomId(2) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,3n76,3n76,skipped,"UFF: unsupported atom AtomId(2) (Element(O)): unparameterized element, charge, oxidation state or coordination (degree=1, charge=-1)",O:degree=1:charge=-1,uff_param,ligand_preflight
+casf2016,3n7a,3n7a,skipped,"UFF: unsupported atom AtomId(2) (Element(O)): unparameterized element, charge, oxidation state or coordination (degree=1, charge=-1)",O:degree=1:charge=-1,uff_param,ligand_preflight
+casf2016,3n86,3n86,skipped,"UFF: unsupported atom AtomId(10) (Element(O)): unparameterized element, charge, oxidation state or coordination (degree=1, charge=-1)",O:degree=1:charge=-1,uff_param,ligand_preflight
+casf2016,3nq9,3nq9,skipped,"UFF: unsupported atom AtomId(9) (Element(O)): unparameterized element, charge, oxidation state or coordination (degree=1, charge=-1)",O:degree=1:charge=-1,uff_param,ligand_preflight
+casf2016,3nw9,3nw9,skipped,No native UFF receptor parameterization for retained element(s): Mg,Mg,uff_param,receptor_types
+casf2016,3nx7,3nx7,skipped,"UFF: unsupported atom AtomId(6) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+casf2016,3o9i,3o9i,skipped,"UFF: unsupported atom AtomId(30) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+casf2016,3oe4,3oe4,skipped,"UFF: unsupported atom AtomId(25) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=3, charge=1)",N:degree=3:charge=1,uff_param,ligand_preflight
+casf2016,3oe5,3oe5,skipped,"UFF: unsupported atom AtomId(23) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=3, charge=1)",N:degree=3:charge=1,uff_param,ligand_preflight
+casf2016,3ozs,3ozs,skipped,"UFF: unsupported atom AtomId(25) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=3, charge=1)",N:degree=3:charge=1,uff_param,ligand_preflight
+casf2016,3ozt,3ozt,skipped,"UFF: unsupported atom AtomId(23) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=3, charge=1)",N:degree=3:charge=1,uff_param,ligand_preflight
+casf2016,3p5o,3p5o,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+casf2016,3prs,3prs,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+casf2016,3pww,3pww,skipped,"UFF: unsupported atom AtomId(16) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,3pxf,3pxf,skipped,"UFF: unsupported atom AtomId(1) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+casf2016,3pyy,3pyy,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+casf2016,3qgy,3qgy,skipped,"UFF: unsupported atom AtomId(1) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+casf2016,3qqs,3qqs,skipped,"UFF: unsupported atom AtomId(2) (Element(O)): unparameterized element, charge, oxidation state or coordination (degree=1, charge=-1)",O:degree=1:charge=-1,uff_param,ligand_preflight
+casf2016,3r88,3r88,skipped,"UFF: unsupported atom AtomId(9) (Element(O)): unparameterized element, charge, oxidation state or coordination (degree=1, charge=-1)",O:degree=1:charge=-1,uff_param,ligand_preflight
+casf2016,3rlr,3rlr,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+casf2016,3rr4,3rr4,skipped,No native UFF receptor parameterization for retained element(s): Zn,Zn,uff_param,receptor_types
+casf2016,3ryj,3ryj,skipped,"UFF: unsupported atom AtomId(1) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+casf2016,3syr,3syr,failed,"PreparationError: Receptor chemistry/sanitization failed after topology repair: Explicit valence for atom # 10515 C, 5, is greater than permitted",,parse,receptor_types
+casf2016,3tsk,3tsk,skipped,"UFF: unsupported atom AtomId(36) (Element(O)): unparameterized element, charge, oxidation state or coordination (degree=1, charge=-1)",O:degree=1:charge=-1,uff_param,ligand_preflight
+casf2016,3twp,3twp,skipped,"UFF: unsupported atom AtomId(2) (Element(O)): unparameterized element, charge, oxidation state or coordination (degree=1, charge=-1)",O:degree=1:charge=-1,uff_param,ligand_preflight
+casf2016,3u8k,3u8k,skipped,"UFF: unsupported atom AtomId(12) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,3u8n,3u8n,skipped,"UFF: unsupported atom AtomId(10) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,3u9q,3u9q,skipped,"UFF: unsupported atom AtomId(11) (Element(O)): unparameterized element, charge, oxidation state or coordination (degree=1, charge=-1)",O:degree=1:charge=-1,uff_param,ligand_preflight
+casf2016,3udh,3udh,skipped,"UFF: unsupported atom AtomId(12) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,3ueu,3ueu,skipped,"UFF: unsupported atom AtomId(13) (Element(O)): unparameterized element, charge, oxidation state or coordination (degree=1, charge=-1)",O:degree=1:charge=-1,uff_param,ligand_preflight
+casf2016,3uev,3uev,skipped,"UFF: unsupported atom AtomId(15) (Element(O)): unparameterized element, charge, oxidation state or coordination (degree=1, charge=-1)",O:degree=1:charge=-1,uff_param,ligand_preflight
+casf2016,3uew,3uew,skipped,"UFF: unsupported atom AtomId(17) (Element(O)): unparameterized element, charge, oxidation state or coordination (degree=1, charge=-1)",O:degree=1:charge=-1,uff_param,ligand_preflight
+casf2016,3uex,3uex,skipped,"UFF: unsupported atom AtomId(19) (Element(O)): unparameterized element, charge, oxidation state or coordination (degree=1, charge=-1)",O:degree=1:charge=-1,uff_param,ligand_preflight
+casf2016,3ui7,3ui7,skipped,"UFF: unsupported atom AtomId(16) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,3uo4,3uo4,skipped,"UFF: unsupported atom AtomId(2) (Element(O)): unparameterized element, charge, oxidation state or coordination (degree=1, charge=-1)",O:degree=1:charge=-1,uff_param,ligand_preflight
+casf2016,3up2,3up2,skipped,"UFF: unsupported atom AtomId(2) (Element(O)): unparameterized element, charge, oxidation state or coordination (degree=1, charge=-1)",O:degree=1:charge=-1,uff_param,ligand_preflight
+casf2016,3uri,3uri,skipped,"UFF: unsupported atom AtomId(5) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,3utu,3utu,skipped,"UFF: unsupported atom AtomId(6) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+casf2016,3uuo,3uuo,skipped,"UFF: unsupported atom AtomId(18) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,3wtj,3wtj,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+casf2016,3wz8,3wz8,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+casf2016,3zdg,3zdg,skipped,"UFF: unsupported atom AtomId(10) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,3zso,3zso,skipped,"UFF: unsupported atom AtomId(3) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,3zsx,3zsx,skipped,"UFF: unsupported atom AtomId(3) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,3zt2,3zt2,skipped,"UFF: unsupported atom AtomId(19) (Element(O)): unparameterized element, charge, oxidation state or coordination (degree=1, charge=-1)",O:degree=1:charge=-1,uff_param,ligand_preflight
+casf2016,4abg,4abg,skipped,"UFF: unsupported atom AtomId(1) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,4agn,4agn,skipped,"UFF: unsupported atom AtomId(2) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,4agp,4agp,skipped,"UFF: unsupported atom AtomId(2) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,4agq,4agq,skipped,"UFF: unsupported atom AtomId(2) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,4bkt,4bkt,skipped,No native UFF receptor parameterization for retained element(s): Ca,Ca,uff_param,receptor_types
+casf2016,4cig,4cig,skipped,"UFF: unsupported atom AtomId(21) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,4ciw,4ciw,skipped,"UFF: unsupported atom AtomId(2) (Element(O)): unparameterized element, charge, oxidation state or coordination (degree=1, charge=-1)",O:degree=1:charge=-1,uff_param,ligand_preflight
+casf2016,4cra,4cra,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+casf2016,4crc,4crc,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+casf2016,4ddh,4ddh,skipped,"UFF: unsupported atom AtomId(10) (Element(O)): unparameterized element, charge, oxidation state or coordination (degree=1, charge=-1)",O:degree=1:charge=-1,uff_param,ligand_preflight
+casf2016,4ddk,4ddk,skipped,"UFF: unsupported atom AtomId(2) (Element(O)): unparameterized element, charge, oxidation state or coordination (degree=1, charge=-1)",O:degree=1:charge=-1,uff_param,ligand_preflight
+casf2016,4de1,4de1,failed,"PreparationError: Receptor chemistry/sanitization failed after topology repair: Explicit valence for atom # 0 N, 5, is greater than permitted",,parse,receptor_types
+casf2016,4de2,4de2,skipped,"UFF: unsupported atom AtomId(1) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,4de3,4de3,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+casf2016,4djv,4djv,skipped,"UFF: unsupported atom AtomId(21) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=3, charge=1)",N:degree=3:charge=1,uff_param,ligand_preflight
+casf2016,4dld,4dld,skipped,"UFF: unsupported atom AtomId(0) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,4dli,4dli,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+casf2016,4e5w,4e5w,skipped,"UFF: unsupported atom AtomId(3) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,4e6q,4e6q,skipped,"UFF: unsupported atom AtomId(5) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,4ea2,4ea2,skipped,"UFF: unsupported atom AtomId(10) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,4eky,4eky,failed,"PreparationError: Receptor chemistry/sanitization failed after topology repair: Explicit valence for atom # 10568 C, 5, is greater than permitted",,parse,receptor_types
+casf2016,4eo8,4eo8,skipped,"UFF: unsupported atom AtomId(1) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,4eor,4eor,skipped,"UFF: unsupported atom AtomId(1) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+casf2016,4f09,4f09,skipped,"UFF: unsupported atom AtomId(16) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,4f2w,4f2w,skipped,"UFF: unsupported atom AtomId(5) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,4f3c,4f3c,skipped,"UFF: unsupported atom AtomId(8) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,4f9w,4f9w,skipped,No native UFF receptor parameterization for retained element(s): Zn,Zn,uff_param,receptor_types
+casf2016,4gfm,4gfm,failed,"PreparationError: Receptor chemistry/sanitization failed after topology repair: Explicit valence for atom # 2777 C, 5, is greater than permitted",,parse,receptor_types
+casf2016,4gid,4gid,skipped,"UFF: unsupported atom AtomId(8) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,4gkm,4gkm,skipped,"UFF: unsupported atom AtomId(14) (Element(O)): unparameterized element, charge, oxidation state or coordination (degree=1, charge=-1)",O:degree=1:charge=-1,uff_param,ligand_preflight
+casf2016,4gr0,4gr0,skipped,"UFF: unsupported atom AtomId(33) (Element(O)): unparameterized element, charge, oxidation state or coordination (degree=1, charge=-1)",O:degree=1:charge=-1,uff_param,ligand_preflight
+casf2016,4hge,4hge,failed,"PreparationError: Receptor chemistry/sanitization failed after topology repair: Explicit valence for atom # 2672 C, 5, is greater than permitted",,parse,receptor_types
+casf2016,4ih5,4ih5,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+casf2016,4ih7,4ih7,skipped,No native UFF receptor parameterization for retained element(s): Zn,Zn,uff_param,receptor_types
+casf2016,4ivb,4ivb,failed,"PreparationError: Receptor chemistry/sanitization failed after topology repair: Explicit valence for atom # 2799 C, 5, is greater than permitted",,parse,receptor_types
+casf2016,4ivc,4ivc,failed,"PreparationError: Receptor chemistry/sanitization failed after topology repair: Explicit valence for atom # 2799 C, 5, is greater than permitted",,parse,receptor_types
+casf2016,4ivd,4ivd,failed,"PreparationError: Receptor chemistry/sanitization failed after topology repair: Explicit valence for atom # 2784 C, 5, is greater than permitted",,parse,receptor_types
+casf2016,4j21,4j21,skipped,No native UFF receptor parameterization for retained element(s): Zn,Zn,uff_param,receptor_types
+casf2016,4j28,4j28,skipped,"UFF: unsupported atom AtomId(2) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,4j3l,4j3l,skipped,No native UFF receptor parameterization for retained element(s): Zn,Zn,uff_param,receptor_types
+casf2016,4jfs,4jfs,skipped,"UFF: unsupported atom AtomId(13) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,4jia,4jia,skipped,"UFF: unsupported atom AtomId(21) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,4jsz,4jsz,skipped,"UFF: unsupported atom AtomId(1) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+casf2016,4jxs,4jxs,skipped,"UFF: unsupported atom AtomId(2) (Element(O)): unparameterized element, charge, oxidation state or coordination (degree=1, charge=-1)",O:degree=1:charge=-1,uff_param,ligand_preflight
+casf2016,4k18,4k18,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+casf2016,4k77,4k77,failed,"PreparationError: Receptor chemistry/sanitization failed after topology repair: Explicit valence for atom # 2635 C, 5, is greater than permitted",,parse,receptor_types
+casf2016,4kz6,4kz6,skipped,"UFF: unsupported atom AtomId(8) (Element(O)): unparameterized element, charge, oxidation state or coordination (degree=1, charge=-1)",O:degree=1:charge=-1,uff_param,ligand_preflight
+casf2016,4kzq,4kzq,skipped,No native UFF receptor parameterization for retained element(s): Zn,Zn,uff_param,receptor_types
+casf2016,4kzu,4kzu,skipped,No native UFF receptor parameterization for retained element(s): Zn,Zn,uff_param,receptor_types
+casf2016,4llx,4llx,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+casf2016,4m0y,4m0y,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+casf2016,4m0z,4m0z,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+casf2016,4mgd,4mgd,failed,"PreparationError: Receptor chemistry/sanitization failed after topology repair: Explicit valence for atom # 1179 C, 5, is greater than permitted",,parse,receptor_types
+casf2016,4mme,4mme,skipped,"UFF: unsupported atom AtomId(16) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=3, charge=1)",N:degree=3:charge=1,uff_param,ligand_preflight
+casf2016,4ogj,4ogj,skipped,"UFF: unsupported atom AtomId(13) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,4owm,4owm,skipped,"UFF: unsupported atom AtomId(10) (Element(O)): unparameterized element, charge, oxidation state or coordination (degree=1, charge=-1)",O:degree=1:charge=-1,uff_param,ligand_preflight
+casf2016,4pcs,4pcs,skipped,"UFF: unsupported atom AtomId(2) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,4qac,4qac,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+casf2016,4qd6,4qd6,skipped,"UFF: unsupported atom AtomId(1) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+casf2016,4rfm,4rfm,skipped,"UFF: unsupported atom AtomId(26) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+casf2016,4tmn,4tmn,skipped,"UFF: unsupported atom AtomId(8) (Element(O)): unparameterized element, charge, oxidation state or coordination (degree=1, charge=-1)",O:degree=1:charge=-1,uff_param,ligand_preflight
+casf2016,4twp,4twp,skipped,No native UFF receptor parameterization for retained element(s): Na,Na,uff_param,receptor_types
+casf2016,4ty7,4ty7,skipped,"UFF: unsupported atom AtomId(26) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,4u4s,4u4s,skipped,"UFF: unsupported atom AtomId(5) (Element(S)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=0)",S:degree=4:charge=0,uff_param,ligand_preflight
+casf2016,4w9c,4w9c,skipped,No native UFF receptor parameterization for retained element(s): Ca,Ca,uff_param,receptor_types
+casf2016,4w9h,4w9h,skipped,No native UFF receptor parameterization for retained element(s): Ca,Ca,uff_param,receptor_types
+casf2016,4w9i,4w9i,skipped,No native UFF receptor parameterization for retained element(s): Ca,Ca,uff_param,receptor_types
+casf2016,4w9l,4w9l,skipped,No native UFF receptor parameterization for retained element(s): Ca,Ca,uff_param,receptor_types
+casf2016,4wiv,4wiv,skipped,"UFF: unsupported atom AtomId(18) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=3, charge=1)",N:degree=3:charge=1,uff_param,ligand_preflight
+casf2016,4x6p,4x6p,failed,RuntimeError: invalid molecule graph: no candidate reached the UFF force tolerance,,uff_converge,dg_uff_pdbqt
+casf2016,5a7b,5a7b,skipped,"UFF: unsupported atom AtomId(18) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,5aba,5aba,skipped,"UFF: unsupported atom AtomId(10) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,5c28,5c28,skipped,"No native UFF receptor parameterization for retained element(s): Mg,Zn","Mg,Zn",uff_param,receptor_types
+casf2016,5c2h,5c2h,skipped,"No native UFF receptor parameterization for retained element(s): Mg,Zn","Mg,Zn",uff_param,receptor_types
+casf2016,5dwr,5dwr,skipped,"UFF: unsupported atom AtomId(4) (Element(N)): unparameterized element, charge, oxidation state or coordination (degree=4, charge=1)",N:degree=4:charge=1,uff_param,ligand_preflight
+casf2016,5tmn,5tmn,skipped,"UFF: unsupported atom AtomId(16) (Element(O)): unparameterized element, charge, oxidation state or coordination (degree=1, charge=-1)",O:degree=1:charge=-1,uff_param,ligand_preflight

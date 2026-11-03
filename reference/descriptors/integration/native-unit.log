@@ -1,0 +1,14 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.05s
+     Running tests\typed.rs (target\debug\deps\typed-1f74e9a4458bb1cf.exe)
+
+running 7 tests
+test legacy_explicit_hydrogen_fix_is_preserved ... ok
+test registered_definitions_cannot_be_silently_replaced ... ok
+test supplied_geometry_matches_analytic_inertia_and_accessible_sphere ... ok
+test strings_charges_and_unavailable_values_are_not_numeric_error_sentinels ... ok
+test path_graph_indices_match_hand_calculated_invariants ... ok
+test ring_variants_distinguish_saturation_aromaticity_and_heteroatoms ... ok
+test parallel_batches_are_ordered_and_equal_to_serial_results ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+

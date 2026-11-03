@@ -1,64 +1,18 @@
-//! Distance **bounds matrix**: for every atom pair, a lower and upper bound
-//! on their 3D distance, derived from topology alone. This is the classical
-//! Distance Geometry input RDKit's own pre-ETKDG embedder builds in
-//! `Code/GraphMol/DistGeomHelpers/BoundsMatrixBuilder.cpp` (fetched via
-//! `curl` in this session) -- the algorithm and constants below are
-//! transcribed from that file, not reinvented, per this task's own brief.
-//!
-//! ## Three shells, three strategies (RDKit's own structure)
-//! - **1-2 (bonded)**: tight bounds, both equal to the same rest length
-//!   `force_field::bond_stretch::rest_length` already uses for UFF energy
-//!   (bond-order- and electronegativity-corrected, not a plain covalent-radii
-//!   sum), widened by a small symmetric tolerance. Falls back to a plain
-//!   covalent-radii sum ([`crate::radii`]) only for elements outside UFF's
-//!   organic-subset table.
-//! - **1-3 (angle, atoms sharing exactly one bonded path through a common
-//!   neighbor)**: law-of-cosines over the already-computed 1-2 bounds and an
-//!   allowed angle range around the central atom's hybridization-ideal
-//!   angle (reusing `force_field::atom_type::hybridization`, per the task
-//!   brief's explicit instruction to reuse that inference rather than
-//!   re-derive it).
-//! - **Everything else**: a generous lower bound (sum of van der Waals
-//!   radii, forbidding atomic overlap) and an upper bound from the shortest
-//!   *chain* of 1-2 upper bonds connecting the pair (a one-shot application
-//!   of the triangle inequality through the bonded graph) -- see
-//!   "What's simplified" below for how this compares to RDKit's own
-//!   approach.
-//!
-//! ## What's simplified relative to RDKit's real `BoundsMatrixBuilder.cpp`
-//! - **No 1-4 (torsion) bounds, no ring-size-specific angle correction, no
-//!   amide-trans forcing, no fused-ring bookkeeping.** RDKit's real file is
-//!   2153 lines handling macrocycles, 3-/4-/5-membered ring angle formulas,
-//!   cis/trans 1-4 and 1-5 torsion ranges, and forced-trans amides -- all of
-//!   that is out of scope for this first pass. The practical consequence:
-//!   small/strained rings (cyclopropane, cyclobutane) get the *generic*
-//!   hybridization angle (e.g. SP3 -> ~109.5 deg) rather than the real
-//!   ring-strain-corrected angle RDKit's `_getRingAngle` would use, so this
-//!   crate's 1-3 bounds for small-ring atoms are measurably less accurate
-//!   than RDKit's own (though not internally inconsistent: the 1-2 bond
-//!   that actually closes a 3-ring is caught by the 1-2 pass, not the 1-3
-//!   pass, since the two ring atoms are directly bonded -- see
-//!   `tests::three_membered_ring_pair_is_classified_as_bonded_not_angle`).
-//! - **No iterative triangle-smoothing** (RDKit's `TriangleSmooth.cpp`
-//!   propagates every pairwise bound against every other pairwise bound
-//!   until the whole matrix satisfies the triangle inequality everywhere).
-//!   This crate applies the triangle inequality exactly once, only to the
-//!   "everything else" upper bound (via the shortest path through 1-2 upper
-//!   bonds, see [`chain_upper_bounds`]), not the full iterative closure.
-//! - **Van der Waals radii always come from [`crate::radii`]** (Cordero/BODR,
-//!   element-indexed), not from `force_field`'s UFF `x1`/`D1` columns, even
-//!   for atoms with UFF coverage -- this matches RDKit's own split (UFF
-//!   supplies 1-2/1-3 bond geometry; `PeriodicTable::getRvdw` supplies the
-//!   generic non-bonded floor, unconditionally).
-
+//! Topology-derived DG distance bounds with triangle smoothing.
+//! Bond lengths use the supported UFF types. Angle bounds account for 3/4/5
+//! membered rings and their substituents; larger rings use hybridization.
+//! Relative alkene geometry adds 1-4 constraints. Generic lower floors are
+//! reduced to 0.60 of vdW sums for 1-4 pairs, 0.90 for more distant pairs.
+//! This is a bounded native DG heuristic, not RDKit ETKDG or a port with
+//! guaranteed parameter/numerical parity. Failed bounds/geometry are errors.
 use std::collections::VecDeque;
 
 use core_chem::{AtomId, Bond, MolGraph, Vec3};
 use force_field::atom_type::{hybridization, uff_params, Hybridization};
 
-/// RDKit `BoundsMatrixBuilder.cpp::DIST12_DELTA` -- half-width tolerance
+/// Native half-width tolerance (0.005 ?; intentionally tighter than RDKit)
 /// band (Angstrom) around the computed 1-2 (bonded) rest length.
-pub const DIST12_DELTA: f64 = 0.01;
+pub const DIST12_DELTA: f64 = 0.005;
 /// RDKit `BoundsMatrixBuilder.cpp::ANGLE_DELTA` -- half-width tolerance band
 /// (radians, ~2 degrees) around the hybridization-ideal 1-3 bond angle.
 pub const ANGLE_DELTA: f64 = 0.035;
@@ -82,6 +36,7 @@ const SP3_FALLBACK_DEG: f64 = 109.5;
 /// diagonal unused) chosen for simplicity over packed storage -- fine at
 /// drug-molecule scale, the same trade-off `force_field`'s own all-pairs
 /// loops already make.
+#[derive(Debug, Clone)]
 pub struct BoundsMatrix {
     pub n: usize,
     pub lower: Vec<f64>,
@@ -89,6 +44,41 @@ pub struct BoundsMatrix {
 }
 
 impl BoundsMatrix {
+    pub fn triangle_smooth(&mut self) -> core_chem::ChemResult<()> {
+        let n = self.n;
+        for _ in 0..n.max(1) {
+            let mut changed = false;
+            for k in 0..n {
+                for i in 0..n {
+                    if i == k {
+                        continue;
+                    }
+                    for j in i + 1..n {
+                        if j == k {
+                            continue;
+                        }
+                        let hi = self.upper(i, j).min(self.upper(i, k) + self.upper(k, j));
+                        let lo = self
+                            .lower(i, j)
+                            .max(self.lower(i, k) - self.upper(k, j))
+                            .max(self.lower(j, k) - self.upper(k, i));
+                        if lo > hi + 1e-7 {
+                            return Err(core_chem::ChemError::Graph(format!(
+                                "inconsistent distance bounds for {i}-{j}: {lo} > {hi}"
+                            )));
+                        }
+                        changed |= (hi - self.upper(i, j)).abs() > 1e-10
+                            || (lo - self.lower(i, j)).abs() > 1e-10;
+                        self.set(i, j, lo, hi.max(lo));
+                    }
+                }
+            }
+            if !changed {
+                return Ok(());
+            }
+        }
+        Ok(())
+    }
     fn idx(&self, i: usize, j: usize) -> usize {
         i * self.n + j
     }
@@ -160,7 +150,8 @@ fn bond_rest_length(mol: &MolGraph, bond: &Bond) -> f64 {
         _ => {
             let za = mol.atom(bond.source).element.atomic_number();
             let zb = mol.atom(bond.target).element.atomic_number();
-            crate::radii::covalent_radius_or_carbon(za) + crate::radii::covalent_radius_or_carbon(zb)
+            crate::radii::covalent_radius_or_carbon(za)
+                + crate::radii::covalent_radius_or_carbon(zb)
         }
     }
 }
@@ -177,10 +168,71 @@ fn ideal_angle(mol: &MolGraph, center: AtomId) -> f64 {
     match hybridization(mol, center) {
         Hybridization::Sp => std::f64::consts::PI,
         Hybridization::Sp2 => 2.0 * std::f64::consts::PI / 3.0,
-        Hybridization::Sp3 => {
-            uff_params(mol, center).map(|p| p.theta0_radians()).unwrap_or(SP3_FALLBACK_DEG.to_radians())
+        Hybridization::Sp3 => uff_params(mol, center)
+            .map(|p| p.theta0_radians())
+            .unwrap_or(SP3_FALLBACK_DEG.to_radians()),
+    }
+}
+
+fn geometry_angle(mol: &MolGraph, a: AtomId, center: AtomId, b: AtomId) -> f64 {
+    if let Some(angle) = ring_pair_angle(mol, a, center, b) {
+        return angle;
+    }
+    let ideal = ideal_angle(mol, center);
+    let ns: Vec<_> = mol.neighbors(center).collect();
+    for i in 0..ns.len() {
+        for j in i + 1..ns.len() {
+            if let Some(ring) = ring_pair_angle(mol, ns[i], center, ns[j]) {
+                let a_ring = a == ns[i] || a == ns[j];
+                let b_ring = b == ns[i] || b == ns[j];
+                if a_ring != b_ring {
+                    return if hybridization(mol, center) == Hybridization::Sp2 {
+                        (std::f64::consts::TAU - ring) * 0.5
+                    } else {
+                        (-((1.0 + ideal.cos()) * 0.5).sqrt() * (ring * 0.5).cos()).acos()
+                    };
+                }
+            }
         }
     }
+    ideal
+}
+
+fn ring_pair_angle(mol: &MolGraph, a: AtomId, center: AtomId, b: AtomId) -> Option<f64> {
+    let mut seen = vec![false; mol.n_atoms()];
+    seen[center.0 as usize] = true;
+    seen[a.0 as usize] = true;
+    let mut queue = VecDeque::from([(a, 0usize)]);
+    while let Some((u, d)) = queue.pop_front() {
+        if u == b {
+            return match d + 2 {
+                3 => Some(60f64.to_radians()),
+                4 => Some(90f64.to_radians()),
+                5 => Some(if mol.atom(center).aromatic {
+                    108f64.to_radians()
+                } else {
+                    104.5f64.to_radians()
+                }),
+                _ => None,
+            };
+        }
+        if d >= 4 {
+            continue;
+        }
+        for v in mol.neighbors(u) {
+            if !seen[v.0 as usize] {
+                seen[v.0 as usize] = true;
+                queue.push_back((v, d + 1));
+            }
+        }
+    }
+    None
+}
+
+pub fn build_bounds_matrix_checked(mol: &MolGraph) -> core_chem::ChemResult<BoundsMatrix> {
+    let mut b = build_bounds_matrix(mol);
+    b.triangle_smooth()?;
+    Ok(b)
 }
 
 /// Law of cosines: the third side of a triangle with sides `r1`, `r2`
@@ -191,7 +243,9 @@ fn ideal_angle(mol: &MolGraph, center: AtomId) -> f64 {
 /// exactly RDKit's own `_set13BoundsHelper` pairing, not an independent
 /// choice made here.
 fn law_of_cosines(r1: f64, r2: f64, theta: f64) -> f64 {
-    (r1 * r1 + r2 * r2 - 2.0 * r1 * r2 * theta.cos()).max(0.0).sqrt()
+    (r1 * r1 + r2 * r2 - 2.0 * r1 * r2 * theta.cos())
+        .max(0.0)
+        .sqrt()
 }
 
 /// Shortest-path upper bound through the bonded graph, using each bond's own
@@ -232,7 +286,11 @@ fn chain_upper_bounds(n: usize, bond_upper: &[Vec<f64>]) -> Vec<Vec<f64>> {
 /// three-shell algorithm and its sourced constants).
 pub fn build_bounds_matrix(mol: &MolGraph) -> BoundsMatrix {
     let n = mol.n_atoms();
-    let mut bounds = BoundsMatrix { n, lower: vec![0.0; n * n], upper: vec![MAX_UPPER; n * n] };
+    let mut bounds = BoundsMatrix {
+        n,
+        lower: vec![0.0; n * n],
+        upper: vec![MAX_UPPER; n * n],
+    };
 
     let topo = topological_distances(mol);
     let mut bond_lower = vec![vec![0.0; n]; n];
@@ -256,7 +314,9 @@ pub fn build_bounds_matrix(mol: &MolGraph) -> BoundsMatrix {
             if topo[i][j] != 2 {
                 continue;
             }
-            let centers: Vec<usize> = (0..n).filter(|&k| topo[i][k] == 1 && topo[k][j] == 1).collect();
+            let centers: Vec<usize> = (0..n)
+                .filter(|&k| topo[i][k] == 1 && topo[k][j] == 1)
+                .collect();
             if centers.is_empty() {
                 continue; // shouldn't happen for a simple graph, but don't guess if it does
             }
@@ -264,7 +324,8 @@ pub fn build_bounds_matrix(mol: &MolGraph) -> BoundsMatrix {
             let mut lo_best = f64::MIN;
             let mut hi_best = f64::MAX;
             for &k in &centers {
-                let theta0 = ideal_angle(mol, AtomId(k as u32));
+                let theta0 =
+                    geometry_angle(mol, AtomId(i as u32), AtomId(k as u32), AtomId(j as u32));
                 let theta_lo = (theta0 - ANGLE_DELTA).max(0.0);
                 let theta_hi = (theta0 + ANGLE_DELTA).min(std::f64::consts::PI);
                 let lo = law_of_cosines(bond_lower[i][k], bond_lower[k][j], theta_lo);
@@ -292,12 +353,50 @@ pub fn build_bounds_matrix(mol: &MolGraph) -> BoundsMatrix {
             }
             let zi = mol.atom(AtomId(i as u32)).element.atomic_number();
             let zj = mol.atom(AtomId(j as u32)).element.atomic_number();
-            let lo = crate::radii::vdw_radius_or_carbon(zi) + crate::radii::vdw_radius_or_carbon(zj);
+            let scale = if topo[i][j] == 3 { 0.60 } else { 0.90 };
+            let lo = scale
+                * (crate::radii::vdw_radius_or_carbon(zi) + crate::radii::vdw_radius_or_carbon(zj));
             let hi = chain_upper[i][j].max(lo + GEN_DIST_TOL);
             bounds.set(i, j, lo, hi);
         }
     }
 
+    // Alkene stereo imposes planar 1-4 distances for all substituent pairs.
+    // From 120-degree endpoint geometry: longitudinal separation is
+    // d(C=C)+(r_left+r_right)/2; transverse separation is sqrt(3)/2
+    // times either the sum (opposite) or difference (same side).
+    for (id, bond) in mol.bonds() {
+        let Some(stereo) = mol.double_bond_stereo(id) else {
+            continue;
+        };
+        let u = bond.source;
+        let v = bond.target;
+        let d = (bounds.lower(u.0 as usize, v.0 as usize)
+            + bounds.upper(u.0 as usize, v.0 as usize))
+            * 0.5;
+        for l in mol.neighbors(u).filter(|&n| n != v) {
+            for r in mol.neighbors(v).filter(|&n| n != u) {
+                if l == r {
+                    continue;
+                }
+                let a = (bounds.lower(u.0 as usize, l.0 as usize)
+                    + bounds.upper(u.0 as usize, l.0 as usize))
+                    * 0.5;
+                let b = (bounds.lower(v.0 as usize, r.0 as usize)
+                    + bounds.upper(v.0 as usize, r.0 as usize))
+                    * 0.5;
+                let opposite = stereo.opposite ^ (l != stereo.left) ^ (r != stereo.right);
+                let transverse = if opposite { a + b } else { a - b };
+                let distance = ((d + 0.5 * (a + b)).powi(2) + 0.75 * transverse.powi(2)).sqrt();
+                bounds.set(
+                    l.0 as usize,
+                    r.0 as usize,
+                    distance - 0.025,
+                    distance + 0.025,
+                );
+            }
+        }
+    }
     bounds
 }
 
@@ -333,8 +432,14 @@ mod tests {
         let r_ch = force_field::bond_stretch::rest_length(1.0, c, h);
         let theta0 = c.theta0_radians();
         let expected_mid = law_of_cosines(r_ch, r_ch, theta0);
-        assert!(bounds.lower(h1, h2) <= expected_mid, "lower bound should not exceed the nominal law-of-cosines distance");
-        assert!(bounds.upper(h1, h2) >= expected_mid, "upper bound should not undercut the nominal law-of-cosines distance");
+        assert!(
+            bounds.lower(h1, h2) <= expected_mid,
+            "lower bound should not exceed the nominal law-of-cosines distance"
+        );
+        assert!(
+            bounds.upper(h1, h2) >= expected_mid,
+            "upper bound should not undercut the nominal law-of-cosines distance"
+        );
         // And the window should be narrow (a few hundredths of an Angstrom),
         // not the generic vdW-sum fallback.
         assert!(bounds.upper(h1, h2) - bounds.lower(h1, h2) < 0.5);
@@ -358,14 +463,20 @@ mod tests {
     #[test]
     fn far_apart_pair_gets_vdw_lower_bound_and_finite_chain_upper_bound() {
         // Butane: C1-C2-C3-C4. C1 and C4 are three bonds apart (topo dist 3),
-        // outside the 1-3 shell, so they get the generic vdW-sum lower bound
+        // outside the 1-3 shell, so they get a reduced vdW-sum lower bound
         // and a finite (not MAX_UPPER) chain upper bound.
         let mol = crate::expand_implicit_hydrogens(&parse_smiles("CCCC").unwrap());
         let bounds = build_bounds_matrix(&mol);
         let c = mol.atom(AtomId(0)).element.atomic_number();
-        let expected_lower = crate::radii::vdw_radius_or_carbon(c) * 2.0;
+        // 1-4 pairs need a reduced floor: full vdW radii exclude valid gauche
+        // conformations and small rings. Distant pairs retain a larger floor.
+        let expected_lower = 0.60 * crate::radii::vdw_radius_or_carbon(c) * 2.0;
         assert!((bounds.lower(0, 3) - expected_lower).abs() < 1e-9);
-        assert!(bounds.upper(0, 3) < MAX_UPPER, "three C-C-C-C bonds should give a finite chain upper bound, got {}", bounds.upper(0, 3));
+        assert!(
+            bounds.upper(0, 3) < MAX_UPPER,
+            "three C-C-C-C bonds should give a finite chain upper bound, got {}",
+            bounds.upper(0, 3)
+        );
         // Sanity: the chain upper bound should be in the right ballpark (3
         // C-C bonds at roughly 1.5-1.55 A each), not some huge sentinel.
         assert!(bounds.upper(0, 3) < 6.0);

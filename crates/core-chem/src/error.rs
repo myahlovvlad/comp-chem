@@ -4,13 +4,26 @@ use crate::types::{AtomId, Element};
 
 #[derive(Debug, Error)]
 pub enum ChemError {
+    #[error("{model}: unsupported atom {atom:?} ({element:?}): {detail}")]
+    UnsupportedAtomType {
+        model: &'static str,
+        atom: AtomId,
+        element: Element,
+        detail: String,
+    },
+
     #[error("parse error in {format}: {detail}")]
-    Parse { format: &'static str, detail: String },
+    Parse {
+        format: &'static str,
+        detail: String,
+    },
 
     #[error("invalid molecule graph: {0}")]
     Graph(String),
 
-    #[error("invalid valence on atom {atom:?} (element {element:?}, expected <= {expected}, got {got})")]
+    #[error(
+        "invalid valence on atom {atom:?} (element {element:?}, expected <= {expected}, got {got})"
+    )]
     Valence {
         atom: AtomId,
         element: Element,

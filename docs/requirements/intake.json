@@ -1,0 +1,1647 @@
+{
+  "schema": "comp-chem.requirements.v1",
+  "documents": [
+    {
+      "id": "descriptor-examples",
+      "path": "sources\\descriptor-examples.md",
+      "original_sha256": "9880d21c638593a371fe7bb3b47e1aca4675d9a61054cee301cee1d99cb22988",
+      "normalized_sha256": "9880d21c638593a371fe7bb3b47e1aca4675d9a61054cee301cee1d99cb22988",
+      "lines": 353,
+      "headings": [
+        {
+          "line": 7,
+          "title": "🏗️ Архитектура: трейт `Descriptor`"
+        },
+        {
+          "line": 41,
+          "title": "📦 Идентификаторы"
+        },
+        {
+          "line": 43,
+          "title": "1. `InChI` (IUPAC International Chemical Identifier)"
+        },
+        {
+          "line": 53,
+          "title": "2. `PubChem CID` (извлечение из базы данных)"
+        },
+        {
+          "line": 65,
+          "title": "⚛️ Атомные дескрипторы"
+        },
+        {
+          "line": 67,
+          "title": "3. `Gasteiger partial charge` (парциальный заряд по Гастайгеру)"
+        },
+        {
+          "line": 79,
+          "title": "🧩 Конституциональные дескрипторы"
+        },
+        {
+          "line": 81,
+          "title": "4. `Molecular Weight` (молекулярная масса)"
+        },
+        {
+          "line": 91,
+          "title": "5. `HBD` (Hydrogen Bond Donors)"
+        },
+        {
+          "line": 103,
+          "title": "🔗 Топологические дескрипторы"
+        },
+        {
+          "line": 105,
+          "title": "6. `Wiener Index`"
+        },
+        {
+          "line": 117,
+          "title": "📐 Геометрические (3D) дескрипторы"
+        },
+        {
+          "line": 119,
+          "title": "7. `SASA` (Solvent Accessible Surface Area)"
+        },
+        {
+          "line": 131,
+          "title": "⚡ Электронные / квантово-химические дескрипторы"
+        },
+        {
+          "line": 133,
+          "title": "8. `HOMO Energy` (E_HOMO)"
+        },
+        {
+          "line": 145,
+          "title": "🧪 Физико-химические дескрипторы"
+        },
+        {
+          "line": 147,
+          "title": "9. `XLogP3 / LogP`"
+        },
+        {
+          "line": 157,
+          "title": "10. `TPSA` (Topological Polar Surface Area)"
+        },
+        {
+          "line": 169,
+          "title": "🌡️ Термодинамические и термохимические (из баз данных)"
+        },
+        {
+          "line": 171,
+          "title": "11. `Melting Point (Tm)`"
+        },
+        {
+          "line": 183,
+          "title": "📡 Спектральные (из баз данных или предсказательных моделей)"
+        },
+        {
+          "line": 185,
+          "title": "12. `λmax (UV-Vis)`"
+        },
+        {
+          "line": 197,
+          "title": "🏷️ Классификационные дескрипторы"
+        },
+        {
+          "line": 199,
+          "title": "13. `Functional Groups`"
+        },
+        {
+          "line": 211,
+          "title": "🔄 Ретросинтетические дескрипторы"
+        },
+        {
+          "line": 213,
+          "title": "14. `BRICS Fragments`"
+        },
+        {
+          "line": 225,
+          "title": "⚗️ Реакционные дескрипторы"
+        },
+        {
+          "line": 227,
+          "title": "15. `SMIRKS`"
+        },
+        {
+          "line": 239,
+          "title": "🏭 Каталитические дескрипторы"
+        },
+        {
+          "line": 241,
+          "title": "16. `TOF (Turnover Frequency)`"
+        },
+        {
+          "line": 253,
+          "title": "🧊 Физические (агрегатное состояние и др.)"
+        },
+        {
+          "line": 255,
+          "title": "17. `Aqueous Solubility` (растворимость в воде)"
+        },
+        {
+          "line": 267,
+          "title": "⚡ Полярность и диэлектрические"
+        },
+        {
+          "line": 269,
+          "title": "18. `Molecular Dipole Moment`"
+        },
+        {
+          "line": 281,
+          "title": "💊 Фармакофорные и биоактивности"
+        },
+        {
+          "line": 283,
+          "title": "19. `Pharmacophore Features`"
+        },
+        {
+          "line": 293,
+          "title": "20. `IC50 / Ki / EC50`"
+        },
+        {
+          "line": 305,
+          "title": "🐍 Python-обёртка через PyO3 (для собственного Rust-кода)"
+        },
+        {
+          "line": 339,
+          "title": "📌 Итоговые рекомендации"
+        }
+      ]
+    },
+    {
+      "id": "descriptor-families",
+      "path": "sources\\descriptor-families.md",
+      "original_sha256": "e3c8e823f1cad0c70ac9dd0deea15e8978ee5984b65770a1059a5d3e854b1788",
+      "normalized_sha256": "e3c8e823f1cad0c70ac9dd0deea15e8978ee5984b65770a1059a5d3e854b1788",
+      "lines": 431,
+      "headings": [
+        {
+          "line": 5,
+          "title": "🏗️ Основа: трейт `Descriptor` с поддержкой вариантов"
+        },
+        {
+          "line": 34,
+          "title": "📊 Пример расширения: все варианты «числа колец»"
+        },
+        {
+          "line": 165,
+          "title": "🧬 Топологические дескрипторы: полный набор индексов"
+        },
+        {
+          "line": 264,
+          "title": "📐 3D-дескрипторы: полный перечень компонент"
+        },
+        {
+          "line": 310,
+          "title": "📡 Спектральные дескрипторы: полный набор типов сигналов"
+        },
+        {
+          "line": 347,
+          "title": "🗄️ Данные из баз: полный перечень полей PubChem и ChEMBL"
+        },
+        {
+          "line": 389,
+          "title": "🧪 Квантово-химические дескрипторы: полный перечень"
+        },
+        {
+          "line": 414,
+          "title": "📌 Сводная стратегия покрытия всех дескрипторов"
+        }
+      ]
+    },
+    {
+      "id": "technical-srd",
+      "path": "sources\\technical-srd.md",
+      "original_sha256": "68380de355a4504d8d40e4fec4402c5e563008debc9dcd6cf22e8919cfd92e48",
+      "normalized_sha256": "68380de355a4504d8d40e4fec4402c5e563008debc9dcd6cf22e8919cfd92e48",
+      "lines": 515,
+      "headings": [
+        {
+          "line": 5,
+          "title": "1. Паспорт документа"
+        },
+        {
+          "line": 19,
+          "title": "2. Цель и границы"
+        },
+        {
+          "line": 21,
+          "title": "2.1. Цель"
+        },
+        {
+          "line": 31,
+          "title": "2.2. Границы MVP"
+        },
+        {
+          "line": 52,
+          "title": "3. Пользователи и сценарии"
+        },
+        {
+          "line": 73,
+          "title": "4. Архитектура"
+        },
+        {
+          "line": 75,
+          "title": "4.1. Слои и workspace"
+        },
+        {
+          "line": 133,
+          "title": "4.2. Правила зависимостей"
+        },
+        {
+          "line": 141,
+          "title": "4.3. Базовые trait’ы"
+        },
+        {
+          "line": 164,
+          "title": "5. SRD: функциональные требования"
+        },
+        {
+          "line": 168,
+          "title": "5.1. Core / IO / конвертация"
+        },
+        {
+          "line": 182,
+          "title": "5.2. Дескрипторы, фингерпринты, стандартизация, классификация"
+        },
+        {
+          "line": 195,
+          "title": "5.3. Базы данных"
+        },
+        {
+          "line": 205,
+          "title": "5.4. 3D, force field, QC, MD, PES"
+        },
+        {
+          "line": 217,
+          "title": "5.5. Биоинформатика, докинг, скоринг"
+        },
+        {
+          "line": 226,
+          "title": "5.6. Реакции, ретросинтез, кинетика, реактор, хемометрика"
+        },
+        {
+          "line": 240,
+          "title": "5.7. ML, compute, визуализация, отчёты, калькулятор"
+        },
+        {
+          "line": 251,
+          "title": "5.8. Спектры"
+        },
+        {
+          "line": 264,
+          "title": "5.9. Миграция legacy-скриптов"
+        },
+        {
+          "line": 274,
+          "title": "5.10. Интерфейсы"
+        },
+        {
+          "line": 287,
+          "title": "6. Детальная реализация ключевых модулей"
+        },
+        {
+          "line": 289,
+          "title": "6.1. `chem-io` и `chem-converter`"
+        },
+        {
+          "line": 307,
+          "title": "6.2. Дескрипторы и фингерпринты"
+        },
+        {
+          "line": 315,
+          "title": "6.3. Базы данных"
+        },
+        {
+          "line": 323,
+          "title": "6.4. Retrosynthesis"
+        },
+        {
+          "line": 331,
+          "title": "6.5. Кинетика и реактор"
+        },
+        {
+          "line": 338,
+          "title": "6.6. PES"
+        },
+        {
+          "line": 345,
+          "title": "6.7. Спектры"
+        },
+        {
+          "line": 355,
+          "title": "6.8. ML"
+        },
+        {
+          "line": 362,
+          "title": "6.9. Compute / распределённость"
+        },
+        {
+          "line": 369,
+          "title": "6.10. Python bindings"
+        },
+        {
+          "line": 384,
+          "title": "6.11. Migration / Convergence Engine"
+        },
+        {
+          "line": 403,
+          "title": "7. Нефункциональные требования"
+        },
+        {
+          "line": 420,
+          "title": "8. Операционная модель"
+        },
+        {
+          "line": 422,
+          "title": "8.1. CI/CD"
+        },
+        {
+          "line": 435,
+          "title": "8.2. Release artifacts"
+        },
+        {
+          "line": 443,
+          "title": "8.3. Конфигурация и кэш"
+        },
+        {
+          "line": 449,
+          "title": "8.4. Ошибки и воспроизводимость"
+        },
+        {
+          "line": 457,
+          "title": "9. Этапы реализации"
+        },
+        {
+          "line": 482,
+          "title": "10. Критерии приёмки верхнего уровня"
+        },
+        {
+          "line": 497,
+          "title": "11. Риски и меры"
+        },
+        {
+          "line": 513,
+          "title": "12. Итоговое позиционирование"
+        }
+      ]
+    },
+    {
+      "id": "production-gaps",
+      "path": "sources\\production-gaps.md",
+      "original_sha256": "f9617be18d0e3d870a750874d4d62f470f51653673e6f43ef91ccbe7955a558b",
+      "normalized_sha256": "f9617be18d0e3d870a750874d4d62f470f51653673e6f43ef91ccbe7955a558b",
+      "lines": 202,
+      "headings": [
+        {
+          "line": 5,
+          "title": "1. Научная валидация и стандарты — критический пробел (P0)"
+        },
+        {
+          "line": 28,
+          "title": "2. Контракты API, версионирование и совместимость (P0)"
+        },
+        {
+          "line": 48,
+          "title": "3. Data governance, provenance и воспроизводимость (P0)"
+        },
+        {
+          "line": 66,
+          "title": "4. Безопасность, privacy и supply chain (P0)"
+        },
+        {
+          "line": 85,
+          "title": "5. Packaging, deployment и support matrix (P0/P1)"
+        },
+        {
+          "line": 104,
+          "title": "6. UX, accessibility и i18n (P1)"
+        },
+        {
+          "line": 122,
+          "title": "7. Testing/QA и performance budgets (P0)"
+        },
+        {
+          "line": 141,
+          "title": "8. Operational compute и распределённость (P1)"
+        },
+        {
+          "line": 158,
+          "title": "9. Доменные пробелы (P1)"
+        },
+        {
+          "line": 175,
+          "title": "10. Legal, governance и community (P1/P2)"
+        },
+        {
+          "line": 189,
+          "title": "11. Что критично добавить в v1.1"
+        }
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "FR-CORE-01",
+      "source": "technical-srd",
+      "line": 172,
+      "text": "| FR-CORE-01 | Модель `Molecule/Atom/Bond/Conformer` с зарядами, изотопами, ароматичностью, координатами | M | Unit-тесты, roundtrip |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-CORE-02",
+      "source": "technical-srd",
+      "line": 173,
+      "text": "| FR-CORE-02 | Канонический SMILES, стабильный между запусками | M | Fixtures, hash стабилен |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-IO-01",
+      "source": "technical-srd",
+      "line": 174,
+      "text": "| FR-IO-01 | Чтение/запись SDF, MOL, XYZ, SMILES | M | Roundtrip без потерь для поддерживаемых полей |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-IO-02",
+      "source": "technical-srd",
+      "line": 175,
+      "text": "| FR-IO-02 | Чтение PDB/mmCIF через `pdbtbx` | M | Тесты на RCSB fixtures |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-IO-03",
+      "source": "technical-srd",
+      "line": 176,
+      "text": "| FR-IO-03 | `.chmpkg` — ZIP: `manifest.json`, `structure.sdf`, `coords.pdb`, `meta.json`, `results/` | S | Распаковка/проверка схемы |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-CONV-01",
+      "source": "technical-srd",
+      "line": 177,
+      "text": "| FR-CONV-01 | Единый API `convert(input, Format, opts)` | M | CLI + Python |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-CONV-02",
+      "source": "technical-srd",
+      "line": 178,
+      "text": "| FR-CONV-02 | Предупреждения о потере данных: 3D→2D, явные H, связи | M | Warnings в JSON |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-CONV-03",
+      "source": "technical-srd",
+      "line": 179,
+      "text": "| FR-CONV-03 | Авто-генерация 3D при SMILES→PDB, если `--generate-3d` | S | Вызывает `chem-conformers` |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-META-01",
+      "source": "technical-srd",
+      "line": 180,
+      "text": "| FR-META-01 | Provenance: источник, версия, дата, параметры, seed | M | manifest schema |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-DESC-01",
+      "source": "technical-srd",
+      "line": 186,
+      "text": "| FR-DESC-01 | Реестр дескрипторов molecule/atom/reaction | M | `list-descriptors` |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-DESC-02",
+      "source": "technical-srd",
+      "line": 187,
+      "text": "| FR-DESC-02 | 2D/3D/physchem/QC/MD-дескрипторы по мере готовности | M/S | Сходимость с fixtures |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-DESC-03",
+      "source": "technical-srd",
+      "line": 188,
+      "text": "| FR-DESC-03 | Батчевый расчёт через `rayon` | M | Speedup ≥4× на 8 ядрах |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-DESC-04",
+      "source": "technical-srd",
+      "line": 189,
+      "text": "| FR-DESC-04 | CGR-дескрипторы реакций | S | Graph diff + tests |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-FP-01",
+      "source": "technical-srd",
+      "line": 190,
+      "text": "| FR-FP-01 | ECFP/Morgan, MACCS, Tanimoto, substructure, MCS | M | Сравнение с RDKit fixtures |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-STD-01",
+      "source": "technical-srd",
+      "line": 191,
+      "text": "| FR-STD-01 | Salt stripping, charge normalization, tautomer hooks | S | Набор тестов |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-CLASS-01",
+      "source": "technical-srd",
+      "line": 192,
+      "text": "| FR-CLASS-01 | SMARTS-классификация: scaffold, PAINS, functional groups | M | Rule set + report |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-CLASS-02",
+      "source": "technical-srd",
+      "line": 193,
+      "text": "| FR-CLASS-02 | ML-классификация через `chem-ml` | C | Модель + метрики |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-DB-01",
+      "source": "technical-srd",
+      "line": 199,
+      "text": "| FR-DB-01 | PubChem: fetch by name/CID, properties, SMILES/SDF | M | Mock + live smoke |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-DB-02",
+      "source": "technical-srd",
+      "line": 200,
+      "text": "| FR-DB-02 | ChEMBL: activities/targets, bulk TSV streaming | S | Streaming parser |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-DB-03",
+      "source": "technical-srd",
+      "line": 201,
+      "text": "| FR-DB-03 | RCSB PDB: структуры, mmCIF | S | `pdbtbx` |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-DB-04",
+      "source": "technical-srd",
+      "line": 202,
+      "text": "| FR-DB-04 | Rate limit PubChem ≤5 rps, retry/backoff, cache | M | Тесты лимитера |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-DB-05",
+      "source": "technical-srd",
+      "line": 203,
+      "text": "| FR-DB-05 | Кэш на диске с ETag/версией | M | Offline mode |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-CONF-01",
+      "source": "technical-srd",
+      "line": 209,
+      "text": "| FR-CONF-01 | Генерация 3D, оптимизация | M | RMSD vs fixtures |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-FF-01",
+      "source": "technical-srd",
+      "line": 210,
+      "text": "| FR-FF-01 | UFF/MMFF energy, gradient, Hessian | M | Energy convergence |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-QC-01",
+      "source": "technical-srd",
+      "line": 211,
+      "text": "| FR-QC-01 | HF/DFT SCF, базисы, HOMO/LUMO, Fukui | S | H2/малые молекулы vs Psi4 |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-MD-01",
+      "source": "technical-srd",
+      "line": 212,
+      "text": "| FR-MD-01 | Verlet/Langevin, PBC, neighbor lists | S | Energy conservation |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-MD-02",
+      "source": "technical-srd",
+      "line": 213,
+      "text": "| FR-MD-02 | Траектории XYZ/DCD-like, RMSD | S | Roundtrip |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-PES-01",
+      "source": "technical-srd",
+      "line": 214,
+      "text": "| FR-PES-01 | 1D/2D scan dihedral/angle с оптимизацией | S | График + JSON |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-QC-02",
+      "source": "technical-srd",
+      "line": 215,
+      "text": "| FR-QC-02 | TD-DFT/GIAO/ERI — post-MVP | C | RFC + эталоны |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-BIO-01",
+      "source": "technical-srd",
+      "line": 221,
+      "text": "| FR-BIO-01 | PDB/mmCIF, chains, residues, ligands, water | M | Fixtures |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-BIO-02",
+      "source": "technical-srd",
+      "line": 222,
+      "text": "| FR-BIO-02 | Подготовка рецептора: H, charges, pockets | S | Pipeline test |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-DOCK-01",
+      "source": "technical-srd",
+      "line": 223,
+      "text": "| FR-DOCK-01 | Гибкий докинг лигандов | S | Known poses RMSD |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-SCORE-01",
+      "source": "technical-srd",
+      "line": 224,
+      "text": "| FR-SCORE-01 | Scoring functions, ранжирование | M | Correlation fixtures |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-REACT-01",
+      "source": "technical-srd",
+      "line": 230,
+      "text": "| FR-REACT-01 | SMIRKS parsing/apply, stoichiometry balance | M | Atom balance |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-REACT-02",
+      "source": "technical-srd",
+      "line": 231,
+      "text": "| FR-REACT-02 | CGR: unchanged/broken/formed bonds | S | Graph isomorphism |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-RETRO-01",
+      "source": "technical-srd",
+      "line": 232,
+      "text": "| FR-RETRO-01 | Rule-based retrosynthesis: 20+ реакций | M | Top-k paths |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-RETRO-02",
+      "source": "technical-srd",
+      "line": 233,
+      "text": "| FR-RETRO-02 | AND/OR graph + MCTS/beam search, depth limit | S | Benchmark |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-RETRO-03",
+      "source": "technical-srd",
+      "line": 234,
+      "text": "| FR-RETRO-03 | Conceptual DFT обоснование Fukui | C | QC hooks |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-KIN-01",
+      "source": "technical-srd",
+      "line": 235,
+      "text": "| FR-KIN-01 | Arrhenius, Michaelis-Menten, ODE schemes | S | `ode_solvers` tests |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-CHEMOMETRICS-01",
+      "source": "technical-srd",
+      "line": 236,
+      "text": "| FR-CHEMOMETRICS-01 | DoE, Bayesian optimization условий | S | Synthetic benchmark |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-REACTOR-01",
+      "source": "technical-srd",
+      "line": 237,
+      "text": "| FR-REACTOR-01 | CSTR/PFR 0D/1D, digital twin | S | Yield vs time |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-REACTOR-02",
+      "source": "technical-srd",
+      "line": 238,
+      "text": "| FR-REACTOR-02 | 3D CFD — out of scope MVP | C | RFC |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-ML-01",
+      "source": "technical-srd",
+      "line": 244,
+      "text": "| FR-ML-01 | Property prediction, 2D→3D, missing data | S | Model card + metrics |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-COMPUTE-01",
+      "source": "technical-srd",
+      "line": 245,
+      "text": "| FR-COMPUTE-01 | `rayon` local; `chem-compute` job abstraction | M | Resume/retry |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-COMPUTE-02",
+      "source": "technical-srd",
+      "line": 246,
+      "text": "| FR-COMPUTE-02 | Distributed: CLI worker + `tonic` | S | 2-node smoke |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-VIZ-01",
+      "source": "technical-srd",
+      "line": 247,
+      "text": "| FR-VIZ-01 | 2D SVG, 3D scene, MD animation, spectra plots | M | Snapshot tests |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-REPORT-01",
+      "source": "technical-srd",
+      "line": 248,
+      "text": "| FR-REPORT-01 | PDF через Typst, таблицы Polars | M | PDF fixtures |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-CALC-01",
+      "source": "technical-srd",
+      "line": 249,
+      "text": "| FR-CALC-01 | Molar mass, equivalents, yield, dilution, gas law | M | Unit tests |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-MIG-01",
+      "source": "technical-srd",
+      "line": 268,
+      "text": "| FR-MIG-01 | AST-трансляция Python через `rustpython-parser` | M | 20 функций RDKit |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-MIG-02",
+      "source": "technical-srd",
+      "line": 269,
+      "text": "| FR-MIG-02 | Dual-run: legacy venv + comp-chem venv | M | Isolated processes |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-MIG-03",
+      "source": "technical-srd",
+      "line": 270,
+      "text": "| FR-MIG-03 | Валидатор: canonical SMILES, floats `1e-9`, RMSD `<0.1 Å`, graph isomorphism | M | Convergence report |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-MIG-04",
+      "source": "technical-srd",
+      "line": 271,
+      "text": "| FR-MIG-04 | Auto-patch через LLM — опционально | C | Human review |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-MIG-05",
+      "source": "technical-srd",
+      "line": 272,
+      "text": "| FR-MIG-05 | Отчёт миграции PDF/JSON | S | Typst |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-CLI-01",
+      "source": "technical-srd",
+      "line": 278,
+      "text": "| FR-CLI-01 | `comp-chem convert/descriptors/db/workflow/report/migrate` | M | Help + exit codes |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-PY-01",
+      "source": "technical-srd",
+      "line": 279,
+      "text": "| FR-PY-01 | PyO3/maturin wheels Win/Linux, `.pyi` stubs | M | `pip install` smoke |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-PY-02",
+      "source": "technical-srd",
+      "line": 280,
+      "text": "| FR-PY-02 | `py.allow_threads` для rayon | M | Parallel speedup |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-WASM-01",
+      "source": "technical-srd",
+      "line": 281,
+      "text": "| FR-WASM-01 | SMILES→descriptors demo | M | Browser smoke |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-TAURI-01",
+      "source": "technical-srd",
+      "line": 282,
+      "text": "| FR-TAURI-01 | Desktop: file load, descriptors, 3D, PDF | S | Win/Linux bundles |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-DOCS-01",
+      "source": "technical-srd",
+      "line": 283,
+      "text": "| FR-DOCS-01 | en/ru/zh/ar/es: mdBook + rustdoc + Python stubs | S | Build matrix |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "NFR-PLAT-01",
+      "source": "technical-srd",
+      "line": 407,
+      "text": "| NFR-PLAT-01 | Windows 10/11 x64, Linux x86_64 | CI matrix |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "NFR-PLAT-02",
+      "source": "technical-srd",
+      "line": 408,
+      "text": "| NFR-PLAT-02 | Без обязательных Python/Conda/VS/OpenBabel | Clean VM test |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "NFR-PERF-01",
+      "source": "technical-srd",
+      "line": 409,
+      "text": "| NFR-PERF-01 | Батч простых дескрипторов ≥1000 молекул/с на 8 ядрах (baseline) | Benchmark |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "NFR-PERF-02",
+      "source": "technical-srd",
+      "line": 410,
+      "text": "| NFR-PERF-02 | Tauri bundle <30 MB | Release check |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "NFR-REL-01",
+      "source": "technical-srd",
+      "line": 411,
+      "text": "| NFR-REL-01 | Детерминизм при fixed seed | Repeat runs |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "NFR-SEC-01",
+      "source": "technical-srd",
+      "line": 412,
+      "text": "| NFR-SEC-01 | Недоверенные файлы — sandbox/лимиты | Fuzz + timeout |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "NFR-SEC-02",
+      "source": "technical-srd",
+      "line": 413,
+      "text": "| NFR-SEC-02 | Сеть только явно; rate limit | Tests |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "NFR-OBS-01",
+      "source": "technical-srd",
+      "line": 414,
+      "text": "| NFR-OBS-01 | `tracing` structured logs; error taxonomy `thiserror` | Logs |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "NFR-DOC-01",
+      "source": "technical-srd",
+      "line": 415,
+      "text": "| NFR-DOC-01 | en/ru/zh/ar/es docs build | CI |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "NFR-LIC-01",
+      "source": "technical-srd",
+      "line": 416,
+      "text": "| NFR-LIC-01 | Лицензии зависимостей проверены | `cargo deny` |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    }
+  ],
+  "examples": [
+    {
+      "id": "descriptor-examples-example-001",
+      "source": "descriptor-examples",
+      "line": 9,
+      "language": "rust",
+      "status": "unverified_example",
+      "escaped_table_block": false,
+      "code": "// src/descriptor.rs\nuse chematic_chem::Molecule;\n\n/// Универсальный интерфейс для любого дескриптора.\npub trait Descriptor {\n    /// Название дескриптора (как в таблице).\n    fn name(&self) -> &'static str;\n\n    /// Сущность и описание. Условия и граничные условия использования.\n    fn description(&self) -> &'static str;\n\n    /// Алгоритм реализации (текстовое описание).\n    fn algorithm(&self) -> &'static str;\n\n    /// Вычисление или извлечение значения.\n    /// Возвращает `Result<f64, String>` для числовых дескрипторов,\n    /// но для сложных типов (строки, векторы) можно определить\n    /// ассоциированный тип `type Output;`.\n    fn compute(&self, mol: &Molecule) -> Result<f64, String>;\n\n    /// Необязательная Python-обёртка (генерируется PyO3 или вызывается из Python).\n    fn python_wrapper(&self) -> &'static str {\n        \"См. пример PyO3 ниже\"\n    }\n}\n",
+      "raw_sha256": "abd2fc590d3d5770c0f33ed14c69fe708964bf8ce1085f47dfa9e55fef8d7a1e"
+    },
+    {
+      "id": "descriptor-examples-example-002",
+      "source": "descriptor-examples",
+      "line": 50,
+      "language": "rust",
+      "status": "unverified_example",
+      "escaped_table_block": true,
+      "code": "use chematic_inchi::mol_to_inchi;\nuse chematic_chem::Molecule;\n\npub struct InchiDescriptor;\n\nimpl Descriptor for InchiDescriptor {\n    fn name(&self) -> &'static str { \"InChI\" }\n    fn description(&self) -> &'static str { \"Стандартизованная строковая запись структуры (IUPAC).\" }\n    fn algorithm(&self) -> &'static str { \"Нормализация → канонизация → генерация слоёв → конкатенация.\" }\n\n    fn compute(&self, mol: &Molecule) -> Result<f64, String> {\n        // chematic_inchi возвращает String; для единообразия трейта\n        // можно определить отдельный трейт для строковых дескрипторов.\n        let inchi = mol_to_inchi(mol).map_err(|e| e.to_string())?;\n        // В реальном коде здесь нужно вернуть String, а не f64.\n        // Мы упрощаем сигнатуру, но в продакшене лучше использовать\n        // enum DescriptorValue { Number(f64), Text(String), Vector(Vec<f64>) }.\n        Err(format!(\"InChI = {}\", inchi))\n    }\n}\n",
+      "raw_sha256": "d2d0957e06c631706a665a1a00cbc08d850f65923620d9cac66e75d2b9efa341"
+    },
+    {
+      "id": "descriptor-examples-example-003",
+      "source": "descriptor-examples",
+      "line": 51,
+      "language": "python",
+      "status": "unverified_example",
+      "escaped_table_block": true,
+      "code": "import chematic\nmol = chematic.from_smiles(\\\"CC(=O)Oc1ccccc1C(=O)O\\\")\nprint(mol.inchi)  # 'InChI=1S/C9H8O4/c1-6(10)13-8-5-3-2-4-7(8)9(11)12/h2-5H,1H3,(H,11,12)'\n",
+      "raw_sha256": "8db3c80c2b3b3af64db3f4dc102c5cc5433fab46c03fb37e9ad09bd74c590c1f"
+    },
+    {
+      "id": "descriptor-examples-example-004",
+      "source": "descriptor-examples",
+      "line": 60,
+      "language": "rust",
+      "status": "unverified_example",
+      "escaped_table_block": true,
+      "code": "use pubchem::Compound;\n\npub struct PubChemCid;\n\nimpl PubChemCid {\n    pub fn fetch(inchi_key: &str) -> Result<u64, String> {\n        let compound = Compound::from_inchikey(inchi_key)\n            .map_err(|e| e.to_string())?;\n        Ok(compound.cid)\n    }\n}\n",
+      "raw_sha256": "65ea3762bf7b03e7376b823165f5f39755046c5c58b11afdc68d61140a1a47af"
+    },
+    {
+      "id": "descriptor-examples-example-005",
+      "source": "descriptor-examples",
+      "line": 61,
+      "language": "python",
+      "status": "unverified_example",
+      "escaped_table_block": true,
+      "code": "import requests\n\ndef pubchem_cid(inchikey: str) -> int:\n    url = f\\\"https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/inchikey/{inchikey}/cids/JSON\\\"\n    r = requests.get(url)\n    r.raise_for_status()\n    return r.json()[\\\"IdentifierList\\\"][\\\"CID\\\"][0]\n",
+      "raw_sha256": "ea6a69182409347751ca2da74876c35b066bf582f823e1c1cce7a8a1dd696378"
+    },
+    {
+      "id": "descriptor-examples-example-006",
+      "source": "descriptor-examples",
+      "line": 74,
+      "language": "rust",
+      "status": "unverified_example",
+      "escaped_table_block": true,
+      "code": "use chematic_chem::gasteiger::gasteiger_charges;\nuse chematic_chem::Molecule;\n\npub struct GasteigerCharge { pub atom_idx: usize }\n\nimpl Descriptor for GasteigerCharge {\n    fn name(&self) -> &'static str { \"Gasteiger partial charge\" }\n    fn description(&self) -> &'static str { \"Эмпирический парциальный заряд атома.\" }\n    fn algorithm(&self) -> &'static str { \"Итеративное выравнивание электроотрицательностей.\" }\n\n    fn compute(&self, mol: &Molecule) -> Result<f64, String> {\n        let charges = gastgeiger_charges(mol).map_err(|e| e.to_string())?;\n        charges.get(self.atom_idx).copied().ok_or(\\\"Atom index out of bounds\\\".into())\n    }\n}\n",
+      "raw_sha256": "6c0f370014b8a4da4484cbdc5bbbcaf091caea94b86b75393826f45fbd4bfb6f"
+    },
+    {
+      "id": "descriptor-examples-example-007",
+      "source": "descriptor-examples",
+      "line": 75,
+      "language": "python",
+      "status": "unverified_example",
+      "escaped_table_block": true,
+      "code": "import chematic\nmol = chematic.from_smiles(\\\"CCO\\\")\nprint(mol.gasteiger_charges)  # список зарядов для каждого атома\n",
+      "raw_sha256": "25540d3f3e8a8bd241614a41b7fd0256b3a60afd8f1d76695d9af2a6a6f624e2"
+    },
+    {
+      "id": "descriptor-examples-example-008",
+      "source": "descriptor-examples",
+      "line": 88,
+      "language": "rust",
+      "status": "unverified_example",
+      "escaped_table_block": true,
+      "code": "use chematic_chem::descriptors::molecular_weight;\n\npub struct MolWeight;\nimpl Descriptor for MolWeight {\n    fn name(&self) -> &'static str { \"Molecular Weight\" }\n    fn description(&self) -> &'static str { \"Сумма стандартных атомных масс.\" }\n    fn algorithm(&self) -> &'static str { \"Σ атомных масс.\" }\n    fn compute(&self, mol: &Molecule) -> Result<f64, String> {\n        Ok(molecular_weight(mol))\n    }\n}\n",
+      "raw_sha256": "f59f9ead4c2d77ec47eb2dbf1606e4a17f9e9e01adfe3265e0d07a03a314af07"
+    },
+    {
+      "id": "descriptor-examples-example-009",
+      "source": "descriptor-examples",
+      "line": 89,
+      "language": "python",
+      "status": "unverified_example",
+      "escaped_table_block": true,
+      "code": "mol = chematic.from_smiles(\\\"CC(=O)Oc1ccccc1C(=O)O\\\")\nprint(mol.mw)  # 180.16\n",
+      "raw_sha256": "455555bb6da5d96068184ac477c0b4724aa87bd5ae417af98d303dc1fd633753"
+    },
+    {
+      "id": "descriptor-examples-example-010",
+      "source": "descriptor-examples",
+      "line": 98,
+      "language": "rust",
+      "status": "unverified_example",
+      "escaped_table_block": true,
+      "code": "use chematic_chem::descriptors::hbd_count;\n\npub struct Hbd;\nimpl Descriptor for Hbd {\n    fn name(&self) -> &'static str { \"HBD\" }\n    fn description(&self) -> &'static str { \"Число доноров H-связи.\" }\n    fn algorithm(&self) -> &'static str { \"Подсчёт N-H и O-H групп.\" }\n    fn compute(&self, mol: &Molecule) -> Result<f64, String> {\n        Ok(hbd_count(mol) as f64)\n    }\n}\n",
+      "raw_sha256": "1c83738c5e596bebdd678e37749d916beebfb22e001f1fd994c77a4462f8fae2"
+    },
+    {
+      "id": "descriptor-examples-example-011",
+      "source": "descriptor-examples",
+      "line": 99,
+      "language": "python",
+      "status": "unverified_example",
+      "escaped_table_block": true,
+      "code": "print(mol.hbd)  # 1 для аспирина\n",
+      "raw_sha256": "7485b64c9d3fcc1b6e149685bd01ed19623980ccb5899c45a3e7244376d273ca"
+    },
+    {
+      "id": "descriptor-examples-example-012",
+      "source": "descriptor-examples",
+      "line": 112,
+      "language": "rust",
+      "status": "unverified_example",
+      "escaped_table_block": true,
+      "code": "use chematic_chem::descriptors::wiener_index;\n\npub struct Wiener;\nimpl Descriptor for Wiener {\n    fn name(&self) -> &'static str { \"Wiener Index\" }\n    fn description(&self) -> &'static str { \"Сумма кратчайших расстояний между тяжёлыми атомами.\" }\n    fn algorithm(&self) -> &'static str { \"Σ D_ij / 2.\" }\n    fn compute(&self, mol: &Molecule) -> Result<f64, String> {\n        Ok(wiener_index(mol) as f64)\n    }\n}\n",
+      "raw_sha256": "0bdf97ebd15d0c9093268ac33d609632ada82aafeff9c3260ee6d6fc6c9f43ef"
+    },
+    {
+      "id": "descriptor-examples-example-013",
+      "source": "descriptor-examples",
+      "line": 113,
+      "language": "python",
+      "status": "unverified_example",
+      "escaped_table_block": true,
+      "code": "print(mol.wiener_index)\n",
+      "raw_sha256": "8b1f02b335867425c1c1b3312e966c268209beb0df994019b61cb878ca1e8164"
+    },
+    {
+      "id": "descriptor-examples-example-014",
+      "source": "descriptor-examples",
+      "line": 126,
+      "language": "rust",
+      "status": "unverified_example",
+      "escaped_table_block": true,
+      "code": "use chematic_3d::sasa;\nuse chematic_chem::Molecule;\n\npub struct Sasa;\nimpl Descriptor for Sasa {\n    fn name(&self) -> &'static str { \"SASA\" }\n    fn description(&self) -> &'static str { \"Площадь доступной растворителю поверхности.\" }\n    fn algorithm(&self) -> &'static str { \"3D-конформер → сферы vdW → пробная сфера.\" }\n    fn compute(&self, mol: &Molecule) -> Result<f64, String> {\n        // chematic_3d требует, чтобы молекула уже имела 3D-координаты.\n        // Генерация конформеров выходит за рамки трейта.\n        sasa(mol).map_err(|e| e.to_string())\n    }\n}\n",
+      "raw_sha256": "6346ba1e95534567bd42a24c66d62b554cf34b8a5471082384f1126f6580a9d2"
+    },
+    {
+      "id": "descriptor-examples-example-015",
+      "source": "descriptor-examples",
+      "line": 127,
+      "language": "python",
+      "status": "unverified_example",
+      "escaped_table_block": true,
+      "code": "mol = chematic.from_smiles(\\\"CC(=O)Oc1ccccc1C(=O)O\\\")\nmol.generate_3d()  # ETKDG\nprint(mol.sasa)\n",
+      "raw_sha256": "d1c7b3f7df8cc6d30e37e6cd23c94c34dcb90f0636c7d04c1ec96907f448bd26"
+    },
+    {
+      "id": "descriptor-examples-example-016",
+      "source": "descriptor-examples",
+      "line": 140,
+      "language": "rust",
+      "status": "unverified_example",
+      "escaped_table_block": true,
+      "code": "// Прямого крейта для HOMO/LUMO в чистом Rust пока нет.\n// Используйте `mopac-rs` (PyO3-обёртка) или вызывайте ORCA/Psi4 через subprocess.\n// Пример-заглушка:\npub struct HomoEnergy;\nimpl Descriptor for HomoEnergy {\n    fn name(&self) -> &'static str { \"HOMO Energy\" }\n    fn description(&self) -> &'static str { \"Энергия высшей занятой МО (требует КХ-расчёта).\" }\n    fn algorithm(&self) -> &'static str { \"MMFF94 → DFT/PM7 → E_HOMO.\" }\n    fn compute(&self, _mol: &Molecule) -> Result<f64, String> {\n        Err(\"Требуется внешний квантово-химический пакет\".into())\n    }\n}\n",
+      "raw_sha256": "aaafa3d2a841907984f0fe72c6cbf2a1e08da9d62ca09712d811b60b773a2b5a"
+    },
+    {
+      "id": "descriptor-examples-example-017",
+      "source": "descriptor-examples",
+      "line": 141,
+      "language": "python",
+      "status": "unverified_example",
+      "escaped_table_block": true,
+      "code": "from rdkit import Chem\nfrom rdkit.Chem import AllChem\nfrom pyscf import gto, scf\n\nmol = Chem.AddHs(Chem.MolFromSmiles(\\\"CCO\\\"))\nAllChem.EmbedMolecule(mol)\nAllChem.MMFFOptimizeMolecule(mol)\n\n# Конвертация в PySCF ...\nmf = scf.RHF(mol_pyscf).run()\nprint(mf.mo_energy[mf.mo_occ > 0][-1])  # HOMO\n",
+      "raw_sha256": "b2472ab0abbd86b1b48493781713c4047cc91dd2767ee052af2b8fd5f3b249bf"
+    },
+    {
+      "id": "descriptor-examples-example-018",
+      "source": "descriptor-examples",
+      "line": 154,
+      "language": "rust",
+      "status": "unverified_example",
+      "escaped_table_block": true,
+      "code": "use chematic_chem::descriptors::xlogp3;\n\npub struct XLogP3;\nimpl Descriptor for XLogP3 {\n    fn name(&self) -> &'static str { \"XLogP3\" }\n    fn description(&self) -> &'static str { \"Липофильность (октанол/вода).\" }\n    fn algorithm(&self) -> &'static str { \"Аддитивная схема с поправками.\" }\n    fn compute(&self, mol: &Molecule) -> Result<f64, String> {\n        Ok(xlogp3(mol))\n    }\n}\n",
+      "raw_sha256": "7eab86fb9122138e2c31ced8c204c6100aa868fbd0bc95f8f3305d31a4e5087c"
+    },
+    {
+      "id": "descriptor-examples-example-019",
+      "source": "descriptor-examples",
+      "line": 155,
+      "language": "python",
+      "status": "unverified_example",
+      "escaped_table_block": true,
+      "code": "print(mol.xlogp3)\n",
+      "raw_sha256": "1d1a74c1a90f123bbaa75f6c7c2dd6ccc0a8a6bd43a52904de520ce8b19fd656"
+    },
+    {
+      "id": "descriptor-examples-example-020",
+      "source": "descriptor-examples",
+      "line": 164,
+      "language": "rust",
+      "status": "unverified_example",
+      "escaped_table_block": true,
+      "code": "use chematic_chem::descriptors::tpsa;\n\npub struct Tpsa;\nimpl Descriptor for Tpsa {\n    fn name(&self) -> &'static str { \"TPSA\" }\n    fn description(&self) -> &'static str { \"Топологическая полярная площадь.\" }\n    fn algorithm(&self) -> &'static str { \"Σ табличных вкладов полярных атомов.\" }\n    fn compute(&self, mol: &Molecule) -> Result<f64, String> {\n        Ok(tpsa(mol))\n    }\n}\n",
+      "raw_sha256": "04841d2c115f7b761200ffc30c2fd0216f74642aec7ab7f7c9dcc880272be0a4"
+    },
+    {
+      "id": "descriptor-examples-example-021",
+      "source": "descriptor-examples",
+      "line": 165,
+      "language": "python",
+      "status": "unverified_example",
+      "escaped_table_block": true,
+      "code": "print(mol.tpsa)\n",
+      "raw_sha256": "3b10b40848b6a13bb57c8de906609426d35eb5f737cfbf254e52e7cb3e67c9da"
+    },
+    {
+      "id": "descriptor-examples-example-022",
+      "source": "descriptor-examples",
+      "line": 178,
+      "language": "rust",
+      "status": "unverified_example",
+      "escaped_table_block": true,
+      "code": "use pubchem::{Compound, CompoundProperty};\n\npub struct MeltingPoint;\nimpl MeltingPoint {\n    pub fn fetch(cid: u64) -> Result<f64, String> {\n        let compound = Compound::new(cid).map_err(|e| e.to_string())?;\n        let props = compound.properties(&[CompoundProperty::MeltingPoint])\n            .map_err(|e| e.to_string())?;\n        // Парсинг строки вида \\\"135-136 °C\\\" ...\n        props.melting_point.parse::<f64>().map_err(|e| e.to_string())\n    }\n}\n",
+      "raw_sha256": "f7116209f80c4fc6426d3e5767453961b899973d29d720772af411c4201a8aa6"
+    },
+    {
+      "id": "descriptor-examples-example-023",
+      "source": "descriptor-examples",
+      "line": 179,
+      "language": "python",
+      "status": "unverified_example",
+      "escaped_table_block": true,
+      "code": "import pubchempy as pcp\nc = pcp.Compound.from_cid(2244)  # аспирин\nprint(c.melting_point)  # '135-136 °C'\n",
+      "raw_sha256": "e0703e53e8278d08579d8d1d8e97e49c7892a2082be512627f03f19f937be56c"
+    },
+    {
+      "id": "descriptor-examples-example-024",
+      "source": "descriptor-examples",
+      "line": 192,
+      "language": "rust",
+      "status": "unverified_example",
+      "escaped_table_block": true,
+      "code": "// Прямого крейта нет; используйте HTTP-клиент (reqwest) + парсер (scraper).\npub struct UvLambdaMax;\nimpl UvLambdaMax {\n    pub async fn fetch_from_nist(name: &str) -> Result<f64, String> {\n        // GET https://webbook.nist.gov/cgi/cbook.cgi?Name=...&Units=SI\n        // Парсинг HTML ...\n        Err(\"Требуется парсинг HTML\".into())\n    }\n}\n",
+      "raw_sha256": "ab82baa0249f200a169c2e234086f63823681a7ff9f55c5af97acb1cac430d4c"
+    },
+    {
+      "id": "descriptor-examples-example-025",
+      "source": "descriptor-examples",
+      "line": 193,
+      "language": "python",
+      "status": "unverified_example",
+      "escaped_table_block": true,
+      "code": "# Предсказание через xTB (полуэмпирика) или ORCA\n# Пример с использованием `pyscf` и TD-DFT:\nfrom pyscf import tdscf\ntd = tdscf.TDDFT(mf)\ntd.nstates = 5\ntd.kernel()\nprint(td.e)  # энергии возбуждений → λ = 1240 / E (нм)\n",
+      "raw_sha256": "6e727921bae92cd7b993f951e7cb5fd1ef766ab1dde3a7dd14bb3918eca8f86d"
+    },
+    {
+      "id": "descriptor-examples-example-026",
+      "source": "descriptor-examples",
+      "line": 206,
+      "language": "rust",
+      "status": "unverified_example",
+      "escaped_table_block": true,
+      "code": "use chematic_smarts::named_pattern;\nuse chematic_chem::Molecule;\n\npub struct FunctionalGroup { pub pattern_name: &'static str }\nimpl FunctionalGroup {\n    pub fn count(&self, mol: &Molecule) -> Result<usize, String> {\n        let pattern = named_pattern(self.pattern_name)\n            .ok_or(format!(\\\"Unknown pattern: {}\\\", self.pattern_name))?;\n        Ok(pattern.find_matches(mol).len())\n    }\n}\n",
+      "raw_sha256": "550c8843ef374bf442d5473bd1227198e9364337edf4e97bfbe151f1cc23273b"
+    },
+    {
+      "id": "descriptor-examples-example-027",
+      "source": "descriptor-examples",
+      "line": 207,
+      "language": "python",
+      "status": "unverified_example",
+      "escaped_table_block": true,
+      "code": "print(mol.functional_groups)  # {'carboxylic_acid': 1, 'ester': 1, ...}\n",
+      "raw_sha256": "f2502c676dbe8061b98a84ac835133efe7d7eac0c214016a7e63447912abf4f0"
+    },
+    {
+      "id": "descriptor-examples-example-028",
+      "source": "descriptor-examples",
+      "line": 220,
+      "language": "rust",
+      "status": "unverified_example",
+      "escaped_table_block": true,
+      "code": "use chematic_chem::brics::brics_fragments;\n\npub struct BricsFragments;\nimpl Descriptor for BricsFragments {\n    fn name(&self) -> &'static str { \"BRICS Fragments\" }\n    fn description(&self) -> &'static str { \"Ретросинтетические фрагменты по BRICS.\" }\n    fn algorithm(&self) -> &'static str { \"SMARTS-правила → разрыв связей → фрагменты.\" }\n    fn compute(&self, mol: &Molecule) -> Result<f64, String> {\n        let frags = brics_fragments(mol);\n        Ok(frags.len() as f64) // для примера возвращаем число фрагментов\n    }\n}\n",
+      "raw_sha256": "a1592a3fc6f08e31d8825c48ae1588f2a3a4ba7cebb5922eecfdd24ca2533770"
+    },
+    {
+      "id": "descriptor-examples-example-029",
+      "source": "descriptor-examples",
+      "line": 221,
+      "language": "python",
+      "status": "unverified_example",
+      "escaped_table_block": true,
+      "code": "print(mol.brics_fragments)  # список SMILES фрагментов\n",
+      "raw_sha256": "d1e8a2180c9a20304af4c69def833bfc9c7f7043cf8573b397ef9c7f78422ecc"
+    },
+    {
+      "id": "descriptor-examples-example-030",
+      "source": "descriptor-examples",
+      "line": 234,
+      "language": "rust",
+      "status": "unverified_example",
+      "escaped_table_block": true,
+      "code": "// SMIRKS обычно задаётся вручную или генерируется из реакции.\npub struct Smirks { pub value: String }\nimpl Descriptor for Smirks {\n    fn name(&self) -> &'static str { \"SMIRKS\" }\n    fn description(&self) -> &'static str { \"Строковое представление трансформации.\" }\n    fn algorithm(&self) -> &'static str { \"Реагенты>>Продукты с map-номерами.\" }\n    fn compute(&self, _mol: &Molecule) -> Result<f64, String> {\n        Err(format!(\\\"SMIRKS = {}\\\", self.value))\n    }\n}\n",
+      "raw_sha256": "ff11b64b2cf9d68e08a9b455d4c0c29e4446a5f4513dc4829ae928f2df6ee175"
+    },
+    {
+      "id": "descriptor-examples-example-031",
+      "source": "descriptor-examples",
+      "line": 235,
+      "language": "python",
+      "status": "unverified_example",
+      "escaped_table_block": true,
+      "code": "from rdkit import Chem\nrxn = Chem.AllChem.ReactionFromSmarts('[C:1][OH:2]>>[C:1][O:2]C')\nprint(rxn)\n",
+      "raw_sha256": "d8b0c6423ef8a8398974d05bb428067c989fd6f2ac2092dc39ac2189401c1396"
+    },
+    {
+      "id": "descriptor-examples-example-032",
+      "source": "descriptor-examples",
+      "line": 248,
+      "language": "rust",
+      "status": "unverified_example",
+      "escaped_table_block": true,
+      "code": "// Прямого крейта нет; данные из специализированных баз (например, CatApp, Open Catalyst).\npub struct Tof;\nimpl Tof {\n    pub fn from_literature(catalyst: &str, reaction: &str) -> Result<f64, String> {\n        // Запрос к базе или парсинг статьи.\n        Err(\"Требуются экспериментальные данные\".into())\n    }\n}\n",
+      "raw_sha256": "fb1b28857f7c40c36f50a92ee9456c8a2cc1647cedc23d4e37acb6b83f132445"
+    },
+    {
+      "id": "descriptor-examples-example-033",
+      "source": "descriptor-examples",
+      "line": 249,
+      "language": "python",
+      "status": "unverified_example",
+      "escaped_table_block": true,
+      "code": "# Пример: извлечение из Supplementary Information статьи.\n# Обычно вручную или через API CatApp.\n",
+      "raw_sha256": "e714a4a13f131331fc5832c296750ffcb52586b0bf187fa8bac6921f02fea478"
+    },
+    {
+      "id": "descriptor-examples-example-034",
+      "source": "descriptor-examples",
+      "line": 262,
+      "language": "rust",
+      "status": "unverified_example",
+      "escaped_table_block": true,
+      "code": "use pubchem::{Compound, CompoundProperty};\n\npub struct AqueousSolubility;\nimpl AqueousSolubility {\n    pub fn fetch(cid: u64) -> Result<f64, String> {\n        let compound = Compound::new(cid).map_err(|e| e.to_string())?;\n        let props = compound.properties(&[CompoundProperty::Solubility])\n            .map_err(|e| e.to_string())?;\n        props.solubility.parse::<f64>().map_err(|e| e.to_string())\n    }\n}\n",
+      "raw_sha256": "d6d0f45b513aa8df2950bdcf7e2471419365793a71db2708fa279973099e387a"
+    },
+    {
+      "id": "descriptor-examples-example-035",
+      "source": "descriptor-examples",
+      "line": 263,
+      "language": "python",
+      "status": "unverified_example",
+      "escaped_table_block": true,
+      "code": "print(pcp.Compound.from_cid(2244).solubility)\n",
+      "raw_sha256": "335dc8ccc859b1732628c7172a70c8a3191a067779974ea7cabd0b6146e2eff1"
+    },
+    {
+      "id": "descriptor-examples-example-036",
+      "source": "descriptor-examples",
+      "line": 276,
+      "language": "rust",
+      "status": "unverified_example",
+      "escaped_table_block": true,
+      "code": "pub struct DipoleMoment;\nimpl Descriptor for DipoleMoment {\n    fn name(&self) -> &'static str { \"Dipole Moment\" }\n    fn description(&self) -> &'static str { \"Векторный дипольный момент.\" }\n    fn algorithm(&self) -> &'static str { \"DFT/MP2 → диполь.\" }\n    fn compute(&self, _mol: &Molecule) -> Result<f64, String> {\n        Err(\"Требуется КХ-пакет\".into())\n    }\n}\n",
+      "raw_sha256": "1b00a668865bd37339ce5f3352aba3d41eeda84c51c75aa75dcb9b597affb028"
+    },
+    {
+      "id": "descriptor-examples-example-037",
+      "source": "descriptor-examples",
+      "line": 277,
+      "language": "python",
+      "status": "unverified_example",
+      "escaped_table_block": true,
+      "code": "mf = scf.RHF(mol_pyscf).run()\nprint(mf.dip_moment())\n",
+      "raw_sha256": "a371f38c05e74155109bcd340ade0b1ee6d4cbe6deb63e40bd46d8b118c71094"
+    },
+    {
+      "id": "descriptor-examples-example-038",
+      "source": "descriptor-examples",
+      "line": 290,
+      "language": "rust",
+      "status": "unverified_example",
+      "escaped_table_block": true,
+      "code": "use rdkit_cxx::pharmacophore;\n\npub struct PharmacophoreFeatures;\nimpl PharmacophoreFeatures {\n    pub fn extract(mol: &rdkit_cxx::ROMol) -> Vec<String> {\n        pharmacophore::get_features(mol).unwrap_or_default()\n    }\n}\n",
+      "raw_sha256": "aef0ae03c14499df3c9ff3fbd727a3d486976b0aac19323d19bba64ee69f503d"
+    },
+    {
+      "id": "descriptor-examples-example-039",
+      "source": "descriptor-examples",
+      "line": 291,
+      "language": "python",
+      "status": "unverified_example",
+      "escaped_table_block": true,
+      "code": "from rdkit.Chem import Pharmacophore\nfeats = Pharmacophore.GenFeatures(mol)\nprint([f.GetType() for f in feats])\n",
+      "raw_sha256": "469e00eb1bb596296164cecb332c5c191af102c2706bd8b1c1ac90b57493f481"
+    },
+    {
+      "id": "descriptor-examples-example-040",
+      "source": "descriptor-examples",
+      "line": 300,
+      "language": "rust",
+      "status": "unverified_example",
+      "escaped_table_block": true,
+      "code": "use nexcore_compound_registry::chembl::ChemblClient;\n\npub struct Ic50;\nimpl Ic50 {\n    pub async fn fetch(chembl_id: &str) -> Result<f64, String> {\n        let client = ChemblClient::new();\n        let activities = client.get_activities(chembl_id).await.map_err(|e| e.to_string())?;\n        activities.iter()\n            .find_map(|a| a.standard_value)\n            .ok_or(\\\"IC50 not found\\\".into())\n    }\n}\n",
+      "raw_sha256": "5364a7c179beea194300ef75549ea1a350fc737316e97b2509fc374419cb756c"
+    },
+    {
+      "id": "descriptor-examples-example-041",
+      "source": "descriptor-examples",
+      "line": 301,
+      "language": "python",
+      "status": "unverified_example",
+      "escaped_table_block": true,
+      "code": "from chembl_webresource_client.new_client import new_client\nact = new_client.activity.filter(molecule_chembl_id=\\\"CHEMBL25\\\", standard_type=\\\"IC50\\\")\nprint(act[0][\\\"standard_value\\\"])\n",
+      "raw_sha256": "c045b6252edfa2e3c15cfdff8b60ad59e9bbe92cbf1576df64456d7f999df22e"
+    },
+    {
+      "id": "descriptor-examples-example-042",
+      "source": "descriptor-examples",
+      "line": 309,
+      "language": "rust",
+      "status": "unverified_example",
+      "escaped_table_block": false,
+      "code": "// src/lib.rs\nuse pyo3::prelude::*;\nuse chematic_chem::{Molecule, descriptors::molecular_weight};\n\n#[pyfunction]\nfn mol_weight(smiles: &str) -> PyResult<f64> {\n    let mol = Molecule::from_smiles(smiles)\n        .map_err(|e| PyErr::new::<pyo3::exceptions::PyValueError, _>(e.to_string()))?;\n    Ok(molecular_weight(&mol))\n}\n\n#[pymodule]\nfn descriptors(_py: Python, m: &PyModule) -> PyResult<()> {\n    m.add_function(wrap_pyfunction!(mol_weight, m)?)?;\n    Ok(())\n}\n",
+      "raw_sha256": "5a3f8d23556fae86e53723ddbe3762fc0f4a6f3ebe48ca75b42b06e7b8c524ec"
+    },
+    {
+      "id": "descriptor-examples-example-043",
+      "source": "descriptor-examples",
+      "line": 330,
+      "language": "python",
+      "status": "unverified_example",
+      "escaped_table_block": false,
+      "code": "import descriptors\nprint(descriptors.mol_weight(\"CC(=O)Oc1ccccc1C(=O)O\"))  # 180.16\n",
+      "raw_sha256": "49addae563b986bb26d4de3329ac2b3fc83a963278e40d401b45fafcc6e20ee2"
+    },
+    {
+      "id": "descriptor-families-example-001",
+      "source": "descriptor-families",
+      "line": 7,
+      "language": "rust",
+      "status": "unverified_example",
+      "escaped_table_block": false,
+      "code": "// src/descriptor.rs\nuse chematic_chem::Molecule;\n\n/// Значение, которое может вернуть дескриптор.\npub enum DescriptorValue {\n    Number(f64),\n    Integer(i64),\n    Text(String),\n    Vector(Vec<f64>),\n    None,\n}\n\npub trait Descriptor {\n    fn name(&self) -> &'static str;\n    fn description(&self) -> &'static str;\n    fn algorithm(&self) -> &'static str;\n    /// Условия и граничные условия использования.\n    fn constraints(&self) -> &'static str { \"\" }\n    fn compute(&self, mol: &Molecule) -> Result<DescriptorValue, String>;\n}\n",
+      "raw_sha256": "040abda359dcc0dddc193dea64ce680e3e6edaccbe09e504cbc76cb773d2e816"
+    },
+    {
+      "id": "descriptor-families-example-002",
+      "source": "descriptor-families",
+      "line": 56,
+      "language": "rust",
+      "status": "unverified_example",
+      "escaped_table_block": false,
+      "code": "use chematic_chem::descriptors::*;\n\npub struct RingCountVariant {\n    pub kind: RingKind,\n}\n\n#[derive(Clone, Copy)]\npub enum RingKind {\n    Total,\n    Aromatic,\n    Aliphatic,\n    Saturated,\n    AliphaticCarbocycles,\n    AliphaticHeterocycles,\n    AromaticCarbocycles,\n    AromaticHeterocycles,\n    SaturatedCarbocycles,\n    SaturatedHeterocycles,\n    Heterocycles,\n}\n\nimpl Descriptor for RingCountVariant {\n    fn name(&self) -> &'static str {\n        match self.kind {\n            RingKind::Total => \"Ring Count (total SSSR)\",\n            RingKind::Aromatic => \"Aromatic Ring Count\",\n            RingKind::Aliphatic => \"Aliphatic Ring Count\",\n            RingKind::Saturated => \"Saturated Ring Count\",\n            RingKind::AliphaticCarbocycles => \"Aliphatic Carbocycle Count\",\n            RingKind::AliphaticHeterocycles => \"Aliphatic Heterocycle Count\",\n            RingKind::AromaticCarbocycles => \"Aromatic Carbocycle Count\",\n            RingKind::AromaticHeterocycles => \"Aromatic Heterocycle Count\",\n            RingKind::SaturatedCarbocycles => \"Saturated Carbocycle Count\",\n            RingKind::SaturatedHeterocycles => \"Saturated Heterocycle Count\",\n            RingKind::Heterocycles => \"Heterocycle Count\",\n        }\n    }\n\n    fn description(&self) -> &'static str {\n        match self.kind {\n            RingKind::Total => \"Число независимых циклов (SSSR).\",\n            RingKind::Aromatic => \"Число ароматических циклов.\",\n            RingKind::Aliphatic => \"Число неароматических циклов.\",\n            RingKind::Saturated => \"Число полностью насыщенных циклов.\",\n            RingKind::AliphaticCarbocycles => \"Алифатические карбоциклы (только C).\",\n            RingKind::AliphaticHeterocycles => \"Алифатические гетероциклы (содержат гетероатом).\",\n            RingKind::AromaticCarbocycles => \"Ароматические карбоциклы.\",\n            RingKind::AromaticHeterocycles => \"Ароматические гетероциклы.\",\n            RingKind::SaturatedCarbocycles => \"Насыщенные карбоциклы.\",\n            RingKind::SaturatedHeterocycles => \"Насыщенные гетероциклы.\",\n            RingKind::Heterocycles => \"Любые циклы, содержащие хотя бы один гетероатом.\",\n        }\n    }\n\n    fn algorithm(&self) -> &'static str {\n        \"Поиск SSSR (Smallest Set of Smallest Rings) → фильтрация по типу атомов и ароматичности.\"\n    }\n\n    fn compute(&self, mol: &Molecule) -> Result<DescriptorValue, String> {\n        let n = match self.kind {\n            RingKind::Total => ring_count(mol),\n            RingKind::Aromatic => aromatic_ring_count(mol),\n            RingKind::Aliphatic => ring_count(mol) - aromatic_ring_count(mol),\n            RingKind::Saturated => num_saturated_rings(mol), // при наличии\n            RingKind::AliphaticCarbocycles => num_aliphatic_carbocycles(mol),\n            RingKind::AliphaticHeterocycles => num_aliphatic_heterocycles(mol),\n            RingKind::AromaticCarbocycles => num_aromatic_carbocycles(mol),\n            RingKind::AromaticHeterocycles => num_aromatic_heterocycles(mol),\n            RingKind::SaturatedCarbocycles => num_saturated_carbocycles(mol),\n            RingKind::SaturatedHeterocycles => num_saturated_heterocycles(mol),\n            RingKind::Heterocycles => num_heterocycles(mol),\n        };\n        Ok(DescriptorValue::Integer(n as i64))\n    }\n}\n",
+      "raw_sha256": "c41fe2c1f91d41b9f0566171357716c4d012bcc6a22e96991ea7b57a403d3cdb"
+    },
+    {
+      "id": "descriptor-families-example-003",
+      "source": "descriptor-families",
+      "line": 136,
+      "language": "rust",
+      "status": "unverified_example",
+      "escaped_table_block": false,
+      "code": "#[pyfunction]\nfn ring_count_variant(smiles: &str, kind: &str) -> PyResult<i64> {\n    let mol = chematic_chem::Molecule::from_smiles(smiles)\n        .map_err(|e| PyErr::new::<pyo3::exceptions::PyValueError, _>(e.to_string()))?;\n    let kind = match kind {\n        \"total\" => RingKind::Total,\n        \"aromatic\" => RingKind::Aromatic,\n        // ... остальные варианты\n        _ => return Err(PyErr::new::<pyo3::exceptions::PyValueError, _>(\"unknown kind\")),\n    };\n    let d = RingCountVariant { kind };\n    match d.compute(&mol) {\n        Ok(DescriptorValue::Integer(n)) => Ok(n),\n        _ => Err(PyErr::new::<pyo3::exceptions::PyValueError, _>(\"computation failed\")),\n    }\n}\n",
+      "raw_sha256": "9b48539f90fe4abef2a5bad3f788a72cf962e5f0122316d8a28f6f5d58ebd91a"
+    },
+    {
+      "id": "descriptor-families-example-004",
+      "source": "descriptor-families",
+      "line": 157,
+      "language": "python",
+      "status": "unverified_example",
+      "escaped_table_block": false,
+      "code": "import descriptors\nprint(descriptors.ring_count_variant(\"c1ccccc1\", \"aromatic\"))  # 1\nprint(descriptors.ring_count_variant(\"C1CCCCC1\", \"saturated\")) # 1\n",
+      "raw_sha256": "5e9629ee9da2dee313ee63b50f306f6a4b6c772519d75f7721f5a18a45bd2935"
+    },
+    {
+      "id": "descriptor-families-example-005",
+      "source": "descriptor-families",
+      "line": 180,
+      "language": "rust",
+      "status": "unverified_example",
+      "escaped_table_block": false,
+      "code": "pub struct TopologicalIndex {\n    pub variant: TopoKind,\n}\n\n#[derive(Clone, Copy)]\npub enum TopoKind {\n    Chi(u8, bool),       // порядок, valence-флаг\n    Kappa(u8),           // 1, 2, 3\n    BalabanJ,\n    BertzCT,\n    AvgIpc,\n    Wiener,\n    Zagreb,\n    Petitjean,\n    GraphDiameter,\n    GraphRadius,\n    EccentricConnectivity,\n    Hosoya,\n    SchultzMTI,\n    GutmanMTI,\n    Gravitational,\n    Autocorr2D(u8),\n    Autocorr3D(u8),\n}\n\nimpl Descriptor for TopologicalIndex {\n    fn name(&self) -> &'static str { /* ... */ }\n    fn description(&self) -> &'static str { /* ... */ }\n    fn algorithm(&self) -> &'static str {\n        match self.variant {\n            TopoKind::Chi(_, _) => \"Сумма по путям/кластерам с весами 1/√(d_i d_j).\",\n            TopoKind::BalabanJ => \"J = (q/(μ+1)) Σ_{связи} 1/√(D_i D_j), где D_i — сумма расстояний.\",\n            TopoKind::BertzCT => \"Сумма сложности связывания и распределения гетероатомов.\",\n            TopoKind::Wiener => \"W = ½ Σ_{i,j} D_ij.\",\n            TopoKind::Zagreb => \"M1 = Σ d_i², M2 = Σ_{связи} d_i d_j.\",\n            // ...\n            _ => \"См. литературу по соответствующему индексу.\",\n        }\n    }\n    fn compute(&self, mol: &Molecule) -> Result<DescriptorValue, String> {\n        let v = match self.variant {\n            TopoKind::Chi(order, valence) => chi_index(mol, order, valence),\n            TopoKind::Kappa(k) => kappa_shape(mol, k),\n            TopoKind::BalabanJ => balaban_j(mol),\n            TopoKind::BertzCT => bertz_ct(mol),\n            TopoKind::AvgIpc => avg_ipc(mol),\n            TopoKind::Wiener => wiener_index(mol),\n            TopoKind::Zagreb => zagreb_index(mol),\n            TopoKind::Petitjean => petitjean_index(mol),\n            TopoKind::GraphDiameter => graph_diameter(mol) as f64,\n            TopoKind::GraphRadius => graph_radius(mol) as f64,\n            TopoKind::EccentricConnectivity => eccentric_connectivity_index(mol),\n            TopoKind::Hosoya => hosoya_index(mol),\n            TopoKind::SchultzMTI => schultz_mti(mol),\n            TopoKind::GutmanMTI => gutman_mti(mol),\n            TopoKind::Gravitational => gravitational_index(mol),\n            TopoKind::Autocorr2D(lag) => autocorr_2d(mol, lag),\n            TopoKind::Autocorr3D(lag) => autocorr_3d(mol, lag),\n        };\n        Ok(DescriptorValue::Number(v))\n    }\n}\n",
+      "raw_sha256": "50c9e299498a67dedfe7992c06096e10a27817b366bc3585c7082d11f7db3c52"
+    },
+    {
+      "id": "descriptor-families-example-006",
+      "source": "descriptor-families",
+      "line": 247,
+      "language": "rust",
+      "status": "unverified_example",
+      "escaped_table_block": false,
+      "code": "#[pyfunction]\nfn topological_index(smiles: &str, variant: &str, order: Option<u8>) -> PyResult<f64> {\n    // парсинг variant в TopoKind и вызов compute\n    // ...\n}\n",
+      "raw_sha256": "36ced169d587dc0ab4a86fcc7b6136afa659a54179a7b2826811455ae10d9c1f"
+    },
+    {
+      "id": "descriptor-families-example-007",
+      "source": "descriptor-families",
+      "line": 257,
+      "language": "python",
+      "status": "unverified_example",
+      "escaped_table_block": false,
+      "code": "print(descriptors.topological_index(\"c1ccccc1\", \"balaban_j\"))\nprint(descriptors.topological_index(\"CC(C)C\", \"chi\", order=3))\n",
+      "raw_sha256": "7bbd77493c065c21ad3155e76c03917b23ff66d03042c8cef846bc937f2b1510"
+    },
+    {
+      "id": "descriptor-families-example-008",
+      "source": "descriptor-families",
+      "line": 279,
+      "language": "rust",
+      "status": "unverified_example",
+      "escaped_table_block": false,
+      "code": "pub struct WhimDescriptors;\n\nimpl Descriptor for WhimDescriptors {\n    fn name(&self) -> &'static str { \"WHIM (all 114 components)\" }\n    fn description(&self) -> &'static str { \"Взвешенные по инерции молекулярные индексы (Todeschini).\" }\n    fn algorithm(&self) -> &'static str { \"3D-конформер → главные оси инерции → взвешивание атомных свойств → 114 компонент.\" }\n    fn constraints(&self) -> &'static str { \"Требуется 3D-конформер (ETKDG + MMFF94). Результат зависит от выбранного конформера.\" }\n\n    fn compute(&self, mol: &Molecule) -> Result<DescriptorValue, String> {\n        let values = whim_descriptors(mol).map_err(|e| e.to_string())?;\n        Ok(DescriptorValue::Vector(values))\n    }\n}\n",
+      "raw_sha256": "7d047f8889c3bc189bf7d9d651f3215196c817239299c4b93cc5fb396f1a3837"
+    },
+    {
+      "id": "descriptor-families-example-009",
+      "source": "descriptor-families",
+      "line": 297,
+      "language": "rust",
+      "status": "unverified_example",
+      "escaped_table_block": false,
+      "code": "#[pyfunction]\nfn whim(smiles: &str) -> PyResult<Vec<f64>> {\n    let mol = generate_3d(smiles)?;\n    match WhimDescriptors.compute(&mol) {\n        Ok(DescriptorValue::Vector(v)) => Ok(v),\n        _ => Err(PyErr::new::<pyo3::exceptions::PyRuntimeError, _>(\"WHIM failed\")),\n    }\n}\n",
+      "raw_sha256": "b8712ac916d0145df07dac7d856979fc5b3e09cfa7df60e5fad70731dffd82f4"
+    },
+    {
+      "id": "descriptor-families-example-010",
+      "source": "descriptor-families",
+      "line": 324,
+      "language": "rust",
+      "status": "unverified_example",
+      "escaped_table_block": false,
+      "code": "pub struct IrBand {\n    pub group: &'static str, // \"C=O\", \"O-H\", ...\n}\n\nimpl Descriptor for IrBand {\n    fn name(&self) -> &'static str { \"IR characteristic wavenumber\" }\n    fn description(&self) -> &'static str { \"Положение полосы поглощения характеристической группы.\" }\n    fn algorithm(&self) -> &'static str {\n        \"Нормальные моды колебаний (DFT) → отбор полос с высокой интенсивностью → сопоставление с табличными диапазонами.\"\n    }\n    fn constraints(&self) -> &'static str {\n        \"Экспериментальные значения зависят от агрегатного состояния и водородных связей; предсказанные — от метода DFT.\"\n    }\n    fn compute(&self, _mol: &Molecule) -> Result<DescriptorValue, String> {\n        // Требуется внешний КХ-расчёт (ORCA, Gaussian) или спектральная база.\n        Err(\"Требуется внешний КХ-расчёт или база спектров\".into())\n    }\n}\n",
+      "raw_sha256": "daa516849f18b1d042f2b8ee6853b5ccdcac56b90c4ac198ed634d2b8538051d"
+    },
+    {
+      "id": "descriptor-families-example-011",
+      "source": "descriptor-families",
+      "line": 357,
+      "language": "rust",
+      "status": "unverified_example",
+      "escaped_table_block": false,
+      "code": "// PubChem через крейт `pubchem`\nuse pubchem::{Compound, CompoundProperty};\n\npub struct PubChemField { pub field: CompoundProperty }\n\nimpl PubChemField {\n    pub fn fetch(&self, cid: u64) -> Result<String, String> {\n        let compound = Compound::new(cid).map_err(|e| e.to_string())?;\n        let props = compound.properties(&[self.field]).map_err(|e| e.to_string())?;\n        Ok(props.to_string()) // в реальности — извлечение конкретного поля\n    }\n}\n",
+      "raw_sha256": "998d2d7eaaf186936b6ceaf60716e89f01b03fefb6088f095040563176fb798f"
+    },
+    {
+      "id": "descriptor-families-example-012",
+      "source": "descriptor-families",
+      "line": 372,
+      "language": "rust",
+      "status": "unverified_example",
+      "escaped_table_block": false,
+      "code": "// ChEMBL через `nexcore_compound_registry` или прямой HTTP\nuse reqwest::Client;\n\npub async fn fetch_chembl_activities(chembl_id: &str) -> Result<Vec<serde_json::Value>, String> {\n    let url = format!(\"https://www.ebi.ac.uk/chembl/api/data/activity.json?molecule_chembl_id={}\", chembl_id);\n    let resp: serde_json::Value = Client::new().get(&url).send().await\n        .map_err(|e| e.to_string())?\n        .json().await.map_err(|e| e.to_string())?;\n    Ok(resp[\"activities\"].as_array().cloned().unwrap_or_default())\n}\n",
+      "raw_sha256": "c0a6734e98235f40fdd09da2b59ad226cb4f100948bc28b1a2d1c3c348ab1146"
+    },
+    {
+      "id": "technical-srd-example-001",
+      "source": "technical-srd",
+      "line": 143,
+      "language": "rust",
+      "status": "unverified_example",
+      "escaped_table_block": false,
+      "code": "pub trait Descriptor {\n    fn id(&self) -> &'static str;\n    fn supports(&self, mol: &Molecule) -> bool;\n    fn compute(&self, mol: &Molecule) -> Result<DescriptorValue, ChemError>;\n}\n\npub trait FormatCodec {\n    fn format(&self) -> Format;\n    fn read(&self, input: &mut dyn Read) -> Result<Vec<Molecule>, ChemError>;\n    fn write(&self, mols: &[Molecule], out: &mut dyn Write) -> Result<(), ChemError>;\n}\n\npub trait SpectrumPredictor {\n    fn spectrum_type(&self) -> SpectrumType;\n    fn predict(&self, mol: &Molecule, opts: &SpectrumOptions) -> Result<Spectrum, ChemError>;\n}\n",
+      "raw_sha256": "3eeba828a844a70d72c1acf4bcd22ce636f8c5dc76611ab020bb7c443bbb3d55"
+    },
+    {
+      "id": "technical-srd-example-002",
+      "source": "technical-srd",
+      "line": 295,
+      "language": "json",
+      "status": "unverified_example",
+      "escaped_table_block": false,
+      "code": "  {\n    \"schema\": \"comp-chem.pkg.v1\",\n    \"created\": \"ISO8601\",\n    \"engine\": {\"name\":\"comp-chem\",\"version\":\"x.y.z\"},\n    \"structures\": [\"structure.sdf\"],\n    \"coordinates\": [\"coords.pdb\"],\n    \"results\": [\"results/descriptors.json\"],\n    \"provenance\": {\"source\":\"PubChem\",\"params\":{},\"seed\":42}\n  }\n  ",
+      "raw_sha256": "64928c7e9d68f7c226653dcbf2fa48ba1af274b088a1ccdadc28222a04555ba2"
+    },
+    {
+      "id": "technical-srd-example-003",
+      "source": "technical-srd",
+      "line": 376,
+      "language": "python",
+      "status": "unverified_example",
+      "escaped_table_block": false,
+      "code": "  import comp_chem as cc\n  mol = cc.Molecule.from_smiles(\"CC(=O)Oc1ccccc1C(=O)O\")\n  res = cc.descriptors.compute(mol, [\"MolWt\", \"LogP\"])\n  cc.convert.convert(\"in.sdf\", \"out.pdb\", generate_3d=True)\n  spec = cc.spectra.predict_ir(mol)\n  ",
+      "raw_sha256": "1d1dfcb3a85b4beca8e223090dbee2175c8560e42ac0ca8489201695e536f14c"
+    }
+  ],
+  "policy": "Imported examples are unverified proposals. No source code or commands are executed by import. Requirements become validated only through registered, reproducible checks."
+}

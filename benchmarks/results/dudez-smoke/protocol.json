@@ -1,0 +1,37 @@
+{
+  "config": {
+    "seed": 42,
+    "ph": 7.4,
+    "threshold": 2.5,
+    "box_size": 20.0,
+    "steps": 4000,
+    "restarts": 10,
+    "candidates": 1,
+    "canonical_tautomer": true,
+    "timeout": 90.0
+  },
+  "engine_sha256": "b367345ef62a9db4f723504ed50a1a0aeff9f74a35f0280f2c2773f8107f6b5e",
+  "versions": {
+    "python": "3.12.10",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "rdkit": "2026.9.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "posebusters": "0.6.5",
+    "pdbfixer": "1.12.0",
+    "openmm": "8.6.1",
+    "pandas": "3.1.0"
+  },
+  "integration_sources": {
+    "benchmarks\\datasets.py": "cbfc37c0688a7ef8b60088f7b5551f84f56e4c1eeb7e612820ee15d3f9592bc7",
+    "benchmarks\\metrics.py": "c4882d3e4cd5f35bb305e30bccc15f89dcf8e9ea561801d089848e0016407334",
+    "benchmarks\\preparation.py": "bb4470f496ba418ec1aefc4a1010cad8de1b40bc049c604763f347213b0dd503",
+    "benchmarks\\runner.py": "f75d150c8f34e814e6b85065b2a1d7b8082b483dc78aa0b3f06e421156635184",
+    "benchmarks\\validity.py": "1b1c882dbc3e174cedf9402d8d3be5dda6a88ede916908e194593511a66804cc",
+    "benchmarks\\worker.py": "4477856c086f34046e7c5f31acccf33a540d78ba939300b36e6bb6b0028eb8fd",
+    "benchmarks\\run_posebusters.py": "3b16380e10f4154d69c440d0695f56bada035e6ce73cf3dad7403cd388fa7fe5",
+    "benchmarks\\run_casf2016.py": "478f515967d6cf5bcfa8f4e98a43d16d4f82f92dda1ff1c69dff339dda31685b",
+    "crates\\chem-workflow\\src\\bin\\benchmark-bridge.rs": "22bb9024b495bf909850df8533e9da74a043198993d11af58d02ef7628a974ff"
+  },
+  "screening_source_sha256": "d491eaed2edaf9b26ed88a5de0fa9f7710ba475f2851841671a76cbc4f676d1f"
+}

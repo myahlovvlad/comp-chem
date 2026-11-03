@@ -1,0 +1,136 @@
+{
+  "schema": "comp-chem.system-validation.v1",
+  "created_utc": "2026-11-03T08:32:11.560776+00:00",
+  "system": "descriptor-engine",
+  "stage": "validated",
+  "manifest_sha256": "367afbbc04ea6fd369123b30001badb9f16ebe69d310bf70c18505aa3671f4ac",
+  "implementation_sha256": {
+    "crates/chem-descriptors/src/typed.rs": "098799216edb6fd2ee13305cde575ca99cf43ac36316f7fde0b44ebcc6cf5720",
+    "crates/chem-workflow/src/bin/descriptor-bridge.rs": "923a04e99d254d42b79c84a3fd31a4f198518fc70d3e39fed906b220058a514f",
+    "crates/chem-descriptors/Cargo.toml": "177e41ffb2d052cb0a26ab4bcc5d16a216a1a287c864d83f6fff567354f4cfa2",
+    "Cargo.lock": "f70bc9b596758baf1f6e59702d2b7e3c323b47c289de261c7d5637bb6ea61f8b",
+    "comp_chem/api.py": "a8c2877c1a3ca73d6f5269cf1e22764ea350dfe24fa8af323f3a8e1c91c0f134",
+    "comp_chem/providers.py": "e1e51ca833ce5305af193383b9ea8ce89099c651837594ad26a757d66bbc48c2",
+    "comp_chem/compute.py": "fae8d243b560826ffeacb307a55d9e7ecbd4ec002d64279ed40bac1192155b59",
+    "comp_chem/contracts.py": "919351b95b12cb0d045b233baf8e3f826aef7dd5a654a79535259b4f936d69a9",
+    "comp_chem/descriptors.py": "ea5351fa6792c7d1f2b0bb45c3ee2e1002a56509ddd4a93f856a8071b6e5ee6c",
+    "benchmarks/descriptors.py": "4a298cb82ab341e96b49b3b9767132a913e657bc2d493e11d2b80c07fff95e0f",
+    "benchmarks/preparation.py": "2f045c7caa9507f7b5d10e7201996ede94108753c4123baf68efbe393e542ca6",
+    "benchmarks/properties.py": "8b49f245f8c16423b3330e54c7e189ca73932c13543786435f142309a8708ca1",
+    "tools/descriptors.py": "5fd5a13552f43360f30d56b3ea849b4b29c4c6fb98400be98fbb300ea74ff1d6",
+    "schemas/descriptor-result.schema.json": "7ee358a71f6ce7264e647a029670e2f6a72367f71cd97c2898071817de26a114",
+    "tests/test_descriptors.py": "70f8e3c777c4b47b018622a2f1e32a19d6d56419143d6f69e61af27e0654a850",
+    "tests/test_compute.py": "96f1964c03b57e681e485b67291163f9b387b3adb21b3678494b4f2276a1130f",
+    "tests/test_intake.py": "244ded9ffd9fed3c79335985bc462dc6025f880a799b68765bc7df93ed027992",
+    "crates/chem-descriptors/tests/typed.rs": "994f74bbe2399709a84ede8bec84ec36c1a1d6684d56789551744c7db331c1f1"
+  },
+  "validation_plan_sha256": "a5ecfe8c7a33311ae26900b187ac0d284348ddcb42b61948f7769332ef8e695e",
+  "validator_sha256": "0e7827e7c956f9848e83c92bc5a1f8957bb5af25515d32cc7ff53d80741ef761",
+  "gates": [
+    {
+      "id": "native-build",
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked",
+        "-p",
+        "chem-workflow",
+        "--bin",
+        "descriptor-bridge"
+      ],
+      "status": "passed",
+      "exit_code": 0,
+      "tests_executed": null,
+      "elapsed_sec": 0.1096240000333637,
+      "log_sha256": "7a7bb64a28cdda9b91e6e27f41be455104d929b5d7ad6dd5beca75fc5a47f1f4"
+    },
+    {
+      "id": "native-unit",
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "-p",
+        "chem-descriptors",
+        "--test",
+        "typed"
+      ],
+      "status": "passed",
+      "exit_code": 0,
+      "tests_executed": 7,
+      "elapsed_sec": 0.183554399991408,
+      "log_sha256": "9c964c25ebd4846ba3faa023a12fa42737ebb8d69fe1b20b6935ec8caca8a6a2"
+    },
+    {
+      "id": "provider-reference",
+      "argv": [
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\reference-env\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_descriptors.py",
+        "-v"
+      ],
+      "status": "passed",
+      "exit_code": 0,
+      "tests_executed": 9,
+      "elapsed_sec": 0.6001729000126943,
+      "log_sha256": "82e6357e8dcf84aae7e580295da0c62ae8940cade65ad31e692a75076134ec2c"
+    },
+    {
+      "id": "parallel-state",
+      "argv": [
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\reference-env\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_compute.py",
+        "-v"
+      ],
+      "status": "passed",
+      "exit_code": 0,
+      "tests_executed": 5,
+      "elapsed_sec": 0.9359265000093728,
+      "log_sha256": "0edba334917cc83520db886c47dbf228325141fe11fbcea86866f99e248f7ee2"
+    },
+    {
+      "id": "contracts",
+      "argv": [
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\reference-env\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_intake.py",
+        "-v"
+      ],
+      "status": "passed",
+      "exit_code": 0,
+      "tests_executed": 4,
+      "elapsed_sec": 0.12000110000371933,
+      "log_sha256": "5c55fe1e238692cade672dfc9673d38e6159d0a7ce31c0be954c02dee1cb93fa"
+    }
+  ],
+  "scope": "Typed molecular descriptor registry, native ring/topology/geometry variants, optional RDKit families, and local durable CPU scheduling. Broad SRD requirements remain partially covered.",
+  "not_implemented": [
+    "General DFT/TDDFT",
+    "Fukui/dual descriptors",
+    "pKa and LogD prediction",
+    "IR/NMR/MS generation",
+    "Reaction prediction and full retrosynthesis",
+    "MD/PES/reactor engine",
+    "Tauri/WASM delivery",
+    "PyO3 ABI bindings",
+    "Distributed cluster management"
+  ],
+  "platform": "win32"
+}

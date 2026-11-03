@@ -1,0 +1,20 @@
+{
+  "schema": "comp-chem.validation-plan.v1",
+  "scope": "Molecular descriptor implementation slice; no whole-SRD acceptance",
+  "native": {
+    "physicochemical": "Independent RDKit Crippen MolLogP and default N/O-only CalcTPSA(includeSandP=false); 8 chemically varied SMILES; absolute tolerance 1e-8",
+    "topology": "Hand-calculated four-vertex path invariants; exact counts, tolerance 1e-12 for rational-valued indices",
+    "rings": "Disconnected/cyclic/fused/aromatic/cage cases; Horton minimum cycle basis. Cubane must give 5 versus RDKit SymmSSSR 6: intentional definition difference",
+    "geometry": "Analytical inertia/radius of gyration and isolated helium SASA sphere with specified probe; supplied coordinates only",
+    "unsupported": "Unknown atom models/isotopic mass/absent geometry produce unavailable with reason, never zero sentinels"
+  },
+  "external": {
+    "vectors": "Supplied seed-42 ethanol 3D SDF; exact comparison on SDF-reloaded coordinates to RDKit RDF; verify all seven family lengths and indexed components",
+    "dimensions": {"WHIM": 114, "GETAWAY": 273, "RDF": 210, "MORSE": 224, "AUTOCORR2D": 192, "AUTOCORR3D": 80, "BCUT2D": 8},
+    "identity": "InChI text, integer HBD, no implicit 3D generation, offline cache miss must not access network"
+  },
+  "operations": ["Ordered serial/parallel equality", "Invalid records remain in output", "Resume without rerunning completed jobs", "Engine/input/parameter fingerprint mismatch rejects resume", "Stale interrupted work is replayed", "Single controller state ownership", "Worker timeout remains in denominator", "Nested CPU oversubscription is rejected"],
+  "performance": "tools/validate_descriptors.py: fixed synthetic 1200-record batch; three repetitions at 1 and up to 8 threads; separate wall/computation timing; exact ordered output equality",
+  "requirements": "Missing optional RDKit causes required integration gate failure, not validation by skipped tests",
+  "limitations": ["Focused fixtures are not a broad chemical-domain validation", "Minimum cycle basis and SymmSSSR are distinct models", "RDKit version and conformation affect 3D families", "Sampling SASA is an approximation", "Windows validated; other platforms require a separate validation receipt"]
+}

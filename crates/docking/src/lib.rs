@@ -16,6 +16,7 @@ pub mod pose;
 pub mod scoring;
 pub mod search;
 pub mod torsion;
+pub mod prepared;
 
 pub use atom_type::{classify, vdw_radius, DockingAtomType};
 pub use grid::GridBox;
