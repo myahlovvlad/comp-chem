@@ -1,0 +1,600 @@
+{
+  "method": "RDKit-ETKDGv3-UFF-Meeko-Vina",
+  "vina_version": "AutoDock Vina v1.2.7",
+  "engine_sha256": "e0c4b2715e0c1a74f6e92d0f3be0328ac97542eafbc111e6b1efad897a73cce5",
+  "versions": {
+    "rdkit": "2026.9.1",
+    "meeko": "0.8.0",
+    "gemmi": "0.7.5"
+  },
+  "selected": 20,
+  "completed": 6,
+  "top1_success_all": 0.2,
+  "top10_success_all": 0.3,
+  "seed": 42,
+  "exhaustiveness": 8,
+  "num_modes": 10,
+  "cpu_per_job": 1,
+  "whole_task_timeout": 120,
+  "workers": 2,
+  "source_run": "benchmarks\\results\\run_v1",
+  "selection": "First 20 completed v1 cases sorted by SHA256 ID; no score/RMSD selection",
+  "ligand_state": "Same canonical tautomer/formal-charge SMILES as native source; independent RDKit ETKDGv3+UFF geometry, no experimental pose initialization",
+  "receptor": "Reuse saved source PDBFixer receptor; strict Meeko templates, no allow_bad_res deletion",
+  "source_url": "https://github.com/forlilab/AutoDock-Vina/releases/tag/v1.2.7",
+  "comparison_limit": "Diagnostic subset and different search/preparation budgets; not a matched full-benchmark accuracy comparison or proof of global convergence",
+  "cases": [
+    {
+      "case": "3f3d_3f3d",
+      "status": "ok",
+      "method": "RDKit-ETKDGv3-UFF-Meeko-Vina",
+      "poses": [
+        {
+          "rank": 1,
+          "score": -5.917,
+          "rmsd": 0.9938801264647661
+        },
+        {
+          "rank": 2,
+          "score": -4.081,
+          "rmsd": 4.346338325913344
+        },
+        {
+          "rank": 3,
+          "score": -3.894,
+          "rmsd": 9.458480843354423
+        },
+        {
+          "rank": 4,
+          "score": -3.621,
+          "rmsd": 4.575668838585107
+        },
+        {
+          "rank": 5,
+          "score": -3.298,
+          "rmsd": 1.9697341252628686
+        }
+      ],
+      "command": [
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\vina-control\\vina_1.2.7_win.exe",
+        "--receptor",
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\benchmarks\\results\\vina_control_20\\cases\\3f3d_3f3d\\receptor.pdbqt",
+        "--ligand",
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\benchmarks\\results\\vina_control_20\\cases\\3f3d_3f3d\\ligand.pdbqt",
+        "--out",
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\benchmarks\\results\\vina_control_20\\cases\\3f3d_3f3d\\poses.pdbqt",
+        "--cpu",
+        "1",
+        "--seed",
+        "42",
+        "--exhaustiveness",
+        "8",
+        "--num_modes",
+        "10",
+        "--center_x",
+        "26.346333333333334",
+        "--size_x",
+        "20.0",
+        "--center_y",
+        "31.700666666666663",
+        "--size_y",
+        "20.0",
+        "--center_z",
+        "19.588555555555555",
+        "--size_z",
+        "20.0"
+      ],
+      "input_smiles": "CSCC[C@H]([NH3+])C(=O)[O-]",
+      "prepared_receptor_sha256": "5cc0a3d922a286dffff9f62909c47c9f577328fbd737413924998e9f9cf6c9a7",
+      "source_ligand_sha256": "fcc7bc979b8fb04249739a35d38e8ebaf0f5b3b1bfdc728aef0d61f475cc43ba",
+      "runtime_sec": 21.983901700004935
+    },
+    {
+      "case": "7P2I_MFU",
+      "status": "error",
+      "method": "RDKit-ETKDGv3-UFF-Meeko-Vina",
+      "poses": [],
+      "error": "RuntimeError: unable to build rdkit mol for residue GLN corresponding to key B:4",
+      "runtime_sec": 0.5826771999709308
+    },
+    {
+      "case": "7JHQ_VAJ",
+      "status": "error",
+      "method": "RDKit-ETKDGv3-UFF-Meeko-Vina",
+      "poses": [],
+      "error": "PolymerCreationError: \nError: Creation of data structure for receptor failed.\n\nDetails:\n- Template matching failed for: ['A:73', 'B:73', 'C:73', 'D:73']\nThese residues can be ignored with option --delete_bad_res or --delete_bad_res_from_box_radius.\n\nRecommendations:\n1. (for batch processing) Use -a/--allow_bad_res to automatically remove residues\nthat do not match templates, and --default_altloc to set\na default altloc variant. Use these at your own risk.\n\n2. (processing individual structure) Inspecting and fixing the input structure is recommended.\nUse --wanted_altloc to set variants for specific residues.\n\n",
+      "runtime_sec": 9.260720700025558
+    },
+    {
+      "case": "7DQL_4CL",
+      "status": "error",
+      "method": "RDKit-ETKDGv3-UFF-Meeko-Vina",
+      "poses": [],
+      "error": "RuntimeError: unable to build rdkit mol for residue GLU corresponding to key A:85",
+      "runtime_sec": 0.5261524999514222
+    },
+    {
+      "case": "7WUX_6OI",
+      "status": "error",
+      "method": "RDKit-ETKDGv3-UFF-Meeko-Vina",
+      "poses": [],
+      "error": "RuntimeError: unable to build rdkit mol for residue ARG corresponding to key A:190",
+      "runtime_sec": 0.6781442000064999
+    },
+    {
+      "case": "2xb8_2xb8",
+      "status": "error",
+      "method": "RDKit-ETKDGv3-UFF-Meeko-Vina",
+      "poses": [],
+      "error": "RuntimeError: unable to build rdkit mol for residue HIS corresponding to key A:143",
+      "runtime_sec": 0.6743912000674754
+    },
+    {
+      "case": "7SZA_DUI",
+      "status": "error",
+      "method": "RDKit-ETKDGv3-UFF-Meeko-Vina",
+      "poses": [],
+      "error": "RuntimeError: unable to build rdkit mol for residue ASN corresponding to key A:213",
+      "runtime_sec": 0.5867606999818236
+    },
+    {
+      "case": "3u9q_3u9q",
+      "status": "error",
+      "method": "RDKit-ETKDGv3-UFF-Meeko-Vina",
+      "poses": [],
+      "error": "RuntimeError: unable to build rdkit mol for residue LEU corresponding to key A:476",
+      "runtime_sec": 0.5915405000559986
+    },
+    {
+      "case": "7AKL_RK5",
+      "status": "error",
+      "method": "RDKit-ETKDGv3-UFF-Meeko-Vina",
+      "poses": [],
+      "error": "RuntimeError: unable to build rdkit mol for residue LYS corresponding to key A:481",
+      "runtime_sec": 0.6132465000264347
+    },
+    {
+      "case": "8EX2_Q2Q",
+      "status": "error",
+      "method": "RDKit-ETKDGv3-UFF-Meeko-Vina",
+      "poses": [],
+      "error": "PolymerCreationError: \nError: Creation of data structure for receptor failed.\n\nDetails:\n- Template matching failed for: ['A:901']\nThese residues can be ignored with option --delete_bad_res or --delete_bad_res_from_box_radius.\n\nRecommendations:\n1. (for batch processing) Use -a/--allow_bad_res to automatically remove residues\nthat do not match templates, and --default_altloc to set\na default altloc variant. Use these at your own risk.\n\n2. (processing individual structure) Inspecting and fixing the input structure is recommended.\nUse --wanted_altloc to set variants for specific residues.\n\n",
+      "runtime_sec": 3.4340762000065297
+    },
+    {
+      "case": "1p1n_1p1n",
+      "status": "error",
+      "method": "RDKit-ETKDGv3-UFF-Meeko-Vina",
+      "poses": [],
+      "error": "RuntimeError: unable to build rdkit mol for residue ALA corresponding to key A:66",
+      "runtime_sec": 0.4953730000415817
+    },
+    {
+      "case": "2qbq_2qbq",
+      "status": "ok",
+      "method": "RDKit-ETKDGv3-UFF-Meeko-Vina",
+      "poses": [
+        {
+          "rank": 1,
+          "score": -7.971,
+          "rmsd": 2.5836279453919393
+        },
+        {
+          "rank": 2,
+          "score": -7.905,
+          "rmsd": 2.161074578842339
+        },
+        {
+          "rank": 3,
+          "score": -7.767,
+          "rmsd": 5.053606209185418
+        },
+        {
+          "rank": 4,
+          "score": -7.684,
+          "rmsd": 6.503282760425154
+        },
+        {
+          "rank": 5,
+          "score": -7.596,
+          "rmsd": 5.901756232196749
+        },
+        {
+          "rank": 6,
+          "score": -7.585,
+          "rmsd": 4.827274232513694
+        },
+        {
+          "rank": 7,
+          "score": -7.282,
+          "rmsd": 3.6199522139561964
+        },
+        {
+          "rank": 8,
+          "score": -7.219,
+          "rmsd": 9.378632226480107
+        },
+        {
+          "rank": 9,
+          "score": -7.138,
+          "rmsd": 9.246999553285045
+        },
+        {
+          "rank": 10,
+          "score": -7.036,
+          "rmsd": 5.217531225697008
+        }
+      ],
+      "command": [
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\vina-control\\vina_1.2.7_win.exe",
+        "--receptor",
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\benchmarks\\results\\vina_control_20\\cases\\2qbq_2qbq\\receptor.pdbqt",
+        "--ligand",
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\benchmarks\\results\\vina_control_20\\cases\\2qbq_2qbq\\ligand.pdbqt",
+        "--out",
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\benchmarks\\results\\vina_control_20\\cases\\2qbq_2qbq\\poses.pdbqt",
+        "--cpu",
+        "1",
+        "--seed",
+        "42",
+        "--exhaustiveness",
+        "8",
+        "--num_modes",
+        "10",
+        "--center_x",
+        "47.35587096774194",
+        "--size_x",
+        "20.0",
+        "--center_y",
+        "11.513225806451613",
+        "--size_y",
+        "20.0",
+        "--center_z",
+        "2.1102903225806453",
+        "--size_z",
+        "20.0"
+      ],
+      "input_smiles": "CC1(C)CC(Nc2cccc(-c3sc(C(=O)[O-])c(OCC(=O)[O-])c3Br)c2)CC(C)(C)C1",
+      "prepared_receptor_sha256": "8c720276f5d77afa36c32c2cf55a650573ff31b5f47b71f3be62fa27c55a37de",
+      "source_ligand_sha256": "939cebae0fc488da8d4d322b480aa1ca7736ee625eb77a44d061b76ecf4b8180",
+      "runtime_sec": 84.67735519993585
+    },
+    {
+      "case": "4jfs_4jfs",
+      "status": "error",
+      "method": "RDKit-ETKDGv3-UFF-Meeko-Vina",
+      "poses": [],
+      "error": "RuntimeError: unable to build rdkit mol for residue ALA corresponding to key A:472",
+      "runtime_sec": 0.6716050000395626
+    },
+    {
+      "case": "7ZU2_DHT",
+      "status": "ok",
+      "method": "RDKit-ETKDGv3-UFF-Meeko-Vina",
+      "poses": [
+        {
+          "rank": 1,
+          "score": -10.907,
+          "rmsd": 0.6224951155144897
+        },
+        {
+          "rank": 2,
+          "score": -8.94,
+          "rmsd": 6.661368721130786
+        },
+        {
+          "rank": 3,
+          "score": -8.635,
+          "rmsd": 6.302240004698809
+        },
+        {
+          "rank": 4,
+          "score": -8.477,
+          "rmsd": 2.6841136264958427
+        }
+      ],
+      "command": [
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\vina-control\\vina_1.2.7_win.exe",
+        "--receptor",
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\benchmarks\\results\\vina_control_20\\cases\\7ZU2_DHT\\receptor.pdbqt",
+        "--ligand",
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\benchmarks\\results\\vina_control_20\\cases\\7ZU2_DHT\\ligand.pdbqt",
+        "--out",
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\benchmarks\\results\\vina_control_20\\cases\\7ZU2_DHT\\poses.pdbqt",
+        "--cpu",
+        "1",
+        "--seed",
+        "42",
+        "--exhaustiveness",
+        "8",
+        "--num_modes",
+        "10",
+        "--center_x",
+        "-27.27561904761905",
+        "--size_x",
+        "20.0",
+        "--center_y",
+        "2.137285714285715",
+        "--size_y",
+        "20.0",
+        "--center_z",
+        "-4.782523809523809",
+        "--size_z",
+        "20.0"
+      ],
+      "input_smiles": "C[C@]12CCC(=O)C[C@@H]1CC[C@@H]1[C@@H]2CC[C@]2(C)[C@@H](O)CC[C@@H]12",
+      "prepared_receptor_sha256": "c774ec5a85eaf0d28a1ed1021028be62d94794a8e1c76ad62a550fd26726c8b7",
+      "source_ligand_sha256": "39d5a444e9aec6608268c2829e5179d4b3040166451251fb070651dec58dd201",
+      "runtime_sec": 24.218423099955544
+    },
+    {
+      "case": "3u8k_3u8k",
+      "status": "error",
+      "method": "RDKit-ETKDGv3-UFF-Meeko-Vina",
+      "poses": [],
+      "error": "RuntimeError: unable to build rdkit mol for residue ILE corresponding to key A:209",
+      "runtime_sec": 0.655464900075458
+    },
+    {
+      "case": "7EBG_J0L",
+      "status": "error",
+      "method": "RDKit-ETKDGv3-UFF-Meeko-Vina",
+      "poses": [],
+      "error": "RuntimeError: unable to build rdkit mol for residue VAL corresponding to key A:20",
+      "runtime_sec": 0.5505032000364736
+    },
+    {
+      "case": "3gbb_3gbb",
+      "status": "ok",
+      "method": "RDKit-ETKDGv3-UFF-Meeko-Vina",
+      "poses": [
+        {
+          "rank": 1,
+          "score": -8.722,
+          "rmsd": 0.6072769343143509
+        },
+        {
+          "rank": 2,
+          "score": -6.71,
+          "rmsd": 2.8813347221496466
+        },
+        {
+          "rank": 3,
+          "score": -6.553,
+          "rmsd": 4.994856344928926
+        },
+        {
+          "rank": 4,
+          "score": -5.89,
+          "rmsd": 4.547241187232164
+        },
+        {
+          "rank": 5,
+          "score": -5.779,
+          "rmsd": 2.610686513823916
+        }
+      ],
+      "command": [
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\vina-control\\vina_1.2.7_win.exe",
+        "--receptor",
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\benchmarks\\results\\vina_control_20\\cases\\3gbb_3gbb\\receptor.pdbqt",
+        "--ligand",
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\benchmarks\\results\\vina_control_20\\cases\\3gbb_3gbb\\ligand.pdbqt",
+        "--out",
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\benchmarks\\results\\vina_control_20\\cases\\3gbb_3gbb\\poses.pdbqt",
+        "--cpu",
+        "1",
+        "--seed",
+        "42",
+        "--exhaustiveness",
+        "8",
+        "--num_modes",
+        "10",
+        "--center_x",
+        "1.0151666666666666",
+        "--size_x",
+        "20.0",
+        "--center_y",
+        "43.53205555555556",
+        "--size_y",
+        "20.0",
+        "--center_z",
+        "2.4257777777777774",
+        "--size_z",
+        "20.0"
+      ],
+      "input_smiles": "[NH3+][C@@H](C[C@]1(C(=O)[O-])C[C@H]2OCCC[C@H]2O1)C(=O)[O-]",
+      "prepared_receptor_sha256": "d08e2a8552224348706fe1800b30be9535b8755cdb8c24912e7b77d62874de56",
+      "source_ligand_sha256": "475e607d20712240c7edf110d57ad3711c1ae2dd05bf897f60111892acf92083",
+      "runtime_sec": 28.298684400040656
+    },
+    {
+      "case": "7NUT_GLP",
+      "status": "ok",
+      "method": "RDKit-ETKDGv3-UFF-Meeko-Vina",
+      "poses": [
+        {
+          "rank": 1,
+          "score": -7.278,
+          "rmsd": 0.5462017531692462
+        },
+        {
+          "rank": 2,
+          "score": -6.775,
+          "rmsd": 5.892625822525678
+        },
+        {
+          "rank": 3,
+          "score": -6.484,
+          "rmsd": 2.297299643531758
+        },
+        {
+          "rank": 4,
+          "score": -6.315,
+          "rmsd": 6.081292127811165
+        },
+        {
+          "rank": 5,
+          "score": -6.301,
+          "rmsd": 5.612424313804684
+        },
+        {
+          "rank": 6,
+          "score": -5.935,
+          "rmsd": 4.453400174170542
+        },
+        {
+          "rank": 7,
+          "score": -5.817,
+          "rmsd": 6.851784404255753
+        },
+        {
+          "rank": 8,
+          "score": -5.807,
+          "rmsd": 5.631613572058733
+        },
+        {
+          "rank": 9,
+          "score": -5.69,
+          "rmsd": 5.223782765887147
+        },
+        {
+          "rank": 10,
+          "score": -5.56,
+          "rmsd": 4.1606229301801525
+        }
+      ],
+      "command": [
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\vina-control\\vina_1.2.7_win.exe",
+        "--receptor",
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\benchmarks\\results\\vina_control_20\\cases\\7NUT_GLP\\receptor.pdbqt",
+        "--ligand",
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\benchmarks\\results\\vina_control_20\\cases\\7NUT_GLP\\ligand.pdbqt",
+        "--out",
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\benchmarks\\results\\vina_control_20\\cases\\7NUT_GLP\\poses.pdbqt",
+        "--cpu",
+        "1",
+        "--seed",
+        "42",
+        "--exhaustiveness",
+        "8",
+        "--num_modes",
+        "10",
+        "--center_x",
+        "4.0198125000000005",
+        "--size_x",
+        "20.0",
+        "--center_y",
+        "3.54575",
+        "--size_y",
+        "20.0",
+        "--center_z",
+        "-36.639187500000006",
+        "--size_z",
+        "20.0"
+      ],
+      "input_smiles": "N[C@@H]1[C@@H](O)[C@H](O)[C@@H](COP(=O)(O)O)O[C@@H]1O",
+      "prepared_receptor_sha256": "c42e202c2b567da9b05c30a6206dc1442155f86b7df6458a46242e24b3736f7f",
+      "source_ligand_sha256": "1a4d7105f6b8cf6cbe55a31c6f1ae5cfa5bf4dc02356ce209cf52cb6a8da8b67",
+      "runtime_sec": 30.436591599951498
+    },
+    {
+      "case": "7OSO_0V1",
+      "status": "error",
+      "method": "RDKit-ETKDGv3-UFF-Meeko-Vina",
+      "poses": [],
+      "error": "RuntimeError: unable to build rdkit mol for residue GLU corresponding to key A:41",
+      "runtime_sec": 0.5265630000503734
+    },
+    {
+      "case": "3twp_3twp",
+      "status": "ok",
+      "method": "RDKit-ETKDGv3-UFF-Meeko-Vina",
+      "poses": [
+        {
+          "rank": 1,
+          "score": -5.577,
+          "rmsd": 9.286019956838818
+        },
+        {
+          "rank": 2,
+          "score": -5.432,
+          "rmsd": 3.8072530373459554
+        },
+        {
+          "rank": 3,
+          "score": -5.375,
+          "rmsd": 12.227358595213634
+        },
+        {
+          "rank": 4,
+          "score": -5.374,
+          "rmsd": 3.040703049870416
+        },
+        {
+          "rank": 5,
+          "score": -5.21,
+          "rmsd": 1.4794325768983114
+        },
+        {
+          "rank": 6,
+          "score": -5.165,
+          "rmsd": 2.698147013745676
+        },
+        {
+          "rank": 7,
+          "score": -5.165,
+          "rmsd": 2.645108953388318
+        },
+        {
+          "rank": 8,
+          "score": -5.148,
+          "rmsd": 8.892403245828435
+        },
+        {
+          "rank": 9,
+          "score": -5.061,
+          "rmsd": 11.678704054478047
+        },
+        {
+          "rank": 10,
+          "score": -4.936,
+          "rmsd": 9.096310529418005
+        }
+      ],
+      "command": [
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\vina-control\\vina_1.2.7_win.exe",
+        "--receptor",
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\benchmarks\\results\\vina_control_20\\cases\\3twp_3twp\\receptor.pdbqt",
+        "--ligand",
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\benchmarks\\results\\vina_control_20\\cases\\3twp_3twp\\ligand.pdbqt",
+        "--out",
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\benchmarks\\results\\vina_control_20\\cases\\3twp_3twp\\poses.pdbqt",
+        "--cpu",
+        "1",
+        "--seed",
+        "42",
+        "--exhaustiveness",
+        "8",
+        "--num_modes",
+        "10",
+        "--center_x",
+        "70.4804",
+        "--size_x",
+        "20.0",
+        "--center_y",
+        "81.1822",
+        "--size_y",
+        "20.0",
+        "--center_z",
+        "26.743900000000004",
+        "--size_z",
+        "20.0"
+      ],
+      "input_smiles": "O=C([O-])c1ccccc1O",
+      "prepared_receptor_sha256": "8c98cf4ec90620abf38d35718f9f002064fcd7c55885f56a7aab47f4fa68a1e0",
+      "source_ligand_sha256": "706abe1fa8dad306d31bea3b352abe1cf1754fc968cf9f215f88da41162427a9",
+      "runtime_sec": 7.250469399965368
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "cases": 20,
+  "source_run": "benchmarks\\results",
+  "within_0_3A": 15,
+  "failed": 0,
+  "optimizer_status_counts": {
+    "converged": 20,
+    "max_steps": 0,
+    "stalled": 0
+  },
+  "rdkit_uff_converged": 20,
+  "rdkit_uff_within_0_3A": 15,
+  "engine_sha256": "9ece86a4e743cd5f2fed28ed1e5d7d077f51a7629f919ea6e1dbbcaa1b1ad271",
+  "selection": "Hash-selected computed cases; no outcome selection",
+  "scope": "Isolated ligand minimization of reference for evaluation only; no crystal contacts. Inversion coverage follows the supplied engine. Independent RDKit UFF control starts from identical coordinates. A failed 0.3 A threshold remains a failed sanity check, not an optimizer-convergence failure."
+}

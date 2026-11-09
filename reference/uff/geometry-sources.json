@@ -1,0 +1,25 @@
+{
+  "revision": "f7d30a8eb1d00c94114aee13b2eacae023def615",
+  "files": [
+    {
+      "file": "Inversion.cpp",
+      "source": "https://raw.githubusercontent.com/rdkit/rdkit/f7d30a8eb1d00c94114aee13b2eacae023def615/Code/ForceField/UFF/Inversion.cpp",
+      "sha256": "5d5bda9cf92c30d103143c9d52bf8fba272b11d6564dcdaa5e9378eb63f92e8d"
+    },
+    {
+      "file": "Utils.cpp",
+      "source": "https://raw.githubusercontent.com/rdkit/rdkit/f7d30a8eb1d00c94114aee13b2eacae023def615/Code/ForceField/UFF/Utils.cpp",
+      "sha256": "768e9d937a5847cc45ae36d4d7853a2b4c8e944d81e203545f9cff3d8059ace2"
+    },
+    {
+      "file": "Builder.cpp",
+      "source": "https://raw.githubusercontent.com/rdkit/rdkit/f7d30a8eb1d00c94114aee13b2eacae023def615/Code/GraphMol/ForceFieldHelpers/UFF/Builder.cpp",
+      "sha256": "c97305215b8aa32dceb84f11e11e12f7ae08f9e5289ff0f7a8ba9cdd64ab24ab"
+    },
+    {
+      "file": "BFGSOpt.h",
+      "source": "https://raw.githubusercontent.com/rdkit/rdkit/f7d30a8eb1d00c94114aee13b2eacae023def615/Code/Numerics/Optimizer/BFGSOpt.h",
+      "sha256": "f90a8708f43e337ea3ac3d90cb4c5cec11587161f5f0db58b735bd044d176638"
+    }
+  ]
+}

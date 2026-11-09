@@ -6,7 +6,7 @@
 
 The project's mission is to make these steps inspectable and reproducible in one workflow: retain the identity of the molecule, report unsupported chemistry explicitly, and measure accuracy against independent references. Native Rust implementations and optional external providers are identified separately. The project is under active development; an executable workflow does not imply validated accuracy for arbitrary chemistry.
 
-Status below reflects the implementation and saved validation artifacts of **3 November 2026**.
+Implementation updated **6 November 2026**. The `run_v1` table below is historical; the geometry follow-up, independent convergence evidence and new campaign are documented in [BENCHMARK_GEOMETRY_REPORT.md](BENCHMARK_GEOMETRY_REPORT.md) and [geometry-convergence.md](docs/geometry-convergence.md).
 
 ## What works today
 
@@ -22,7 +22,7 @@ Public datasets → reproducible benchmark runs → RMSD / PoseBusters / AUC / E
 - Molecular graphs, SMILES parsing/canonicalization, rings, fingerprints and supported local tetrahedral/alkene stereochemistry.
 - SDF/MOL, MOL2, XYZ and PDB input routes; conversion with identity checks and explicit loss reports. Additional formats are available through external adapters or a documented CML profile.
 - Structural descriptors, Crippen logP, N/O TPSA, Gasteiger–Marsili charges and a typed native registry of **44 descriptors**. Optional RDKit exposes **243 catalog entries**, including seven vector families with **1,101 components**. Entries overlap; these are not counts of distinct independent properties.
-- Distance-geometry conformers with geometry/stereo checks, minimization of four UFF terms, ligand PDBQT preparation, rigid/flexible-ligand docking and Vina-like scoring.
+- Distance-geometry conformers with geometry/stereo checks, minimization of five UFF terms including supported inversion, common conjugation typing, ligand PDBQT preparation, rigid/flexible-ligand docking and Vina-like scoring with explicit local refinement diagnostics.
 - Restricted Hartree–Fock, limited built-in basis sets, molecular orbitals, electron density, electrostatic potential and electric fields. Standalone WebGL HTML includes isosurfaces, slices and orbital-energy diagrams.
 - Optional RDKit/PDBFixer/OpenMM/PoseBusters integrations, PubChem/ChEMBL data access, mapped reaction bond-change analysis and analysis of supplied spectrum CSV files.
 - Ordered Rayon batches and a local multiprocess queue with CPU budgets, timeouts, SQLite state and resume.
@@ -38,8 +38,8 @@ The workspace contains **10 Rust crates**. The table describes delivered scope a
 | [`chem-descriptors`](crates/chem-descriptors) | Legacy descriptors, Crippen/Gasteiger, typed registry, ring/topology/geometry variants and Rayon batches | Broader chemical-domain fixtures, additional atomic/3D/QM models and interpretation |
 | [`chem-scoring`](crates/chem-scoring) | Fingerprint similarity, similar-molecule search and consensus ranking | Trained ML scoring and broader ranking validation |
 | [`chem-conformers`](crates/chem-conformers) | DG candidates, ring constraints, quality and stereo checks | More robust fused rings/macrocycles, ensemble quality and broader coverage; not ETKDG |
-| [`force-field`](crates/force-field) | Four UFF energy terms, numerical forces, SD/CG minimization and explicit convergence states | Convergence failures, inversion term, analytic derivatives and broader parameterization; no full bonded-metal model |
-| [`docking`](crates/docking) | Flexible-ligand search, fixed receptor, Vina-like scoring, ranked poses | CASF accuracy regression, receptor relaxation/induced fit and better physical coverage |
+| [`force-field`](crates/force-field) | Five UFF terms, common conjugation, numerical forces, safeguarded L-BFGS and explicit convergence states | Remaining convergence failures, analytic derivatives and broader parameterization; no full bonded-metal model |
+| [`docking`](crates/docking) | Flexible-ligand search, fixed receptor, Vina-like scoring, torsional/mesh refinement and restart diagnostics | Remaining paired-set regressions, search uncertainty, receptor relaxation/induced fit and better physical coverage |
 | [`quantum-chem`](crates/quantum-chem) | RHF, s/p/d/f infrastructure, small-system reference checks and wavefunction fields | Broader elements/bases, open-shell methods, DFT/post-HF, Fukui and excited-state methods |
 | [`chem-viz`](crates/chem-viz) | Offline HTML/WebGL field and orbital viewer with energy diagrams | Larger-system performance and additional trajectory/spectrum workflows |
 | [`chem-workflow`](crates/chem-workflow) | End-to-end preparation, fields/docking CLI and JSON bridges | Stable public interfaces and broader workflow acceptance tests |
@@ -57,18 +57,20 @@ The external campaign attempted all **308 PoseBusters complexes**, **285 CASF-20
 | PoseBusters | 111 / 308 | 36.04% | 16.56% | 24.68% |
 | CASF-2016 | 112 / 285 | 39.30% | 15.44% | 23.86% |
 
-Success here means heavy-atom RMSD ≤ **2.5 Å**, without aligning the predicted pose to the reference. Failures, skips and timeouts stay in the denominator. **UFF convergence is the main current bottleneck, and CASF shows an accuracy regression on common computed cases.** These results do not establish a production docking engine or equivalence to AutoDock Vina. Full metrics, protocol, screening results and literature context are in [BENCHMARK_REPORT.md](BENCHMARK_REPORT.md).
+Success here means heavy-atom RMSD ≤ **2.5 Å**, without aligning the predicted pose to the reference. Failures, skips and timeouts stay in the denominator. **Historical run_v1 was limited mainly by UFF convergence and showed a CASF accuracy regression on common computed cases.** These results do not establish a production docking engine or equivalence to AutoDock Vina. Full metrics, protocol, screening results and literature context are in [BENCHMARK_REPORT.md](BENCHMARK_REPORT.md).
 
 Other important boundaries:
 
-- The receptor is fixed during native docking. UFF has four implemented energy terms; metal support is limited and does not model general coordination bonding.
+- The receptor is fixed during native docking. UFF has five implemented energy terms; metal support is limited and does not model general coordination bonding. Local stationarity and stable scores do not prove global or unique-pose convergence.
 - Native ring variants use a minimum cycle basis, not RDKit SymmSSSR. Native TPSA uses N/O contributions (`includeSandP=false`). Definitions are part of the descriptor contract.
 - 3D descriptors require supplied geometry. Missing models return `unavailable`; unknown chemistry is not silently replaced with carbon parameters or zero values.
 - Classical partial-charge fields are distinct from RHF density/ESP. Built-in QM CLI bases are limited to STO-3G H/He/O and 6-31G* H/O; suitable closed-shell systems are required.
 - A HOMO–LUMO gap is not a generated UV–Vis spectrum. Spectrum analysis and mapped bond changes do not predict spectra, products or reaction mechanisms.
 - The Python facade uses subprocess JSON communication, not PyO3 bindings. Windows was validated in this iteration; a Linux release matrix remains to be run.
 
-The latest implementation pass passed workspace Rust tests, **18 new Python checks** and **26 benchmark regression checks**. On a fixed synthetic 1,200-record workload, eight native threads gave **4.17× computation speedup** and **3.39× full-call speedup**, with identical ordered results. This is not a docking throughput measurement. See [validation receipt](reference/descriptors/integration/receipt.json) and [performance data](reference/descriptors/performance.json).
+The completed geometry campaign passed **228 Rust tests**, **18 Python API checks**, **31 benchmark checks** and **58 documentation examples**, with exact native reproduction on 20 real complexes. The full screening attempted all 19,533 compounds. Remaining scientific regressions and search uncertainty are reported explicitly in [the measured follow-up](BENCHMARK_GEOMETRY_REPORT.md).
+
+On the earlier fixed synthetic 1,200-record descriptor workload, eight native threads gave **4.17× computation speedup** and **3.39× full-call speedup**, with identical ordered results. This is not a docking throughput measurement. See [validation receipt](reference/descriptors/integration/receipt.json) and [performance data](reference/descriptors/performance.json).
 
 ## Quick start
 

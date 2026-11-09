@@ -15,6 +15,7 @@ for path in sorted((out/'cases').glob('*/result.json')):
  r=json.loads(path.read_text())
  if r['status']!='ok':continue
  task=json.loads((path.parent/'task.json').read_text());ref=read_molecule(task['ligand']);poses=list(Chem.SDMolSupplier(str(path.parent/'poses.sdf'),removeHs=False))
+ if len(poses)!=len(r['poses']) or any(p is None for p in poses):raise AssertionError(('Incomplete pose export',path))
  for p,record in zip(poses,r['poses']):
   if record['rmsd'] is None:continue
   # SDF coordinates are rounded to 1e-4 A. Audit tolerance covers this export

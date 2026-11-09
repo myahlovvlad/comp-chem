@@ -9,11 +9,12 @@
         "bond",
         "angle",
         "torsion",
-        "vdw"
+        "vdw",
+        "inversion"
       ],
       "forces": "Term-local central differences, 1e-5 Angstrom; verified against whole-energy differentiation",
-      "optimizer": "8 SD steps + Polak-Ribiere+ nonlinear CG; strong-Wolfe search / Armijo fallback with CG reset; 2000 accepted steps maximum",
-      "limitations": "Four terms; no inversion/electrostatics. Five isolated-ion rows; bonded metal coordination is rejected for ligand minimization. Static receptor ions retain coordinates and use the existing Vina Met_D type; oxidation/coordination energies are not inferred.",
+      "optimizer": "Safeguarded L-BFGS(10), strong-Wolfe/Armijo search; positive-curvature updates; non-descent/failed-search history reset; 2000 iteration budget",
+      "limitations": "Five UFF terms; electrostatics remains separate/opt-in. Bounded C/N/O conjugation and supported C/N/O/P inversion; no general coordination or hypervalent perception. Five isolated-ion rows; bonded metal coordination is rejected for ligand minimization. Fixed receptor ions use existing Vina Met_D scoring.",
       "coverage_v1": [
         {
           "id": "Na",
@@ -90,7 +91,7 @@
         "reference\\uff\\AtomTyper.cpp": "f2e5c625891e55d505713a73c0c941b614986bfda2706bc86906b5eae3d55715",
         "reference\\uff\\Params.cpp": "c2e3fedb28233258a5277dcfddd0e163c55bd4cc9e83b2e242fefb0cb96f787e"
       },
-      "tests": "crates/force-field/tests/coverage_v1.rs; reference/uff/fragments.tsv (independent RDKit bond constants/geometries)",
+      "tests": "crates/force-field/tests/coverage_v1.rs; reference/uff/fragments.tsv (independent RDKit bond constants/geometries); crates/chem-workflow/tests/geometry_reference.rs",
       "convergence": {
         "max_component_gradient_kcal_mol_A": 0.001,
         "relative_energy_change": 1e-08,
@@ -101,7 +102,9 @@
           "stalled"
         ]
       },
-      "atom_typing_approximation": "Local bond-order/aromatic typing, with the explicitly implemented carboxylate/nitro resonance rule. General amide/amidinium conjugation perception is absent; nonaromatic conjugated N can retain the local N_2/N_3 proxy instead of the upstream R type. Exact parameter rows do not imply complete upstream chemical perception."
+      "atom_typing_approximation": "Bond-order/aromatic typing plus bounded neutral N/O lone-pair and alternating-pi conjugation, including amides, esters, anilines and amidines. Formal charges and bond orders are retained. Not full RDKit resonance/sanitization/coordination perception.",
+      "geometry_evidence": "reference/uff/geometry-validation.json; reference/uff/nci-geometry-validation.json; docs/geometry-convergence.md",
+      "geometry_source_manifest": "reference/uff/geometry-sources.json"
     },
     {
       "id": "rdkit-mmff94",
@@ -119,7 +122,7 @@
       "backend": "RDKit",
       "status": "executable",
       "command": "tools/chemistry.py optimize INPUT.sdf OUT.sdf --forcefield UFF",
-      "limitations": "External provider, distinct from native four-term model; unsupported parameters reject."
+      "limitations": "External provider, distinct from bounded native five-term model; unsupported parameters reject."
     },
     {
       "id": "DREIDING",

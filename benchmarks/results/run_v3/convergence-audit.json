@@ -1,0 +1,520 @@
+{
+  "minimizations": 0,
+  "optimizer_status_counts": {},
+  "max_recorded_force": null,
+  "raw_native_errors": {},
+  "poses": 0,
+  "local_mesh_evaluated": 0,
+  "local_mesh_angstrom_radian": 0.001,
+  "local_improvement_tolerance": 1e-05,
+  "local_mesh_stationary": 0,
+  "scope": "Local finite-mesh stationarity is not global search convergence; counts include all recorded native minimizations, including failed preparations",
+  "search_stability": {
+    "engine_sha256": "9ece86a4e743cd5f2fed28ed1e5d7d077f51a7629f919ea6e1dbbcaa1b1ad271",
+    "source_run": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\benchmarks\\results\\run_v1",
+    "cases": [
+      {
+        "case": "3f3d_3f3d",
+        "status": "ok",
+        "base_score": -3.219545441839934,
+        "comparisons": [
+          {
+            "label": "new_seed",
+            "status": "ok",
+            "score_change": -0.47434006475454593,
+            "best_pose_rmsd": 0.6205809973944771
+          },
+          {
+            "label": "double_restarts",
+            "status": "ok",
+            "score_change": -0.016510792655786588,
+            "best_pose_rmsd": 2.065048034567846
+          },
+          {
+            "label": "double_steps",
+            "status": "ok",
+            "score_change": -0.15658525546591084,
+            "best_pose_rmsd": 1.1507192243750526
+          }
+        ]
+      },
+      {
+        "case": "7P2I_MFU",
+        "status": "ok",
+        "base_score": -5.878340580574789,
+        "comparisons": [
+          {
+            "label": "new_seed",
+            "status": "ok",
+            "score_change": -0.0028616817213480417,
+            "best_pose_rmsd": 0.0270428828830874
+          },
+          {
+            "label": "double_restarts",
+            "status": "ok",
+            "score_change": 0.0,
+            "best_pose_rmsd": 0.0
+          },
+          {
+            "label": "double_steps",
+            "status": "ok",
+            "score_change": 0.011757840301811484,
+            "best_pose_rmsd": 3.1576989597756318
+          }
+        ]
+      },
+      {
+        "case": "7JHQ_VAJ",
+        "status": "ok",
+        "base_score": -6.866514892061158,
+        "comparisons": [
+          {
+            "label": "new_seed",
+            "status": "ok",
+            "score_change": -0.10877754480403645,
+            "best_pose_rmsd": 0.37359339299889976
+          },
+          {
+            "label": "double_restarts",
+            "status": "ok",
+            "score_change": -0.23193702922516035,
+            "best_pose_rmsd": 7.082241997683393
+          },
+          {
+            "label": "double_steps",
+            "status": "ok",
+            "score_change": -0.1049105905194283,
+            "best_pose_rmsd": 0.3513147010278765
+          }
+        ]
+      },
+      {
+        "case": "7DQL_4CL",
+        "status": "ok",
+        "base_score": -5.884540617972907,
+        "comparisons": [
+          {
+            "label": "new_seed",
+            "status": "ok",
+            "score_change": 0.008589273142959541,
+            "best_pose_rmsd": 0.02054327432926171
+          },
+          {
+            "label": "double_restarts",
+            "status": "ok",
+            "score_change": 0.0,
+            "best_pose_rmsd": 0.0
+          },
+          {
+            "label": "double_steps",
+            "status": "ok",
+            "score_change": 0.008942104108676574,
+            "best_pose_rmsd": 0.017657894024113444
+          }
+        ]
+      },
+      {
+        "case": "7WUX_6OI",
+        "status": "ok",
+        "base_score": -5.420455965017208,
+        "comparisons": [
+          {
+            "label": "new_seed",
+            "status": "ok",
+            "score_change": 0.25282494931031785,
+            "best_pose_rmsd": 3.0804633850670258
+          },
+          {
+            "label": "double_restarts",
+            "status": "ok",
+            "score_change": -0.3260244923130413,
+            "best_pose_rmsd": 6.6873704753110825
+          },
+          {
+            "label": "double_steps",
+            "status": "ok",
+            "score_change": -0.052896162797616775,
+            "best_pose_rmsd": 0.18736991803322908
+          }
+        ]
+      },
+      {
+        "case": "2xb8_2xb8",
+        "status": "ok",
+        "base_score": -7.45604909744676,
+        "comparisons": [
+          {
+            "label": "new_seed",
+            "status": "ok",
+            "score_change": 0.0042909765196395,
+            "best_pose_rmsd": 0.11895932651165271
+          },
+          {
+            "label": "double_restarts",
+            "status": "ok",
+            "score_change": 0.0,
+            "best_pose_rmsd": 0.0
+          },
+          {
+            "label": "double_steps",
+            "status": "ok",
+            "score_change": 0.025665118950334076,
+            "best_pose_rmsd": 0.0843031535390799
+          }
+        ]
+      },
+      {
+        "case": "7SZA_DUI",
+        "status": "ok",
+        "base_score": -10.169676608919564,
+        "comparisons": [
+          {
+            "label": "new_seed",
+            "status": "ok",
+            "score_change": 0.0011518548908497905,
+            "best_pose_rmsd": 0.08319672787393707
+          },
+          {
+            "label": "double_restarts",
+            "status": "ok",
+            "score_change": 0.0,
+            "best_pose_rmsd": 0.0
+          },
+          {
+            "label": "double_steps",
+            "status": "ok",
+            "score_change": -0.0010456573117618717,
+            "best_pose_rmsd": 0.08184525362878305
+          }
+        ]
+      },
+      {
+        "case": "3u9q_3u9q",
+        "status": "ok",
+        "base_score": -4.596231402822832,
+        "comparisons": [
+          {
+            "label": "new_seed",
+            "status": "ok",
+            "score_change": -0.24801006605570386,
+            "best_pose_rmsd": 7.12825290402608
+          },
+          {
+            "label": "double_restarts",
+            "status": "ok",
+            "score_change": -0.5139950846023948,
+            "best_pose_rmsd": 7.26273213848242
+          },
+          {
+            "label": "double_steps",
+            "status": "ok",
+            "score_change": -1.0833555678023785,
+            "best_pose_rmsd": 7.242931002139581
+          }
+        ]
+      },
+      {
+        "case": "7AKL_RK5",
+        "status": "ok",
+        "base_score": -8.548225214959931,
+        "comparisons": [
+          {
+            "label": "new_seed",
+            "status": "ok",
+            "score_change": 0.06369718355314369,
+            "best_pose_rmsd": 6.613880792601059
+          },
+          {
+            "label": "double_restarts",
+            "status": "ok",
+            "score_change": -1.1443091431797843,
+            "best_pose_rmsd": 6.56568316764208
+          },
+          {
+            "label": "double_steps",
+            "status": "ok",
+            "score_change": -1.1235708260218527,
+            "best_pose_rmsd": 6.545238490264498
+          }
+        ]
+      },
+      {
+        "case": "8EX2_Q2Q",
+        "status": "ok",
+        "base_score": -8.407766490236451,
+        "comparisons": [
+          {
+            "label": "new_seed",
+            "status": "ok",
+            "score_change": -1.090203949489739,
+            "best_pose_rmsd": 5.787596020967293
+          },
+          {
+            "label": "double_restarts",
+            "status": "ok",
+            "score_change": -0.06127807583084355,
+            "best_pose_rmsd": 5.475693481895621
+          },
+          {
+            "label": "double_steps",
+            "status": "ok",
+            "score_change": 0.13086213757292597,
+            "best_pose_rmsd": 0.20774112276518172
+          }
+        ]
+      },
+      {
+        "case": "1p1n_1p1n",
+        "status": "ok",
+        "base_score": -7.627388679266824,
+        "comparisons": [
+          {
+            "label": "new_seed",
+            "status": "ok",
+            "score_change": 0.6957474146839955,
+            "best_pose_rmsd": 4.461093641455784
+          },
+          {
+            "label": "double_restarts",
+            "status": "ok",
+            "score_change": 0.0,
+            "best_pose_rmsd": 0.0
+          },
+          {
+            "label": "double_steps",
+            "status": "ok",
+            "score_change": -0.0101055667817187,
+            "best_pose_rmsd": 0.03221371562002784
+          }
+        ]
+      },
+      {
+        "case": "2qbq_2qbq",
+        "status": "ok",
+        "base_score": -6.679003091078213,
+        "comparisons": [
+          {
+            "label": "new_seed",
+            "status": "ok",
+            "score_change": 1.8933206541383134,
+            "best_pose_rmsd": 4.500393007404274
+          },
+          {
+            "label": "double_restarts",
+            "status": "ok",
+            "score_change": 0.0,
+            "best_pose_rmsd": 0.0
+          },
+          {
+            "label": "double_steps",
+            "status": "ok",
+            "score_change": 2.070777629161122,
+            "best_pose_rmsd": 4.072858582114026
+          }
+        ]
+      },
+      {
+        "case": "4jfs_4jfs",
+        "status": "ok",
+        "base_score": -6.4240505736141005,
+        "comparisons": [
+          {
+            "label": "new_seed",
+            "status": "ok",
+            "score_change": 0.9375271467050652,
+            "best_pose_rmsd": 3.7309551491448203
+          },
+          {
+            "label": "double_restarts",
+            "status": "ok",
+            "score_change": -0.12734703322606844,
+            "best_pose_rmsd": 1.511318711333475
+          },
+          {
+            "label": "double_steps",
+            "status": "ok",
+            "score_change": -0.13673757130638808,
+            "best_pose_rmsd": 1.4900178244683158
+          }
+        ]
+      },
+      {
+        "case": "7ZU2_DHT",
+        "status": "ok",
+        "base_score": -11.444692216272328,
+        "comparisons": [
+          {
+            "label": "new_seed",
+            "status": "ok",
+            "score_change": -0.003522135206976529,
+            "best_pose_rmsd": 0.017405022163070476
+          },
+          {
+            "label": "double_restarts",
+            "status": "ok",
+            "score_change": 0.0,
+            "best_pose_rmsd": 0.0
+          },
+          {
+            "label": "double_steps",
+            "status": "ok",
+            "score_change": 0.00791800196539505,
+            "best_pose_rmsd": 0.05791835543107259
+          }
+        ]
+      },
+      {
+        "case": "3u8k_3u8k",
+        "status": "ok",
+        "base_score": -5.660908095515755,
+        "comparisons": [
+          {
+            "label": "new_seed",
+            "status": "ok",
+            "score_change": -0.007754192720379471,
+            "best_pose_rmsd": 0.02824410615992015
+          },
+          {
+            "label": "double_restarts",
+            "status": "ok",
+            "score_change": -0.0024000874191987265,
+            "best_pose_rmsd": 0.04655763307739647
+          },
+          {
+            "label": "double_steps",
+            "status": "ok",
+            "score_change": 0.030802285449351707,
+            "best_pose_rmsd": 0.07270411284373382
+          }
+        ]
+      },
+      {
+        "case": "7EBG_J0L",
+        "status": "ok",
+        "base_score": -6.364680181695406,
+        "comparisons": [
+          {
+            "label": "new_seed",
+            "status": "ok",
+            "score_change": -0.00895247363775642,
+            "best_pose_rmsd": 0.07386776798879931
+          },
+          {
+            "label": "double_restarts",
+            "status": "ok",
+            "score_change": 0.0,
+            "best_pose_rmsd": 0.0
+          },
+          {
+            "label": "double_steps",
+            "status": "ok",
+            "score_change": -0.0018606201244955045,
+            "best_pose_rmsd": 0.12974115496120606
+          }
+        ]
+      },
+      {
+        "case": "3gbb_3gbb",
+        "status": "ok",
+        "base_score": -5.526361645545694,
+        "comparisons": [
+          {
+            "label": "new_seed",
+            "status": "ok",
+            "score_change": 0.009256435059119106,
+            "best_pose_rmsd": 0.06251649273019425
+          },
+          {
+            "label": "double_restarts",
+            "status": "ok",
+            "score_change": 0.0,
+            "best_pose_rmsd": 0.0
+          },
+          {
+            "label": "double_steps",
+            "status": "ok",
+            "score_change": -0.006573927821558634,
+            "best_pose_rmsd": 0.02168163145058874
+          }
+        ]
+      },
+      {
+        "case": "7NUT_GLP",
+        "status": "ok",
+        "base_score": -7.145366415944517,
+        "comparisons": [
+          {
+            "label": "new_seed",
+            "status": "ok",
+            "score_change": 0.00583372276981553,
+            "best_pose_rmsd": 0.01836124448008554
+          },
+          {
+            "label": "double_restarts",
+            "status": "ok",
+            "score_change": 0.0,
+            "best_pose_rmsd": 0.0
+          },
+          {
+            "label": "double_steps",
+            "status": "ok",
+            "score_change": 0.004695154879967411,
+            "best_pose_rmsd": 0.042020153687471265
+          }
+        ]
+      },
+      {
+        "case": "7OSO_0V1",
+        "status": "ok",
+        "base_score": -3.9043067768598574,
+        "comparisons": [
+          {
+            "label": "new_seed",
+            "status": "ok",
+            "score_change": -0.598507980769603,
+            "best_pose_rmsd": 1.5311609719636767
+          },
+          {
+            "label": "double_restarts",
+            "status": "ok",
+            "score_change": -0.6053955038632957,
+            "best_pose_rmsd": 1.275274554168356
+          },
+          {
+            "label": "double_steps",
+            "status": "ok",
+            "score_change": -0.16225687446041004,
+            "best_pose_rmsd": 3.1081696157673098
+          }
+        ]
+      },
+      {
+        "case": "3twp_3twp",
+        "status": "ok",
+        "base_score": -5.608551413488956,
+        "comparisons": [
+          {
+            "label": "new_seed",
+            "status": "ok",
+            "score_change": -0.011216115753236444,
+            "best_pose_rmsd": 0.13188962615376187
+          },
+          {
+            "label": "double_restarts",
+            "status": "ok",
+            "score_change": 0.0,
+            "best_pose_rmsd": 0.0
+          },
+          {
+            "label": "double_steps",
+            "status": "ok",
+            "score_change": -0.02344723440630414,
+            "best_pose_rmsd": 0.16954189508300305
+          }
+        ]
+      }
+    ],
+    "selection": "First computed cases by SHA256 ID from frozen source; no RMSD/score selection",
+    "interpretation": "Score and symmetry-corrected receptor-frame pose differences under independent seeds and doubled budgets; no fitting or pass claim"
+  }
+}

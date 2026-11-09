@@ -1,9 +1,9 @@
-//! Cached UFF terms and steepest-descent / Polak-Ribiere+ CG minimization.
+//! Cached UFF terms and safeguarded limited-memory BFGS minimization.
 //! Forces use central numerical differentiation (kcal/mol/Angstrom), with an
 //! explicit step. This baseline is deliberately not advertised as analytic MD.
 use crate::{
     angle_bend::{self, AngleOrder},
-    atom_type::{Hybridization, hybridization, uff_params},
+    atom_type::{hybridization, uff_params, Hybridization},
     bond_stretch,
     params::UffParams,
     torsion, vdw,
@@ -14,10 +14,12 @@ enum Term {
     Angle(usize, usize, usize, f64, AngleOrder, f64),
     Torsion([usize; 4], torsion::TorsionTerm),
     Vdw(usize, usize, &'static UffParams, &'static UffParams),
+    Inversion(crate::inversion::Inversion),
 }
 impl Term {
     fn energy(&self, c: &[Vec3]) -> ChemResult<f64> {
         let value = match *self {
+            Term::Inversion(term) => term.energy(c),
             Term::Bond(i, j, r, k) => {
                 let d = c[i].distance(c[j]);
                 if d < 1e-8 {
@@ -50,6 +52,7 @@ impl Term {
             Self::Bond(i, j, ..) | Self::Vdw(i, j, ..) => vec![i, j],
             Self::Angle(i, j, k, ..) => vec![i, j, k],
             Self::Torsion(ids, _) => ids.to_vec(),
+            Self::Inversion(term) => term.atoms.to_vec(),
         }
     }
 }
@@ -138,6 +141,11 @@ impl UffModel {
                 uff_params(mol, b).unwrap(),
             ));
         }
+        terms.extend(
+            crate::inversion::terms(mol)
+                .into_iter()
+                .map(Term::Inversion),
+        );
         Ok(Self {
             mol: mol.clone(),
             terms,
@@ -235,6 +243,30 @@ fn positions(x: &[f64]) -> Vec<Vec3> {
         .map(|p| Vec3::new(p[0], p[1], p[2]))
         .collect()
 }
+// Nocedal's two-loop recursion. Retain only positive-curvature pairs: an
+// Armijo-only step must not make the inverse-Hessian estimate indefinite.
+fn lbfgs_direction(g: &[f64], history: &[(Vec<f64>, Vec<f64>)]) -> Vec<f64> {
+    let mut q = g.to_vec();
+    let mut alpha = Vec::with_capacity(history.len());
+    for (s, y) in history.iter().rev() {
+        let a = dot(s, &q) / dot(s, y);
+        for (q, y) in q.iter_mut().zip(y) {
+            *q -= a * y;
+        }
+        alpha.push(a);
+    }
+    let scale = history.last().map_or(1.0, |(s, y)| dot(s, y) / dot(y, y));
+    for q in &mut q {
+        *q *= scale;
+    }
+    for ((s, y), a) in history.iter().zip(alpha.into_iter().rev()) {
+        let b = dot(y, &q) / dot(s, y);
+        for (q, s) in q.iter_mut().zip(s) {
+            *q += s * (a - b);
+        }
+    }
+    q.iter().map(|v| -v).collect()
+}
 pub fn minimize(
     mol: &MolGraph,
     initial: &Conformer,
@@ -281,7 +313,7 @@ pub fn minimize(
     let initial_gradient_rms = rms(&g);
     let mut energy_change = 0.0;
     let mut iterations = 0;
-    let mut direction: Vec<f64> = g.iter().map(|v| -v).collect();
+    let mut history: Vec<(Vec<f64>, Vec<f64>)> = Vec::new();
     for it in 0..config.max_iterations {
         let max_gradient = g.iter().map(|v| v.abs()).fold(0.0, f64::max);
         if max_gradient <= config.force_tolerance
@@ -289,10 +321,9 @@ pub fn minimize(
         {
             break;
         }
-        // Eight SD iterations remove severe initial overlaps. PR+ CG follows,
-        // with periodic and non-descent restarts. Constants are algorithmic,
-        // not fitted to any benchmark pose.
-        if it < 8 || it % x.len().max(1) == 0 || dot(&g, &direction) >= -1e-12 * dot(&g, &g) {
+        let mut direction = lbfgs_direction(&g, &history);
+        if dot(&g, &direction) >= -1e-12 * dot(&g, &g) {
+            history.clear();
             direction = g.iter().map(|v| -v).collect();
         }
         let largest = direction.iter().map(|v| v.abs()).fold(0.0, f64::max);
@@ -339,24 +370,25 @@ pub fn minimize(
                 break;
             }
         }
-        let Some((new_x, new_energy, new_g, wolfe)) = accepted else {
-            break;
+        let Some((new_x, new_energy, new_g, _wolfe)) = accepted else {
+            if history.is_empty() {
+                break;
+            }
+            history.clear();
+            continue;
         };
         if new_x == x && new_g.iter().map(|v| v.abs()).fold(0.0, f64::max) > config.force_tolerance
         {
             break;
         }
-        let numerator: f64 = new_g.iter().zip(&g).map(|(a, b)| a * (a - b)).sum();
-        let beta = if wolfe && it >= 7 {
-            (numerator / dot(&g, &g).max(1e-30)).max(0.0)
-        } else {
-            0.0
-        };
-        direction = new_g
-            .iter()
-            .zip(&direction)
-            .map(|(v, d)| -v + beta * d)
-            .collect();
+        let s: Vec<_> = new_x.iter().zip(&x).map(|(a, b)| a - b).collect();
+        let y: Vec<_> = new_g.iter().zip(&g).map(|(a, b)| a - b).collect();
+        if dot(&s, &y) > 1e-10 * (dot(&s, &s) * dot(&y, &y)).sqrt() {
+            if history.len() == 10 {
+                history.remove(0);
+            }
+            history.push((s, y));
+        }
         energy_change = (new_energy - energy).abs();
         x = new_x;
         g = new_g;

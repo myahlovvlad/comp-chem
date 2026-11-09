@@ -114,6 +114,27 @@ pub struct DockedPose {
     pub strain_energy: f64,
     pub seed: u64,
     pub restart: usize,
+    /// Maximum improving score difference at +/- 0.001 A/rad along each
+    /// searched degree of freedom. A local mesh test, not global convergence.
+    pub local_improvement: f64,
+    pub local_refinement_steps: usize,
+}
+
+fn coordinate_step(pose: Pose, angles: &[f64], axis: usize, delta: f64) -> (Pose, Vec<f64>) {
+    let mut p = pose;
+    let mut a = angles.to_vec();
+    if axis < 3 {
+        p.isometry.translation.vector[axis] += delta;
+    } else if axis < 6 {
+        let mut v = nalgebra::Vector3::zeros();
+        v[axis - 3] = 1.0;
+        p.isometry.rotation =
+            nalgebra::UnitQuaternion::from_axis_angle(&nalgebra::Unit::new_normalize(v), delta)
+                * p.isometry.rotation;
+    } else {
+        a[axis - 6] += delta;
+    }
+    (p, a)
 }
 pub fn dock(
     receptor: &MolGraph,
@@ -211,7 +232,12 @@ pub fn dock(
                 })
                 .collect();
             let trial = evaluate(&candidate, &a)?;
-            if trial.0 < current.0
+            // An out-of-box initialization has infinite objective. Allow its
+            // random walk to enter the feasible domain instead of evaluating
+            // inf-inf (NaN) and rejecting every infeasible intermediate move.
+            // Once feasible, infinite trials are rejected as before.
+            if !current.0.is_finite()
+                || trial.0 < current.0
                 || rng.random::<f64>() < ((current.0 - trial.0) / temperature).exp()
             {
                 pose = candidate;
@@ -224,7 +250,7 @@ pub fn dock(
                 }
             }
         }
-        // Deterministic local refinement in the six rigid pose directions.
+        // Refine every searched coordinate, including ligand torsions.
         for round in 0..8 {
             let delta = 0.15 * 0.5f64.powi(round);
             let mut improved = true;
@@ -232,23 +258,14 @@ pub fn dock(
             while improved && count < 20 {
                 improved = false;
                 count += 1;
-                for axis in 0..6 {
+                for axis in 0..6 + nt {
                     for sign in [-1.0, 1.0] {
-                        let mut p = best_pose;
-                        if axis < 3 {
-                            p.isometry.translation.vector[axis] += sign * delta;
-                        } else {
-                            let mut v = nalgebra::Vector3::zeros();
-                            v[axis - 3] = 1.0;
-                            p.isometry.rotation = nalgebra::UnitQuaternion::from_axis_angle(
-                                &nalgebra::Unit::new_normalize(v),
-                                sign * delta,
-                            ) * p.isometry.rotation;
-                        }
-                        let candidate = evaluate(&p, &best_angles)?;
+                        let (p, a) = coordinate_step(best_pose, &best_angles, axis, sign * delta);
+                        let candidate = evaluate(&p, &a)?;
                         if candidate.0 < best.0 {
                             best = candidate;
                             best_pose = p;
+                            best_angles = a;
                             improved = true;
                         }
                     }
@@ -256,7 +273,35 @@ pub fn dock(
             }
         }
         if !best.0.is_finite() {
-            return Err(ChemError::Graph("no pose fits inside docking box".into()));
+            // One failed orientation must not discard other seeded restarts.
+            continue;
+        }
+        // Finish against the actual advertised mesh rather than assuming
+        // that exhausting coarse sweeps constitutes local convergence.
+        let mut local_improvement;
+        let mut local_refinement_steps = 0;
+        loop {
+            local_improvement = 0.0;
+            let mut next = None;
+            for axis in 0..6 + nt {
+                for sign in [-1.0, 1.0] {
+                    let (p, a) = coordinate_step(best_pose, &best_angles, axis, sign * 0.001);
+                    let candidate = evaluate(&p, &a)?;
+                    let improvement = best.0 - candidate.0;
+                    if improvement > local_improvement {
+                        local_improvement = improvement;
+                        next = Some((candidate, p, a));
+                    }
+                }
+            }
+            if local_improvement <= 1e-5 || local_refinement_steps == 200 {
+                break;
+            }
+            let (candidate, p, a) = next.expect("positive mesh improvement has a candidate");
+            best = candidate;
+            best_pose = p;
+            best_angles = a;
+            local_refinement_steps += 1;
         }
         ligand.validate_stereochemistry(&best.3)?;
         results.push(DockedPose {
@@ -266,7 +311,14 @@ pub fn dock(
             strain_energy: best.2,
             seed,
             restart,
+            local_improvement,
+            local_refinement_steps,
         });
+    }
+    if results.is_empty() {
+        return Err(ChemError::Graph(
+            "no pose fits inside docking box in any restart".into(),
+        ));
     }
     results.sort_by(|a, b| a.score.total_cmp(&b.score));
     Ok(results)

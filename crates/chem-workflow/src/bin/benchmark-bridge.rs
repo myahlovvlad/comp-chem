@@ -1,7 +1,7 @@
 //! File-based JSON bridge for external benchmark orchestration. It invokes the
 //! existing native DG/UFF/PDBQT/docking path; it never accepts a reference pose.
 use core_chem::{Atom, AtomId, Bond, BondOrder, Element, MolGraph, Stereo, Vec3};
-use serde_json::{Value, json};
+use serde_json::{json, Value};
 use std::{error::Error, fs, path::Path};
 type Result<T> = std::result::Result<T, Box<dyn Error>>;
 fn point(v: &Value) -> Result<Vec3> {
@@ -54,7 +54,11 @@ fn graph(v: &Value) -> Result<(MolGraph, Vec<Vec3>)> {
     for (id, a) in mol.clone().atoms() {
         if matches!(a.element.atomic_number(), 7 | 8) {
             let t = if chem_io::pdbqt::is_acceptor(&mol, id) {
-                if a.element == Element::N { "NA" } else { "OA" }
+                if a.element == Element::N {
+                    "NA"
+                } else {
+                    "OA"
+                }
             } else if a.element == Element::N {
                 "N"
             } else {
@@ -70,12 +74,26 @@ fn execute(v: &Value, stage: &mut &'static str, diagnostics: &mut Vec<Value>) ->
     if v["operation"] == "capabilities" {
         let c = force_field::MinimizeConfig::default();
         return Ok(
-            json!({"status":"ok","version":env!("CARGO_PKG_VERSION"),"minimizer":{"method":"SD(8) + PR+ nonlinear CG; strong Wolfe search c1=1e-4,c2=0.4; Armijo fallback resets CG; restart on non-descent/3N","max_iterations":c.max_iterations,"force_tolerance":c.force_tolerance,"energy_relative_tolerance":c.energy_tolerance,"difference_step":c.difference_step,"forces":"term-local central differences","preserve_stereo":c.preserve_stereo}}),
+            json!({"status":"ok","version":env!("CARGO_PKG_VERSION"),"uff_terms":["bond","angle","torsion","vdw","inversion"],"search":{"infeasible_initialization":"feasible-entry random walk; failed restarts do not abort other restarts","local_mesh_angstrom_radian":0.001,"local_score_tolerance":1e-5,"local_max_moves":200},"minimizer":{"method":"L-BFGS(10); strong Wolfe c1=1e-4,c2=0.4; positive-curvature updates; non-descent/failed-search restart","max_iterations":c.max_iterations,"force_tolerance":c.force_tolerance,"energy_relative_tolerance":c.energy_tolerance,"difference_step":c.difference_step,"forces":"term-local central differences","preserve_stereo":c.preserve_stereo}}),
+        );
+    }
+    if v["operation"] == "prepare-ligand" {
+        *stage = "dg_uff_pdbqt";
+        let prep = chem_workflow::prepare_smiles_with_diagnostics(
+            v["smiles"].as_str().ok_or("missing SMILES")?,
+            v["candidates"].as_u64().unwrap_or(1) as usize,
+            v["seed"].as_u64().unwrap_or(42),
+            |r| {
+                diagnostics.push(json!({"status":r.status,"iterations":r.iterations,"max_force":r.max_force,"gradient_rms":r.gradient_rms,"energy_change":r.energy_change}))
+            },
+        )?;
+        return Ok(
+            json!({"status":"ok","coordinates":prep.minimization.conformer.coords.iter().map(|p|[p.x,p.y,p.z]).collect::<Vec<_>>(),"minimizations":diagnostics,"energy":prep.minimization.final_energy}),
         );
     }
     // Separate evaluation-only sanity operation. Docking below never accepts
     // supplied initial ligand coordinates; reference poses cannot initialize it.
-    if v["operation"] == "minimize-geometry" {
+    if v["operation"] == "minimize-geometry" || v["operation"] == "uff-evaluate" {
         *stage = "uff_sanity";
         let m = core_chem::parse_smiles(v["smiles"].as_str().ok_or("missing SMILES")?)?
             .with_explicit_hydrogens()?;
@@ -85,13 +103,26 @@ fn execute(v: &Value, stage: &mut &'static str, diagnostics: &mut Vec<Value>) ->
             .iter()
             .map(point)
             .collect::<Result<Vec<_>>>()?;
+        let model = force_field::UffModel::new(&m)?;
+        if v["operation"] == "uff-evaluate" {
+            let forces = model.forces(&coords, v["difference_step"].as_f64().unwrap_or(1e-5))?;
+            let conf =
+                core_chem::Conformer::new(coords.clone(), core_chem::ConformerSource::Generated);
+            return Ok(
+                json!({"status":"ok","energy":model.energy(&coords)?,"forces":forces.iter().map(|p|[p.x,p.y,p.z]).collect::<Vec<_>>(),"types":m.atoms().map(|(id,_)|force_field::atom_type::uff_type_name(&m,id)).collect::<Vec<_>>(),"bonds":m.bonds().map(|(_,b)|json!([b.source.0,b.target.0,b.order.electrons()])).collect::<Vec<_>>(),"components":{"bond":force_field::bond_stretch_energy(&m,&conf),"angle":force_field::angle_bend_energy(&m,&conf),"torsion":force_field::torsion_energy(&m,&conf),"vdw":force_field::vdw_energy(&m,&conf),"inversion":force_field::inversion::terms(&m).iter().map(|t|t.energy(&coords)).sum::<f64>()}}),
+            );
+        }
+        let mut cfg = force_field::MinimizeConfig::default();
+        if let Some(t) = v["force_tolerance"].as_f64() {
+            cfg.force_tolerance = t;
+        }
         let r = force_field::minimize(
             &m,
             &core_chem::Conformer::new(coords, core_chem::ConformerSource::Generated),
-            &force_field::MinimizeConfig::default(),
+            &cfg,
         )?;
         return Ok(
-            json!({"status":"ok","optimizer_status":r.status,"initial_gradient_rms":r.initial_gradient_rms,"gradient_rms":r.gradient_rms,"iterations":r.iterations,"energy_change":r.energy_change,"initial_energy":r.initial_energy,"final_energy":r.final_energy,"coordinates":r.conformer.coords.iter().map(|p|[p.x,p.y,p.z]).collect::<Vec<_>>()}),
+            json!({"status":"ok","optimizer_status":r.status,"max_force":r.max_force,"initial_gradient_rms":r.initial_gradient_rms,"gradient_rms":r.gradient_rms,"iterations":r.iterations,"energy_change":r.energy_change,"initial_energy":r.initial_energy,"final_energy":r.final_energy,"coordinates":r.conformer.coords.iter().map(|p|[p.x,p.y,p.z]).collect::<Vec<_>>()}),
         );
     }
     if v["operation"] == "ligand-preflight" {
@@ -170,7 +201,7 @@ fn execute(v: &Value, stage: &mut &'static str, diagnostics: &mut Vec<Value>) ->
     )?;
     *stage = "export";
     Ok(
-        json!({"status":"ok","method":"native-dg-uff-pdbqt-vina-like","ligand_pdbqt":pdbqt,"atoms":molecule.atoms().map(|(_,a)|json!({"z":a.element.atomic_number(),"charge":a.formal_charge,"aromatic":a.aromatic})).collect::<Vec<_>>(),"bonds":molecule.bonds().map(|(_,b)|json!([b.source.0,b.target.0,b.order.electrons()])).collect::<Vec<_>>(),"preparation":preparation,"poses":poses.iter().map(|p|json!({"score":p.score,"intermolecular_score":p.intermolecular_score,"strain_energy":p.strain_energy,"seed":p.seed,"coordinates":p.coordinates.iter().map(|p|[p.x,p.y,p.z]).collect::<Vec<_>>()})).collect::<Vec<_>>()}),
+        json!({"status":"ok","method":"native-dg-uff-pdbqt-vina-like","ligand_pdbqt":pdbqt,"atoms":molecule.atoms().map(|(_,a)|json!({"z":a.element.atomic_number(),"charge":a.formal_charge,"aromatic":a.aromatic})).collect::<Vec<_>>(),"bonds":molecule.bonds().map(|(_,b)|json!([b.source.0,b.target.0,b.order.electrons()])).collect::<Vec<_>>(),"preparation":preparation,"search":{"restarts_requested":config.restarts,"restarts_returned":poses.len(),"restarts_without_feasible_pose":config.restarts-poses.len()},"poses":poses.iter().map(|p|json!({"score":p.score,"intermolecular_score":p.intermolecular_score,"strain_energy":p.strain_energy,"seed":p.seed,"restart":p.restart,"local_improvement":p.local_improvement,"local_mesh_angstrom_radian":0.001,"local_converged":p.local_improvement<=1e-5,"local_refinement_steps":p.local_refinement_steps,"coordinates":p.coordinates.iter().map(|p|[p.x,p.y,p.z]).collect::<Vec<_>>()})).collect::<Vec<_>>()}),
     )
 }
 fn main() -> Result<()> {

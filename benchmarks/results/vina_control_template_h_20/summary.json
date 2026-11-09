@@ -1,0 +1,1041 @@
+{
+  "method": "RDKit-ETKDGv3-UFF-Meeko-Vina",
+  "vina_version": "AutoDock Vina v1.2.7",
+  "engine_sha256": "e0c4b2715e0c1a74f6e92d0f3be0328ac97542eafbc111e6b1efad897a73cce5",
+  "versions": {
+    "rdkit": "2026.9.1",
+    "meeko": "0.8.0",
+    "gemmi": "0.7.5"
+  },
+  "selected": 20,
+  "completed": 11,
+  "top1_success_all": 0.4,
+  "top10_success_all": 0.5,
+  "seed": 42,
+  "exhaustiveness": 8,
+  "num_modes": 10,
+  "cpu_per_job": 1,
+  "whole_task_timeout": 120,
+  "workers": 2,
+  "source_run": "benchmarks\\results\\run_v1",
+  "selection": "First 20 completed v1 cases sorted by SHA256 ID; no score/RMSD selection",
+  "ligand_state": "Same canonical tautomer/formal-charge SMILES as native source; independent RDKit ETKDGv3+UFF geometry, no experimental pose initialization",
+  "receptor": "Reuse saved source PDBFixer heavy coordinates; strict Meeko templates, no allow_bad_res deletion",
+  "receptor_hydrogens": "template",
+  "source_url": "https://github.com/forlilab/AutoDock-Vina/releases/tag/v1.2.7",
+  "comparison_limit": "Diagnostic subset and different search/preparation budgets; not a matched full-benchmark accuracy comparison or proof of global convergence",
+  "cases": [
+    {
+      "case": "3f3d_3f3d",
+      "status": "ok",
+      "method": "RDKit-ETKDGv3-UFF-Meeko-Vina",
+      "poses": [
+        {
+          "rank": 1,
+          "score": -5.917,
+          "rmsd": 0.9938801264647661
+        },
+        {
+          "rank": 2,
+          "score": -4.081,
+          "rmsd": 4.346338325913344
+        },
+        {
+          "rank": 3,
+          "score": -3.894,
+          "rmsd": 9.458480843354423
+        },
+        {
+          "rank": 4,
+          "score": -3.621,
+          "rmsd": 4.575668838585107
+        },
+        {
+          "rank": 5,
+          "score": -3.298,
+          "rmsd": 1.9697341252628686
+        }
+      ],
+      "removed_receptor_hydrogens": 8274,
+      "command": [
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\vina-control\\vina_1.2.7_win.exe",
+        "--receptor",
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\benchmarks\\results\\vina_control_template_h_20\\cases\\3f3d_3f3d\\receptor.pdbqt",
+        "--ligand",
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\benchmarks\\results\\vina_control_template_h_20\\cases\\3f3d_3f3d\\ligand.pdbqt",
+        "--out",
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\benchmarks\\results\\vina_control_template_h_20\\cases\\3f3d_3f3d\\poses.pdbqt",
+        "--cpu",
+        "1",
+        "--seed",
+        "42",
+        "--exhaustiveness",
+        "8",
+        "--num_modes",
+        "10",
+        "--center_x",
+        "26.346333333333334",
+        "--size_x",
+        "20.0",
+        "--center_y",
+        "31.700666666666663",
+        "--size_y",
+        "20.0",
+        "--center_z",
+        "19.588555555555555",
+        "--size_z",
+        "20.0"
+      ],
+      "input_smiles": "CSCC[C@H]([NH3+])C(=O)[O-]",
+      "prepared_receptor_sha256": "5cc0a3d922a286dffff9f62909c47c9f577328fbd737413924998e9f9cf6c9a7",
+      "source_ligand_sha256": "fcc7bc979b8fb04249739a35d38e8ebaf0f5b3b1bfdc728aef0d61f475cc43ba",
+      "runtime_sec": 12.265166500001214
+    },
+    {
+      "case": "7P2I_MFU",
+      "status": "ok",
+      "method": "RDKit-ETKDGv3-UFF-Meeko-Vina",
+      "poses": [
+        {
+          "rank": 1,
+          "score": -5.873,
+          "rmsd": 0.8700273557549967
+        },
+        {
+          "rank": 2,
+          "score": -5.641,
+          "rmsd": 3.1385991419564165
+        },
+        {
+          "rank": 3,
+          "score": -5.398,
+          "rmsd": 3.136256909967447
+        },
+        {
+          "rank": 4,
+          "score": -4.409,
+          "rmsd": 4.424370433137933
+        },
+        {
+          "rank": 5,
+          "score": -4.347,
+          "rmsd": 3.0924706870728853
+        },
+        {
+          "rank": 6,
+          "score": -4.288,
+          "rmsd": 10.295182668378613
+        },
+        {
+          "rank": 7,
+          "score": -4.268,
+          "rmsd": 9.30438117920161
+        },
+        {
+          "rank": 8,
+          "score": -4.231,
+          "rmsd": 4.023010432543043
+        },
+        {
+          "rank": 9,
+          "score": -4.182,
+          "rmsd": 4.511521896548046
+        },
+        {
+          "rank": 10,
+          "score": -4.111,
+          "rmsd": 8.62018902551202
+        }
+      ],
+      "removed_receptor_hydrogens": 1947,
+      "command": [
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\vina-control\\vina_1.2.7_win.exe",
+        "--receptor",
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\benchmarks\\results\\vina_control_template_h_20\\cases\\7P2I_MFU\\receptor.pdbqt",
+        "--ligand",
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\benchmarks\\results\\vina_control_template_h_20\\cases\\7P2I_MFU\\ligand.pdbqt",
+        "--out",
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\benchmarks\\results\\vina_control_template_h_20\\cases\\7P2I_MFU\\poses.pdbqt",
+        "--cpu",
+        "1",
+        "--seed",
+        "42",
+        "--exhaustiveness",
+        "8",
+        "--num_modes",
+        "10",
+        "--center_x",
+        "1.1605",
+        "--size_x",
+        "20.0",
+        "--center_y",
+        "16.47091666666667",
+        "--size_y",
+        "20.0",
+        "--center_z",
+        "44.18916666666667",
+        "--size_z",
+        "20.0"
+      ],
+      "input_smiles": "CO[C@@H]1O[C@@H](C)[C@@H](O)[C@@H](O)[C@@H]1O",
+      "prepared_receptor_sha256": "2ba9de02530c97d60ce8f3668c2ff42c0a47393abb202de486b5f766ebdb8804",
+      "source_ligand_sha256": "bee235ed56b9f71a70ae4b3ad0fa40e5a5cf958aeb99bd46c71d025569661019",
+      "runtime_sec": 74.75744349998422
+    },
+    {
+      "case": "7JHQ_VAJ",
+      "status": "error",
+      "method": "RDKit-ETKDGv3-UFF-Meeko-Vina",
+      "poses": [],
+      "removed_receptor_hydrogens": 7724,
+      "error": "ValueError: Can't write PDBQT because atom_type is None.\nProbably, MoleculePreparation was instantiated with a configuration that does not assign atom types.\nFor example, mk_prep = MoleculePreparation(load_atom_params='vina_params') assigns atomic radii and\nother properties, but not atom types. The default for load_atom_params is 'ad4_types'.\nFrom command line scripts, this option is usually set in JSON files passed to option --mk_config.\n",
+      "runtime_sec": 5.624499199911952
+    },
+    {
+      "case": "7DQL_4CL",
+      "status": "error",
+      "method": "RDKit-ETKDGv3-UFF-Meeko-Vina",
+      "poses": [],
+      "removed_receptor_hydrogens": 2866,
+      "error": "RuntimeError: unable to build rdkit mol for residue TYR corresponding to key A:218",
+      "runtime_sec": 0.34937559999525547
+    },
+    {
+      "case": "7WUX_6OI",
+      "status": "error",
+      "method": "RDKit-ETKDGv3-UFF-Meeko-Vina",
+      "poses": [],
+      "removed_receptor_hydrogens": 8004,
+      "error": "PolymerCreationError: \nError: Creation of data structure for receptor failed.\n\nDetails:\n- Template matching failed for: ['A:190', 'C:271']\nThese residues can be ignored with option --delete_bad_res or --delete_bad_res_from_box_radius.\n\nRecommendations:\n1. (for batch processing) Use -a/--allow_bad_res to automatically remove residues\nthat do not match templates, and --default_altloc to set\na default altloc variant. Use these at your own risk.\n\n2. (processing individual structure) Inspecting and fixing the input structure is recommended.\nUse --wanted_altloc to set variants for specific residues.\n\n",
+      "runtime_sec": 5.016031400067732
+    },
+    {
+      "case": "2xb8_2xb8",
+      "status": "error",
+      "method": "RDKit-ETKDGv3-UFF-Meeko-Vina",
+      "poses": [],
+      "removed_receptor_hydrogens": 12984,
+      "error": "RuntimeError: unable to build rdkit mol for residue HIS corresponding to key A:143",
+      "runtime_sec": 0.35579870000947267
+    },
+    {
+      "case": "7SZA_DUI",
+      "status": "error",
+      "method": "RDKit-ETKDGv3-UFF-Meeko-Vina",
+      "poses": [],
+      "removed_receptor_hydrogens": 6620,
+      "error": "RuntimeError: unable to build rdkit mol for residue GLY corresponding to key A:246",
+      "runtime_sec": 0.3238100999733433
+    },
+    {
+      "case": "3u9q_3u9q",
+      "status": "ok",
+      "method": "RDKit-ETKDGv3-UFF-Meeko-Vina",
+      "poses": [
+        {
+          "rank": 1,
+          "score": -5.9,
+          "rmsd": 1.0136641137709195
+        },
+        {
+          "rank": 2,
+          "score": -5.685,
+          "rmsd": 7.4162379872862845
+        },
+        {
+          "rank": 3,
+          "score": -5.355,
+          "rmsd": 5.535619971718403
+        },
+        {
+          "rank": 4,
+          "score": -5.206,
+          "rmsd": 4.405973521887735
+        },
+        {
+          "rank": 5,
+          "score": -4.971,
+          "rmsd": 2.4583411936501287
+        },
+        {
+          "rank": 6,
+          "score": -4.756,
+          "rmsd": 6.493552312592466
+        },
+        {
+          "rank": 7,
+          "score": -4.75,
+          "rmsd": 11.300949936919901
+        },
+        {
+          "rank": 8,
+          "score": -4.638,
+          "rmsd": 8.807741575891777
+        },
+        {
+          "rank": 9,
+          "score": -4.602,
+          "rmsd": 5.276963540904567
+        },
+        {
+          "rank": 10,
+          "score": -4.545,
+          "rmsd": 6.802080779368391
+        }
+      ],
+      "removed_receptor_hydrogens": 2124,
+      "command": [
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\vina-control\\vina_1.2.7_win.exe",
+        "--receptor",
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\benchmarks\\results\\vina_control_template_h_20\\cases\\3u9q_3u9q\\receptor.pdbqt",
+        "--ligand",
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\benchmarks\\results\\vina_control_template_h_20\\cases\\3u9q_3u9q\\ligand.pdbqt",
+        "--out",
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\benchmarks\\results\\vina_control_template_h_20\\cases\\3u9q_3u9q\\poses.pdbqt",
+        "--cpu",
+        "1",
+        "--seed",
+        "42",
+        "--exhaustiveness",
+        "8",
+        "--num_modes",
+        "10",
+        "--center_x",
+        "2.1443333333333334",
+        "--size_x",
+        "20.0",
+        "--center_y",
+        "0.4409166666666666",
+        "--size_y",
+        "20.0",
+        "--center_z",
+        "22.855249999999998",
+        "--size_z",
+        "20.0"
+      ],
+      "input_smiles": "CCCCCCCCCC(=O)[O-]",
+      "prepared_receptor_sha256": "63607ad081ff038da46bf3bbfe7e9626b57289d0ab606f8ff5f6f06932729a8b",
+      "source_ligand_sha256": "6f256f28387f33de5dcf59a5d015b63fd65c1accf31fbcb07c79c50fe4975621",
+      "runtime_sec": 18.220650099916384
+    },
+    {
+      "case": "7AKL_RK5",
+      "status": "ok",
+      "method": "RDKit-ETKDGv3-UFF-Meeko-Vina",
+      "poses": [
+        {
+          "rank": 1,
+          "score": -9.989,
+          "rmsd": 0.3545852444178877
+        },
+        {
+          "rank": 2,
+          "score": -9.987,
+          "rmsd": 0.34654634994722305
+        },
+        {
+          "rank": 3,
+          "score": -8.757,
+          "rmsd": 6.541744268565898
+        },
+        {
+          "rank": 4,
+          "score": -8.439,
+          "rmsd": 7.017028841671006
+        },
+        {
+          "rank": 5,
+          "score": -8.368,
+          "rmsd": 2.475241670085864
+        },
+        {
+          "rank": 6,
+          "score": -8.341,
+          "rmsd": 1.347908308653691
+        },
+        {
+          "rank": 7,
+          "score": -8.338,
+          "rmsd": 4.976932311871925
+        },
+        {
+          "rank": 8,
+          "score": -8.01,
+          "rmsd": 6.404530155119569
+        },
+        {
+          "rank": 9,
+          "score": -7.994,
+          "rmsd": 5.735708563567021
+        },
+        {
+          "rank": 10,
+          "score": -7.952,
+          "rmsd": 6.690111680601621
+        }
+      ],
+      "removed_receptor_hydrogens": 2748,
+      "command": [
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\vina-control\\vina_1.2.7_win.exe",
+        "--receptor",
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\benchmarks\\results\\vina_control_template_h_20\\cases\\7AKL_RK5\\receptor.pdbqt",
+        "--ligand",
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\benchmarks\\results\\vina_control_template_h_20\\cases\\7AKL_RK5\\ligand.pdbqt",
+        "--out",
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\benchmarks\\results\\vina_control_template_h_20\\cases\\7AKL_RK5\\poses.pdbqt",
+        "--cpu",
+        "1",
+        "--seed",
+        "42",
+        "--exhaustiveness",
+        "8",
+        "--num_modes",
+        "10",
+        "--center_x",
+        "42.97663157894736",
+        "--size_x",
+        "20.0",
+        "--center_y",
+        "5.463473684210527",
+        "--size_y",
+        "20.0",
+        "--center_z",
+        "13.375842105263157",
+        "--size_z",
+        "20.0"
+      ],
+      "input_smiles": "Cc1oc2ccc(-c3cc(N)nc(N)c3)cc2c1C",
+      "prepared_receptor_sha256": "0a2f1ffb7472a7eca8eb64d041e97baedb9a333ed36703fafb18e3ee0c7d5778",
+      "source_ligand_sha256": "1f61e5d29feba38e477fc7215c376b48d724c139342e72959e42b4f71c9b1eea",
+      "runtime_sec": 13.902534699998796
+    },
+    {
+      "case": "8EX2_Q2Q",
+      "status": "ok",
+      "method": "RDKit-ETKDGv3-UFF-Meeko-Vina",
+      "poses": [
+        {
+          "rank": 1,
+          "score": -10.008,
+          "rmsd": null,
+          "rmsd_error": "No sub-structure match found between the reference and probe mol"
+        },
+        {
+          "rank": 2,
+          "score": -9.99,
+          "rmsd": null,
+          "rmsd_error": "No sub-structure match found between the reference and probe mol"
+        },
+        {
+          "rank": 3,
+          "score": -9.984,
+          "rmsd": null,
+          "rmsd_error": "No sub-structure match found between the reference and probe mol"
+        },
+        {
+          "rank": 4,
+          "score": -9.128,
+          "rmsd": null,
+          "rmsd_error": "No sub-structure match found between the reference and probe mol"
+        },
+        {
+          "rank": 5,
+          "score": -9.058,
+          "rmsd": null,
+          "rmsd_error": "No sub-structure match found between the reference and probe mol"
+        },
+        {
+          "rank": 6,
+          "score": -8.914,
+          "rmsd": null,
+          "rmsd_error": "No sub-structure match found between the reference and probe mol"
+        },
+        {
+          "rank": 7,
+          "score": -8.832,
+          "rmsd": null,
+          "rmsd_error": "No sub-structure match found between the reference and probe mol"
+        },
+        {
+          "rank": 8,
+          "score": -8.706,
+          "rmsd": null,
+          "rmsd_error": "No sub-structure match found between the reference and probe mol"
+        },
+        {
+          "rank": 9,
+          "score": -8.406,
+          "rmsd": null,
+          "rmsd_error": "No sub-structure match found between the reference and probe mol"
+        },
+        {
+          "rank": 10,
+          "score": -8.361,
+          "rmsd": null,
+          "rmsd_error": "No sub-structure match found between the reference and probe mol"
+        }
+      ],
+      "removed_receptor_hydrogens": 2218,
+      "command": [
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\vina-control\\vina_1.2.7_win.exe",
+        "--receptor",
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\benchmarks\\results\\vina_control_template_h_20\\cases\\8EX2_Q2Q\\receptor.pdbqt",
+        "--ligand",
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\benchmarks\\results\\vina_control_template_h_20\\cases\\8EX2_Q2Q\\ligand.pdbqt",
+        "--out",
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\benchmarks\\results\\vina_control_template_h_20\\cases\\8EX2_Q2Q\\poses.pdbqt",
+        "--cpu",
+        "1",
+        "--seed",
+        "42",
+        "--exhaustiveness",
+        "8",
+        "--num_modes",
+        "10",
+        "--center_x",
+        "19.74996153846154",
+        "--size_x",
+        "20.0",
+        "--center_y",
+        "13.164384615384618",
+        "--size_y",
+        "20.0",
+        "--center_z",
+        "22.388653846153847",
+        "--size_z",
+        "20.0"
+      ],
+      "input_smiles": "O=c1cc(-c2ccccc2)[nH]c2c(-c3ccccc3)c(C(F)(F)F)nn12",
+      "prepared_receptor_sha256": "1e0ed63b2d6784867ba818f4b76a4e39dfae74889e594b3e2378d1b42295bdf8",
+      "source_ligand_sha256": "5cf928880a5cd304e0f48f1a244d8b109f5587bc883393748df7fd564b7163c5",
+      "runtime_sec": 20.840707099996507
+    },
+    {
+      "case": "1p1n_1p1n",
+      "status": "error",
+      "method": "RDKit-ETKDGv3-UFF-Meeko-Vina",
+      "poses": [],
+      "removed_receptor_hydrogens": 4098,
+      "error": "PolymerCreationError: \nError: Creation of data structure for receptor failed.\n\nDetails:\n- Template matching failed for: ['A:153', 'A:156', 'B:153', 'B:156']\nThese residues can be ignored with option --delete_bad_res or --delete_bad_res_from_box_radius.\n\nRecommendations:\n1. (for batch processing) Use -a/--allow_bad_res to automatically remove residues\nthat do not match templates, and --default_altloc to set\na default altloc variant. Use these at your own risk.\n\n2. (processing individual structure) Inspecting and fixing the input structure is recommended.\nUse --wanted_altloc to set variants for specific residues.\n\n",
+      "runtime_sec": 2.011724999989383
+    },
+    {
+      "case": "2qbq_2qbq",
+      "status": "ok",
+      "method": "RDKit-ETKDGv3-UFF-Meeko-Vina",
+      "poses": [
+        {
+          "rank": 1,
+          "score": -8.053,
+          "rmsd": 2.717327273734248
+        },
+        {
+          "rank": 2,
+          "score": -7.909,
+          "rmsd": 1.932175771355278
+        },
+        {
+          "rank": 3,
+          "score": -7.718,
+          "rmsd": 1.1103345418727275
+        },
+        {
+          "rank": 4,
+          "score": -7.67,
+          "rmsd": 6.368399461542924
+        },
+        {
+          "rank": 5,
+          "score": -7.56,
+          "rmsd": 4.859870706754074
+        },
+        {
+          "rank": 6,
+          "score": -7.483,
+          "rmsd": 2.911062517749007
+        },
+        {
+          "rank": 7,
+          "score": -7.44,
+          "rmsd": 1.432285502539168
+        },
+        {
+          "rank": 8,
+          "score": -7.233,
+          "rmsd": 3.8951932830886395
+        },
+        {
+          "rank": 9,
+          "score": -7.046,
+          "rmsd": 5.217531225697008
+        },
+        {
+          "rank": 10,
+          "score": -7.041,
+          "rmsd": 9.440189085250188
+        }
+      ],
+      "removed_receptor_hydrogens": 2384,
+      "command": [
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\vina-control\\vina_1.2.7_win.exe",
+        "--receptor",
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\benchmarks\\results\\vina_control_template_h_20\\cases\\2qbq_2qbq\\receptor.pdbqt",
+        "--ligand",
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\benchmarks\\results\\vina_control_template_h_20\\cases\\2qbq_2qbq\\ligand.pdbqt",
+        "--out",
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\benchmarks\\results\\vina_control_template_h_20\\cases\\2qbq_2qbq\\poses.pdbqt",
+        "--cpu",
+        "1",
+        "--seed",
+        "42",
+        "--exhaustiveness",
+        "8",
+        "--num_modes",
+        "10",
+        "--center_x",
+        "47.35587096774194",
+        "--size_x",
+        "20.0",
+        "--center_y",
+        "11.513225806451613",
+        "--size_y",
+        "20.0",
+        "--center_z",
+        "2.1102903225806453",
+        "--size_z",
+        "20.0"
+      ],
+      "input_smiles": "CC1(C)CC(Nc2cccc(-c3sc(C(=O)[O-])c(OCC(=O)[O-])c3Br)c2)CC(C)(C)C1",
+      "prepared_receptor_sha256": "8c720276f5d77afa36c32c2cf55a650573ff31b5f47b71f3be62fa27c55a37de",
+      "source_ligand_sha256": "939cebae0fc488da8d4d322b480aa1ca7736ee625eb77a44d061b76ecf4b8180",
+      "runtime_sec": 54.28166949993465
+    },
+    {
+      "case": "4jfs_4jfs",
+      "status": "ok",
+      "method": "RDKit-ETKDGv3-UFF-Meeko-Vina",
+      "poses": [
+        {
+          "rank": 1,
+          "score": -6.584,
+          "rmsd": 1.007915487274548
+        },
+        {
+          "rank": 2,
+          "score": -5.906,
+          "rmsd": 5.835609494672236
+        },
+        {
+          "rank": 3,
+          "score": -5.668,
+          "rmsd": 4.968458862694554
+        },
+        {
+          "rank": 4,
+          "score": -5.666,
+          "rmsd": 4.061368363136204
+        },
+        {
+          "rank": 5,
+          "score": -5.553,
+          "rmsd": 5.986817543356307
+        },
+        {
+          "rank": 6,
+          "score": -5.527,
+          "rmsd": 3.4053793175599965
+        },
+        {
+          "rank": 7,
+          "score": -5.394,
+          "rmsd": 4.487335573833221
+        },
+        {
+          "rank": 8,
+          "score": -4.944,
+          "rmsd": 6.0569679753016095
+        },
+        {
+          "rank": 9,
+          "score": -4.7,
+          "rmsd": 6.198686722172988
+        },
+        {
+          "rank": 10,
+          "score": -4.545,
+          "rmsd": 6.64822276064583
+        }
+      ],
+      "removed_receptor_hydrogens": 3472,
+      "command": [
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\vina-control\\vina_1.2.7_win.exe",
+        "--receptor",
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\benchmarks\\results\\vina_control_template_h_20\\cases\\4jfs_4jfs\\receptor.pdbqt",
+        "--ligand",
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\benchmarks\\results\\vina_control_template_h_20\\cases\\4jfs_4jfs\\ligand.pdbqt",
+        "--out",
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\benchmarks\\results\\vina_control_template_h_20\\cases\\4jfs_4jfs\\poses.pdbqt",
+        "--cpu",
+        "1",
+        "--seed",
+        "42",
+        "--exhaustiveness",
+        "8",
+        "--num_modes",
+        "10",
+        "--center_x",
+        "-16.523705882352942",
+        "--size_x",
+        "20.0",
+        "--center_y",
+        "11.726235294117647",
+        "--size_y",
+        "20.0",
+        "--center_z",
+        "32.927352941176466",
+        "--size_z",
+        "20.0"
+      ],
+      "input_smiles": "COc1ccc([C@H]2[C@H](O)[C@H](O)[C@H](C)[N@H+]2C)cc1",
+      "prepared_receptor_sha256": "4ac33eccbf753a5f5481990fffaea8978abbbf0617770313bd30e476f526a4bb",
+      "source_ligand_sha256": "3d2e2f41df00576c561a1d7e066cfe44c20dc2ccf44a6a241fcf690d66dde002",
+      "runtime_sec": 16.08858830004465
+    },
+    {
+      "case": "7ZU2_DHT",
+      "status": "ok",
+      "method": "RDKit-ETKDGv3-UFF-Meeko-Vina",
+      "poses": [
+        {
+          "rank": 1,
+          "score": -10.907,
+          "rmsd": 0.6224951155144897
+        },
+        {
+          "rank": 2,
+          "score": -8.94,
+          "rmsd": 6.661368721130786
+        },
+        {
+          "rank": 3,
+          "score": -8.635,
+          "rmsd": 6.302240004698809
+        },
+        {
+          "rank": 4,
+          "score": -8.454,
+          "rmsd": 2.687487574171846
+        }
+      ],
+      "removed_receptor_hydrogens": 1995,
+      "command": [
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\vina-control\\vina_1.2.7_win.exe",
+        "--receptor",
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\benchmarks\\results\\vina_control_template_h_20\\cases\\7ZU2_DHT\\receptor.pdbqt",
+        "--ligand",
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\benchmarks\\results\\vina_control_template_h_20\\cases\\7ZU2_DHT\\ligand.pdbqt",
+        "--out",
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\benchmarks\\results\\vina_control_template_h_20\\cases\\7ZU2_DHT\\poses.pdbqt",
+        "--cpu",
+        "1",
+        "--seed",
+        "42",
+        "--exhaustiveness",
+        "8",
+        "--num_modes",
+        "10",
+        "--center_x",
+        "-27.27561904761905",
+        "--size_x",
+        "20.0",
+        "--center_y",
+        "2.137285714285715",
+        "--size_y",
+        "20.0",
+        "--center_z",
+        "-4.782523809523809",
+        "--size_z",
+        "20.0"
+      ],
+      "input_smiles": "C[C@]12CCC(=O)C[C@@H]1CC[C@@H]1[C@@H]2CC[C@]2(C)[C@@H](O)CC[C@@H]12",
+      "prepared_receptor_sha256": "c774ec5a85eaf0d28a1ed1021028be62d94794a8e1c76ad62a550fd26726c8b7",
+      "source_ligand_sha256": "39d5a444e9aec6608268c2829e5179d4b3040166451251fb070651dec58dd201",
+      "runtime_sec": 13.929667499964125
+    },
+    {
+      "case": "3u8k_3u8k",
+      "status": "error",
+      "method": "RDKit-ETKDGv3-UFF-Meeko-Vina",
+      "poses": [],
+      "removed_receptor_hydrogens": 7877,
+      "error": "RuntimeError: unable to build rdkit mol for residue ILE corresponding to key A:209",
+      "runtime_sec": 0.3142690999666229
+    },
+    {
+      "case": "7EBG_J0L",
+      "status": "error",
+      "method": "RDKit-ETKDGv3-UFF-Meeko-Vina",
+      "poses": [],
+      "removed_receptor_hydrogens": 5544,
+      "error": "RuntimeError: unable to build rdkit mol for residue ILE corresponding to key A:397",
+      "runtime_sec": 0.33693609992042184
+    },
+    {
+      "case": "3gbb_3gbb",
+      "status": "ok",
+      "method": "RDKit-ETKDGv3-UFF-Meeko-Vina",
+      "poses": [
+        {
+          "rank": 1,
+          "score": -8.722,
+          "rmsd": 0.6072769343143509
+        },
+        {
+          "rank": 2,
+          "score": -6.71,
+          "rmsd": 2.8813347221496466
+        },
+        {
+          "rank": 3,
+          "score": -6.552,
+          "rmsd": 4.997888521455136
+        },
+        {
+          "rank": 4,
+          "score": -5.89,
+          "rmsd": 4.547241187232164
+        },
+        {
+          "rank": 5,
+          "score": -5.756,
+          "rmsd": 5.033794315394565
+        }
+      ],
+      "removed_receptor_hydrogens": 2053,
+      "command": [
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\vina-control\\vina_1.2.7_win.exe",
+        "--receptor",
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\benchmarks\\results\\vina_control_template_h_20\\cases\\3gbb_3gbb\\receptor.pdbqt",
+        "--ligand",
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\benchmarks\\results\\vina_control_template_h_20\\cases\\3gbb_3gbb\\ligand.pdbqt",
+        "--out",
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\benchmarks\\results\\vina_control_template_h_20\\cases\\3gbb_3gbb\\poses.pdbqt",
+        "--cpu",
+        "1",
+        "--seed",
+        "42",
+        "--exhaustiveness",
+        "8",
+        "--num_modes",
+        "10",
+        "--center_x",
+        "1.0151666666666666",
+        "--size_x",
+        "20.0",
+        "--center_y",
+        "43.53205555555556",
+        "--size_y",
+        "20.0",
+        "--center_z",
+        "2.4257777777777774",
+        "--size_z",
+        "20.0"
+      ],
+      "input_smiles": "[NH3+][C@@H](C[C@]1(C(=O)[O-])C[C@H]2OCCC[C@H]2O1)C(=O)[O-]",
+      "prepared_receptor_sha256": "d08e2a8552224348706fe1800b30be9535b8755cdb8c24912e7b77d62874de56",
+      "source_ligand_sha256": "475e607d20712240c7edf110d57ad3711c1ae2dd05bf897f60111892acf92083",
+      "runtime_sec": 16.066708600032143
+    },
+    {
+      "case": "7NUT_GLP",
+      "status": "ok",
+      "method": "RDKit-ETKDGv3-UFF-Meeko-Vina",
+      "poses": [
+        {
+          "rank": 1,
+          "score": -7.342,
+          "rmsd": 0.5122866542302805
+        },
+        {
+          "rank": 2,
+          "score": -6.868,
+          "rmsd": 5.801674141956244
+        },
+        {
+          "rank": 3,
+          "score": -6.741,
+          "rmsd": 5.833253173647071
+        },
+        {
+          "rank": 4,
+          "score": -6.413,
+          "rmsd": 5.586367059052917
+        },
+        {
+          "rank": 5,
+          "score": -6.28,
+          "rmsd": 6.820626699658719
+        },
+        {
+          "rank": 6,
+          "score": -5.978,
+          "rmsd": 5.63280743198211
+        },
+        {
+          "rank": 7,
+          "score": -5.929,
+          "rmsd": 5.935112292122643
+        },
+        {
+          "rank": 8,
+          "score": -5.786,
+          "rmsd": 6.823451547482737
+        },
+        {
+          "rank": 9,
+          "score": -5.731,
+          "rmsd": 2.609422712563187
+        },
+        {
+          "rank": 10,
+          "score": -5.449,
+          "rmsd": 5.591026020620002
+        }
+      ],
+      "removed_receptor_hydrogens": 5991,
+      "command": [
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\vina-control\\vina_1.2.7_win.exe",
+        "--receptor",
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\benchmarks\\results\\vina_control_template_h_20\\cases\\7NUT_GLP\\receptor.pdbqt",
+        "--ligand",
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\benchmarks\\results\\vina_control_template_h_20\\cases\\7NUT_GLP\\ligand.pdbqt",
+        "--out",
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\benchmarks\\results\\vina_control_template_h_20\\cases\\7NUT_GLP\\poses.pdbqt",
+        "--cpu",
+        "1",
+        "--seed",
+        "42",
+        "--exhaustiveness",
+        "8",
+        "--num_modes",
+        "10",
+        "--center_x",
+        "4.0198125000000005",
+        "--size_x",
+        "20.0",
+        "--center_y",
+        "3.54575",
+        "--size_y",
+        "20.0",
+        "--center_z",
+        "-36.639187500000006",
+        "--size_z",
+        "20.0"
+      ],
+      "input_smiles": "N[C@@H]1[C@@H](O)[C@H](O)[C@@H](COP(=O)(O)O)O[C@@H]1O",
+      "prepared_receptor_sha256": "c42e202c2b567da9b05c30a6206dc1442155f86b7df6458a46242e24b3736f7f",
+      "source_ligand_sha256": "1a4d7105f6b8cf6cbe55a31c6f1ae5cfa5bf4dc02356ce209cf52cb6a8da8b67",
+      "runtime_sec": 27.975596299977042
+    },
+    {
+      "case": "7OSO_0V1",
+      "status": "error",
+      "method": "RDKit-ETKDGv3-UFF-Meeko-Vina",
+      "poses": [],
+      "removed_receptor_hydrogens": 3093,
+      "error": "RuntimeError: unable to build rdkit mol for residue GLU corresponding to key A:41",
+      "runtime_sec": 0.7752351999515668
+    },
+    {
+      "case": "3twp_3twp",
+      "status": "ok",
+      "method": "RDKit-ETKDGv3-UFF-Meeko-Vina",
+      "poses": [
+        {
+          "rank": 1,
+          "score": -5.579,
+          "rmsd": 9.279615745324673
+        },
+        {
+          "rank": 2,
+          "score": -5.436,
+          "rmsd": 3.8054371171231214
+        },
+        {
+          "rank": 3,
+          "score": -5.375,
+          "rmsd": 12.227358595213634
+        },
+        {
+          "rank": 4,
+          "score": -5.367,
+          "rmsd": 3.0499251178527773
+        },
+        {
+          "rank": 5,
+          "score": -5.21,
+          "rmsd": 1.4794325768983114
+        },
+        {
+          "rank": 6,
+          "score": -5.166,
+          "rmsd": 2.698147013745676
+        },
+        {
+          "rank": 7,
+          "score": -5.165,
+          "rmsd": 2.645108953388318
+        },
+        {
+          "rank": 8,
+          "score": -5.155,
+          "rmsd": 2.4539821930459182
+        },
+        {
+          "rank": 9,
+          "score": -5.125,
+          "rmsd": 3.2199002666687955
+        },
+        {
+          "rank": 10,
+          "score": -4.936,
+          "rmsd": 9.096310529418005
+        }
+      ],
+      "removed_receptor_hydrogens": 2503,
+      "command": [
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\vina-control\\vina_1.2.7_win.exe",
+        "--receptor",
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\benchmarks\\results\\vina_control_template_h_20\\cases\\3twp_3twp\\receptor.pdbqt",
+        "--ligand",
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\benchmarks\\results\\vina_control_template_h_20\\cases\\3twp_3twp\\ligand.pdbqt",
+        "--out",
+        "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\benchmarks\\results\\vina_control_template_h_20\\cases\\3twp_3twp\\poses.pdbqt",
+        "--cpu",
+        "1",
+        "--seed",
+        "42",
+        "--exhaustiveness",
+        "8",
+        "--num_modes",
+        "10",
+        "--center_x",
+        "70.4804",
+        "--size_x",
+        "20.0",
+        "--center_y",
+        "81.1822",
+        "--size_y",
+        "20.0",
+        "--center_z",
+        "26.743900000000004",
+        "--size_z",
+        "20.0"
+      ],
+      "input_smiles": "O=C([O-])c1ccccc1O",
+      "prepared_receptor_sha256": "8c98cf4ec90620abf38d35718f9f002064fcd7c55885f56a7aab47f4fa68a1e0",
+      "source_ligand_sha256": "706abe1fa8dad306d31bea3b352abe1cf1754fc968cf9f215f88da41162427a9",
+      "runtime_sec": 6.989588399999775
+    }
+  ]
+}

@@ -37,7 +37,12 @@ pub struct RefineResult {
 
 /// `E(coords)` and its gradient (written into `grad`, which must have the
 /// same length as `coords`); returns `E(coords)`.
-fn penalty_and_grad(bounds: &BoundsMatrix, chiral: &[ChiralConstraint], coords: &[Vec3], grad: &mut [Vec3]) -> f64 {
+fn penalty_and_grad(
+    bounds: &BoundsMatrix,
+    chiral: &[ChiralConstraint],
+    coords: &[Vec3],
+    grad: &mut [Vec3],
+) -> f64 {
     for g in grad.iter_mut() {
         *g = Vec3::ZERO;
     }
@@ -49,8 +54,17 @@ fn penalty_and_grad(bounds: &BoundsMatrix, chiral: &[ChiralConstraint], coords: 
             let upper = bounds.upper(i, j);
             let delta = coords[i].sub(coords[j]);
             let d = delta.norm();
-            if d < 1e-9 {
-                continue; // degenerate overlap; let the vdW-overlap term elsewhere pull them apart first
+            if d < 1e-9 && lower > 0.0 {
+                // Distance is nondifferentiable at coincidence. Count the
+                // actual violation and choose a deterministic separating
+                // subgradient; silently skipping it falsely reports E=0.
+                total += (lower - d) * (lower - d);
+                let mut axis = [0.0; 3];
+                axis[(i + j) % 3] = -2.0 * (lower - d);
+                let g = Vec3::new(axis[0], axis[1], axis[2]);
+                grad[i] = grad[i].add(g);
+                grad[j] = grad[j].sub(g);
+                continue;
             }
             let (violation, sign) = if d < lower {
                 (lower - d, -1.0)
@@ -75,7 +89,12 @@ fn penalty_and_grad(bounds: &BoundsMatrix, chiral: &[ChiralConstraint], coords: 
 /// Minimizes `E(coords)` starting from `initial`, for at most `max_iters`
 /// gradient-descent steps (fewer if it converges, i.e. the gradient
 /// vanishes or no improving step size can be found).
-pub fn refine(bounds: &BoundsMatrix, chiral: &[ChiralConstraint], initial: Vec<Vec3>, max_iters: usize) -> RefineResult {
+pub fn refine(
+    bounds: &BoundsMatrix,
+    chiral: &[ChiralConstraint],
+    initial: Vec<Vec3>,
+    max_iters: usize,
+) -> RefineResult {
     let n = initial.len();
     let mut coords = initial;
     let mut grad = vec![Vec3::ZERO; n];
@@ -94,9 +113,14 @@ pub fn refine(bounds: &BoundsMatrix, chiral: &[ChiralConstraint], initial: Vec<V
         let mut trial_step = step;
         let mut accepted = false;
         for _ in 0..20 {
-            let candidate: Vec<Vec3> = coords.iter().zip(&grad).map(|(p, g)| p.sub(g.scale(trial_step))).collect();
+            let candidate: Vec<Vec3> = coords
+                .iter()
+                .zip(&grad)
+                .map(|(p, g)| p.sub(g.scale(trial_step)))
+                .collect();
             let mut candidate_grad = vec![Vec3::ZERO; n];
-            let candidate_energy = penalty_and_grad(bounds, chiral, &candidate, &mut candidate_grad);
+            let candidate_energy =
+                penalty_and_grad(bounds, chiral, &candidate, &mut candidate_grad);
             if candidate_energy < energy {
                 coords = candidate;
                 grad = candidate_grad;
@@ -112,7 +136,10 @@ pub fn refine(bounds: &BoundsMatrix, chiral: &[ChiralConstraint], initial: Vec<V
         }
     }
 
-    RefineResult { coords, final_penalty: energy }
+    RefineResult {
+        coords,
+        final_penalty: energy,
+    }
 }
 
 #[cfg(test)]
@@ -124,20 +151,49 @@ mod tests {
         // Two atoms with a tight [1.5, 1.5] bound, started far too close
         // together (0.1 A apart): refine should pull them apart until the
         // bound is satisfied (penalty -> 0).
-        let bounds = BoundsMatrix { n: 2, lower: vec![0.0, 1.5, 1.5, 0.0], upper: vec![0.0, 1.5, 1.5, 0.0] };
+        let bounds = BoundsMatrix {
+            n: 2,
+            lower: vec![0.0, 1.5, 1.5, 0.0],
+            upper: vec![0.0, 1.5, 1.5, 0.0],
+        };
         let initial = vec![Vec3::ZERO, Vec3::new(0.1, 0.0, 0.0)];
         let result = refine(&bounds, &[], initial, 500);
-        assert!(result.final_penalty < 1e-8, "final penalty should be ~0, got {}", result.final_penalty);
+        assert!(
+            result.final_penalty < 1e-8,
+            "final penalty should be ~0, got {}",
+            result.final_penalty
+        );
         let d = result.coords[0].distance(result.coords[1]);
-        assert!((d - 1.5).abs() < 1e-3, "final distance should match the tight bound, got {d}");
+        assert!(
+            (d - 1.5).abs() < 1e-3,
+            "final distance should match the tight bound, got {d}"
+        );
     }
 
     #[test]
     fn refine_leaves_an_already_feasible_point_alone() {
-        let bounds = BoundsMatrix { n: 2, lower: vec![0.0, 1.0, 1.0, 0.0], upper: vec![0.0, 2.0, 2.0, 0.0] };
+        let bounds = BoundsMatrix {
+            n: 2,
+            lower: vec![0.0, 1.0, 1.0, 0.0],
+            upper: vec![0.0, 2.0, 2.0, 0.0],
+        };
         let initial = vec![Vec3::ZERO, Vec3::new(1.5, 0.0, 0.0)];
         let result = refine(&bounds, &[], initial.clone(), 100);
         assert_eq!(result.final_penalty, 0.0);
         assert_eq!(result.coords, initial);
+    }
+
+    #[test]
+    fn coincident_atoms_are_not_a_zero_penalty_solution() {
+        let bounds = BoundsMatrix {
+            n: 2,
+            lower: vec![0.0, 1.5, 1.5, 0.0],
+            upper: vec![0.0, 1.5, 1.5, 0.0],
+        };
+        let initial = vec![Vec3::ZERO; 2];
+        let mut gradient = vec![Vec3::ZERO; 2];
+        assert!((penalty_and_grad(&bounds, &[], &initial, &mut gradient) - 2.25).abs() < 1e-12);
+        let result = refine(&bounds, &[], initial, 500);
+        assert!(bounds.max_violation(&result.coords) < 1e-3);
     }
 }

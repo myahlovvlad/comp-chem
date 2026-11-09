@@ -1,0 +1,151 @@
+{
+  "seed": 42,
+  "engine_sha256": "209823a996a65185420318662139b62d46c0317450b5ca4f640e1e30c859f76d",
+  "verifier_sha256": "a57d1d904c9690044102dceda2935679a5f494c0bd3a80f21e7e1beb4f93ac83",
+  "cases": [
+    {
+      "case": "7T0D_FPP",
+      "poses": 10,
+      "exact_float_and_coordinate_equality": true,
+      "pose_ieee754_sha256": "3740e013d26da62b8a64409b0f56a2a7943d8057f5e6147643acda8830b86a87",
+      "pose_json_sha256": "dc37428feaaa488c841bfbcfc108a56a809a5066167bbe9be70c838ae48d0658"
+    },
+    {
+      "case": "3f3d_3f3d",
+      "poses": 10,
+      "exact_float_and_coordinate_equality": true,
+      "pose_ieee754_sha256": "c2c7a5ea4e1fa4f49a6aa1082b1933948f12e3a5935f2ee624c0c0db1b163506",
+      "pose_json_sha256": "4c305a9a592af1b3101b50971c2a6f52382948b01a0174594e99292d9fc4ea07"
+    },
+    {
+      "case": "7P2I_MFU",
+      "poses": 10,
+      "exact_float_and_coordinate_equality": true,
+      "pose_ieee754_sha256": "2753012147204f06aca3f32c5603719e87c7a7ef355dba6f2f975d9163bb0159",
+      "pose_json_sha256": "10183363625aaefa12ddaae5c5572817649393ebf86d7591700c9900e3e8a182"
+    },
+    {
+      "case": "1g2k_1g2k",
+      "poses": 10,
+      "exact_float_and_coordinate_equality": true,
+      "pose_ieee754_sha256": "4064d22fcc1a7d1fb5bb485ce0b8427e211eb35eb2b80b6fcc9e22e27aa81f74",
+      "pose_json_sha256": "698d72964cd491cbde362c93e16f0aba3f4bc2547f8f9eebda86a37cf9d0934f"
+    },
+    {
+      "case": "7ED2_A3P",
+      "poses": 10,
+      "exact_float_and_coordinate_equality": true,
+      "pose_ieee754_sha256": "2e4e0f5249eb0439163455d2610a9cfa40c522a7c0da88165975d051885eb3a0",
+      "pose_json_sha256": "774fdf5e47b9a5ea8cae8a1b75ad04ed520f112810a598c4e48d1a4100c1ca85"
+    },
+    {
+      "case": "7JHQ_VAJ",
+      "poses": 10,
+      "exact_float_and_coordinate_equality": true,
+      "pose_ieee754_sha256": "9d71ac55bbd711c6facdd20cc7a45e0e9c84afdf4057431b46de6a97986db332",
+      "pose_json_sha256": "514841a1cb276c3833eaf4b9e6cd51092903ec349d790fb089df2cd887efe10f"
+    },
+    {
+      "case": "7UAS_MBU",
+      "poses": 10,
+      "exact_float_and_coordinate_equality": true,
+      "pose_ieee754_sha256": "c532e41e1cb526c8453f8b76b48bf18e857029febc7a6706f88f5f0bc0f27ab4",
+      "pose_json_sha256": "30149d4799f406708f4fb823886cdc792237b0d1572995db5be4603a23bf9261"
+    },
+    {
+      "case": "6VTA_AKN",
+      "poses": 10,
+      "exact_float_and_coordinate_equality": true,
+      "pose_ieee754_sha256": "22d76f7e4a25ad788e1ca0ec755da0252465d18198b8862c723767f84fc7c129",
+      "pose_json_sha256": "572b5823c791ef74945ea5dd72e7dec258ed00ef4b802bcacc2bc1d6b9cfc597"
+    },
+    {
+      "case": "7DQL_4CL",
+      "poses": 10,
+      "exact_float_and_coordinate_equality": true,
+      "pose_ieee754_sha256": "39110e1d04cc8a0a38408353df1f1022dffc0a715c463529a009305c4e1be5f0",
+      "pose_json_sha256": "540daf969fb7de1323ac74fec5f047616b0222c738b6f6899760b1dd172d50ec"
+    },
+    {
+      "case": "7WUX_6OI",
+      "poses": 10,
+      "exact_float_and_coordinate_equality": true,
+      "pose_ieee754_sha256": "4c39fefd723cb338e113b72342a33f832bb74247c38675bd38d93a6aa115fb59",
+      "pose_json_sha256": "892b2c0dbce8d6b14777cf77b91f99eaff87fea5a86481af2df4efe14468db43"
+    },
+    {
+      "case": "2xb8_2xb8",
+      "poses": 10,
+      "exact_float_and_coordinate_equality": true,
+      "pose_ieee754_sha256": "a2e937a6377f5b89482b2059b15d3edd1d67003e112769820bf9208fec3b7108",
+      "pose_json_sha256": "14e856c261b037373c7bb8bb39393c8d078ce4266672fc45a658776755257ec4"
+    },
+    {
+      "case": "7KRU_ATP",
+      "poses": 10,
+      "exact_float_and_coordinate_equality": true,
+      "pose_ieee754_sha256": "2363952d6952cbaf415d35f1cd5bb25a9087dee2d4d3cbd55c5ee1be11e2a75d",
+      "pose_json_sha256": "e3ea39bb06a15b24d4c9904a6b726df0cd1d54a9b76313e4342be818e6fc9b02"
+    },
+    {
+      "case": "3zso_3zso",
+      "poses": 10,
+      "exact_float_and_coordinate_equality": true,
+      "pose_ieee754_sha256": "7dc2e1b415872c1306951cd452a42c63c570a0215c1ad003498feb2d09c7bbfd",
+      "pose_json_sha256": "a949d9491d772a8b7ecc2a15c86f01434175cdc3955687ee7051d4c124c409fd"
+    },
+    {
+      "case": "7SZA_DUI",
+      "poses": 10,
+      "exact_float_and_coordinate_equality": true,
+      "pose_ieee754_sha256": "00cff495d45dc0d953580af59b9f0d0594d5350516b845c6a9e9c97a5d9e6c21",
+      "pose_json_sha256": "a0776b46ddbe546b238ec0bffd4c9d533c7ecf03a87add00422e28be6a7bdabb"
+    },
+    {
+      "case": "7LT0_ONJ",
+      "poses": 10,
+      "exact_float_and_coordinate_equality": true,
+      "pose_ieee754_sha256": "5b329116d84b7be6ded3b902a577a4679b64e2d5c9c874e25344092c8e88afbb",
+      "pose_json_sha256": "9b0ac9375ec4bda1861e1f47ecb08581b53b31381ea30d4b2c86d6c26abcd9b9"
+    },
+    {
+      "case": "8SLG_G5A",
+      "poses": 10,
+      "exact_float_and_coordinate_equality": true,
+      "pose_ieee754_sha256": "e9506ff57e5f7b9035f3a3220555a6d2759aaacbdeef1e6bac7a6e1e89a9b9cc",
+      "pose_json_sha256": "7d4a3e3ee2b6890d51041f2f631bedd30d08f4620692af59d1cadcd01f89ece2"
+    },
+    {
+      "case": "3u9q_3u9q",
+      "poses": 10,
+      "exact_float_and_coordinate_equality": true,
+      "pose_ieee754_sha256": "86977abf2d2e5d07407a272d8d025753a0dbc827e80c469c52beb5f24f96d266",
+      "pose_json_sha256": "b554ffcd03d4aa2b7930ae3431d948058865f1ebd78662b0d5e12afa62e5e800"
+    },
+    {
+      "case": "7AKL_RK5",
+      "poses": 10,
+      "exact_float_and_coordinate_equality": true,
+      "pose_ieee754_sha256": "d1cea43ca0a29c99deea5f8719a81cb9f9191a4875a15899547728c13032985d",
+      "pose_json_sha256": "84cc88ef5c210d26c344a49e3d01cc268ca8066726d8909de280f6f55aeac8db"
+    },
+    {
+      "case": "1z9g_1z9g",
+      "poses": 10,
+      "exact_float_and_coordinate_equality": true,
+      "pose_ieee754_sha256": "eb8d7d4633d2981a668c66118aeac670c65e80fd7735391fde69ad1f88b12238",
+      "pose_json_sha256": "3aeae53f036cf7bb90d42559b4f019ffb6eea14d4c09beb5d390fb3b7f2b7b81"
+    },
+    {
+      "case": "8EX2_Q2Q",
+      "poses": 10,
+      "exact_float_and_coordinate_equality": true,
+      "pose_ieee754_sha256": "4d178b334c72213b5ce6a974ec1789c45ca5340cba69f62394e20327c9966f3b",
+      "pose_json_sha256": "c9fe47032a68bb6a3d4c4b759c747df6f970e5aa100d5b65354ff95f827e93cc"
+    }
+  ],
+  "count": 20,
+  "comparison": "Exact IEEE754 f64 byte equality, including signed zero, for coordinates and all three scores; exact PDBQT text and seed equality",
+  "scope": "Native engine repeats identical prepared-receptor requests in this build; no claim of bitwise cross-platform PDBFixer preparation",
+  "selection": "First 20 computed case IDs sorted by SHA256, independent of RMSD"
+}

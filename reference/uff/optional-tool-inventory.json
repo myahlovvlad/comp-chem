@@ -1,0 +1,29 @@
+{
+  "scope": "Observed project reference environment; installation does not imply workflow integration",
+  "packages": {
+    "rdkit": {
+      "installed": true,
+      "version": "2026.9.1"
+    },
+    "meeko": {
+      "installed": true,
+      "version": "0.8.0"
+    },
+    "gemmi": {
+      "installed": true,
+      "version": "0.7.5"
+    },
+    "molscrub": {
+      "installed": false
+    },
+    "prody": {
+      "installed": false
+    },
+    "cctbx-base": {
+      "installed": false
+    },
+    "py3Dmol": {
+      "installed": false
+    }
+  }
+}

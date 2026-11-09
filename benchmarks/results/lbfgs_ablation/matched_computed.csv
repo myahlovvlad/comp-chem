@@ -1,0 +1,3 @@
+benchmark,from_run,to_run,common_computed,old_successes,new_successes,old_success_computed,new_success_computed,lost_computed,newly_computed
+posebusters,run_v1,C:\Users\Miakhlov\Documents\GitHub\comp-chem\benchmarks\results\lbfgs_ablation,108,51,38,0.4722222222222222,0.35185185185185186,3,119
+casf2016,run_v1,C:\Users\Miakhlov\Documents\GitHub\comp-chem\benchmarks\results\lbfgs_ablation,109,42,47,0.3853211009174312,0.43119266055045874,3,101

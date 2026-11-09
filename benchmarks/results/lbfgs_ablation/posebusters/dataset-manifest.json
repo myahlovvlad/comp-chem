@@ -1,0 +1,2774 @@
+[
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "5SAK",
+    "ligand_id": "ZRY",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\5SAK_ZRY\\5SAK_ZRY_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\5SAK_ZRY\\5SAK_ZRY_ligand.sdf",
+    "protein_sha256": "6d060f79c4d9239a48cf560c1013243bd61003b0df776f7593ad6567e5729338",
+    "ligand_sha256": "3c6c4d669c5590e8bef81bbf9e201abffe3d8bbf5b0e563d264d42faae2514cb"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "5SB2",
+    "ligand_id": "1K2",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\5SB2_1K2\\5SB2_1K2_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\5SB2_1K2\\5SB2_1K2_ligand.sdf",
+    "protein_sha256": "a4d88ab8027f044b294eaf326ab30f01927feef4addcc6550f63abf87ad390ab",
+    "ligand_sha256": "aa6d6115933d53e1f19dd5881bf09509f1dea519c8f44fae0a37b8f3d7bf6dcf"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "5SD5",
+    "ligand_id": "HWI",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\5SD5_HWI\\5SD5_HWI_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\5SD5_HWI\\5SD5_HWI_ligand.sdf",
+    "protein_sha256": "30a1ca38d5f047209fc65752e9a7e4a643d929be7f8d5c06eae303371e266ac6",
+    "ligand_sha256": "5cb7355e18c0af38af55ab49824e34c8f97540ab0a6866d97dbc45c1dfc59fb3"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "5SIS",
+    "ligand_id": "JSM",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\5SIS_JSM\\5SIS_JSM_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\5SIS_JSM\\5SIS_JSM_ligand.sdf",
+    "protein_sha256": "cfe0f5722634fa881f9b1d313a3712dea78d20cdbe2367f32d8191f6382ffd9a",
+    "ligand_sha256": "507806a7b4cc0d84929fb9570a3228d3abdee59d1443c69cc9893d8c5fe7e0ad"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "6M2B",
+    "ligand_id": "EZO",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6M2B_EZO\\6M2B_EZO_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6M2B_EZO\\6M2B_EZO_ligand.sdf",
+    "protein_sha256": "de067961294fa2a93f9969be979b01a07318146f4ddc8fab1491ff5f183fe18a",
+    "ligand_sha256": "13dab137d84a0d4dca8b6dfbbd2ee18f8f0194d3dfa8580864d20a688abcb989"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "6M73",
+    "ligand_id": "FNR",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6M73_FNR\\6M73_FNR_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6M73_FNR\\6M73_FNR_ligand.sdf",
+    "protein_sha256": "2e2856824126e0cf5ed45dc6d1bb146e784445dcd62e640249847f93b953c997",
+    "ligand_sha256": "f55d4e807d4c945db3ce8b84136e71d8034237d65553be35dd136a5123b32c93"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "6T88",
+    "ligand_id": "MWQ",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6T88_MWQ\\6T88_MWQ_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6T88_MWQ\\6T88_MWQ_ligand.sdf",
+    "protein_sha256": "51f1829b29c1704f0a0b2598130dde403c0ba1efce006521124677c968ad5851",
+    "ligand_sha256": "42791e5be6dd6c60bc8e5a04af5ff1a6c3ef5938140497d72f05996cfdc94f15"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "6TW5",
+    "ligand_id": "9M2",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6TW5_9M2\\6TW5_9M2_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6TW5_9M2\\6TW5_9M2_ligand.sdf",
+    "protein_sha256": "58103cb1cdd29cab8e80892d6800e8395268e33697ce9401342107e2220c1243",
+    "ligand_sha256": "95eaaa7830c9eccd0a86d7631914cd332f89700c22079b48318db146c24514df"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "6TW7",
+    "ligand_id": "NZB",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6TW7_NZB\\6TW7_NZB_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6TW7_NZB\\6TW7_NZB_ligand.sdf",
+    "protein_sha256": "19a178000c5866ebd4b5ecc595e8986fcf40c64f871eded0912c58e96b1ba0fe",
+    "ligand_sha256": "839a116b45f65b56a2e98542c6d4327e8837c2d26f6417da59d66c9446e34a53"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "6VTA",
+    "ligand_id": "AKN",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6VTA_AKN\\6VTA_AKN_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6VTA_AKN\\6VTA_AKN_ligand.sdf",
+    "protein_sha256": "344087a778131cdff686b5e60ef6d5c39b603fd1a43d0b97f9911c429b06be48",
+    "ligand_sha256": "db18d13566c7fcedf8a5bfccf83979f4bf27a1ddd58a8723e8a4c9f1efa050db"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "6WTN",
+    "ligand_id": "RXT",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6WTN_RXT\\6WTN_RXT_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6WTN_RXT\\6WTN_RXT_ligand.sdf",
+    "protein_sha256": "afaded7b307b222cf39af23fff2eff83fcbcddc5ae7c46e8e823e0b47969c633",
+    "ligand_sha256": "29681b97b5b0f75571d08ac27b622772057be141ddc03625c88400598eb49566"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "6XBO",
+    "ligand_id": "5MC",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6XBO_5MC\\6XBO_5MC_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6XBO_5MC\\6XBO_5MC_ligand.sdf",
+    "protein_sha256": "3dcaf3bb27d8e57d7172bc5f75f3c9d045671151192d87e59295033a5de2a7c4",
+    "ligand_sha256": "c32c740287791b1d5c5d16ce021ed685d2bd51c26b879b5e3dcf2aa972c371be"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "6XCT",
+    "ligand_id": "478",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6XCT_478\\6XCT_478_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6XCT_478\\6XCT_478_ligand.sdf",
+    "protein_sha256": "00e70d6c975f3f52e56b1ac1f46be5ab27eed21f1dfcbdf658aa4f3cecf8c444",
+    "ligand_sha256": "70fafc0be9c2af19ede78dbd54ef8f7c94585e6bdb5210563d5f4bee32aa6ef6"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "6XG5",
+    "ligand_id": "TOP",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6XG5_TOP\\6XG5_TOP_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6XG5_TOP\\6XG5_TOP_ligand.sdf",
+    "protein_sha256": "aaff25f674486998b07e2f52b44299fd01ce27f827f890a8ea9a7eef77603093",
+    "ligand_sha256": "05f68d8011a7f5ae467b960bd7b58200e806b48030705b4eb3fef20ba37d27b4"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "6XHT",
+    "ligand_id": "V2V",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6XHT_V2V\\6XHT_V2V_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6XHT_V2V\\6XHT_V2V_ligand.sdf",
+    "protein_sha256": "94eff8ec891e05c3f9cd4f6afdadbc6c7790fe19599d07b9a4c89db5b14d1cda",
+    "ligand_sha256": "b6a4d8367927510d28fb0b0b934011badda3b5f670dc6c741e4e1d9a0ede56ec"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "6XM9",
+    "ligand_id": "V55",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6XM9_V55\\6XM9_V55_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6XM9_V55\\6XM9_V55_ligand.sdf",
+    "protein_sha256": "df3d6058d12ceef23ffc1824579d5da5a945de682e0a4c0d6706c38adb5f396e",
+    "ligand_sha256": "2591d42184dec00c9e647866f94c3a1f352e34603d951ace56e78607b0579d06"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "6YJA",
+    "ligand_id": "2BA",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6YJA_2BA\\6YJA_2BA_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6YJA_2BA\\6YJA_2BA_ligand.sdf",
+    "protein_sha256": "38bcbbfc3b0e8bf0938358cfa655e83825f353a1aa4676e17913317cd3c9e336",
+    "ligand_sha256": "d331d143bc65c943df74f007d06961e1d35fd540f135526c1a8be86808fe9900"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "6YMS",
+    "ligand_id": "OZH",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6YMS_OZH\\6YMS_OZH_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6YMS_OZH\\6YMS_OZH_ligand.sdf",
+    "protein_sha256": "9c98da073d3b430657badfbbfdfcc6d875a996a41ba4262077b9f1d509235ccf",
+    "ligand_sha256": "9fff9f031ec413c72712e654689e0c6c937bc589f2eb11531418b794ec7365aa"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "6YQV",
+    "ligand_id": "8K2",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6YQV_8K2\\6YQV_8K2_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6YQV_8K2\\6YQV_8K2_ligand.sdf",
+    "protein_sha256": "b61d255a9462f24df930d50463db4d2aab6fa9b79fad3c84f07e8978a5803647",
+    "ligand_sha256": "ec62058786706d4e4f36c1bc3e8ea7f9671a33feffe67812290841ffb4b90a77"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "6YQW",
+    "ligand_id": "82I",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6YQW_82I\\6YQW_82I_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6YQW_82I\\6YQW_82I_ligand.sdf",
+    "protein_sha256": "b604acd0fb5e25b3643f6aefd7f2f1d03c4ed64f306622c3ae4f260d8e931c47",
+    "ligand_sha256": "aabd5efdbc6035e125481f255c68a4abe9a137ab5415f1b3ed24d3b4a11b8687"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "6YR2",
+    "ligand_id": "T1C",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6YR2_T1C\\6YR2_T1C_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6YR2_T1C\\6YR2_T1C_ligand.sdf",
+    "protein_sha256": "e887ab809a4f9c0be4001a6edab35d1449ddf741ad4a77eacd140245c6848259",
+    "ligand_sha256": "7b3131242fb9bde95e618745a1d2c32779f2ff675fd1e93e1d23b590fa2de41c"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "6YRV",
+    "ligand_id": "PJ8",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6YRV_PJ8\\6YRV_PJ8_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6YRV_PJ8\\6YRV_PJ8_ligand.sdf",
+    "protein_sha256": "a035da0b538637bb47aa6c1387d64b37bc6bfd69758d240b1e90f28ed3641a70",
+    "ligand_sha256": "214622f000e7229458e8d6e5366de375b9ac906c337acd204fd1bf9abb4a97aa"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "6YSP",
+    "ligand_id": "PAL",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6YSP_PAL\\6YSP_PAL_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6YSP_PAL\\6YSP_PAL_ligand.sdf",
+    "protein_sha256": "1b3e6e3c066955ed4a03fb9750560e0da393eaf3fc3a20866141063e7996cead",
+    "ligand_sha256": "ccc87192638ee669e9d58a0f330328764cd1013c9e86f54675fe376e4563f07f"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "6YT6",
+    "ligand_id": "PKE",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6YT6_PKE\\6YT6_PKE_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6YT6_PKE\\6YT6_PKE_ligand.sdf",
+    "protein_sha256": "6aea1a5a58d02d06a5707dca1139b447a2ee3287453ad4e4d7aedce0e700c3a7",
+    "ligand_sha256": "3672745e53749f2651d030e48248644b87895ec43d32480ed672000b0369c21b"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "6YYO",
+    "ligand_id": "Q1K",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6YYO_Q1K\\6YYO_Q1K_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6YYO_Q1K\\6YYO_Q1K_ligand.sdf",
+    "protein_sha256": "c98c15359050f2158763bc4d897f3fb50e092fe963828c78c6e02e22f2a8ca52",
+    "ligand_sha256": "459ca0a81e7719bdcff4b1c0fb53a286210c2080e13f6144065831225e1079e7"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "6Z0R",
+    "ligand_id": "Q4H",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6Z0R_Q4H\\6Z0R_Q4H_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6Z0R_Q4H\\6Z0R_Q4H_ligand.sdf",
+    "protein_sha256": "36151cb3a8c9054da49af5712449173a702beb7968f4ed497ea6601a9c25c11f",
+    "ligand_sha256": "8d4a97c4bb4d038897d92e343742e9f35eeb066a36d411fea6268bef17d49355"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "6Z14",
+    "ligand_id": "Q4Z",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6Z14_Q4Z\\6Z14_Q4Z_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6Z14_Q4Z\\6Z14_Q4Z_ligand.sdf",
+    "protein_sha256": "7174197b0987a1b483e75c73ba603008f73a6f31223e463714a2a7ef6cb5f27b",
+    "ligand_sha256": "c0c8feddb54a72fa629185b0765a2a7198d6c4d31e95e7f6855ab5c39a600b26"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "6Z1C",
+    "ligand_id": "7EY",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6Z1C_7EY\\6Z1C_7EY_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6Z1C_7EY\\6Z1C_7EY_ligand.sdf",
+    "protein_sha256": "ff3dadbe29cc997dd926bb9f4b0af34e3778dcb0401f7c8cdb95d402b999932d",
+    "ligand_sha256": "8b0690e16342a18ec25d6967d44237af6c8a15efced704923316fbb35c914d60"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "6Z2C",
+    "ligand_id": "Q5E",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6Z2C_Q5E\\6Z2C_Q5E_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6Z2C_Q5E\\6Z2C_Q5E_ligand.sdf",
+    "protein_sha256": "840b92fda891584f23bd15aba3854eaedd4863c7f589fb3ef6c285c10a912e4e",
+    "ligand_sha256": "5fe9e31b6455ba4c51364f93ef4a773e060e6d43e8399eebe7059033092b1fb2"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "6Z4N",
+    "ligand_id": "Q7B",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6Z4N_Q7B\\6Z4N_Q7B_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6Z4N_Q7B\\6Z4N_Q7B_ligand.sdf",
+    "protein_sha256": "3695be4f594054958746fcffef573e06a764ae06d02932fc31c3d495cbbdb126",
+    "ligand_sha256": "63c7d128d190ff2282723ba35c8f4e47d767d0904d084272f8a24802c1f20760"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "6ZAE",
+    "ligand_id": "ACV",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6ZAE_ACV\\6ZAE_ACV_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6ZAE_ACV\\6ZAE_ACV_ligand.sdf",
+    "protein_sha256": "20383e5868c39af66af962b7010bd7f2c7e828d8a8d9a703fc6ef50254726e63",
+    "ligand_sha256": "0efedf0d975b452783a7729d9e407eefb11d0d8629d75b37b0d9c17b4fd421af"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "6ZC3",
+    "ligand_id": "JOR",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6ZC3_JOR\\6ZC3_JOR_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6ZC3_JOR\\6ZC3_JOR_ligand.sdf",
+    "protein_sha256": "ba03c2c4ee3c611db07e1636871c3e297916255ab983e6f9c750c0f247eb8ed9",
+    "ligand_sha256": "f0ca44dbbaaf4ffd180704905200490c2037651192f1c7899fc8f82e2c0992b4"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "6ZCY",
+    "ligand_id": "QF8",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6ZCY_QF8\\6ZCY_QF8_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6ZCY_QF8\\6ZCY_QF8_ligand.sdf",
+    "protein_sha256": "38041252aa261cf3258e5061b7fabb382bc48492ff7f9363c6508ba46495a583",
+    "ligand_sha256": "e4bc15b8ba0ede78733d713ad9cff42657fadecaa43028053b7f393aa628574f"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "6ZK5",
+    "ligand_id": "IMH",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6ZK5_IMH\\6ZK5_IMH_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6ZK5_IMH\\6ZK5_IMH_ligand.sdf",
+    "protein_sha256": "6c1051a860b48d04436e71cd623f9b37528b3f295ef8b6bf3d7ccafbe3a6adc0",
+    "ligand_sha256": "0eba9a2bd932322a0d1775b22efcb924c0a2bb77277bf5250aaf94f2b7c327e7"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "6ZPB",
+    "ligand_id": "3D1",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6ZPB_3D1\\6ZPB_3D1_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\6ZPB_3D1\\6ZPB_3D1_ligand.sdf",
+    "protein_sha256": "deb8d411b60121865df545e2ef4a023eaeabd7c36787f643fc7a77f1687f755d",
+    "ligand_sha256": "2d9d1d828fc1191b2af712575e124da8ddfe36f3c00e8b253bedf0da8998e92b"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7A1P",
+    "ligand_id": "QW2",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7A1P_QW2\\7A1P_QW2_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7A1P_QW2\\7A1P_QW2_ligand.sdf",
+    "protein_sha256": "e7a3eb4ce7443ae77b759fd506c67ede783da6ea5b473ca9edf5d2a7a0a94c4d",
+    "ligand_sha256": "cad155946759072a05d344979b0afcc233581858dc53f7feb6a150b97379c539"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7A9E",
+    "ligand_id": "R4W",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7A9E_R4W\\7A9E_R4W_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7A9E_R4W\\7A9E_R4W_ligand.sdf",
+    "protein_sha256": "1222cb0a5dc00c351b85bcbdf6aaa55f819e7e4a7ecbcd76b6fd2611674a3590",
+    "ligand_sha256": "21830bfc77f1ca37221c1197165f829ac19eebe0a171a00d49f1c8a35ecdb297"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7A9H",
+    "ligand_id": "TPP",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7A9H_TPP\\7A9H_TPP_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7A9H_TPP\\7A9H_TPP_ligand.sdf",
+    "protein_sha256": "1215f7f0d9443a3533662878e936da0d21ea85296344f83e81e358540d6b9e0d",
+    "ligand_sha256": "029e24297b0e184c678cf475d5287b4bf31f392e0f1d6bbdbbf188563b81cc90"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7AFX",
+    "ligand_id": "R9K",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7AFX_R9K\\7AFX_R9K_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7AFX_R9K\\7AFX_R9K_ligand.sdf",
+    "protein_sha256": "8441d8e5f683d60eac9fbb15842891492e9b7cceafee631e60a29951fd0a01fb",
+    "ligand_sha256": "855edd783a4ba537461612d309b4471163ddab58c4dad7a57934e1a3b1f6c2a1"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7AKL",
+    "ligand_id": "RK5",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7AKL_RK5\\7AKL_RK5_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7AKL_RK5\\7AKL_RK5_ligand.sdf",
+    "protein_sha256": "a97867e8b8ec996f37e697a5d43bd8e075a80848f882a32614b36f377131b1fa",
+    "ligand_sha256": "1f61e5d29feba38e477fc7215c376b48d724c139342e72959e42b4f71c9b1eea"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7AN5",
+    "ligand_id": "RDH",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7AN5_RDH\\7AN5_RDH_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7AN5_RDH\\7AN5_RDH_ligand.sdf",
+    "protein_sha256": "b196ea998f7ab547189e9b91a72c11efd19bd63d476a82f9fd0be3cbb3073947",
+    "ligand_sha256": "78df9a83755ec5424f22619ac8bbb97e9a3318d8672ae78aecb055b4d44ebdcd"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7B2C",
+    "ligand_id": "TP7",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7B2C_TP7\\7B2C_TP7_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7B2C_TP7\\7B2C_TP7_ligand.sdf",
+    "protein_sha256": "cdfa32529a28753caae2604e9a65a569106578ef5641091e97b8923a72a0e87e",
+    "ligand_sha256": "d4212eff4cbbb479931cc6ddf13e811ebc90ea5546dab3fb931826c321fa89f6"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7B94",
+    "ligand_id": "ANP",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7B94_ANP\\7B94_ANP_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7B94_ANP\\7B94_ANP_ligand.sdf",
+    "protein_sha256": "5e2ffa4796e94bb1bcda6e3facf7beb7b63d8284f833c36ffa0052307d79ec8f",
+    "ligand_sha256": "7805dcf2efabc5faf453ad13410447cc5578178ebb49123048bda12ecd259fb8"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7BCP",
+    "ligand_id": "GCO",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7BCP_GCO\\7BCP_GCO_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7BCP_GCO\\7BCP_GCO_ligand.sdf",
+    "protein_sha256": "91e969d35cc588c49a257e383dd7a2e8a38a03d93cc4ab6f361a34f898bc4d2f",
+    "ligand_sha256": "7f9b2ae7db483ff0fe35e4481747ff5424383455b13b71ff971e08aa7ce23e76"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7BJJ",
+    "ligand_id": "TVW",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7BJJ_TVW\\7BJJ_TVW_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7BJJ_TVW\\7BJJ_TVW_ligand.sdf",
+    "protein_sha256": "e83eb6ee8e80603cafa40ea1b58bbb5a92f0b14760dddf7019c52d71e54d438a",
+    "ligand_sha256": "c86851c55a713a01b641600d8db3e9dd6c5c5da00016437e5088c39560bc8735"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7BKA",
+    "ligand_id": "4JC",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7BKA_4JC\\7BKA_4JC_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7BKA_4JC\\7BKA_4JC_ligand.sdf",
+    "protein_sha256": "357cb76176e762fcfd40bbefa73d8d480510b238e28be645480b1ed6ccdb5bb0",
+    "ligand_sha256": "1550f3cf035351ee48e874dec38888bf16580ab05d5c6cff3f85119034e301eb"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7BMI",
+    "ligand_id": "U4B",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7BMI_U4B\\7BMI_U4B_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7BMI_U4B\\7BMI_U4B_ligand.sdf",
+    "protein_sha256": "e509eb17cfe0f42b745c53bfb34140494de466d1995a471c5d99b50559a5e56c",
+    "ligand_sha256": "561e593b03f9ec079907268df0b1eda371514e698be49ed750865fd56bae69b7"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7BNH",
+    "ligand_id": "BEZ",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7BNH_BEZ\\7BNH_BEZ_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7BNH_BEZ\\7BNH_BEZ_ligand.sdf",
+    "protein_sha256": "cc05c69e36cdb8bd3339ffdd38354f0e96f89bd8d060b37d77d015204fa010bb",
+    "ligand_sha256": "c26c0462ebb0f034405894f90e0f896ce1d751b636af66bf91dcfe64703cdaa6"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7BTT",
+    "ligand_id": "F8R",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7BTT_F8R\\7BTT_F8R_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7BTT_F8R\\7BTT_F8R_ligand.sdf",
+    "protein_sha256": "c0c2010660616c0c679b28f0745ecea83d8ce60eef29cb29c6566109355fa70f",
+    "ligand_sha256": "0b46689743b40a25378ca6c851b0b49ce8188b81fcf6ebb423e84378320873f8"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7C0U",
+    "ligand_id": "FGO",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7C0U_FGO\\7C0U_FGO_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7C0U_FGO\\7C0U_FGO_ligand.sdf",
+    "protein_sha256": "774e197d182fc2180034b519105552037edd031a040a0558958559b579f84c25",
+    "ligand_sha256": "868aec9c05f5e81270be2236d54f18a586242e5275b0c9fef1d2864f3482b2c7"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7C3U",
+    "ligand_id": "AZG",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7C3U_AZG\\7C3U_AZG_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7C3U_AZG\\7C3U_AZG_ligand.sdf",
+    "protein_sha256": "3249919e3f62a689fb1916aa2becc6cdfac8723abd705d424ec303f6342a624a",
+    "ligand_sha256": "0888156eabf907a07c00e699e96941c68f815aca6a9a13123aaefb7f493c73cb"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7C8Q",
+    "ligand_id": "DSG",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7C8Q_DSG\\7C8Q_DSG_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7C8Q_DSG\\7C8Q_DSG_ligand.sdf",
+    "protein_sha256": "e83aa64bf54473bb79adb1b5ea684bf7081972f3517b53c0cb6291d911cf3055",
+    "ligand_sha256": "33a4d420b958bf589647895c3b63d28094032edceb9dfe2d1c246d9524ce0669"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7CD9",
+    "ligand_id": "FVR",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7CD9_FVR\\7CD9_FVR_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7CD9_FVR\\7CD9_FVR_ligand.sdf",
+    "protein_sha256": "cb0ff3233f3224b68df7dab04f102bb217d3fba1662d9fcfe8ecbdb3cab3cf6b",
+    "ligand_sha256": "9a8ff224b850339d8c6e50cb5a380eaf56df5c0231e5912d7e9442cf00d3a130"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7CIJ",
+    "ligand_id": "G0C",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7CIJ_G0C\\7CIJ_G0C_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7CIJ_G0C\\7CIJ_G0C_ligand.sdf",
+    "protein_sha256": "172b92c47b4b66d1c3d322b40b7edf769ceefe1c7207f8a78721f881c0836f60",
+    "ligand_sha256": "b46b6ad9d1fd9919f6cfff24a6f58a417c3bb49b6e16b1b76a274e213cf17635"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7CL8",
+    "ligand_id": "TES",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7CL8_TES\\7CL8_TES_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7CL8_TES\\7CL8_TES_ligand.sdf",
+    "protein_sha256": "4b9839aee8dda32d0da60bb8efb36b5bdfd09cd7a242592889e735587d254e00",
+    "ligand_sha256": "79c97f2b9ee31efda5faedcf7ce18a1865a5f897698149e77835753ac964fd12"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7CNQ",
+    "ligand_id": "G8X",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7CNQ_G8X\\7CNQ_G8X_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7CNQ_G8X\\7CNQ_G8X_ligand.sdf",
+    "protein_sha256": "bd51786af3458640b4e9610250678d4d8e3772e8958ea3842db92c6c842590ee",
+    "ligand_sha256": "e9159b0106d100c923840c545d18b5b71c85b888cfbe76b32d5a858c07aa9cab"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7CNS",
+    "ligand_id": "PMV",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7CNS_PMV\\7CNS_PMV_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7CNS_PMV\\7CNS_PMV_ligand.sdf",
+    "protein_sha256": "96a107b79c77ad88d1a3a84c18bd19ffe502a9dde7939c6cfe5736f91c9908aa",
+    "ligand_sha256": "c0e388822ea89acd5eda9878a9c27e9e6d299a578d3253fcfea0060924adefcc"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7CTM",
+    "ligand_id": "BDP",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7CTM_BDP\\7CTM_BDP_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7CTM_BDP\\7CTM_BDP_ligand.sdf",
+    "protein_sha256": "7b54783b5ae4dc3c246f8f34e434faa54878a71f43f46ec273b5af4fddf580f8",
+    "ligand_sha256": "aa7204badad0081b534cf80b554d38f7cd80bd43764a8a9a4499f787db347185"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7CUO",
+    "ligand_id": "PHB",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7CUO_PHB\\7CUO_PHB_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7CUO_PHB\\7CUO_PHB_ligand.sdf",
+    "protein_sha256": "50e54368914f244680dcc01f7d9164c8c6c76f45ea6379ad39e8ebe788cbc07b",
+    "ligand_sha256": "a988a18779a2dc91c2a3c46d2dc918e891a3a5c582864a575b10e225e738a073"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7D5C",
+    "ligand_id": "GV6",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7D5C_GV6\\7D5C_GV6_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7D5C_GV6\\7D5C_GV6_ligand.sdf",
+    "protein_sha256": "e717c2fc9b2f459356fa5f15f9e9b027fbbe3bcec4035376e45e923c195d5c80",
+    "ligand_sha256": "6d52d0dab606c52604cd87afa48c6949ef6fb70b61d1c9fc4944dc0dd86bf1b3"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7D6O",
+    "ligand_id": "MTE",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7D6O_MTE\\7D6O_MTE_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7D6O_MTE\\7D6O_MTE_ligand.sdf",
+    "protein_sha256": "0061f9767c19ec4722340ae15b0f7abe9eb47eac01ce871e375a834dbdb9632c",
+    "ligand_sha256": "62aa029b0d2110d71b32a975e6cc1d0dd7e1ad45a608b05ed8e8d7c27e952374"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7DKT",
+    "ligand_id": "GLF",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7DKT_GLF\\7DKT_GLF_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7DKT_GLF\\7DKT_GLF_ligand.sdf",
+    "protein_sha256": "51cb90c36b72a6701bbbb960a1e242595eb8c3aa11eee79e480df96154396c5b",
+    "ligand_sha256": "8220d2b33172c6df160b8484fd7722c8622213e264691f5c6130c4789bed038f"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7DQL",
+    "ligand_id": "4CL",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7DQL_4CL\\7DQL_4CL_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7DQL_4CL\\7DQL_4CL_ligand.sdf",
+    "protein_sha256": "ef51a312906e18e053b7c62c2b4f85040b312d9d26a3d52b536b36b5788cba30",
+    "ligand_sha256": "60bd6dc1b4d62f896d4d2396e283cb7d33561591537c2a88d581183dff4b955c"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7DUA",
+    "ligand_id": "HJ0",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7DUA_HJ0\\7DUA_HJ0_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7DUA_HJ0\\7DUA_HJ0_ligand.sdf",
+    "protein_sha256": "064a61a7d52f1191f71666fd1d691f6ccebe81614d423b3bc542a5423dd82232",
+    "ligand_sha256": "6913934752e05eff24c6fdb708b268413668e366177cc0114955644600f359e2"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7E4L",
+    "ligand_id": "MDN",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7E4L_MDN\\7E4L_MDN_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7E4L_MDN\\7E4L_MDN_ligand.sdf",
+    "protein_sha256": "79bc9a8072bfd07ebb13292f8fdcafc02744b2ab86446f46793c3fbfb4691e93",
+    "ligand_sha256": "9618183387048701f6d1c0df2196f13cedbf04bde5fce63622c0786441d39b08"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7EBG",
+    "ligand_id": "J0L",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7EBG_J0L\\7EBG_J0L_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7EBG_J0L\\7EBG_J0L_ligand.sdf",
+    "protein_sha256": "d6488b425c0d9e30a0f504cf39da6bb15cda7b8afaccdbbcb3775a6390a39f03",
+    "ligand_sha256": "d9af349491ead7b7d3d7e6e55a9d7aee94ef050be9fd651e29badf61e7a621c1"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7ECR",
+    "ligand_id": "SIN",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7ECR_SIN\\7ECR_SIN_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7ECR_SIN\\7ECR_SIN_ligand.sdf",
+    "protein_sha256": "ac824d31807a029e7a7da192b0cfe95885e09c63e5ce9266cb51d361d3ac6b9a",
+    "ligand_sha256": "af6d02a076cdd5a8ea4c1d92dabb876260e60e5b3b3ea96c08966161e5f3ca03"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7ED2",
+    "ligand_id": "A3P",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7ED2_A3P\\7ED2_A3P_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7ED2_A3P\\7ED2_A3P_ligand.sdf",
+    "protein_sha256": "16036db97688067791df970b07b0e7b11b2439ab82d88d5887a907b86dadfc10",
+    "ligand_sha256": "087dfc0ad70ba529a603f788707c0ee8527498cfbe6d52d1a83e9a46faced537"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7ELT",
+    "ligand_id": "TYM",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7ELT_TYM\\7ELT_TYM_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7ELT_TYM\\7ELT_TYM_ligand.sdf",
+    "protein_sha256": "649948c6b055ff4a9fb3e87608fa4b86f22da3e841e34a92001d5d023e0d180a",
+    "ligand_sha256": "a0d6d6d0b1ad72ae351cfddff928821cefd534a4467f0962afc158fc7e42792c"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7EPV",
+    "ligand_id": "FDA",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7EPV_FDA\\7EPV_FDA_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7EPV_FDA\\7EPV_FDA_ligand.sdf",
+    "protein_sha256": "32f90b04ca8d8bed2fd25f46f1e5858a75867e98bf21bdda139fe28baa9c89d5",
+    "ligand_sha256": "dc1f0f83007a969e795c029efcfdd65433420ea8e240319f95f3ec202c8e5566"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7ES1",
+    "ligand_id": "UDP",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7ES1_UDP\\7ES1_UDP_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7ES1_UDP\\7ES1_UDP_ligand.sdf",
+    "protein_sha256": "a0af7efc5604494690923ddfdd05d0cb36960db443c036077d872364834adf35",
+    "ligand_sha256": "2860b567d31a95e111e82c36e2ffbf37d1157ae5c427e99aa29cbb316406c9ea"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7F51",
+    "ligand_id": "BA7",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7F51_BA7\\7F51_BA7_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7F51_BA7\\7F51_BA7_ligand.sdf",
+    "protein_sha256": "5d3dcad9ecabda2b7c3e958ea761904b9158041186345bf34590b1007493dd08",
+    "ligand_sha256": "49a5ea24dc2b1bafe360ee5b7d84a8ac0c2065a52202ddb05b8961725c5bb499"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7F5D",
+    "ligand_id": "EUO",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7F5D_EUO\\7F5D_EUO_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7F5D_EUO\\7F5D_EUO_ligand.sdf",
+    "protein_sha256": "53f2cc0fda671ea6054f503577d6532225ff2bb1c36a03a825ab32e9a5714238",
+    "ligand_sha256": "558bf5026c0f7de302d1cff97f8f8e14b55010597e661739443c98781198a8e3"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7F8T",
+    "ligand_id": "FAD",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7F8T_FAD\\7F8T_FAD_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7F8T_FAD\\7F8T_FAD_ligand.sdf",
+    "protein_sha256": "4339c5227981dcd354889d060c121bb9d94b19e98dcbce3ddecf793e17a5a9c2",
+    "ligand_sha256": "76da20325530bbf9a926a2e26f9567d3de509301701ea156237923e232329a4f"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7FB7",
+    "ligand_id": "8NF",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7FB7_8NF\\7FB7_8NF_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7FB7_8NF\\7FB7_8NF_ligand.sdf",
+    "protein_sha256": "f6b363ca0c64362a3c43e09075c3af510b2a33479dbe90c3700cb52cd58f3cbd",
+    "ligand_sha256": "0eb0249287ba88ddf66792470d07b058b03cc3cab4f0a05b96a617fcb1af70cd"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7FHA",
+    "ligand_id": "ADX",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7FHA_ADX\\7FHA_ADX_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7FHA_ADX\\7FHA_ADX_ligand.sdf",
+    "protein_sha256": "1864b40687336a2c5821a7d623150dff5d66db081812a460c57325a125324acb",
+    "ligand_sha256": "69f16151319c3c6aaa9c08d0eea231b99b51403ac5a881103d4d67eb9527c395"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7FRX",
+    "ligand_id": "O88",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7FRX_O88\\7FRX_O88_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7FRX_O88\\7FRX_O88_ligand.sdf",
+    "protein_sha256": "b43d43bcdc09b44928fc84a064dc479add5dea475d46de67cf9a450b3606d465",
+    "ligand_sha256": "a5a1aba39b713153ed7bb6a6dce22d9edb0aa578e73731599fd0f8f42d6e1659"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7FT9",
+    "ligand_id": "4MB",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7FT9_4MB\\7FT9_4MB_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7FT9_4MB\\7FT9_4MB_ligand.sdf",
+    "protein_sha256": "df6d87e8446aa853c3370763b9b50e90b7caa1ec493e579f520c3b5be45aed1d",
+    "ligand_sha256": "8d6e7e99671202286d2ea36bfe2c4c30fe1481ec2a6f7bd0126a9eb86ce60b4d"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7JG0",
+    "ligand_id": "GAR",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7JG0_GAR\\7JG0_GAR_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7JG0_GAR\\7JG0_GAR_ligand.sdf",
+    "protein_sha256": "15994dbc9c65d4ccb746216fb3c7daa7e69c99901908d45440e5047acdf54ccb",
+    "ligand_sha256": "9e47d10008ab8c676560a800c709875e49bdfdcebd57d5a0fa9a34dcb72ff535"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7JHQ",
+    "ligand_id": "VAJ",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7JHQ_VAJ\\7JHQ_VAJ_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7JHQ_VAJ\\7JHQ_VAJ_ligand.sdf",
+    "protein_sha256": "ecdaa3f767dac7effad5ee88c26062360c867a8078580b9da8e57cd270836193",
+    "ligand_sha256": "1c3eb41454ba058f3768677b604b9fe84217dcbe2581caa8bd6a35b5d81e73ec"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7JMV",
+    "ligand_id": "4NC",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7JMV_4NC\\7JMV_4NC_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7JMV_4NC\\7JMV_4NC_ligand.sdf",
+    "protein_sha256": "e8e1dd5f6e7fb8cab68aa06548d3e480e265d3823290c09b6a03486cb14ab14f",
+    "ligand_sha256": "3d7cd8061f417f337ea84df11992e9449864dae6c66d9efdbff59407d788079c"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7JXX",
+    "ligand_id": "VP7",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7JXX_VP7\\7JXX_VP7_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7JXX_VP7\\7JXX_VP7_ligand.sdf",
+    "protein_sha256": "a30714e35972917d86955740ebc075cea4a2cc4d7f031deff0dc1b6eaeb0f918",
+    "ligand_sha256": "69dd7367801b29081eb3baa14126d77e74fd27a9c004cbedd15ee2adfd53e1a5"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7JY3",
+    "ligand_id": "VUD",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7JY3_VUD\\7JY3_VUD_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7JY3_VUD\\7JY3_VUD_ligand.sdf",
+    "protein_sha256": "0536ed7502d6db6bc33599e25746aa4c989e9e7a245b20b0bc5f3db509dafa48",
+    "ligand_sha256": "c3c0622849d5f5dadc34dfa2839fc6379dfad3ec3f6bc2991489e2b2dcc93a2d"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7K0V",
+    "ligand_id": "VQP",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7K0V_VQP\\7K0V_VQP_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7K0V_VQP\\7K0V_VQP_ligand.sdf",
+    "protein_sha256": "e3ad70856438e9710cb225a9bc5c3efaa66e9fe587f442eeb70b9500bedfc2b9",
+    "ligand_sha256": "1356bc231c4ebc98b705977a32b6aca14fb4151dca424429744216fd4051e458"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7KB1",
+    "ligand_id": "WBJ",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7KB1_WBJ\\7KB1_WBJ_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7KB1_WBJ\\7KB1_WBJ_ligand.sdf",
+    "protein_sha256": "4de17096754b48993d47ead2605780d4c017aa61afa127ae028defaec78c83c3",
+    "ligand_sha256": "4e812a0bcb2a12f967b43ef627a1f485833d78c596b59522672a549bdeb2df46"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7KC5",
+    "ligand_id": "BJZ",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7KC5_BJZ\\7KC5_BJZ_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7KC5_BJZ\\7KC5_BJZ_ligand.sdf",
+    "protein_sha256": "f113dc65aa442169a73f2c0c58becc71505000de71d2059573a29b2cff47af5c",
+    "ligand_sha256": "10440d6863475a080280cdd4f35fdde4bdc2d50e2077c7f8ed224cf784abba8b"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7KM8",
+    "ligand_id": "WPD",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7KM8_WPD\\7KM8_WPD_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7KM8_WPD\\7KM8_WPD_ligand.sdf",
+    "protein_sha256": "9c17da6f4e5f013771c0c83e6635972299df60eafabb50c2b662c51626245594",
+    "ligand_sha256": "17c3ce7eec0ec513ee45777bcd1d72ddc39296a95897dd4ae988df5c9ea1675c"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7KQU",
+    "ligand_id": "YOF",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7KQU_YOF\\7KQU_YOF_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7KQU_YOF\\7KQU_YOF_ligand.sdf",
+    "protein_sha256": "229b30ed9cdf6012ec12c1e509fb793a83592b903d30ffa0c0e6b4bd3a933a0a",
+    "ligand_sha256": "a1d06bc382f026581cfdaef37a5289db57cd134c63d11996a0a9acab4029d9aa"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7KRU",
+    "ligand_id": "ATP",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7KRU_ATP\\7KRU_ATP_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7KRU_ATP\\7KRU_ATP_ligand.sdf",
+    "protein_sha256": "005fce68dd3efb5ff272d793ecf6129c706688c621401e991bbebccf18e9c107",
+    "ligand_sha256": "4aff86008966f60f33b9811bbf6a7d29bc2ad46eb6eea9580b0ae4dc5f52e176"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7KZ9",
+    "ligand_id": "XN7",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7KZ9_XN7\\7KZ9_XN7_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7KZ9_XN7\\7KZ9_XN7_ligand.sdf",
+    "protein_sha256": "2df8f39aa70dea5991d660028e447fb5c4463fcbf47cd0fa5cc4effdcb174af9",
+    "ligand_sha256": "ee28c0cec022c276626854069c1cc093f74aaaf57d7c452d304fe618b6252624"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7L00",
+    "ligand_id": "XCJ",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7L00_XCJ\\7L00_XCJ_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7L00_XCJ\\7L00_XCJ_ligand.sdf",
+    "protein_sha256": "edbd0b8e411abcca7403aac988a83777f1ff9f29471380f750af5ef12b00b688",
+    "ligand_sha256": "b71a5144a8cd17e677486ca6b53d3bc031956740e2ffd5989382f198a4594d2c"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7L03",
+    "ligand_id": "F9F",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7L03_F9F\\7L03_F9F_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7L03_F9F\\7L03_F9F_ligand.sdf",
+    "protein_sha256": "b3bf2ff2a88a9489d6e76a3b6874e80f6d6b32c06fe2cdb5874cd08b5d9c6e80",
+    "ligand_sha256": "0c66d6579c9fdc68c0dec5738e8dd5ce264177124ed8545324414718a051f0cd"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7L5F",
+    "ligand_id": "XNG",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7L5F_XNG\\7L5F_XNG_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7L5F_XNG\\7L5F_XNG_ligand.sdf",
+    "protein_sha256": "a33b1dc0b7a096530265b0378a5ac361acb63e201c930af8163b671e6b72e4ab",
+    "ligand_sha256": "d39694b2640057e760583e340c94b00c5324e8b3c353ccb18a7e6c92bed22f7a"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7L7C",
+    "ligand_id": "XQ1",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7L7C_XQ1\\7L7C_XQ1_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7L7C_XQ1\\7L7C_XQ1_ligand.sdf",
+    "protein_sha256": "f98a0da608450df7c4b29b39b0967a22ab59d6a3414081436b0049f4bb8d9794",
+    "ligand_sha256": "4c7b9be9b579ad1e246fd2d01150f7814c3f5c6f454a5aea093fb690bc49802d"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7LCU",
+    "ligand_id": "XTA",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7LCU_XTA\\7LCU_XTA_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7LCU_XTA\\7LCU_XTA_ligand.sdf",
+    "protein_sha256": "c46f09dc80bcea5e24d8a7a75c6b1c08c6952f709b53ac4ebc45a5390c6c7a02",
+    "ligand_sha256": "47b1982193a0da8f991055ae16606a51711687e40d72274434b563aa0a7dff57"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7LEV",
+    "ligand_id": "0JO",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7LEV_0JO\\7LEV_0JO_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7LEV_0JO\\7LEV_0JO_ligand.sdf",
+    "protein_sha256": "3f3156289b191b37b4a6a856d557befb56c4caaa3312afd3ee365d336d68aaeb",
+    "ligand_sha256": "febc96fb1058e7bca70c80877557e2870081d98b404d41431cd556d30b5c1a13"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7LJN",
+    "ligand_id": "GTP",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7LJN_GTP\\7LJN_GTP_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7LJN_GTP\\7LJN_GTP_ligand.sdf",
+    "protein_sha256": "71493a7e169fc529f52eed6bd87911ea08dbc583c890d2e21dcd642569bdb4f5",
+    "ligand_sha256": "a9e4e356e2e9178622ed028c9e729233f0570ec404a83744c9be038ff1e8cc8c"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7LMO",
+    "ligand_id": "NYO",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7LMO_NYO\\7LMO_NYO_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7LMO_NYO\\7LMO_NYO_ligand.sdf",
+    "protein_sha256": "c6cf687a6e860e006156f09e7aec49bd80f69fc98b2f1211ad086e608154df7a",
+    "ligand_sha256": "028e230f45c234e2841e00d9513df2a6b19942789d37065a5162ac83eec013c3"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7LOE",
+    "ligand_id": "Y84",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7LOE_Y84\\7LOE_Y84_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7LOE_Y84\\7LOE_Y84_ligand.sdf",
+    "protein_sha256": "e778f34746598af879abb551cd3e11d6bc97adb523972b0317ab69ee5b40e81f",
+    "ligand_sha256": "c5824885d2611772645dd68ab53c7f78b3ec3654e56ce7e0ca278a88e9455e80"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7LOU",
+    "ligand_id": "IFM",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7LOU_IFM\\7LOU_IFM_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7LOU_IFM\\7LOU_IFM_ligand.sdf",
+    "protein_sha256": "5ac014a56ba9361321183f481b2afba516755ed553d0ae58f160c4179d94ba0c",
+    "ligand_sha256": "851478979442ddb6e0bb691c6998441f17eb9f200ea4675f60b53dbc9eb22ead"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7LT0",
+    "ligand_id": "ONJ",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7LT0_ONJ\\7LT0_ONJ_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7LT0_ONJ\\7LT0_ONJ_ligand.sdf",
+    "protein_sha256": "307bcd143a65b44407f436657c3b5e37e25ec1829979713c94d065c3279154b3",
+    "ligand_sha256": "9bcf15780d4fe1dc1c69fe93f42a99fb942ee0fbc709acbd4bf65b154032137e"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7LZD",
+    "ligand_id": "YHY",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7LZD_YHY\\7LZD_YHY_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7LZD_YHY\\7LZD_YHY_ligand.sdf",
+    "protein_sha256": "71503b6fcfbdd5383b8eab1c2ec25fa19246d7b9fe98c6a62ed6922376283d2b",
+    "ligand_sha256": "07d89fbad20fef05a103022640060e5251d1ba512ab213a52a20bb7a0ecc4bb5"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7M31",
+    "ligand_id": "TDR",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7M31_TDR\\7M31_TDR_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7M31_TDR\\7M31_TDR_ligand.sdf",
+    "protein_sha256": "0aa409fd646b84c7555596ef2e2a980837cc67b4cf3e7042f7dd85ba9ab3c22d",
+    "ligand_sha256": "44220515a92d4e0164eaf4904745b9235a30889afc41d8fa16e369a67c2e0854"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7M3H",
+    "ligand_id": "YPV",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7M3H_YPV\\7M3H_YPV_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7M3H_YPV\\7M3H_YPV_ligand.sdf",
+    "protein_sha256": "fb7d52fb9de7965a2ff45dd7366ade88b2dfacd4b353eed070abcaa352b248f1",
+    "ligand_sha256": "46c25ade7405181ed93e512615710b0ef86737f8a8a6ebd485cb06b9c02fd654"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7M6K",
+    "ligand_id": "YRJ",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7M6K_YRJ\\7M6K_YRJ_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7M6K_YRJ\\7M6K_YRJ_ligand.sdf",
+    "protein_sha256": "95d621a492fabca2612ce4c0646c4d8b2b64946af8bf94328bb150270d0ea8bb",
+    "ligand_sha256": "b0f46b70083bd0142810b3af1a96bd9838e85958aba377f8abfe9a5690220304"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7MFP",
+    "ligand_id": "Z7P",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7MFP_Z7P\\7MFP_Z7P_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7MFP_Z7P\\7MFP_Z7P_ligand.sdf",
+    "protein_sha256": "e880bcfa763073088274db404c21bd88e205d439a4addb97bcdb7e170830bbe2",
+    "ligand_sha256": "9404b24ba8917456f445cbaff0d442fec98cbfe4164ef64e2fefeb1d95908f8c"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7MGT",
+    "ligand_id": "ZD4",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7MGT_ZD4\\7MGT_ZD4_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7MGT_ZD4\\7MGT_ZD4_ligand.sdf",
+    "protein_sha256": "0c94616d218eaf7bf1cbd0e459468009af3732326f5e4abb81d193b15b2a8765",
+    "ligand_sha256": "d9fc115aa8c07ee28fdfd1f81ce606fe4fe63f91192f6e590792b4f6f2b591e6"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7MGY",
+    "ligand_id": "ZD1",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7MGY_ZD1\\7MGY_ZD1_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7MGY_ZD1\\7MGY_ZD1_ligand.sdf",
+    "protein_sha256": "be10f733e57ec31b1837be71f16e02676a9ea5b645b214ffcd3525add71c32ed",
+    "ligand_sha256": "c391243fda00f2cb3a6ddbb41d6e04477cf4a2788d4ef0b8e5758c0d93df0251"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7MMH",
+    "ligand_id": "ZJY",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7MMH_ZJY\\7MMH_ZJY_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7MMH_ZJY\\7MMH_ZJY_ligand.sdf",
+    "protein_sha256": "b97601008b0be520a9f8fd663e33177fff101a9b9760d7c2a8af5168eb62da2b",
+    "ligand_sha256": "a10a95dc3d1139ac508766de1dea527db15f9efef680d66e805ea0d6254aa99e"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7MOI",
+    "ligand_id": "HPS",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7MOI_HPS\\7MOI_HPS_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7MOI_HPS\\7MOI_HPS_ligand.sdf",
+    "protein_sha256": "00356fc2ab96295609706e465ba377624af5999646a0718a497309dfc9ae5fa8",
+    "ligand_sha256": "d9e8155e65e3f53c5bf310cc0224a97743f1491b079e84c0661df407aefbe79a"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7MSR",
+    "ligand_id": "DCA",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7MSR_DCA\\7MSR_DCA_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7MSR_DCA\\7MSR_DCA_ligand.sdf",
+    "protein_sha256": "14cf61534efd8896f0e326e7ea61c18b6c46c1a5082286f80acaea3bc3036fe8",
+    "ligand_sha256": "68563d8caa432ce86dcce66d4e5ebcd85eb71f25b642329a73aa13de690136e7"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7MWN",
+    "ligand_id": "WI5",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7MWN_WI5\\7MWN_WI5_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7MWN_WI5\\7MWN_WI5_ligand.sdf",
+    "protein_sha256": "9723e9e59290a91b7958ae342c658561cad7909f08c85871afbf0478cfabb13d",
+    "ligand_sha256": "4feb7036096c1b8884a78ecab773691d13d66add9eb96fffb7de61880d431dfd"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7MWU",
+    "ligand_id": "ZPM",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7MWU_ZPM\\7MWU_ZPM_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7MWU_ZPM\\7MWU_ZPM_ligand.sdf",
+    "protein_sha256": "8a2fe180952092b1d9c7e282fc52eaaa68e8761c1887d7a5df64566dabbd595e",
+    "ligand_sha256": "dd2a24f24652154bf2bb7d34d60fcb2a2d62a16adf91ba4208757729eda41e74"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7MY1",
+    "ligand_id": "IPE",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7MY1_IPE\\7MY1_IPE_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7MY1_IPE\\7MY1_IPE_ligand.sdf",
+    "protein_sha256": "9cbdf5acd512a5e6771a6840f975eadcfeffc2988c1381ef93fbf04d53755555",
+    "ligand_sha256": "d9fe0d4bd6c6ef71f5db83b794d6ea4d8b1c88ac4a7b94c6eb7630368d8c2497"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7MYU",
+    "ligand_id": "ZR7",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7MYU_ZR7\\7MYU_ZR7_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7MYU_ZR7\\7MYU_ZR7_ligand.sdf",
+    "protein_sha256": "f2389d93908cae980d9bb2015f78e46bea7623851a2dc8eab2e2c2d4b53a5ad6",
+    "ligand_sha256": "e838384903b8909d48e660914bd63dadacc60f59ef9d3d7d0dd6bf033a889055"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7N03",
+    "ligand_id": "ZRP",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7N03_ZRP\\7N03_ZRP_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7N03_ZRP\\7N03_ZRP_ligand.sdf",
+    "protein_sha256": "4b8690a39a31760ee844b7269f3fccceadb10b32487a07c72ce8ed7819817449",
+    "ligand_sha256": "6d803db7fa7ea6dd5fa0abe286c38f83daf25e01c2f80b46b237bd7c5f2aa0ab"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7N4N",
+    "ligand_id": "0BK",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7N4N_0BK\\7N4N_0BK_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7N4N_0BK\\7N4N_0BK_ligand.sdf",
+    "protein_sha256": "1cf73e95ae35bd528701f4d0c14a19aad43aa31df3ed7ddaaad74f297b49e0e6",
+    "ligand_sha256": "ed981f35ca14ebafe8d81b32bddb5c5e34f0d95b53a2074431300f13248fa286"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7N4W",
+    "ligand_id": "P4V",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7N4W_P4V\\7N4W_P4V_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7N4W_P4V\\7N4W_P4V_ligand.sdf",
+    "protein_sha256": "2ecb26d81a2a1aba031705920b5519d6fc651d054b540f76e710775faa1ee437",
+    "ligand_sha256": "39e6e71f5640d3233c9fc893708b691a837c0e693e6fd1dfd4e3cd3d9415787a"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7N6F",
+    "ligand_id": "0I1",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7N6F_0I1\\7N6F_0I1_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7N6F_0I1\\7N6F_0I1_ligand.sdf",
+    "protein_sha256": "503ae49e3c7279550da1b8a74f642ef8d5ef5b558b88e648679cb237efd9d031",
+    "ligand_sha256": "8147ee54085ccd86efd11973d140b7a5d560a2867e5c21334dcfbd0caf839d1a"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7N7B",
+    "ligand_id": "T3F",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7N7B_T3F\\7N7B_T3F_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7N7B_T3F\\7N7B_T3F_ligand.sdf",
+    "protein_sha256": "679c191362f13919a0f67d4972355b2f6ef431e9a36fb673617ef3a4e7d29c52",
+    "ligand_sha256": "d144224960f3fd208d327c18726a2a75a4bdb99fa38136d43e02674c0a3d33a1"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7N7H",
+    "ligand_id": "CTP",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7N7H_CTP\\7N7H_CTP_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7N7H_CTP\\7N7H_CTP_ligand.sdf",
+    "protein_sha256": "c5d9a12088e37c721b1b2fbecd3abf5672c098a43e27df65b9129b43dee7851e",
+    "ligand_sha256": "b011c4fc08a42f5419fa648b83f6dd58c923c18cc11d3261ad0acdc4ce629ae5"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7NF0",
+    "ligand_id": "BYN",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7NF0_BYN\\7NF0_BYN_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7NF0_BYN\\7NF0_BYN_ligand.sdf",
+    "protein_sha256": "ce1f40cece1f523646b557db21c64da80a6cd1c90f8cf51ccdb75f5eb47a4ca0",
+    "ligand_sha256": "f6600980bf2a5ba6644f76740953cb5e84cd1a9f208766a580a036cfc2391146"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7NF3",
+    "ligand_id": "4LU",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7NF3_4LU\\7NF3_4LU_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7NF3_4LU\\7NF3_4LU_ligand.sdf",
+    "protein_sha256": "556df436839a6e08ac228f2b1001b0a19f5aa761d88c70749303df5d50d0d95c",
+    "ligand_sha256": "95179a186420df569bd486eceecb57c38d95248a5320b52f3805de3c6a4d5835"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7NFB",
+    "ligand_id": "GEN",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7NFB_GEN\\7NFB_GEN_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7NFB_GEN\\7NFB_GEN_ligand.sdf",
+    "protein_sha256": "834e1e556813ca05bd186dace6a7da8096e4049197cab5da05ce770b95ff2caf",
+    "ligand_sha256": "d43cbff5d291e673120e34e54fffc1f856076dd2bf3cba0a7276fafab125ae93"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7NGW",
+    "ligand_id": "UAW",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7NGW_UAW\\7NGW_UAW_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7NGW_UAW\\7NGW_UAW_ligand.sdf",
+    "protein_sha256": "97561c45c910a84a9584604e6f89bfaa1f44838b266c246e5a45606df8ddb044",
+    "ligand_sha256": "0e10b06260ac067d4692888a37a5d4526eeb9f0575c9cc2553077262c3e5f6a9"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7NLV",
+    "ligand_id": "UJE",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7NLV_UJE\\7NLV_UJE_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7NLV_UJE\\7NLV_UJE_ligand.sdf",
+    "protein_sha256": "576cd75d0e21075bcee03fc645a7a0a6dd11c2ed5323804d7d4318e4d7dac56a",
+    "ligand_sha256": "c8f2e0b4c2cd16a638d2eb9124aa4f997dcf84956dc76b63f31af0197ccecbdf"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7NP6",
+    "ligand_id": "UK8",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7NP6_UK8\\7NP6_UK8_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7NP6_UK8\\7NP6_UK8_ligand.sdf",
+    "protein_sha256": "d203c88c7a726413f61a008e684d764c11b821cd10367a8b707b68df2d9f4fa2",
+    "ligand_sha256": "ffb3c92f64135fdc422f2d7692106619df9705b27ac66fb00447c3a04977c2c6"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7NPL",
+    "ligand_id": "UKZ",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7NPL_UKZ\\7NPL_UKZ_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7NPL_UKZ\\7NPL_UKZ_ligand.sdf",
+    "protein_sha256": "5ce62ba6b3fa79908d7769d925b4c0479938d86e8cae7df8873cb1c376f996a2",
+    "ligand_sha256": "4b7f6cac1fcbd641f6b768483acb18d47b125a1097788f8da4d5f64971041d4d"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7NR8",
+    "ligand_id": "UOE",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7NR8_UOE\\7NR8_UOE_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7NR8_UOE\\7NR8_UOE_ligand.sdf",
+    "protein_sha256": "247194339ed8e5853a38086241044ee479a4fa8a0061ae9b8b80a9aad4c99216",
+    "ligand_sha256": "ab6218b72f9a95c49aca78e25ccb57b7eca94ccb305d08a464bbace3edc5ab5f"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7NSW",
+    "ligand_id": "HC4",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7NSW_HC4\\7NSW_HC4_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7NSW_HC4\\7NSW_HC4_ligand.sdf",
+    "protein_sha256": "c1327c0c00a4b4455f407f0199ac03d85a946852eb48f806dfae1224b6549939",
+    "ligand_sha256": "7b7e875bb9550fd520606c7619912a81047fda0fb62a304ee79d8b4ceb6b3f3f"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7NU0",
+    "ligand_id": "DCL",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7NU0_DCL\\7NU0_DCL_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7NU0_DCL\\7NU0_DCL_ligand.sdf",
+    "protein_sha256": "8c209c8cd0823b46449a954afc342cf04894dc6f6897f250eb0d84c8f7b10d31",
+    "ligand_sha256": "36d445440b25c6bc66e9637421b7440c5e249cf5e456d4f6c666d2af70d5b261"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7NUT",
+    "ligand_id": "GLP",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7NUT_GLP\\7NUT_GLP_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7NUT_GLP\\7NUT_GLP_ligand.sdf",
+    "protein_sha256": "81aff1ad43273395ad57d8897c0b918506e9aaadf955668eea1d0820660ab4d2",
+    "ligand_sha256": "1a4d7105f6b8cf6cbe55a31c6f1ae5cfa5bf4dc02356ce209cf52cb6a8da8b67"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7NXO",
+    "ligand_id": "UU8",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7NXO_UU8\\7NXO_UU8_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7NXO_UU8\\7NXO_UU8_ligand.sdf",
+    "protein_sha256": "33d41c4e9fe0205c2100e1e1fefea13cefbadaecac875628f885e85399edeb5b",
+    "ligand_sha256": "7277e06f876b2dc4d5d07429c009b66ceaeee64b86101f996208af381c54bf41"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7O0N",
+    "ligand_id": "CDP",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7O0N_CDP\\7O0N_CDP_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7O0N_CDP\\7O0N_CDP_ligand.sdf",
+    "protein_sha256": "10cf9b1383d469fa449971fea540bc494f02b5727238c3c85cd4dee7c62a84a8",
+    "ligand_sha256": "105797adb7164c8a8dd7e61930699ed004caf0a2e6e83395b696b4933460f2ff"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7O1T",
+    "ligand_id": "5X8",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7O1T_5X8\\7O1T_5X8_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7O1T_5X8\\7O1T_5X8_ligand.sdf",
+    "protein_sha256": "eb1efda8878bd4a7e673e5173c338271492f73b06b8b5cc427666e48058ac439",
+    "ligand_sha256": "70c39c842961296eb3f78b32aea7ee8d22bb20f9746c685cb9a16bfa6b2a64e9"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7ODY",
+    "ligand_id": "DGI",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7ODY_DGI\\7ODY_DGI_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7ODY_DGI\\7ODY_DGI_ligand.sdf",
+    "protein_sha256": "19f4df2a94f6fdda580450bcf3e334c0d75ed7850a6d64dbadfb1ad9e91e8ca0",
+    "ligand_sha256": "685650aceeff5be7e9d22e064eaaf783b4de24f92a277c3f601191e4d74adb4a"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7OEO",
+    "ligand_id": "V9Z",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7OEO_V9Z\\7OEO_V9Z_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7OEO_V9Z\\7OEO_V9Z_ligand.sdf",
+    "protein_sha256": "c560025f967a9f882615fb07a3869ae3930ce535b6aa01edfa7f79f4e60eaf13",
+    "ligand_sha256": "c53b061b7ddf9570da86fd20fb628d4fced430b87724e6721ab0295d69838798"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7OFF",
+    "ligand_id": "VCB",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7OFF_VCB\\7OFF_VCB_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7OFF_VCB\\7OFF_VCB_ligand.sdf",
+    "protein_sha256": "a821856845288422351fca80afc0ff7c9ede6e9e0e7fa1930f11a12d1b489b52",
+    "ligand_sha256": "67b4e78c94e95601cac87448f7f10151abe01ac994062d3dbcdc1dbdc34b9509"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7OFK",
+    "ligand_id": "VCH",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7OFK_VCH\\7OFK_VCH_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7OFK_VCH\\7OFK_VCH_ligand.sdf",
+    "protein_sha256": "260d52237f091f1c5e98c5d0b3b3b68ddc5e0efb2181132bc6e295969f9c74ee",
+    "ligand_sha256": "1ced7e58b0b5ac1a6182e59c09d26005bf8813284aa04b844cefbd91931f8889"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7OLI",
+    "ligand_id": "8HG",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7OLI_8HG\\7OLI_8HG_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7OLI_8HG\\7OLI_8HG_ligand.sdf",
+    "protein_sha256": "12bb30e7edb3f45cf9a479185e9700323fa546af34251af2b042c59f56b331b7",
+    "ligand_sha256": "762f94a576f74f669c0c971a4792aba27c2aa3edc0bcd3036b1f55eb266f6912"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7OMX",
+    "ligand_id": "CNA",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7OMX_CNA\\7OMX_CNA_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7OMX_CNA\\7OMX_CNA_ligand.sdf",
+    "protein_sha256": "6a7aee7f8315f89892e3bbba3bd7845764e6d187e8ed8c1017a777b694976226",
+    "ligand_sha256": "7b74586e27fecf4a4b6fc0bc3784955bf9a831b5c79164be0f960623d5d1f06e"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7OP9",
+    "ligand_id": "06K",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7OP9_06K\\7OP9_06K_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7OP9_06K\\7OP9_06K_ligand.sdf",
+    "protein_sha256": "a96993cb419c6ad2719fc7d1e576017a1eff0d48e4cbd0bba1689bbc3669b3b8",
+    "ligand_sha256": "fbfc8ea1798b3401eb4dcef98289063b756f425074f191df164c5508eceef6e5"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7OPG",
+    "ligand_id": "06N",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7OPG_06N\\7OPG_06N_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7OPG_06N\\7OPG_06N_ligand.sdf",
+    "protein_sha256": "3d8abd4a2d033d51ec3e86feb122b2256aa510437c6ee58863c6df624407938f",
+    "ligand_sha256": "0b9f0dcefc9cf087314dedb1297d3eb8e14d6fe57274f966d74ef47a92e006fb"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7OSO",
+    "ligand_id": "0V1",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7OSO_0V1\\7OSO_0V1_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7OSO_0V1\\7OSO_0V1_ligand.sdf",
+    "protein_sha256": "de6ce1c0ff0807e0f3f0d41b2194cbcbc04b5590e066cc45257382e8ed4cb11d",
+    "ligand_sha256": "eb7578770630df26de67a17498f950b3cdf907bc9422acc509b1328c6e779e44"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7OZ9",
+    "ligand_id": "NGK",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7OZ9_NGK\\7OZ9_NGK_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7OZ9_NGK\\7OZ9_NGK_ligand.sdf",
+    "protein_sha256": "738f7f4bda02da891ca5cf76551d9eeb5b3f15bd645b90f440fe378447eaef49",
+    "ligand_sha256": "2fe3bc82978eefaca77970df09fbb8c63c97c37a78d4edc54a47338aa3937cd5"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7OZC",
+    "ligand_id": "G6S",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7OZC_G6S\\7OZC_G6S_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7OZC_G6S\\7OZC_G6S_ligand.sdf",
+    "protein_sha256": "316a8b8419ca686902fc0852a7f6138f53ee718b4bba83c8fe33e41a2348e583",
+    "ligand_sha256": "0da3300b4beee39503b614b9c920dbea9864b9e8f9314354254ad314e59b87fb"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7P1F",
+    "ligand_id": "KFN",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7P1F_KFN\\7P1F_KFN_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7P1F_KFN\\7P1F_KFN_ligand.sdf",
+    "protein_sha256": "cd11770d82d797468144977ccd32b6788719ad5aa96d8414b80bda3e508e9a32",
+    "ligand_sha256": "2c8d712b32f26db55747053b3632b7f150d73fbf82b2543957aba508b2e9e139"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7P1M",
+    "ligand_id": "4IU",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7P1M_4IU\\7P1M_4IU_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7P1M_4IU\\7P1M_4IU_ligand.sdf",
+    "protein_sha256": "3d8a37508ec202e0aa9a526414c807c8c866b8b110b6ef7cc3334c1cc4f375bb",
+    "ligand_sha256": "fff9adc3320e2f0ba338ce0e91ab6d0a3857919d8ea090c932890ebe6ded275b"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7P2I",
+    "ligand_id": "MFU",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7P2I_MFU\\7P2I_MFU_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7P2I_MFU\\7P2I_MFU_ligand.sdf",
+    "protein_sha256": "48a3c00d9238c9a070964fab8f0df676adb7d30433979ab9c32af6e95e6c95c4",
+    "ligand_sha256": "bee235ed56b9f71a70ae4b3ad0fa40e5a5cf958aeb99bd46c71d025569661019"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7P4C",
+    "ligand_id": "5OV",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7P4C_5OV\\7P4C_5OV_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7P4C_5OV\\7P4C_5OV_ligand.sdf",
+    "protein_sha256": "6c4a914ace46ae91d24ab54931008b509ee23c3ab5188730e417f2e9e9d85e02",
+    "ligand_sha256": "fe126157b8b630cb587f54444b1fe1629c234da13a5fe439fbafa506a11972c6"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7P5T",
+    "ligand_id": "5YG",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7P5T_5YG\\7P5T_5YG_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7P5T_5YG\\7P5T_5YG_ligand.sdf",
+    "protein_sha256": "cc1492bd27c016c6fc4e15cdd6ae6978abcb1a9e07896f6f2fc6449380fbf9f0",
+    "ligand_sha256": "9be1ac57c4771ac95772b5a664481df3fe0cf49fd931ef6cd896f53cad3b9d14"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7PGX",
+    "ligand_id": "FMN",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7PGX_FMN\\7PGX_FMN_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7PGX_FMN\\7PGX_FMN_ligand.sdf",
+    "protein_sha256": "20cd92e44d1b76c4b0d00a152a3087de3a6a1e8b5feccd506f31b205fde48231",
+    "ligand_sha256": "fa575facd46f929bbdba981fb74204f4b0fce1fcbf61d7b2c5aae3a7b1f100bb"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7PIH",
+    "ligand_id": "7QW",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7PIH_7QW\\7PIH_7QW_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7PIH_7QW\\7PIH_7QW_ligand.sdf",
+    "protein_sha256": "4728a8e0d69407bae57d511677af2820c14f8ca0fd9a38f96b3a909444a345ae",
+    "ligand_sha256": "895f30d636a45e3ec5b58c2fd0798292b9e6cbc5a92a81e48d985db8cd7e4561"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7PJQ",
+    "ligand_id": "OWH",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7PJQ_OWH\\7PJQ_OWH_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7PJQ_OWH\\7PJQ_OWH_ligand.sdf",
+    "protein_sha256": "fed950b88bdc6b43a3778c1febad04b90b0dd09de05d3a06dbbc295f77a2380a",
+    "ligand_sha256": "e96e80b2acc3d48ba590c65ae32d3be834aa9bbc702e0e7d7324cb3c7eb541af"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7PK0",
+    "ligand_id": "BYC",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7PK0_BYC\\7PK0_BYC_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7PK0_BYC\\7PK0_BYC_ligand.sdf",
+    "protein_sha256": "63c7cd7f0c2aa5284ed8a7467920005ca3a0ff887fea684334aae8b4c28cb306",
+    "ligand_sha256": "8224b2bb076b0ad6e2873b8dfc8ed01f3fae722ce65076494221524727d02786"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7PL1",
+    "ligand_id": "SFG",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7PL1_SFG\\7PL1_SFG_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7PL1_SFG\\7PL1_SFG_ligand.sdf",
+    "protein_sha256": "d6afbe2d1bbda5cd33024764abb36b7baf6ea8f54e0ac92dbba499a1d30d63bb",
+    "ligand_sha256": "8f947b67d8924ee069a7c3d64193f4ae41d08a867e82c24735b9062f744a5dd8"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7POM",
+    "ligand_id": "7VZ",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7POM_7VZ\\7POM_7VZ_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7POM_7VZ\\7POM_7VZ_ligand.sdf",
+    "protein_sha256": "4e8943b660571f6bd50d35dbcb0361de4de209b703cd904ff7d4b7b2c9d119cd",
+    "ligand_sha256": "9fb7230d290443c7ea2870ac816b655acc3ffedd435bf6d5c55c5943cad2e0da"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7PRI",
+    "ligand_id": "7TI",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7PRI_7TI\\7PRI_7TI_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7PRI_7TI\\7PRI_7TI_ligand.sdf",
+    "protein_sha256": "3b8b92ba7c704d3760ec7bfa803c55887fb67ece3a496abe733adcab027b2cc9",
+    "ligand_sha256": "41708ed29737c12690f88eb1076ff8df309095939f21837c746d5a351da16e75"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7PRM",
+    "ligand_id": "81I",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7PRM_81I\\7PRM_81I_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7PRM_81I\\7PRM_81I_ligand.sdf",
+    "protein_sha256": "83d15fcae723b997901912cc2d931be8d2a6967358ea788f85512021d19145c4",
+    "ligand_sha256": "a828d5bbbf9dd62b20b574e85a97dc5443a51144dca9c5d1a1a8b3d773180ae3"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7PT3",
+    "ligand_id": "3KK",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7PT3_3KK\\7PT3_3KK_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7PT3_3KK\\7PT3_3KK_ligand.sdf",
+    "protein_sha256": "82bda94df0bcd3d9af68248d2cd937ac0e233fd49fb9781f0bdc855aee64a22b",
+    "ligand_sha256": "fc97b8e2dffc1d02e13f01aeda679ebf72b17c0a9d2a63550f4c4f042d11cde1"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7PUV",
+    "ligand_id": "84Z",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7PUV_84Z\\7PUV_84Z_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7PUV_84Z\\7PUV_84Z_ligand.sdf",
+    "protein_sha256": "58e31f0d5ea8725d9e24acbea9c0265820f0378e3b9b370857df9b6d32c97704",
+    "ligand_sha256": "63d5d560cd70fa3df205ac392119ba413e897065194e7813449c53a6d24a636e"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7Q25",
+    "ligand_id": "8J9",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7Q25_8J9\\7Q25_8J9_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7Q25_8J9\\7Q25_8J9_ligand.sdf",
+    "protein_sha256": "0c03d9fdf9820824e2c60f3c98ed9d8c02e71e99ed3af32b2987c414d909c77b",
+    "ligand_sha256": "cba4c840592296c0f2e744e2f450800e5632280684b90f3d17af7743a5f436ac"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7Q27",
+    "ligand_id": "8KC",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7Q27_8KC\\7Q27_8KC_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7Q27_8KC\\7Q27_8KC_ligand.sdf",
+    "protein_sha256": "8332ed57216ed3ce2d77f62eacbf5ad6984786248f7da98d875a3476d2f203c3",
+    "ligand_sha256": "0dfbfa9b942d2f3b072d73b0e312b5bea8d48d5ba4275e6c6f4e223c8d70bf9c"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7Q2B",
+    "ligand_id": "M6H",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7Q2B_M6H\\7Q2B_M6H_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7Q2B_M6H\\7Q2B_M6H_ligand.sdf",
+    "protein_sha256": "88da6fe95e9915310736c7c413ab63d4d0b71c657cb78069f6a1446047ef2d21",
+    "ligand_sha256": "bfd5fa78e2802f5221f83aa482852854b0c80a2f4962fa03e866c1f0a481d316"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7Q5I",
+    "ligand_id": "I0F",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7Q5I_I0F\\7Q5I_I0F_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7Q5I_I0F\\7Q5I_I0F_ligand.sdf",
+    "protein_sha256": "24a742568ecd51318664cbf6112cfd900148a01c436791e458cf4daa7f529692",
+    "ligand_sha256": "1bac1ca0d558d4b7c8367e062a82d1f15fb302bf5173977cedea03b7e444b429"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7QE4",
+    "ligand_id": "NGA",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7QE4_NGA\\7QE4_NGA_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7QE4_NGA\\7QE4_NGA_ligand.sdf",
+    "protein_sha256": "6ef3f8bf8a14749fc9477db61234321398bd7e55dc0e181fa0405d1c8e41a090",
+    "ligand_sha256": "e3490ccd517a489e89c1c57c68d9146161056d519eb15436781c5ffaf852f7ee"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7QF4",
+    "ligand_id": "RBF",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7QF4_RBF\\7QF4_RBF_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7QF4_RBF\\7QF4_RBF_ligand.sdf",
+    "protein_sha256": "b021daaf02d3526f033ce258a5762dadbd5d96e6b1615c1f4099339e152fba71",
+    "ligand_sha256": "55fd36b7da5cee5225c1bc4af8b3b9dced92c56e069d70bfb041c9e47d45d401"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7QFM",
+    "ligand_id": "AY3",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7QFM_AY3\\7QFM_AY3_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7QFM_AY3\\7QFM_AY3_ligand.sdf",
+    "protein_sha256": "5740f37dd399eb52036cf974c1ad1f485825054d35a76f7d8e94179155396c8c",
+    "ligand_sha256": "9cbb86ee59c89a697df4b17dffc0d69cd956cd4ddc95474d0a9853404cd4c50e"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7QGP",
+    "ligand_id": "DJ8",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7QGP_DJ8\\7QGP_DJ8_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7QGP_DJ8\\7QGP_DJ8_ligand.sdf",
+    "protein_sha256": "a0121dbe360f34a454611c839e3238c0dc251bd6de166085bdfb75d46be70789",
+    "ligand_sha256": "b48554880d33e8319b9939c905a09997b8e12cb256daa1ae39e1d4b5b003d079"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7QHG",
+    "ligand_id": "T3B",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7QHG_T3B\\7QHG_T3B_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7QHG_T3B\\7QHG_T3B_ligand.sdf",
+    "protein_sha256": "6661c599545529ad0ea15f1abf1364f01da4d0d305f3203306eb2f5f2512a50e",
+    "ligand_sha256": "5bc22ab53e8d9fbcb0281410476e6b23f63867264fec424b00227fd4220ae815"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7QHL",
+    "ligand_id": "D5P",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7QHL_D5P\\7QHL_D5P_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7QHL_D5P\\7QHL_D5P_ligand.sdf",
+    "protein_sha256": "7a55339d24a7401c48ef5d0c90ba368b75ea2ffb66e91486ca4022515290b952",
+    "ligand_sha256": "647df8cc770d226cbe30d5ba43e8d173aeb2e28cbf091ab1f4e3f100c4864739"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7QPP",
+    "ligand_id": "VDX",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7QPP_VDX\\7QPP_VDX_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7QPP_VDX\\7QPP_VDX_ligand.sdf",
+    "protein_sha256": "5cd8fdeb5e005ee5e5f4f9a259e14e1ff38793ea2e9a6e6b4f9515879a8f5f38",
+    "ligand_sha256": "4d98a8aa1b86e5263b219d4908c68cf1e633add4b40646510ef9a4e159410d0f"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7QTA",
+    "ligand_id": "URI",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7QTA_URI\\7QTA_URI_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7QTA_URI\\7QTA_URI_ligand.sdf",
+    "protein_sha256": "901bb327bd3a0f78acb3d0a7e65753d9ba7129252113d5c547e632d7153ca71c",
+    "ligand_sha256": "a7246e4c7f1b49dc3d17fe550426e5c17c9b564477cddc26d3127e89fd299790"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7R3D",
+    "ligand_id": "APR",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7R3D_APR\\7R3D_APR_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7R3D_APR\\7R3D_APR_ligand.sdf",
+    "protein_sha256": "78200ac352594c3d307db7b4eac0298763aa574d97e55fb8003ce64d7aaea6a3",
+    "ligand_sha256": "e5789f7fe649a8922fe74e0b03392d8405a5746e93d664c64a3efd4b6086aa1e"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7R59",
+    "ligand_id": "I5F",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7R59_I5F\\7R59_I5F_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7R59_I5F\\7R59_I5F_ligand.sdf",
+    "protein_sha256": "993b8d4ccb8b83c2d3e6c4ea98844dba9793677b796458a83102305556629d29",
+    "ligand_sha256": "2fb6a8d9b436384d139363e2ddc2f8dca14df507ea85ecaa4f7e3f9c16af3fe0"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7R6J",
+    "ligand_id": "2I7",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7R6J_2I7\\7R6J_2I7_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7R6J_2I7\\7R6J_2I7_ligand.sdf",
+    "protein_sha256": "7a965f7cb6ae57600f5882cb1fe5da773f2ce17a00a190ca52dca6cb5471510f",
+    "ligand_sha256": "39e31482bc9ea6a69cfe5487d49b010f3d9566466282a5397655b730ed37f20e"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7R7R",
+    "ligand_id": "AWJ",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7R7R_AWJ\\7R7R_AWJ_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7R7R_AWJ\\7R7R_AWJ_ligand.sdf",
+    "protein_sha256": "7b5e3445835ee90f0a14f52faea7461f72e1839be6c0525a3d12d45d8bcb62fc",
+    "ligand_sha256": "616cea7ac137705af9a7aaa079c5af41d113e54b14178c4ed2d26beea94a0dfa"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7R9N",
+    "ligand_id": "F97",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7R9N_F97\\7R9N_F97_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7R9N_F97\\7R9N_F97_ligand.sdf",
+    "protein_sha256": "e51ad01d933ec9e0eb65c28c76cf6bb6fa475241a38cfd02672b9f0144d8e2cc",
+    "ligand_sha256": "9c1b84571a58187c29deb0bbc36830a320916b804cad197353a8dd818ad1273b"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7RC3",
+    "ligand_id": "SAH",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7RC3_SAH\\7RC3_SAH_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7RC3_SAH\\7RC3_SAH_ligand.sdf",
+    "protein_sha256": "db17336c21e980b6e63a84e121922768eb315708e41a204410cd0e1e7d62cf97",
+    "ligand_sha256": "6d3f666e0a4395d5f8970edf111c5d8f6136a8749cad8c0c58b95601fa618a8d"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7RH3",
+    "ligand_id": "59O",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7RH3_59O\\7RH3_59O_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7RH3_59O\\7RH3_59O_ligand.sdf",
+    "protein_sha256": "d01e3c376c61274ff6499f8ba9f112923098a7b27063d30904c2468a67577d6b",
+    "ligand_sha256": "6c843895a59cce96120228af6bb44923946260cdc4c7c46ab35f259634fb347c"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7RKW",
+    "ligand_id": "5TV",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7RKW_5TV\\7RKW_5TV_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7RKW_5TV\\7RKW_5TV_ligand.sdf",
+    "protein_sha256": "feb2960089f63c4384a549bb17f60e324fba3faeb1930e09d9662a61667cb4d0",
+    "ligand_sha256": "e3fd87adc5c5180b37dc1949bcfee035737974e680de3ddcc16f39ec7670efeb"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7RNI",
+    "ligand_id": "60I",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7RNI_60I\\7RNI_60I_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7RNI_60I\\7RNI_60I_ligand.sdf",
+    "protein_sha256": "fefa3ed4e9906341dca7d4b9eed25cecbd664554c5e6ec00b04e7b4e806cd0c7",
+    "ligand_sha256": "c29d1fb7eb67e68bccfb68303bb964d4e3215e559894e078f1ee4f25ab795baf"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7ROR",
+    "ligand_id": "69X",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7ROR_69X\\7ROR_69X_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7ROR_69X\\7ROR_69X_ligand.sdf",
+    "protein_sha256": "57fa917011d7ebd7dc823890ebd916682fb2881d73c01a02fddbc7b364ca439e",
+    "ligand_sha256": "42a5b2552e83343a6c3a5ab470fb5b56a9fee4419661c7e44b1088b3b197167b"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7ROU",
+    "ligand_id": "66I",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7ROU_66I\\7ROU_66I_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7ROU_66I\\7ROU_66I_ligand.sdf",
+    "protein_sha256": "2e9c51cce999e3ec256f9a19a78e7bacf9761d19a64c570416b1c980b9c09265",
+    "ligand_sha256": "13a7d47bbbde6c31b72222e75b1db369beecbda8e0e97ed9dcf2a7eb50229cfe"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7RSV",
+    "ligand_id": "7IQ",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7RSV_7IQ\\7RSV_7IQ_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7RSV_7IQ\\7RSV_7IQ_ligand.sdf",
+    "protein_sha256": "abdc80e3180d2dcabf56f17b906c45d39697560c261cb8d59cc9e3dbafc24ba3",
+    "ligand_sha256": "7ccb1c8941f94eef4828608a03812ef27da9f3a8e1cbebc321829137bdfc845d"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7RWS",
+    "ligand_id": "4UR",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7RWS_4UR\\7RWS_4UR_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7RWS_4UR\\7RWS_4UR_ligand.sdf",
+    "protein_sha256": "93d4371b3d27a4fc0897086e5c0e502fa0b0a4df0ff6de00236b6f1303b390a8",
+    "ligand_sha256": "dbf9521fe37244cb1e6bcf777b8916a7bdeda2c67053f1d7e5eea4796487a188"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7RZL",
+    "ligand_id": "NPO",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7RZL_NPO\\7RZL_NPO_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7RZL_NPO\\7RZL_NPO_ligand.sdf",
+    "protein_sha256": "d740387d52bd78902bbbf679a3482b6d493ce719c25d7e2c521a7657e90b0730",
+    "ligand_sha256": "47f245687788d1aca4e5d103dd718b47153dc3f94e35dd0229e6d0edb3fa1a1a"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7SCW",
+    "ligand_id": "GSP",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7SCW_GSP\\7SCW_GSP_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7SCW_GSP\\7SCW_GSP_ligand.sdf",
+    "protein_sha256": "63bf595a306ae7e629df949e9b4d31ac58c92bd8dd4731a828d80d3a43e5e0cf",
+    "ligand_sha256": "dde21881746fa4886e5d92af48a9eec5f3732703ad2bc15df1b940b7d7f51856"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7SDD",
+    "ligand_id": "4IP",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7SDD_4IP\\7SDD_4IP_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7SDD_4IP\\7SDD_4IP_ligand.sdf",
+    "protein_sha256": "acfb50247b33a3f12cf3ed1637995af4daa2e9184e5de93ea7117d9a6e35415c",
+    "ligand_sha256": "ef8cc6b588e61598c20e9c91e26e29e953c8e7207d2cb7b48169e7cdce57eac0"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7SFO",
+    "ligand_id": "98L",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7SFO_98L\\7SFO_98L_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7SFO_98L\\7SFO_98L_ligand.sdf",
+    "protein_sha256": "9858710b52c33539409f5fd3f40ee411b6d1c5a8364928d1b92d133940d81cf7",
+    "ligand_sha256": "126f41f4644c865c0729a639b8d0c8d47de0f964eb15d5f5e969c05f1c3bbc62"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7SIU",
+    "ligand_id": "9ID",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7SIU_9ID\\7SIU_9ID_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7SIU_9ID\\7SIU_9ID_ligand.sdf",
+    "protein_sha256": "7ea04d7d2e3c994fc78edeb338d106a0f37cec811df8ae04aaa803aaa6281a22",
+    "ligand_sha256": "e18af15383031e5fdedd2725b24b9afb169ebbc69218d8d1bd02acb3d7a957ee"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7SUC",
+    "ligand_id": "COM",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7SUC_COM\\7SUC_COM_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7SUC_COM\\7SUC_COM_ligand.sdf",
+    "protein_sha256": "2ce5e04ace733b0db165d3425613aac60de77e1a3d9bc2ddeaf6844b71ecafe9",
+    "ligand_sha256": "386dbf9b424ddbf36715f1cf20e16259e92a2cbf3fe4d7c99bfa4fbfcd1c83b5"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7SZA",
+    "ligand_id": "DUI",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7SZA_DUI\\7SZA_DUI_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7SZA_DUI\\7SZA_DUI_ligand.sdf",
+    "protein_sha256": "b30232a4c4653bfbe57ed243da25b6bb0d9bc63a176ebfc65b8a1a98c4cd521e",
+    "ligand_sha256": "4957cc16ff15c7c649637feb15a576597b082101991d3b158c679562384b670f"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7T0D",
+    "ligand_id": "FPP",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7T0D_FPP\\7T0D_FPP_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7T0D_FPP\\7T0D_FPP_ligand.sdf",
+    "protein_sha256": "763e987c0daef14453e75707cb01030d9b5b7ddc15895a4d5fd0895a0770c579",
+    "ligand_sha256": "cf29bfb2f3f0ee40d30fc3e0b62f396b3e0676bbdbd524149dd87789abe53167"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7T1D",
+    "ligand_id": "E7K",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7T1D_E7K\\7T1D_E7K_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7T1D_E7K\\7T1D_E7K_ligand.sdf",
+    "protein_sha256": "1d630ffdb4c1fbb1f1ad77e35ddf57024cfad4689e703d8e908908c3493c27ca",
+    "ligand_sha256": "4f87504ba6c28fd2db0bd419b120307b978f531e6088d6b1315770801446c064"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7T3E",
+    "ligand_id": "SLB",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7T3E_SLB\\7T3E_SLB_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7T3E_SLB\\7T3E_SLB_ligand.sdf",
+    "protein_sha256": "7538766b971a15b1a953fb6003e421f9327359a9d93c4c9a3c5568565067f7a9",
+    "ligand_sha256": "954b129b13c59add09ccae07fe4b3a86fa6bd1ccf3aaa2026614708d467eea2d"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7TB0",
+    "ligand_id": "UD1",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7TB0_UD1\\7TB0_UD1_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7TB0_UD1\\7TB0_UD1_ligand.sdf",
+    "protein_sha256": "15493f2ad382668d4786d6dc6cede4c14296f46d7b9a4381a3872acc76b1b927",
+    "ligand_sha256": "460c6c088643225fbaaf1f3a1d256ad8101abd58fcde4e47f40726c7d89638da"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7TBU",
+    "ligand_id": "S3P",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7TBU_S3P\\7TBU_S3P_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7TBU_S3P\\7TBU_S3P_ligand.sdf",
+    "protein_sha256": "710318c439cc43312a1f87e638978920a379ad7948093230d24ec3d07413b082",
+    "ligand_sha256": "4d500f0b2d2c14f76d75b445682ff968f1a0b59436e6adba965a4c1eb26764ba"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7TE8",
+    "ligand_id": "P0T",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7TE8_P0T\\7TE8_P0T_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7TE8_P0T\\7TE8_P0T_ligand.sdf",
+    "protein_sha256": "94eaf120035cd1b433e38aa617fe662241421abad109eafec6d7d84fa453ca88",
+    "ligand_sha256": "58f265ab0bab1613cdd2aa844f4cad9d4dd9fe7fe8bc0fea48542e6d9fb6a84a"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7TH4",
+    "ligand_id": "FFO",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7TH4_FFO\\7TH4_FFO_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7TH4_FFO\\7TH4_FFO_ligand.sdf",
+    "protein_sha256": "8f3fb77100927980587548cf50c0afb7899a688d27d2b3fe56da5b3ad340d1b2",
+    "ligand_sha256": "7f919f0ce925cc97f2f8c708a4c2c4cee14e5104213dfffde69c5a8478d1903a"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7THI",
+    "ligand_id": "PGA",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7THI_PGA\\7THI_PGA_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7THI_PGA\\7THI_PGA_ligand.sdf",
+    "protein_sha256": "9fbbee8b876f3f9aeb436bbdda01b45c223a2d73f0b11aad100c4f4bec98a350",
+    "ligand_sha256": "63f20d83cafa119444d7b48933564ca1e1bb5407fbd238a008d3b39a17bbf483"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7TM6",
+    "ligand_id": "GPJ",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7TM6_GPJ\\7TM6_GPJ_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7TM6_GPJ\\7TM6_GPJ_ligand.sdf",
+    "protein_sha256": "612a287359f64fd8dff3aee246625f744722d8f004bb88bc01bcb2a32e249158",
+    "ligand_sha256": "bcd7e15210da5a64f3fafba73e1f82026189c9ece2597d99ee1caf0ca51dd006"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7TOM",
+    "ligand_id": "5AD",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7TOM_5AD\\7TOM_5AD_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7TOM_5AD\\7TOM_5AD_ligand.sdf",
+    "protein_sha256": "e5a833516218893e6ab9658ee0ba3cc35f5f57c7bb5aa8a847fcc9853faa22be",
+    "ligand_sha256": "21573b17204143b73728641af5be0b2da3104271258e4abf4e94f717050d8502"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7TS6",
+    "ligand_id": "KMI",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7TS6_KMI\\7TS6_KMI_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7TS6_KMI\\7TS6_KMI_ligand.sdf",
+    "protein_sha256": "4bd9ca5999653dcfd3031499aba8ebeaa8b1e972fa551e13c1b3c362c156510e",
+    "ligand_sha256": "a0993180c5fa3de9cd7fd39a4f3baae3b56f8ed2b752b4afbd90e55e320f5f8c"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7TSF",
+    "ligand_id": "H4B",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7TSF_H4B\\7TSF_H4B_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7TSF_H4B\\7TSF_H4B_ligand.sdf",
+    "protein_sha256": "c9a46672fa2bfd74379c23597c97f93a2f05c3921b8ad0bc3b5d69708269d079",
+    "ligand_sha256": "0ba1654a7d49a38edf989aabf66d62a666a013e902af2f9088eae7b4c3a4530b"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7TUO",
+    "ligand_id": "KL9",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7TUO_KL9\\7TUO_KL9_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7TUO_KL9\\7TUO_KL9_ligand.sdf",
+    "protein_sha256": "f99cfb1999572377a6a4990d5139369ab8d4f63175cd7e69af29b3f55a7ebf88",
+    "ligand_sha256": "9371a4a8d9fce331a1556b35cea7deeb4934f15ae6b8cea0cdafc93a96b3f72d"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7TXK",
+    "ligand_id": "LW8",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7TXK_LW8\\7TXK_LW8_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7TXK_LW8\\7TXK_LW8_ligand.sdf",
+    "protein_sha256": "0500f4acee2182f73b9bcd615db18ab07c1228284965b9b4230129ed2b93b3b0",
+    "ligand_sha256": "b61bf5dd12f7e8bdad120041d06e72c6b0b1e261d9b116f08cb1df37d29772d0"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7TYP",
+    "ligand_id": "KUR",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7TYP_KUR\\7TYP_KUR_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7TYP_KUR\\7TYP_KUR_ligand.sdf",
+    "protein_sha256": "603ffb91e12b96c9e9a9b8ead1b451162d195453aff47b7b0f425ae3385d63c4",
+    "ligand_sha256": "745323842ddeed8f2633b39d8b1be5bf23aeeefe7ba1c6b8c46c9e7dd549bbe4"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7U0U",
+    "ligand_id": "FK5",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7U0U_FK5\\7U0U_FK5_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7U0U_FK5\\7U0U_FK5_ligand.sdf",
+    "protein_sha256": "cff9398d1b9d7d9b462a5b5a2970ac00adcc4dc9c9e060cebf4201af18009ca2",
+    "ligand_sha256": "e127b2393c8f20a98673a9013c2786cc8656baf43e8f961ffe35a89a6e3aaa44"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7U3J",
+    "ligand_id": "L6U",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7U3J_L6U\\7U3J_L6U_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7U3J_L6U\\7U3J_L6U_ligand.sdf",
+    "protein_sha256": "7b433bb76a84b1afd9890a09605852ffb9fc8e3f3a8cc2ef9e5ac438ed4f17c0",
+    "ligand_sha256": "7e59abef870bfbed5f960f2f5eab92a366a0fcd26430130c7a512a4fa5da1d5e"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7UAS",
+    "ligand_id": "MBU",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7UAS_MBU\\7UAS_MBU_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7UAS_MBU\\7UAS_MBU_ligand.sdf",
+    "protein_sha256": "1d7922ee12a579be4374bb8f11f819802c82959f114400a77a593f6d2336ab82",
+    "ligand_sha256": "f23decbc334ee4d49a19a11cb8edb1ecfd62d9f823df816b5f9a2b9413a557bd"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7UAW",
+    "ligand_id": "MF6",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7UAW_MF6\\7UAW_MF6_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7UAW_MF6\\7UAW_MF6_ligand.sdf",
+    "protein_sha256": "c446490748402e39c1f644e49cddf234b773b9a67557f145c83a9548907d8479",
+    "ligand_sha256": "900572ff36858112067c80ffad0db2e5db96aeb1edaf370d0d6e291f72eea277"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7UJ4",
+    "ligand_id": "OQ4",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7UJ4_OQ4\\7UJ4_OQ4_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7UJ4_OQ4\\7UJ4_OQ4_ligand.sdf",
+    "protein_sha256": "0a1abb4dec1e9599af61374e77227746e0b83a8e748007c4c314fe772f152a30",
+    "ligand_sha256": "558176e2bf6e6108c8db7f601f4a233fb217f93a362998cdb2255cae71116b11"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7UJ5",
+    "ligand_id": "DGL",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7UJ5_DGL\\7UJ5_DGL_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7UJ5_DGL\\7UJ5_DGL_ligand.sdf",
+    "protein_sha256": "f9c329cb0aaa884260cfd4d685fdad394f99fe9086da25bfb3cb0cce945f726c",
+    "ligand_sha256": "168add2da59c531c9963ce241dae79104333d09031c12653f64387d369b67a22"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7UJF",
+    "ligand_id": "R3V",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7UJF_R3V\\7UJF_R3V_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7UJF_R3V\\7UJF_R3V_ligand.sdf",
+    "protein_sha256": "6ba0370f67bfcbbc5bf657ab3fec4ea88ed4b9d1a211a35427015015b02fced1",
+    "ligand_sha256": "0c0f7df3d39a1d0a43c6b30629a63b8d1a9327699f6f5339709d3fdaa0ba6d79"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7ULC",
+    "ligand_id": "56B",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7ULC_56B\\7ULC_56B_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7ULC_56B\\7ULC_56B_ligand.sdf",
+    "protein_sha256": "5726c39492df4453cf3dd15ab9b74061113c8beda0ba489758b024d4ba0f85c2",
+    "ligand_sha256": "55b579a1432c97ac510999a655d6708d6bb09802fc4a6fad70899e637ccf99c8"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7UMW",
+    "ligand_id": "NAD",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7UMW_NAD\\7UMW_NAD_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7UMW_NAD\\7UMW_NAD_ligand.sdf",
+    "protein_sha256": "65121c84924e31a2f6eda3719757a1df00528e00c7c4e72f6a65e5b8dfc59e9f",
+    "ligand_sha256": "f33b65bdbde764c6e2532cb2662e50b5039160926005565cfa8743f064a0085c"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7UQ3",
+    "ligand_id": "O2U",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7UQ3_O2U\\7UQ3_O2U_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7UQ3_O2U\\7UQ3_O2U_ligand.sdf",
+    "protein_sha256": "24c9bb6a4a6079c523b371779ecb946e6a4dd617db161b80e075265ebbdeb591",
+    "ligand_sha256": "1e4c5d60b8c29b9a6a42168227348420b4fa8a09b30f9258b1586c3ebd2d255e"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7USH",
+    "ligand_id": "82V",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7USH_82V\\7USH_82V_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7USH_82V\\7USH_82V_ligand.sdf",
+    "protein_sha256": "75fa8ad9f2f398ad21f44a916331ee71dc579349902848c100418755608d4ce2",
+    "ligand_sha256": "8437e5dd36dc9a743c09bfcb350c8db7a346ceac4d3922eb6726db7891974d92"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7UTW",
+    "ligand_id": "NAI",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7UTW_NAI\\7UTW_NAI_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7UTW_NAI\\7UTW_NAI_ligand.sdf",
+    "protein_sha256": "d64edc4f867e593cee667433d3d927b4c8c4eb0e4caa60f87fba2bedd6e889ee",
+    "ligand_sha256": "76ef9e287852c16f04d9e40520f82b2422a0fae563a4e54764b2f7c5d4105883"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7UXS",
+    "ligand_id": "OJC",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7UXS_OJC\\7UXS_OJC_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7UXS_OJC\\7UXS_OJC_ligand.sdf",
+    "protein_sha256": "33a1081b3f363e8bf78701beeaf3b8aa75b2eebf579faa5f9efec2ec6c09e882",
+    "ligand_sha256": "c513c99cdc7d85347615e62a2272be39839f5989f6647c74534676350a8f838b"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7UY4",
+    "ligand_id": "SMI",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7UY4_SMI\\7UY4_SMI_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7UY4_SMI\\7UY4_SMI_ligand.sdf",
+    "protein_sha256": "ea4ce5f89833fce34ee80cf895820e11afdfd635053ba720d2e2efda93f40054",
+    "ligand_sha256": "80d2fab24b89770d96ecfef95913a6fc9f86f2fb7f761c3255ba00400687dcd3"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7UYB",
+    "ligand_id": "OK0",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7UYB_OK0\\7UYB_OK0_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7UYB_OK0\\7UYB_OK0_ligand.sdf",
+    "protein_sha256": "5c41afa3cf558c2f6453d37cef522f18f33200ea12a5955b75f3fa17050352c1",
+    "ligand_sha256": "897b6b81f84f0d24be0f17cb5007ab256caeac851b3dd0fc11191ef76fdf3112"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7V14",
+    "ligand_id": "ORU",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7V14_ORU\\7V14_ORU_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7V14_ORU\\7V14_ORU_ligand.sdf",
+    "protein_sha256": "381f13e5c03a4a704fe2c226b976448d5061fc61c8a8e9e9b8cfc249322f134c",
+    "ligand_sha256": "04b8a101048ccf87b591ab9477d1bda5e60e5deb69b58a80148f69d3df86d0ba"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7V3N",
+    "ligand_id": "AKG",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7V3N_AKG\\7V3N_AKG_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7V3N_AKG\\7V3N_AKG_ligand.sdf",
+    "protein_sha256": "1117bb3fbb6220a2baedd7bf37ebd3612ebd10ba82d25b505ce94732cc301a6d",
+    "ligand_sha256": "867d95d23671765bee4a331bff0521f0be1c320afa196b6fbfb01d2eea9dd5ce"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7V3S",
+    "ligand_id": "5I9",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7V3S_5I9\\7V3S_5I9_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7V3S_5I9\\7V3S_5I9_ligand.sdf",
+    "protein_sha256": "c490dadff339daa15f949cf2501f56b6b2e613f2be8c65dbd9c9b2ff0d1e930d",
+    "ligand_sha256": "db5ca7e9d98a6d1fe77178625fcb9142536d2b028a43e8982db996c644a028d5"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7V43",
+    "ligand_id": "C4O",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7V43_C4O\\7V43_C4O_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7V43_C4O\\7V43_C4O_ligand.sdf",
+    "protein_sha256": "597b8a744246617ef177f331db1d0cf7c8267d3f1ad87b141e2b7c70f6921359",
+    "ligand_sha256": "b7ddd0a9bc6d4cd144dcb007648672b3bfdc1851947570046a383ffdb2e8db71"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7VB8",
+    "ligand_id": "STL",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7VB8_STL\\7VB8_STL_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7VB8_STL\\7VB8_STL_ligand.sdf",
+    "protein_sha256": "6119bbf90e4e066bcb0263fd9a19cb9081725b2d98b2bc3996d7f66fa78ee168",
+    "ligand_sha256": "43e58f46440519bcd495821a21fdd2584fc9d6e474baea679f500a88422b6de6"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7VBU",
+    "ligand_id": "6I4",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7VBU_6I4\\7VBU_6I4_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7VBU_6I4\\7VBU_6I4_ligand.sdf",
+    "protein_sha256": "1e6535a40a6a2f0a5e4bc6a25bc553eca4cb1bc28f3f62f1b3e2c34cd4e318f1",
+    "ligand_sha256": "e2f2dfd0ed1b7ee841681a10618c5fae01b6ad9c2fe31a742c42149c6af92c0f"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7VC5",
+    "ligand_id": "9SF",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7VC5_9SF\\7VC5_9SF_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7VC5_9SF\\7VC5_9SF_ligand.sdf",
+    "protein_sha256": "df9285b3ffb8c9b206aafe00947c0ea65ea83155faf59e68ea176d52fcd13e5b",
+    "ligand_sha256": "89195bf4b42662e590c7e255f800967a080352ef73debd421e69032ef2515c12"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7VKZ",
+    "ligand_id": "NOJ",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7VKZ_NOJ\\7VKZ_NOJ_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7VKZ_NOJ\\7VKZ_NOJ_ligand.sdf",
+    "protein_sha256": "ac5a2b637efab896694e39375ba15d4d7e8bc6d6b2a197a4325ca7ee37215f21",
+    "ligand_sha256": "136e2c12beb480e6e18f1934f5eb246dafe28b635b168175e9ef6f1f6b1c63fa"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7VQ9",
+    "ligand_id": "ISY",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7VQ9_ISY\\7VQ9_ISY_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7VQ9_ISY\\7VQ9_ISY_ligand.sdf",
+    "protein_sha256": "dea763c12529cd1350ee5b6c7ee97870ec838ec1aab0b3c04fa3559ac1680810",
+    "ligand_sha256": "0cdca4a3a6c220e25996fec72d502ae6d0e0595c2c1f301bd8c8b9b61683f5b7"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7VWF",
+    "ligand_id": "K55",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7VWF_K55\\7VWF_K55_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7VWF_K55\\7VWF_K55_ligand.sdf",
+    "protein_sha256": "33cd209aeaf734ae5d54b2645c1fbf4a56517708b135c2729df94e74a05e0dd6",
+    "ligand_sha256": "d0706dcf0fd2f86bb7819799add7d86a19409824f842b089e981cf044d82cc2a"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7VYJ",
+    "ligand_id": "CA0",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7VYJ_CA0\\7VYJ_CA0_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7VYJ_CA0\\7VYJ_CA0_ligand.sdf",
+    "protein_sha256": "1a2910053b1eaed1d9b3f78856bda139a1683e44ea9f2d0819aa8d8171675e16",
+    "ligand_sha256": "56f624af1f812dad987d160c913d73e6826163b17c358be011d298ab0ccec09e"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7W05",
+    "ligand_id": "GMP",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7W05_GMP\\7W05_GMP_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7W05_GMP\\7W05_GMP_ligand.sdf",
+    "protein_sha256": "04d687436a53f6c08857690cd2a4630f36bc54370ec8ea90f30cd560eb915a92",
+    "ligand_sha256": "07580331f3a215d79dcc277597bee4a556c8c10ca142c81b17c1fb795a4a3efc"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7W06",
+    "ligand_id": "ITN",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7W06_ITN\\7W06_ITN_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7W06_ITN\\7W06_ITN_ligand.sdf",
+    "protein_sha256": "8679ec9d085bcca4d1b353739c0ef1e9c4bd14cc80648cd79302e506e78d5dcf",
+    "ligand_sha256": "20985e097897aefebec49a8276d48bd477d47b74e10d3b4e83cc9c80b9d5cbd2"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7WCF",
+    "ligand_id": "ACP",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7WCF_ACP\\7WCF_ACP_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7WCF_ACP\\7WCF_ACP_ligand.sdf",
+    "protein_sha256": "9ed7345edf5f275aa8f5b6a522f8e829e253d412f09ca165daa2c94a17adb5b1",
+    "ligand_sha256": "f8f841893c3c286b08ce0d13457668d4d9ac74e12248ce182ad92508d2dec68f"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7WDT",
+    "ligand_id": "NGS",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7WDT_NGS\\7WDT_NGS_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7WDT_NGS\\7WDT_NGS_ligand.sdf",
+    "protein_sha256": "526105f3c21b745d743ba2e8e53ec49fa8c591a387fda38aa1f4f8a14d0e8c69",
+    "ligand_sha256": "1713bdf34ae768e8ca5b47ec49bce18d7fe2f58908e840a401bfee5fa617c398"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7WJB",
+    "ligand_id": "BGC",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7WJB_BGC\\7WJB_BGC_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7WJB_BGC\\7WJB_BGC_ligand.sdf",
+    "protein_sha256": "6b4edc17d1830bc2247c83ab74da2945a66c1379c350b00d479cf44a73cbe7ac",
+    "ligand_sha256": "286c28e7239ff8ede11d3536b79d19d26063a3074a6f8cd3a0fa7a461e417da3"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7WKL",
+    "ligand_id": "CAQ",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7WKL_CAQ\\7WKL_CAQ_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7WKL_CAQ\\7WKL_CAQ_ligand.sdf",
+    "protein_sha256": "e72ef89111caabe7b471e2e7e37e277611e2c1b099e48c61129abeff0cc4e12d",
+    "ligand_sha256": "b815bb1aa6acfb3c58fa84975d79f40f26fb584dc30c3ce7c3401a93eed3d4b3"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7WL4",
+    "ligand_id": "JFU",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7WL4_JFU\\7WL4_JFU_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7WL4_JFU\\7WL4_JFU_ligand.sdf",
+    "protein_sha256": "78182a7e89810486491b08486e65d874de3482eec9c728102cc7f56d7f8e754c",
+    "ligand_sha256": "79eeb92b3ff3dbd3f17b36177daa2c0915c1b619cd082f0b13e03623143c6e5e"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7WPW",
+    "ligand_id": "F15",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7WPW_F15\\7WPW_F15_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7WPW_F15\\7WPW_F15_ligand.sdf",
+    "protein_sha256": "a92653a5eac46011a229f0581a25184585aa9f1a966a74c76d79a8bdc3d6f972",
+    "ligand_sha256": "1295e6464cc48ca1011468884c93560b33f5bb5137a3d9cb81ce4017dd6fdab6"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7WQQ",
+    "ligand_id": "5Z6",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7WQQ_5Z6\\7WQQ_5Z6_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7WQQ_5Z6\\7WQQ_5Z6_ligand.sdf",
+    "protein_sha256": "243844b72faa49fe6c0f0c8c1ae7c6804d01e294b4159a5f1abee73603850423",
+    "ligand_sha256": "47087804db29902e76403397ee3c4a75aae7924806731fdffa8264ae41013f03"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7WUX",
+    "ligand_id": "6OI",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7WUX_6OI\\7WUX_6OI_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7WUX_6OI\\7WUX_6OI_ligand.sdf",
+    "protein_sha256": "157cea42f90866ee13775b1b3f0bb1ed3a58e24cbc074c01ffee0c84313db7fb",
+    "ligand_sha256": "15c424130160bf658b87dd686ba9fbdab7c8939c0f9e16e0f69020741f804131"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7WUY",
+    "ligand_id": "76N",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7WUY_76N\\7WUY_76N_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7WUY_76N\\7WUY_76N_ligand.sdf",
+    "protein_sha256": "44b60bfbf6e5574fa814b372a5022d143ca86b78172a4ef6976063fae5f24a3e",
+    "ligand_sha256": "870cc408bd18a41eecc958cb5aa9c9c0bf7d6526c886d4946d1be94ba54c271f"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7WY1",
+    "ligand_id": "D0L",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7WY1_D0L\\7WY1_D0L_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7WY1_D0L\\7WY1_D0L_ligand.sdf",
+    "protein_sha256": "8feb3aa4306d85b3b2fc84276f71263fc94d8cef81fca89d28396d54f8c2a60a",
+    "ligand_sha256": "1be6454da34727dd3c079f98333f2d3563659e402e41424ffd50c6851dee81e3"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7X5N",
+    "ligand_id": "5M5",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7X5N_5M5\\7X5N_5M5_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7X5N_5M5\\7X5N_5M5_ligand.sdf",
+    "protein_sha256": "9d2ee9626a5257e3fe5a846258d80d66930f9315147c5018a9f3d1db1fc4e60d",
+    "ligand_sha256": "6cde999a681777542b3e3da6da4fe255f7879ace81fd0a87b427f85e3f320158"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7X9K",
+    "ligand_id": "8OG",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7X9K_8OG\\7X9K_8OG_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7X9K_8OG\\7X9K_8OG_ligand.sdf",
+    "protein_sha256": "e43b01e3c729230efd2105416b261dda879940c8532b0c7b58b701fde009b22a",
+    "ligand_sha256": "96e87c7e08337de0ab716251f1a94ae147765fa63948d372a4733031cece7072"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7XBV",
+    "ligand_id": "APC",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7XBV_APC\\7XBV_APC_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7XBV_APC\\7XBV_APC_ligand.sdf",
+    "protein_sha256": "fb68970ba7717c3dc64291cc89c8cc44731b219990f535ee1d1733e2884d02f2",
+    "ligand_sha256": "49e180922e4f1f851eb1be4aeb51ec8d802d140862b64ce11c147f7421fa154b"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7XFA",
+    "ligand_id": "D9J",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7XFA_D9J\\7XFA_D9J_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7XFA_D9J\\7XFA_D9J_ligand.sdf",
+    "protein_sha256": "6de627cc552fd8aab80c567d856ef45780380e1e01d6bb98db1814e68494485a",
+    "ligand_sha256": "5a39de22be12cff7f22a979d6535824a13d890674210a8a12b0706b10a52d5e2"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7XG5",
+    "ligand_id": "PLP",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7XG5_PLP\\7XG5_PLP_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7XG5_PLP\\7XG5_PLP_ligand.sdf",
+    "protein_sha256": "2a7998b1f66dcb07848a3634948c8a64e37cc155faf0ffce908cb34cf7650409",
+    "ligand_sha256": "daa4d885ef15fee225fd22f198ae453b369b0436863d942de04fcf33358bc4fa"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7XI7",
+    "ligand_id": "4RI",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7XI7_4RI\\7XI7_4RI_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7XI7_4RI\\7XI7_4RI_ligand.sdf",
+    "protein_sha256": "4b721eeccfe06fdc3441162150a847970e9b33b5d333e06aea97711b7d4f2c03",
+    "ligand_sha256": "098fd1e1db9d1016b20ed219efc0406b82aca6c5ef3b0d9097ac4a9ec6382a71"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7XJN",
+    "ligand_id": "NSD",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7XJN_NSD\\7XJN_NSD_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7XJN_NSD\\7XJN_NSD_ligand.sdf",
+    "protein_sha256": "387066f618fbe6236b5e22cf1fa712fb3b372d3e241a9bdc6e21a879b7b93926",
+    "ligand_sha256": "f0829ec793f2caaf1fa2b4cf192eb840994736eaed9217e01665975bde90d88d"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7XPO",
+    "ligand_id": "UPG",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7XPO_UPG\\7XPO_UPG_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7XPO_UPG\\7XPO_UPG_ligand.sdf",
+    "protein_sha256": "39ffa0aaba6e5ef423cd029d9191c497bb4e96c6ee0202f06ecba796e8f7894a",
+    "ligand_sha256": "889be8cc5dfb8daf78e7265e85424cc52de1c2211200ef6da0584a758e62519d"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7XQZ",
+    "ligand_id": "FPF",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7XQZ_FPF\\7XQZ_FPF_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7XQZ_FPF\\7XQZ_FPF_ligand.sdf",
+    "protein_sha256": "d53aadef8f10ff1ee601572976b7bdd11b2839e3489e9219b88fe005ee0e2913",
+    "ligand_sha256": "d8f2f68f87eda5cd09c15fbac14db5f832e196460a8e6e42d880bf85b875e050"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7XRL",
+    "ligand_id": "FWK",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7XRL_FWK\\7XRL_FWK_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7XRL_FWK\\7XRL_FWK_ligand.sdf",
+    "protein_sha256": "1f968a6fdad69386b8c230035f0d690f4eb953a5dbf70d883e668378d544b33d",
+    "ligand_sha256": "93af486078dd83244b2a4364e78a5fbfa8e45bcc2c0635d77c8e476049963263"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7YZU",
+    "ligand_id": "DO7",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7YZU_DO7\\7YZU_DO7_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7YZU_DO7\\7YZU_DO7_ligand.sdf",
+    "protein_sha256": "76eddb61d02c50941b17d6355e7e76a509983a15f1dac2f3483ab77b0c16ed88",
+    "ligand_sha256": "ee581f6cee60590a2a6c9b5af2faeaf3ff4b1805e839daaba1c612976d09d979"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7Z1Q",
+    "ligand_id": "NIO",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7Z1Q_NIO\\7Z1Q_NIO_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7Z1Q_NIO\\7Z1Q_NIO_ligand.sdf",
+    "protein_sha256": "ee06e09aa276d867c525f91762a4d4acee422e280ae8278c24676f523cf8eb03",
+    "ligand_sha256": "81cb41c70c15910ad687e5f4548c07af43f8594938a20f9928cbcff8a61e275d"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7Z2O",
+    "ligand_id": "IAJ",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7Z2O_IAJ\\7Z2O_IAJ_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7Z2O_IAJ\\7Z2O_IAJ_ligand.sdf",
+    "protein_sha256": "b536a63fb933c30d2b72a9635aa9739b7ed4b010b06786168963c4de82b34e3c",
+    "ligand_sha256": "83570a1205b4ac31c8610cccf6d9ae6095a4c962ca4bef34f3665ce194cdb947"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7Z7F",
+    "ligand_id": "IF3",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7Z7F_IF3\\7Z7F_IF3_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7Z7F_IF3\\7Z7F_IF3_ligand.sdf",
+    "protein_sha256": "7b276659715aa3d58d1546babbee506a8fcd6bdb6b2e9749973ff3b9dd27d717",
+    "ligand_sha256": "bd856284bb8ae51ac66647085f7bc459dcea28378cfa8b05f754331d74b015c9"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7ZCC",
+    "ligand_id": "OGA",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7ZCC_OGA\\7ZCC_OGA_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7ZCC_OGA\\7ZCC_OGA_ligand.sdf",
+    "protein_sha256": "82edbbd58a168813c6db85178e83dc20d547294a9cfb61af6335e66b1727e0f8",
+    "ligand_sha256": "31e5b1c1155bef4a4213a9d71b93ca2adab2700dfe936054d079bad264918145"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7ZDY",
+    "ligand_id": "6MJ",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7ZDY_6MJ\\7ZDY_6MJ_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7ZDY_6MJ\\7ZDY_6MJ_ligand.sdf",
+    "protein_sha256": "0787825206dadd51a59cb57ac84db8d1306aeef8e32056ca3017fc1186801cdb",
+    "ligand_sha256": "446a8327e072daeadeb0e49fddfb634558bee6bc7417512822a93da4f58980c2"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7ZF0",
+    "ligand_id": "DHR",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7ZF0_DHR\\7ZF0_DHR_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7ZF0_DHR\\7ZF0_DHR_ligand.sdf",
+    "protein_sha256": "3fc773159ba384e73caa78c285c843850d6078f5c902e775e2e3abaeacebfffc",
+    "ligand_sha256": "70cdc8732a7225e1d72632bdd35cfbe2ed3956fe4d55ca0eb1ea62de0c5fbe4e"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7ZHP",
+    "ligand_id": "IQY",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7ZHP_IQY\\7ZHP_IQY_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7ZHP_IQY\\7ZHP_IQY_ligand.sdf",
+    "protein_sha256": "589fa461577804a81c8dfd6441c101e9303267dc07f46d45c543b647dfef3510",
+    "ligand_sha256": "f31f83fef021c2b71fcd4e9a433c0c83bd7f10f053263e5b0a033751356063a8"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7ZL5",
+    "ligand_id": "IWE",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7ZL5_IWE\\7ZL5_IWE_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7ZL5_IWE\\7ZL5_IWE_ligand.sdf",
+    "protein_sha256": "8c5d1498118dda990045d5eac81c182db80bf3d4dee69ef160a99cf98dbeb1dd",
+    "ligand_sha256": "6667be5f636077ff4726befb986329a8bda1755a97041615eafbb2e807485c1c"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7ZOC",
+    "ligand_id": "T8E",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7ZOC_T8E\\7ZOC_T8E_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7ZOC_T8E\\7ZOC_T8E_ligand.sdf",
+    "protein_sha256": "fb3e0a2284cd8ee15b7e87302bed3097e1ec1325bef221600b9d7dae2b102746",
+    "ligand_sha256": "65d460029b4a89ffd2370f8e1ae4e95dc2ccafbec1bfce69d88f4fed7aeaaf9c"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7ZTL",
+    "ligand_id": "BCN",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7ZTL_BCN\\7ZTL_BCN_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7ZTL_BCN\\7ZTL_BCN_ligand.sdf",
+    "protein_sha256": "8e212893671d1d2d9b2a63fd8f745c8af7c841b7e5c0666d3d460758be9ddca0",
+    "ligand_sha256": "138c3ec80ed0a74318a350eac7db3aa84fd52ccc443d641a8985e8cccf00487e"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7ZU2",
+    "ligand_id": "DHT",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7ZU2_DHT\\7ZU2_DHT_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7ZU2_DHT\\7ZU2_DHT_ligand.sdf",
+    "protein_sha256": "ae32993cca182f44e2981ad4719fa14c0d56d88f29a898c63d8769a9e6dfa76d",
+    "ligand_sha256": "39d5a444e9aec6608268c2829e5179d4b3040166451251fb070651dec58dd201"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7ZXV",
+    "ligand_id": "45D",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7ZXV_45D\\7ZXV_45D_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7ZXV_45D\\7ZXV_45D_ligand.sdf",
+    "protein_sha256": "c024aee3f076401ba76b5d1f349c8ffbc08e4e784355f5cf892dbfe7c2cfc327",
+    "ligand_sha256": "604899b598d398abaf23fa18e2bf41a6caee33ef48b03d2de38eb34ac659aeb9"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "7ZZW",
+    "ligand_id": "KKW",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7ZZW_KKW\\7ZZW_KKW_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\7ZZW_KKW\\7ZZW_KKW_ligand.sdf",
+    "protein_sha256": "b5cabd8255a627c5ca972b21825338301a80d57efc37cfb92d6f8d8b2362cc38",
+    "ligand_sha256": "722201357c453ca3989e27c1c69d17d7ad5d3b838898a9a99a38a5a2742fb57a"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "8A1H",
+    "ligand_id": "DLZ",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8A1H_DLZ\\8A1H_DLZ_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8A1H_DLZ\\8A1H_DLZ_ligand.sdf",
+    "protein_sha256": "f3f83dad181987da5779d9320b6c2a1b337277b333e929f75dfb9178c3f70d9a",
+    "ligand_sha256": "8da9ffd3e0c1ea52d12cbf603fa9823a7bdb6eb5aac3e9dc9554ed5d8760002d"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "8A2D",
+    "ligand_id": "KXY",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8A2D_KXY\\8A2D_KXY_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8A2D_KXY\\8A2D_KXY_ligand.sdf",
+    "protein_sha256": "4b977fd57e1dbe3b39fb907abd88986a63fedc5df1b3e08863a853bfb43df21e",
+    "ligand_sha256": "d5ae7f117309d0f1916fd1d8f2f080f55ad1518b9b026c8d4718b8dea4c02e6e"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "8AAU",
+    "ligand_id": "LH0",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8AAU_LH0\\8AAU_LH0_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8AAU_LH0\\8AAU_LH0_ligand.sdf",
+    "protein_sha256": "88b43e41198f72035d033c619ab87d4df095beea973abc25ca62743faad52eed",
+    "ligand_sha256": "c6bf8b4683b8c3827b47246f2d3e20c73346e35737e5393c663978d39a2c616a"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "8AEM",
+    "ligand_id": "LVF",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8AEM_LVF\\8AEM_LVF_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8AEM_LVF\\8AEM_LVF_ligand.sdf",
+    "protein_sha256": "a8cf95ebea9be90181ba8a354b6eb79da79d24a5f751080eb882491f4cbeef22",
+    "ligand_sha256": "293d0c46d86741ad66ab224f18f8a5d5132b89e4f630fd924c7683d219736b27"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "8AIE",
+    "ligand_id": "M7L",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8AIE_M7L\\8AIE_M7L_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8AIE_M7L\\8AIE_M7L_ligand.sdf",
+    "protein_sha256": "a9da679bb1683a6781dc2c80d8ac704966c7b03ab8ecc2bc7bc2fc1fb186a74f",
+    "ligand_sha256": "7554428cb1d5ac712192424d24e6d6e0e561d3b87314d612f8200f4eb034366f"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "8AP0",
+    "ligand_id": "PRP",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8AP0_PRP\\8AP0_PRP_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8AP0_PRP\\8AP0_PRP_ligand.sdf",
+    "protein_sha256": "08af3a49aae8b49e483a3fb9d3b01c31aca9a8fc2a18b5307e0b9c11ed8f406f",
+    "ligand_sha256": "e70864d0de5a0d630d9368eaf52bf84f2bcb1dcf2e2f96c8d4f4dbb54a9f4622"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "8AQL",
+    "ligand_id": "PLG",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8AQL_PLG\\8AQL_PLG_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8AQL_PLG\\8AQL_PLG_ligand.sdf",
+    "protein_sha256": "8d858ffaff735672facb7965547bba96584fe1e7d3dfbc0383c5f610b49945f5",
+    "ligand_sha256": "f34b8b0d699c0b862ef401b2de872e51403567b9573e3e73d88be7e96c784c84"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "8AUH",
+    "ligand_id": "L9I",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8AUH_L9I\\8AUH_L9I_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8AUH_L9I\\8AUH_L9I_ligand.sdf",
+    "protein_sha256": "a984e866b3ae1083ed80274367cf810b83c67a58ba37a23d58927e1798f4e65c",
+    "ligand_sha256": "9cff384412755578158c1a2b7b71821b71e00ed40e2c81adf371ceee3210b892"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "8AY3",
+    "ligand_id": "OE3",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8AY3_OE3\\8AY3_OE3_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8AY3_OE3\\8AY3_OE3_ligand.sdf",
+    "protein_sha256": "80593803847939e96da404eaccb50581efa4d1b2c433f9a3874d91c36735f234",
+    "ligand_sha256": "6b2699354a18055e80a0835886e7dd71371d7f3aa2e30eac2f764aaa5ecb5624"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "8B8H",
+    "ligand_id": "OJQ",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8B8H_OJQ\\8B8H_OJQ_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8B8H_OJQ\\8B8H_OJQ_ligand.sdf",
+    "protein_sha256": "5bdbbcbce5cf567bbfc694133949867bdbdc6342f51fdb0fdb1fcc7f8f2b58ff",
+    "ligand_sha256": "8b9f39669e859f1a7e549c1e4442f00f720a1d9c3cb6dc410d3e12ba06c047a6"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "8BOM",
+    "ligand_id": "QU6",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8BOM_QU6\\8BOM_QU6_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8BOM_QU6\\8BOM_QU6_ligand.sdf",
+    "protein_sha256": "25e9ee0936df97d1dfe10956ea6c021143cc44973be715b29f26a6cf369b0e10",
+    "ligand_sha256": "88eb8b2f7712baeef413b8cfc3eddfb028bb1c23e578b54b1eb05ef4ada4a61e"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "8BTI",
+    "ligand_id": "RFO",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8BTI_RFO\\8BTI_RFO_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8BTI_RFO\\8BTI_RFO_ligand.sdf",
+    "protein_sha256": "cf93347f4ac96ef9817ae54ffd9dc2f5ad33edb1c8a1181f88225386c7e43dca",
+    "ligand_sha256": "6f59e62d958f6c54f59a0c1b08fd5e3c24d1b0a9753584176461ec515584e0e4"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "8C3N",
+    "ligand_id": "ADP",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8C3N_ADP\\8C3N_ADP_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8C3N_ADP\\8C3N_ADP_ligand.sdf",
+    "protein_sha256": "1debcbe49ad4ffe8bec2c06fcb1234fa95d0b4d403fc1e01017c285abb163e7c",
+    "ligand_sha256": "458c648fed0c5e2a912d334394563d86f066dbf2655f1f75dcc0d9eb105fa98b"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "8C5M",
+    "ligand_id": "MTA",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8C5M_MTA\\8C5M_MTA_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8C5M_MTA\\8C5M_MTA_ligand.sdf",
+    "protein_sha256": "4de77f94cad5ad952af7c12773e97e7521154776462de464decef710923396ef",
+    "ligand_sha256": "b929568432030c2efc54b04be0e75af2779820467ba024ab1f492ee388c95451"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "8CNH",
+    "ligand_id": "V6U",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8CNH_V6U\\8CNH_V6U_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8CNH_V6U\\8CNH_V6U_ligand.sdf",
+    "protein_sha256": "6496d0e35fb32a383741dad18b82f4e359adc44e4893a19ab68d54b5540bc6a6",
+    "ligand_sha256": "18dba2583c207eac129dc05ba3ed7186497a760760c31ab6ea87d9e004915575"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "8CSD",
+    "ligand_id": "C5P",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8CSD_C5P\\8CSD_C5P_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8CSD_C5P\\8CSD_C5P_ligand.sdf",
+    "protein_sha256": "f03ce7925f20ed72c6c853206d24b628d3b8ba1f5399d44459e9f62aaf361105",
+    "ligand_sha256": "0d1662a3175091aafcc765abb425fe550a2fa9181aa05c7e43f23d60324e1e96"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "8D19",
+    "ligand_id": "GSH",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8D19_GSH\\8D19_GSH_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8D19_GSH\\8D19_GSH_ligand.sdf",
+    "protein_sha256": "2327672f3e4be908a41a1929eafe2c123306e9e295d05129ffd5cedf973bbf94",
+    "ligand_sha256": "0bfcf0225ec4a49c30d8f02ba6109ec185aace8f2ab46a2dd0dfb5bc96e3bf18"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "8D39",
+    "ligand_id": "QDB",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8D39_QDB\\8D39_QDB_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8D39_QDB\\8D39_QDB_ligand.sdf",
+    "protein_sha256": "b67105b97cbfa3ba5e8f02e9402027522373e409288403d40b511ec87cb9141f",
+    "ligand_sha256": "b47b6efbff6faab5512323389eb9c1c45a8739c125655b481a88ba4be7e7b7ed"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "8D5D",
+    "ligand_id": "5DK",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8D5D_5DK\\8D5D_5DK_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8D5D_5DK\\8D5D_5DK_ligand.sdf",
+    "protein_sha256": "d19890c13e441aeefc355c1d19f395c57b6c71dfe19faf4680460c1457de24b0",
+    "ligand_sha256": "1ac480a62ac78445deb7f31132f6cddf4d1bf2024a2be5f5441913bf6f9e1589"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "8DHG",
+    "ligand_id": "T78",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8DHG_T78\\8DHG_T78_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8DHG_T78\\8DHG_T78_ligand.sdf",
+    "protein_sha256": "a84a8052070e7e0106be96909e08fb1f17d91a14277b161186815ba5aef20ed8",
+    "ligand_sha256": "e15c7efd56ed3af0827d299472839f85454e69e64abd8f99870a6a5896dcc8fc"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "8DKO",
+    "ligand_id": "TFB",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8DKO_TFB\\8DKO_TFB_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8DKO_TFB\\8DKO_TFB_ligand.sdf",
+    "protein_sha256": "eee1ff09a071620b5a7190c53d73eb692a5019fcf90de5c21ae7f86f85c479c4",
+    "ligand_sha256": "bc2de0ee19380cd9a0e91050515090ed23dfee03a8b5b65f8cf8874b8b6d5b1d"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "8DP2",
+    "ligand_id": "UMA",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8DP2_UMA\\8DP2_UMA_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8DP2_UMA\\8DP2_UMA_ligand.sdf",
+    "protein_sha256": "0fd2cb728aec2d3ff8000d7e3b30b40f3816622f20e59b87d53517db9396fb47",
+    "ligand_sha256": "06413579021329e21d0e0c434592b335a39b2b7ad73f05a6e8902eb995457dca"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "8DSC",
+    "ligand_id": "NCA",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8DSC_NCA\\8DSC_NCA_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8DSC_NCA\\8DSC_NCA_ligand.sdf",
+    "protein_sha256": "66c2b443acb2e3cc3b132c2b90e5b98febd5c75849f7a7cced82f7cb318b299a",
+    "ligand_sha256": "13355f3faffa0ed3b01249828431f1b50148e1068e63f0f9faa48fd2b6801d59"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "8EAB",
+    "ligand_id": "VN2",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8EAB_VN2\\8EAB_VN2_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8EAB_VN2\\8EAB_VN2_ligand.sdf",
+    "protein_sha256": "9dd573bb2b3b8738ba464fbab74552e9072d3dd3eebb8697113e47958d5b10f7",
+    "ligand_sha256": "12affd46c7c320a118d587745dd0a087dbca6c6038cdaf9ed3290f2819f85293"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "8EX2",
+    "ligand_id": "Q2Q",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8EX2_Q2Q\\8EX2_Q2Q_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8EX2_Q2Q\\8EX2_Q2Q_ligand.sdf",
+    "protein_sha256": "2ad15b8bd3fef8a748532107f2a3e32f3a4100bf81b504cd6fe5323b9216b919",
+    "ligand_sha256": "5cf928880a5cd304e0f48f1a244d8b109f5587bc883393748df7fd564b7163c5"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "8EXL",
+    "ligand_id": "799",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8EXL_799\\8EXL_799_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8EXL_799\\8EXL_799_ligand.sdf",
+    "protein_sha256": "ca5dd41bfba3f80d5e31ac6e2eac3d053132cd2e7f07c4e3794f7e0330541660",
+    "ligand_sha256": "b38cb09928eaf48bb32b48e95a352f477921ce5f58c316c56a9cb9d4d9b287ec"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "8EYE",
+    "ligand_id": "X4I",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8EYE_X4I\\8EYE_X4I_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8EYE_X4I\\8EYE_X4I_ligand.sdf",
+    "protein_sha256": "a849710de899bbfc09a34e69a2718ad49fa94d0dc5308398a7c0bc5e248f99d3",
+    "ligand_sha256": "367a13419984387d5f01a4c5ba2fa2e7fc670622ac70bedf17490c0e803befc1"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "8F4J",
+    "ligand_id": "PHO",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8F4J_PHO\\8F4J_PHO_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8F4J_PHO\\8F4J_PHO_ligand.sdf",
+    "protein_sha256": "844f60bb6faffd2d607cf1989a1c58fdbf1985e0b13d43e5cf419dc879957ec5",
+    "ligand_sha256": "fea187ff5efb5c129798ec4a971fab08a01443697a973845359bdc0d7dacfa52"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "8F8E",
+    "ligand_id": "XJI",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8F8E_XJI\\8F8E_XJI_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8F8E_XJI\\8F8E_XJI_ligand.sdf",
+    "protein_sha256": "8a29bf689ddaf4365940c6df7ffbb8063e94c2bd95b91e4b3364263df45dc225",
+    "ligand_sha256": "a8973a523022f778653b6ceb5a07c9cd72b222f76c4ff9c523a07bbfa7e2e1d0"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "8FAV",
+    "ligand_id": "4Y5",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8FAV_4Y5\\8FAV_4Y5_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8FAV_4Y5\\8FAV_4Y5_ligand.sdf",
+    "protein_sha256": "e22369b44c612961c2380b915d77d1b7c34cb931df58b4f490129774e4d5acf4",
+    "ligand_sha256": "8adedffaf4214d1c39db654d36b723ef6de2d54ede1bcb9dcf9ef89a2489a74c"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "8FLV",
+    "ligand_id": "ZB9",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8FLV_ZB9\\8FLV_ZB9_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8FLV_ZB9\\8FLV_ZB9_ligand.sdf",
+    "protein_sha256": "64a92bf537f5be929354c0fe89cb69c15a9f6f5b2db0e69893330b85eca18d2b",
+    "ligand_sha256": "410a3dcb8f7016388ea9b0850b9ab892944470d6ed78146699a34dcc91c5a03c"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "8FO5",
+    "ligand_id": "Y4U",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8FO5_Y4U\\8FO5_Y4U_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8FO5_Y4U\\8FO5_Y4U_ligand.sdf",
+    "protein_sha256": "c0c1bc85e25c650e759d8db0e53af03ffbbb2cbce9121c402d93949e6e0df743",
+    "ligand_sha256": "c055fed38d1650a41946aba131e0ac4e57a9aacd90e40258f941619e78f93ac0"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "8G0V",
+    "ligand_id": "YHT",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8G0V_YHT\\8G0V_YHT_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8G0V_YHT\\8G0V_YHT_ligand.sdf",
+    "protein_sha256": "8dafe1ae8bb64235407563e872700f9a036c1174282634231fe619333a5959f1",
+    "ligand_sha256": "a2112406526b78b92512505c36aa28923e2d93d0bcbc14042429202ce6bb9924"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "8G6P",
+    "ligand_id": "API",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8G6P_API\\8G6P_API_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8G6P_API\\8G6P_API_ligand.sdf",
+    "protein_sha256": "790d9e07c8703116b472f68ad24fb1ee1d0c6ce38e014d21500b51ba8e81a415",
+    "ligand_sha256": "96d23c216faecdb0bffae5f2c628dd6dbd04bc113d91f7ffcefd825882914cb9"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "8GFD",
+    "ligand_id": "ZHR",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8GFD_ZHR\\8GFD_ZHR_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8GFD_ZHR\\8GFD_ZHR_ligand.sdf",
+    "protein_sha256": "fd8db81b8fccd158a473f18f9119da0e3b4705bb3f1d487e87586135e7b94e8d",
+    "ligand_sha256": "bbc986cc935022fcde5ddae04681963fc77d3810cdc6b10655e2f781d1476519"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "8HFN",
+    "ligand_id": "XGC",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8HFN_XGC\\8HFN_XGC_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8HFN_XGC\\8HFN_XGC_ligand.sdf",
+    "protein_sha256": "d885d6133a2fbc5f6dc9508e2fe363f86b826aea9b29388f6f5ff417c72fa66b",
+    "ligand_sha256": "a853e1913bf9c446334e3631ca7f890dec044b3d134cd0650bfb96ea2a056ca3"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "8HO0",
+    "ligand_id": "3ZI",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8HO0_3ZI\\8HO0_3ZI_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8HO0_3ZI\\8HO0_3ZI_ligand.sdf",
+    "protein_sha256": "0f627a732a40ba6e57ad8e9ca0483bf2bf95fd9dd00a8048e843228aa96c45ee",
+    "ligand_sha256": "b9a99a4e6ce5ad831a755b704309c1d02476ae0034378b040365f174fa1c58b5"
+  },
+  {
+    "benchmark": "posebusters",
+    "pdb_id": "8SLG",
+    "ligand_id": "G5A",
+    "protein": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8SLG_G5A\\8SLG_G5A_protein.pdb",
+    "ligand": "C:\\Users\\Miakhlov\\Documents\\GitHub\\comp-chem\\target\\benchmark-data\\posebusters_benchmark_set\\8SLG_G5A\\8SLG_G5A_ligand.sdf",
+    "protein_sha256": "5da801426cb998375fac8fa76389f3958e09e28cb2ee8a0267c476731e113942",
+    "ligand_sha256": "ec2015f986a27af3d8a6e5b47f4693def675b0fdb0d5998e2331b897e475bb66"
+  }
+]

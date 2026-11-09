@@ -1,0 +1,87 @@
+[
+  {
+    "target": "AA2AR",
+    "population": 4590,
+    "actives": 90,
+    "random_AUC_ROC": 0.5,
+    "random_EF1": 1.0,
+    "random_EF5": 1.0,
+    "model": "Uniform random ranking, independent of labels; exact hypergeometric null intervals for EF",
+    "EF1_random_null_95pct": [
+      0.0,
+      3.3260869565217392
+    ],
+    "EF5_random_null_95pct": [
+      0.2217391304347826,
+      1.9956521739130435
+    ]
+  },
+  {
+    "target": "ABL1",
+    "population": 3213,
+    "actives": 63,
+    "random_AUC_ROC": 0.5,
+    "random_EF1": 1.0,
+    "random_EF5": 1.0,
+    "model": "Uniform random ranking, independent of labels; exact hypergeometric null intervals for EF",
+    "EF1_random_null_95pct": [
+      0.0,
+      4.636363636363637
+    ],
+    "EF5_random_null_95pct": [
+      0.0,
+      2.217391304347826
+    ]
+  },
+  {
+    "target": "ACES",
+    "population": 5049,
+    "actives": 99,
+    "random_AUC_ROC": 0.5,
+    "random_EF1": 1.0,
+    "random_EF5": 1.0,
+    "model": "Uniform random ranking, independent of labels; exact hypergeometric null intervals for EF",
+    "EF1_random_null_95pct": [
+      0.0,
+      3.0
+    ],
+    "EF5_random_null_95pct": [
+      0.2015810276679842,
+      2.015810276679842
+    ]
+  },
+  {
+    "target": "ADA",
+    "population": 3366,
+    "actives": 66,
+    "random_AUC_ROC": 0.5,
+    "random_EF1": 1.0,
+    "random_EF5": 1.0,
+    "model": "Uniform random ranking, independent of labels; exact hypergeometric null intervals for EF",
+    "EF1_random_null_95pct": [
+      0.0,
+      4.5
+    ],
+    "EF5_random_null_95pct": [
+      0.0,
+      2.1124260355029585
+    ]
+  },
+  {
+    "target": "ADRB2",
+    "population": 3315,
+    "actives": 65,
+    "random_AUC_ROC": 0.5,
+    "random_EF1": 1.0,
+    "random_EF5": 1.0,
+    "model": "Uniform random ranking, independent of labels; exact hypergeometric null intervals for EF",
+    "EF1_random_null_95pct": [
+      0.0,
+      4.5
+    ],
+    "EF5_random_null_95pct": [
+      0.0,
+      2.1506024096385543
+    ]
+  }
+]

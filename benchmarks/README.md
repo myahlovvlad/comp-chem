@@ -2,7 +2,7 @@
 
 Наборы запускают **текущую native-цепочку**: RDKit проверяет химическую структуру и
 канонизирует таутомер; native Rust создаёт DG-геометрию, минимизирует поддерживаемые
-четыре терма UFF, выполняет PDBQT roundtrip и гибкий докинг с Vina-подобным скорингом.
+пять термов UFF, выполняет PDBQT roundtrip и гибкий докинг с Vina-подобным скорингом.
 Это не запуск AutoDock Vina. RDKit MMFF94/ETKDG доступны отдельно и в эти результаты
 в качестве скрытого fallback не подмешиваются.
 
@@ -153,12 +153,31 @@ gradient ≤1e-3 kcal/mol/Å и |ΔE|≤1e-8·max(1,|E|); Armijo-fallback сбр
 
 ```powershell
 python -m benchmarks.diagnose
-python -m benchmarks.run_iteration --wait-for-parameter-only
+python -m benchmarks.run_iteration --out benchmarks/results/NEW_RUN
 python benchmarks/compare_runs.py --from baseline_v0 --to run_v1
 python -m benchmarks.verify_physics --run benchmarks/results/run_v1 --mode reproducibility
 python -m benchmarks.verify_physics --run benchmarks/results --mode sanity --out benchmarks/results/run_v1/crystal-sanity
 python tools/build_iteration_report.py
 ```
+
+Исторические команды оценки выше относятся к сохранённому `run_v1`; не
+перезаписывайте его результаты новым движком. Текущий проход геометрии использует
+L-BFGS(10), ограниченное распознавание сопряжения, inversion и уточнение торсионов.
+Порог силы и энергетический критерий сохранены. `run_v2` — прерванный
+промежуточный эксперимент; `run_v3` сохраняет полный этап PoseBusters до исправления
+застревания вне бокса и преждевременного отказа рестартов. Окончательная полная кампания — `run_v4`.
+Архив исходников и хеш движка обязательны; завершённые и исторические кампании
+защищены от перезаписи. Отдельный прогон `lbfgs_ablation` меняет только минимизатор.
+
+```powershell
+python benchmarks/compare_runs.py --from run_v1 --to run_v4
+python benchmarks/compare_runs.py --from run_v1 --to lbfgs_ablation --redocking-only
+python -m benchmarks.convergence_audit --run benchmarks/results/run_v4 --out target/convergence-audit.json
+python tools/build_geometry_report.py --run benchmarks/results/run_v4
+```
+
+Определения локальной сходимости, проверки другого seed/бюджета поиска и границы
+физической интерпретации: [geometry-convergence.md](../docs/geometry-convergence.md).
 
 `--wait-for-parameter-only` ожидает оба полных промежуточных summary; при новом
 checkout без этих артефактов этот флаг следует опустить. Восстановление полного

@@ -29,7 +29,7 @@ fn has_bond_order(mol: &MolGraph, id: AtomId, order: BondOrder) -> bool {
 pub fn hybridization(mol: &MolGraph, id: AtomId) -> Hybridization {
     if sulfur_oxo_type(mol, id).is_some() {
         Hybridization::Sp3
-    } else if is_conjugated_oxide(mol, id) {
+    } else if is_conjugated_oxide(mol, id) || is_conjugated_donor(mol, id) {
         Hybridization::Sp2
     } else if has_bond_order(mol, id, BondOrder::Triple) {
         Hybridization::Sp
@@ -38,6 +38,56 @@ pub fn hybridization(mol: &MolGraph, id: AtomId) -> Hybridization {
     } else {
         Hybridization::Sp3
     }
+}
+
+/// Neutral trivalent N with a lone pair adjacent to a carbon pi system.
+/// Covers amides, amidines, anilines and enamines; charged ammonium and
+/// sulfonamides are deliberately excluded. Does not assign resonance charges.
+fn is_conjugated_donor(mol: &MolGraph, id: AtomId) -> bool {
+    let a = mol.atom(id);
+    let degree = mol.neighbors(id).count() + mol.hydrogen_count(id) as usize;
+    ((a.element.atomic_number() == 7 && degree == 3)
+        || (a.element.atomic_number() == 8 && degree == 2))
+        && a.formal_charge == 0
+        && mol.neighbors(id).any(|n| {
+            mol.atom(n).element.atomic_number() == 6
+                && mol.bond_between(id, n).unwrap().order == BondOrder::Single
+                && (mol.atom(n).aromatic
+                    || mol.neighbors(n).any(|k| {
+                        k != id
+                            && matches!(
+                                mol.bond_between(n, k).unwrap().order,
+                                BondOrder::Double | BondOrder::Triple
+                            )
+                    }))
+        })
+}
+
+/// Bounded alternating-pi/lone-pair conjugation for UFF R rows. This is not
+/// general resonance perception; formal charges and bond orders are retained.
+fn conjugated_sp2(mol: &MolGraph, id: AtomId) -> bool {
+    if hybridization(mol, id) != Hybridization::Sp2 {
+        return false;
+    }
+    mol.atom(id).aromatic
+        || mol.neighbors(id).any(|n| {
+            let order = mol.bond_between(id, n).unwrap().order;
+            (order == BondOrder::Single
+                && matches!(
+                    hybridization(mol, n),
+                    Hybridization::Sp | Hybridization::Sp2
+                ))
+                || (order == BondOrder::Double
+                    && (mol.atom(n).aromatic
+                        || mol.neighbors(n).any(|k| {
+                            k != id
+                                && mol.bond_between(n, k).unwrap().order == BondOrder::Single
+                                && matches!(
+                                    hybridization(mol, k),
+                                    Hybridization::Sp | Hybridization::Sp2
+                                )
+                        })))
+        })
 }
 
 fn sulfur_oxo_type(mol: &MolGraph, id: AtomId) -> Option<&'static str> {
@@ -93,6 +143,13 @@ pub fn uff_type_name(mol: &MolGraph, id: AtomId) -> Option<&'static str> {
     }
     if z == 8 && (is_conjugated_oxide(mol, id) || mol.neighbors(id).any(resonance_center)) {
         return Some("O_R");
+    }
+    if matches!(z, 6..=8) && conjugated_sp2(mol, id) {
+        return Some(match z {
+            6 => "C_R",
+            7 => "N_R",
+            _ => "O_R",
+        });
     }
     match z {
         1 => Some("H_"),

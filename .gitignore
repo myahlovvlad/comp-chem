@@ -13,3 +13,6 @@
 /benchmarks/results/**/ligand-cache/
 /benchmarks/results/**/reproducibility/
 /benchmarks/results/**/*.log
+/benchmarks/results/**/case-archives/
+/benchmarks/results/**/*.lock
+/benchmarks/results/**/*.tmp

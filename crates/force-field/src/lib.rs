@@ -1,5 +1,5 @@
 //! A minimal but real UFF (Universal Force Field) molecular-mechanics force
-//! field: bond stretch, angle bend, torsion, and van der Waals terms, with a
+//! field: bond stretch, angle bend, torsion, inversion and van der Waals, with a
 //! single [`intramolecular_energy`] entry point that flexible docking uses
 //! to score a ligand's own internal strain as it flexes its rotatable
 //! bonds.
@@ -27,11 +27,10 @@
 //!   full perception (ring membership, valence-shell geometry, metal
 //!   coordination). See that module's doc comment for exactly what this
 //!   does and doesn't cover.
-//! - **Omitted versus full UFF** (deliberate scope limits, not bugs):
-//!   the out-of-plane "inversion"/improper-torsion term (paper eq. 19,
-//!   RDKit's `Inversion.cpp`) isn't implemented вЂ” it wasn't in this pass's
-//!   required term list, and mirrors how `docking::scoring` documents its
-//!   own omitted macrocycle "glue" term; trigonal-bipyramidal/octahedral
+//! - The out-of-plane inversion term follows the pinned RDKit sources in
+//!   `reference/uff/geometry-sources.json` for supported C/N/O/P centers.
+//!   Bounded conjugation rules cover common amides and alternating pi systems.
+//! - **Omitted versus full UFF**: trigonal-bipyramidal/octahedral
 //!   (`SP3D`/`SP3D2`) angle special-cases aren't implemented since this
 //!   crate's atom typer never produces those hybridizations; the vdW
 //!   distance cutoff RDKit uses purely for performance is not applied
@@ -48,8 +47,9 @@ pub mod atom_type;
 pub mod bond_stretch;
 pub mod electrostatics;
 pub mod field;
+pub mod inversion;
 pub mod optimize;
-pub use optimize::{UffModel,MinimizeConfig,MinimizeResult,minimize};
+pub use optimize::{minimize, MinimizeConfig, MinimizeResult, UffModel};
 pub mod params;
 pub mod torsion;
 pub mod vdw;
@@ -277,7 +277,11 @@ pub fn try_intramolecular_energy(
     let e = bond_stretch_energy(mol, conformer)
         + angle_bend_energy(mol, conformer)
         + torsion_energy(mol, conformer)
-        + vdw_energy(mol, conformer);
+        + vdw_energy(mol, conformer)
+        + inversion::terms(mol)
+            .iter()
+            .map(|t| t.energy(&conformer.coords))
+            .sum::<f64>();
     if !e.is_finite() {
         return Err(core_chem::ChemError::Graph("nonfinite UFF energy".into()));
     }
