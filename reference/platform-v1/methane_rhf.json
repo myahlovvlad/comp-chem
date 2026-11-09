@@ -1,0 +1,52 @@
+{
+  "atoms": [
+    {
+      "atomic_number": 6,
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "atomic_number": 1,
+      "position": [
+        1.185,
+        1.185,
+        1.185
+      ]
+    },
+    {
+      "atomic_number": 1,
+      "position": [
+        -1.185,
+        -1.185,
+        1.185
+      ]
+    },
+    {
+      "atomic_number": 1,
+      "position": [
+        -1.185,
+        1.185,
+        -1.185
+      ]
+    },
+    {
+      "atomic_number": 1,
+      "position": [
+        1.185,
+        -1.185,
+        -1.185
+      ]
+    }
+  ],
+  "coordinate_unit": "bohr",
+  "charge": 0,
+  "multiplicity": 1,
+  "provider": "hartree",
+  "method": "rhf",
+  "basis": "sto-3g",
+  "max_iterations": 256,
+  "energy_tolerance_hartree": 1e-11
+}

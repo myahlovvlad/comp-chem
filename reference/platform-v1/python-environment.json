@@ -1,0 +1,7 @@
+{
+  "rdkit": "2026.9.1",
+  "plotly": "6.9.0",
+  "jsonschema": "4.26.0",
+  "openbabel-wheel": "3.1.1.23",
+  "numpy": "2.5.4"
+}

@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "plots": 3,
+  "language_switch_ru_en": true,
+  "structure_2d_zoom": true,
+  "structure_3d_style": true,
+  "structure_3d_rotation": true,
+  "spectrum_zoom": true,
+  "mobile_fits": true,
+  "page_errors": [],
+  "external_requests": []
+}

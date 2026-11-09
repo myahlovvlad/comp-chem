@@ -1,0 +1,11 @@
+{
+  "schema": "comp-chem.request.v1",
+  "request_id": "ethanol",
+  "task": {
+    "operation": "descriptors.compute",
+    "input": {
+      "records": [{"id": "ethanol", "smiles": "CCO"}],
+      "descriptors": ["formula", "molecular_weight", "tpsa"]
+    }
+  }
+}

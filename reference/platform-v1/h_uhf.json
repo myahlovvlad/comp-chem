@@ -1,0 +1,20 @@
+{
+  "atoms": [
+    {
+      "atomic_number": 1,
+      "position": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "coordinate_unit": "bohr",
+  "charge": 0,
+  "multiplicity": 2,
+  "provider": "hartree",
+  "method": "uhf",
+  "basis": "sto-3g",
+  "max_iterations": 256,
+  "energy_tolerance_hartree": 1e-11
+}

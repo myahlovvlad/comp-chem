@@ -1,0 +1,4 @@
+# Optional Python profile: never required by the native Rust runtime.
+rdkit==2026.9.1
+plotly>=6,<7
+jsonschema>=4,<5

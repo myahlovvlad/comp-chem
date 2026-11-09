@@ -8,6 +8,8 @@ The project's mission is to make these steps inspectable and reproducible in one
 
 Implementation updated **6 November 2026**. The `run_v1` table below is historical; the geometry follow-up, independent convergence evidence and new campaign are documented in [BENCHMARK_GEOMETRY_REPORT.md](BENCHMARK_GEOMETRY_REPORT.md) and [geometry-convergence.md](docs/geometry-convergence.md).
 
+Current increment (9 November 2026): versioned native/Python CLI, optional Hartree RHF/UHF/PBE/CPCM, RDKit drug-design profile and offline RU/EN structure/spectrum viewer. [Commands, measured validation and limits](docs/platform-increment.md).
+
 ## What works today
 
 ```text
@@ -21,7 +23,7 @@ Public datasets → reproducible benchmark runs → RMSD / PoseBusters / AUC / E
 
 - Molecular graphs, SMILES parsing/canonicalization, rings, fingerprints and supported local tetrahedral/alkene stereochemistry.
 - SDF/MOL, MOL2, XYZ and PDB input routes; conversion with identity checks and explicit loss reports. Additional formats are available through external adapters or a documented CML profile.
-- Structural descriptors, Crippen logP, N/O TPSA, Gasteiger–Marsili charges and a typed native registry of **44 descriptors**. Optional RDKit exposes **243 catalog entries**, including seven vector families with **1,101 components**. Entries overlap; these are not counts of distinct independent properties.
+- Structural descriptors, Crippen logP, N/O TPSA, Gasteiger–Marsili charges and a typed native registry of **44 descriptors**. Optional RDKit exposes **244 catalog entries**, including seven vector families with **1,101 components**. Entries overlap; these are not counts of distinct independent properties.
 - Distance-geometry conformers with geometry/stereo checks, minimization of five UFF terms including supported inversion, common conjugation typing, ligand PDBQT preparation, rigid/flexible-ligand docking and Vina-like scoring with explicit local refinement diagnostics.
 - Restricted Hartree–Fock, limited built-in basis sets, molecular orbitals, electron density, electrostatic potential and electric fields. Standalone WebGL HTML includes isosurfaces, slices and orbital-energy diagrams.
 - Optional RDKit/PDBFixer/OpenMM/PoseBusters integrations, PubChem/ChEMBL data access, mapped reaction bond-change analysis and analysis of supplied spectrum CSV files.

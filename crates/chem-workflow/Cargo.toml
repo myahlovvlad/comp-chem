@@ -15,3 +15,12 @@ docking = { path = "../docking" }
 quantum-chem = { path = "../quantum-chem" }
 chem-viz = { path = "../chem-viz" }
 serde_json = "1"
+serde = { version = "1", features = ["derive"] }
+schemars = "1"
+sha2 = "0.10"
+thiserror = "2"
+clap = { version = "4", features = ["derive"] }
+
+[features]
+default = []
+hartree-backend = ["quantum-chem/hartree-backend"]

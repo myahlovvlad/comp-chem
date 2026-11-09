@@ -8,3 +8,11 @@ license.workspace = true
 core-chem = { path = "../core-chem" }
 nalgebra = "0.35"
 libm = "0.2"
+serde = { version = "1", features = ["derive"] }
+thiserror = "2"
+schemars = "1"
+hartree = { version = "=0.2.3", optional = true }
+
+[features]
+default = []
+hartree-backend = ["dep:hartree"]

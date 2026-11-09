@@ -1,6 +1,6 @@
 """Typed descriptor results and source-preserving public database retrieval."""
 from __future__ import annotations
-import json,time,urllib.request,urllib.parse,hashlib
+import json,time,urllib.request,urllib.parse,urllib.error,hashlib,os,tempfile,threading
 from pathlib import Path
 from datetime import datetime,timezone
 
@@ -9,12 +9,49 @@ def value(v,unit='',method='',source=None,conditions=None):
 def missing(reason,method=''):
     return dict(status='unavailable',value=None,unit=None,method=method,source=None,reason=reason)
 
+_NETWORK_LOCK=threading.Lock()
+_LAST_REQUEST={}
+
 def fetch_json(url,cache,offline=False):
     cache=Path(cache);cache.mkdir(parents=True,exist_ok=True);path=cache/(hashlib.sha256(url.encode()).hexdigest()+'.json')
-    if path.is_file():return json.loads(path.read_text(encoding='utf-8-sig'))
+    if path.is_file():
+        try:
+            cached=json.loads(path.read_text(encoding='utf-8-sig'))
+            # Preserve pre-envelope cache payloads; new envelopes verify URL/hash.
+            if 'url' in cached and cached['url']!=url:raise ValueError('Cache URL mismatch')
+            if 'data_sha256' in cached and cached['data_sha256']!=hashlib.sha256(json.dumps(cached['data'],sort_keys=True,ensure_ascii=False).encode('utf-8')).hexdigest():raise ValueError('Cache checksum mismatch')
+            return cached
+        except (ValueError,KeyError,UnicodeError):
+            if offline:raise RuntimeError('Invalid cached database record; online refresh required')
     if offline:raise RuntimeError('NetworkDisabled: requested record is absent from the local cache')
-    with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'comp-chem/descriptor-provenance-1.0','Accept':'application/json'}),timeout=45) as response:data=json.load(response)
-    payload=dict(url=url,retrieved_utc=datetime.now(timezone.utc).isoformat(),data=data);path.write_text(json.dumps(payload,ensure_ascii=False,indent=2),encoding='utf-8');return payload
+    host=urllib.parse.urlparse(url).hostname
+    for attempt in range(3):
+        # Process-local pacing. Cross-process/ETag/bulk acceptance remains W12.
+        with _NETWORK_LOCK:
+            delay=.25-(time.monotonic()-_LAST_REQUEST.get(host,0))
+            if delay>0:time.sleep(delay)
+            _LAST_REQUEST[host]=time.monotonic()
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'comp-chem/descriptor-provenance-1.0','Accept':'application/json'}),timeout=45) as response:
+                raw=response.read(16*1024*1024+1)
+                if len(raw)>16*1024*1024:raise ValueError('Database response exceeds 16 MiB')
+                data=json.loads(raw.decode('utf-8-sig'))
+            break
+        except urllib.error.HTTPError as exc:
+            if exc.code not in [429,500,502,503,504] or attempt==2:raise
+            try:delay=float(exc.headers.get('Retry-After',2**attempt))
+            except ValueError:delay=2**attempt
+            if delay>30:raise RuntimeError('Provider Retry-After exceeds the 30 s retry budget') from exc
+            time.sleep(max(0,delay))
+    payload=dict(url=url,retrieved_utc=datetime.now(timezone.utc).isoformat(),data=data,data_sha256=hashlib.sha256(json.dumps(data,sort_keys=True,ensure_ascii=False).encode('utf-8')).hexdigest())
+    with tempfile.NamedTemporaryFile(mode='w',encoding='utf-8',dir=cache,suffix='.tmp',delete=False) as stream:
+        tmp=Path(stream.name)
+        try:json.dump(payload,stream,ensure_ascii=False,indent=2)
+        except BaseException:
+            stream.close();tmp.unlink(missing_ok=True);raise
+    try:os.replace(tmp,path)
+    finally:tmp.unlink(missing_ok=True)
+    return payload
 
 def pubchem(identifier,namespace='name',cache='target/property-cache',offline=False):
     if namespace not in ['cid','name','smiles','inchikey']:raise ValueError('Unsupported PubChem namespace')

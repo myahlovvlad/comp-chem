@@ -1,0 +1,47 @@
+cargo :    Compiling serde_json v1.0.154
+строка:2 знак:1
++ cargo test -p quantum-chem --no-default-features --lib --locked > tar ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (   Compiling serde_json v1.0.154:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   Compiling memchr v2.8.3
+   Compiling schemars v1.2.3
+   Compiling quantum-chem v0.1.0 (C:\Users\Miakhlov\Documents\GitHub\comp-chem\crates\quantum-chem)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.85s
+     Running unittests src\lib.rs (target\debug\deps\quantum_chem-fe3ea60b19d43084.exe)
+
+running 30 tests
+test basis::tests::contracted_gaussian_is_self_normalized ... ok
+test basis::tests::oxygen_2p_components_are_mutually_orthogonal ... ok
+test basis::tests::d_z2_and_d_x2_y2_are_orthogonal ... ok
+test integrals::tests::boys_f0_at_zero_is_one ... ok
+test basis::tests::oxygen_shells_are_self_normalized ... ok
+test basis::tests::d_shell_components_are_self_normalized ... ok
+test basis::tests::d_shell_components_are_mutually_orthogonal ... ok
+test integrals::tests::boys_f0_is_positive_and_decreasing ... ok
+test basis::tests::g631gstar_basis_function_counts_match_the_published_shell_structure ... ok
+test integrals::tests::boys_f0_series_matches_direct_formula_near_the_switchover ... ok
+test basis::tests::f_shell_components_are_self_normalized ... ok
+test integrals::tests::boys_values_agrees_with_series_branch_near_switchover ... ok
+test basis::tests::f_shell_components_are_mutually_orthogonal ... ok
+test integrals::tests::boys_values_n0_matches_boys_f0_across_small_and_large_x ... ok
+test integrals::tests::d_shell_diagonal_components_cross_overlap_is_one_third ... ok
+test integrals::tests::d_shell_off_diagonal_components_are_orthogonal_to_everything_by_parity ... ok
+test integrals::tests::d_shell_primitive_is_self_normalized ... ok
+test integrals::tests::general_primitive_norm_matches_s_only_norm_at_zero_angular_momentum ... ok
+test integrals::tests::p_orbital_primitive_is_self_normalized ... ok
+test integrals::tests::px_and_py_primitives_are_orthogonal_at_the_same_center ... ok
+test single_point::tests::absent_backend_never_falls_back ... ok
+test scf::tests::h2_scf_matches_reference_energy ... ok
+test single_point::tests::invalid_spin_geometry_and_nonconvergence ... ok
+test scf::tests::heh_plus_scf_matches_reference_energy ... ok
+test single_point::tests::units_and_reference ... ok
+test integrals::tests::boys_values_matches_numerical_quadrature ... ok
+test integrals::tests::boys_values_matches_numerical_quadrature_at_higher_order ... ok
+test scf::tests::water_scf_matches_reference_energy ... ok
+test scf::tests::water_6_31gstar_6d_cartesian_matches_cccbdb_reference ... ok
+test scf::tests::water_6_31gstar_5d_spherical_is_variationally_consistent ... ok
+
+test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.73s
+

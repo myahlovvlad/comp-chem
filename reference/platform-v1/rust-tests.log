@@ -1,0 +1,490 @@
+cargo :    Compiling quantum-chem v0.1.0 (C:\Users\Miakhlov\Documents\GitHub\comp-chem\crates\quantum-chem)
+строка:2 знак:1
++ cargo test --workspace --features chem-workflow/hartree-backend --loc ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (   Compiling qu...s\quantum-chem):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   Compiling chem-workflow v0.1.0 (C:\Users\Miakhlov\Documents\GitHub\comp-chem\crates\chem-workflow)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.57s
+     Running unittests src\lib.rs (target\debug\deps\chem_conformers-be25c0117974aef0.exe)
+
+running 21 tests
+test chirality::tests::penalty_is_zero_within_bounds_and_positive_outside ... ok
+test chirality::tests::gradient_matches_finite_difference ... ok
+test chirality::tests::swapping_two_points_flips_the_sign ... ok
+test chirality::tests::detect_from_wedge_bonds_preserves_the_reference_handedness_sign ... ok
+test embed::tests::single_atom_embeds_at_the_origin ... ok
+test bounds::tests::three_membered_ring_pair_is_classified_as_bonded_not_angle ... ok
+test radii::tests::carbon_row_matches_transcribed_source ... ok
+test radii::tests::iodine_row_matches_transcribed_source ... ok
+test radii::tests::unlisted_element_falls_back_to_carbon ... ok
+test bounds::tests::ethane_hch_1_3_bound_brackets_the_tetrahedral_law_of_cosines_distance ... ok
+test bounds::tests::max_violation_is_zero_when_every_pair_sits_within_its_own_bounds ... ok
+test bounds::tests::ethane_cc_bound_matches_uff_rest_length_within_tolerance ... ok
+test refine::tests::coincident_atoms_are_not_a_zero_penalty_solution ... ok
+test refine::tests::refine_drives_a_simple_two_atom_violation_to_zero ... ok
+test refine::tests::refine_leaves_an_already_feasible_point_alone ... ok
+test tests::expand_implicit_hydrogens_gives_ethane_eight_atoms_and_seven_bonds ... ok
+test embed::tests::embed_produces_one_coordinate_per_atom ... ok
+test bounds::tests::far_apart_pair_gets_vdw_lower_bound_and_finite_chain_upper_bound ... ok
+test embed::tests::embed_is_deterministic_for_a_fixed_seed ... ok
+test tests::ethane_conformer_has_correct_bond_lengths_angles_and_no_bound_violations ... ok
+test tests::cyclohexane_ring_closes_with_bonded_carbon_carbon_distances ... ok
+
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests\stereo_generation.rs (target\debug\deps\stereo_generation-50f092d9a97f52e6.exe)
+
+running 2 tests
+test unsupported_forcefield_does_not_generate_fabricated_geometry ... ok
+test generated_stereoisomers_respect_input_geometry_constraints ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running unittests src\lib.rs (target\debug\deps\chem_descriptors-60823e8b4c5c71df.exe)
+
+running 23 tests
+test charges::tests::charge_conserved_across_the_molecule ... ok
+test charges::tests::charged_atom_keeps_its_formal_charge_as_a_starting_point ... ok
+test charges::tests::oxygen_ends_up_more_negative_than_carbon_in_ethanol ... ok
+test geometric::tests::missing_conformer_gives_nan_not_a_panic ... ok
+test geometric::tests::symmetric_two_equal_masses_matches_hand_calculation ... ok
+test tests::aspirin_ring_count_is_one ... ok
+test tests::aspirin_h_donor_and_acceptor_counts ... ok
+test tests::biphenyl_has_exactly_one_rotatable_bond ... ok
+test crippen::tests::complete_table_parses ... ok
+test tests::ethanol_molecular_weight ... ok
+test gasteiger::tests::unknown_types_error ... ok
+test tests::naphthalene_ring_count_is_two ... ok
+test crippen::tests::unsupported_atom_has_diagnostic ... ok
+test tpsa::tests::benzene_has_zero_tpsa ... ok
+test tpsa::tests::ethanol_hydroxyl_oxygen ... ok
+test tpsa::tests::pyridine_bare_aromatic_nitrogen ... ok
+test tpsa::tests::pyrrole_nh_aromatic_nitrogen ... ok
+test tests::aspirin_molecular_weight_and_heavy_atoms ... ok
+test tpsa::tests::aspirin_matches_hand_summed_contributions ... ok
+test gasteiger::tests::charge_includes_hydrogens ... ok
+test crippen::tests::benzene ... ok
+test tests::aspirin_passes_rule_of_five ... ok
+test tests::registry_computes_every_registered_descriptor ... ok
+
+test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\rdkit_reference.rs (target\debug\deps\rdkit_reference-5636e01cf1b38671.exe)
+
+running 3 tests
+test unsupported_chemistry_cannot_pass_a_filter ... ok
+test explicit_hydrogens_agree_with_separate_hydrogen_charges ... ok
+test complete_descriptors_match_independent_rdkit_fixtures ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.42s
+
+     Running tests\typed.rs (target\debug\deps\typed-1e32d5f31982f871.exe)
+
+running 7 tests
+test legacy_explicit_hydrogen_fix_is_preserved ... ok
+test registered_definitions_cannot_be_silently_replaced ... ok
+test supplied_geometry_matches_analytic_inertia_and_accessible_sphere ... ok
+test strings_charges_and_unavailable_values_are_not_numeric_error_sentinels ... ok
+test path_graph_indices_match_hand_calculated_invariants ... ok
+test ring_variants_distinguish_saturation_aromaticity_and_heteroatoms ... ok
+test parallel_batches_are_ordered_and_equal_to_serial_results ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running unittests src\lib.rs (target\debug\deps\chem_io-72e046f718be4b1d.exe)
+
+running 11 tests
+test pdb::tests::column_layout_matches_pdb_spec ... ok
+test pdb::tests::stops_at_second_model ... ok
+test pdb::tests::alpha_carbon_name_without_element_column_resolves_to_carbon ... ok
+test pdb::tests::hetatm_two_letter_name_without_element_column_resolves_via_name ... ok
+test tests::mol2_water_round_trips ... ok
+test pdb::tests::water_without_conect_gets_inferred_bonds ... ok
+test pdb::tests::ethanol_uses_explicit_conect_bonds ... ok
+test tests::deuterium_maps_to_isotope_hydrogen ... ok
+test tests::xyz_water_gets_inferred_bonds ... ok
+test tests::sdf_coordinates_survive_into_a_conformer ... ok
+test tests::sdf_aspirin_matches_known_formula ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\pdbqt_volume.rs (target\debug\deps\pdbqt_volume-e01a95158eedb085.exe)
+
+running 3 tests
+test cube_units_order_and_invalid_grids ... ok
+test amide_acceptor_and_rotors_and_hydrogen_invariance ... ok
+test explicit_h_ligand_roundtrip_and_multimodel ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\deps\chem_scoring-3cb1d766825abefd.exe)
+
+running 3 tests
+test tests::consensus_rank_agrees_when_both_methods_agree ... ok
+test tests::most_similar_on_empty_candidates_is_none ... ok
+test tests::most_similar_picks_the_homologous_alcohol_over_benzene ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\consensus_with_docking.rs (target\debug\deps\consensus_with_docking-3fa6504f1032b0fe.exe)
+
+running 1 test
+test consensus_rank_blends_disagreeing_docking_and_similarity_scores ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\deps\chem_viz-613daea05e7d0b5a.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\scene.rs (target\debug\deps\scene-bbef7592524af33a.exe)
+
+running 2 tests
+test inconsistent_grid_or_orbital_is_rejected ... ok
+test json_cannot_terminate_html_script ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\deps\chem_workflow-2c359e248e6b5e7e.exe)
+
+running 2 tests
+test contracts::tests::strict_version_and_fields ... ok
+test contracts::tests::ordered_partial_batch_and_provenance ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.63s
+
+     Running unittests src\bin\benchmark-bridge.rs (target\debug\deps\benchmark_bridge-9b291f110bd574f9.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\main.rs (target\debug\deps\chem_workflow-b1b3079aa48abb71.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\comp-chem.rs (target\debug\deps\comp_chem-d8a7e33da52a574b.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\descriptor-bridge.rs (target\debug\deps\descriptor_bridge-81977b7aa947efc7.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\external_fields.rs (target\debug\deps\external_fields-40cd9c361a609153.exe)
+
+running 1 test
+test quantum_fields_match_recorded_independent_psi4_samples ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.32s
+
+     Running tests\geometry_reference.rs (target\debug\deps\geometry_reference-af6377f6909f8b5d.exe)
+
+running 1 test
+test uff_matches_independent_arithmetic_and_minimizes_fixed_panel ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.67s
+
+     Running tests\workflow.rs (target\debug\deps\workflow-8ebbcf678b91ad1c.exe)
+
+running 2 tests
+test workflow_seed_reproduces_and_rejects_disconnected_fragments ... ok
+test rings_and_stereo_survive_dg_minimization_pdbqt ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.41s
+
+     Running unittests src\lib.rs (target\debug\deps\core_chem-5b529c2ca6e0e6bd.exe)
+
+running 33 tests
+test canonical::tests::ethanol_two_spellings_match ... ok
+test canonical::tests::disconnected_components_join_with_dot ... ok
+test aromaticity::tests::imidazole_two_different_nitrogen_roles ... ok
+test aromaticity::tests::thiophene_s_is_lone_pair_type ... ok
+test aromaticity::tests::pyrrole_explicit_h_n_is_lone_pair_type ... ok
+test fingerprint::tests::empty_molecule_fingerprint_is_empty ... ok
+test aromaticity::tests::furan_o_is_lone_pair_type ... ok
+test aromaticity::tests::pyridine_bare_n_gets_a_double_bond_not_an_h ... ok
+test geometry::cross_product_tests::cross_product_is_anticommutative ... ok
+test geometry::cross_product_tests::cross_product_is_orthogonal_to_both_inputs ... ok
+test geometry::cross_product_tests::unit_x_cross_unit_y_is_unit_z ... ok
+test mol::charge_delta_tests::bracket_atoms_do_not_invent_hydrogens ... ok
+test mol::charge_delta_tests::chloride_anion_has_zero_valence_left_for_hydrogen ... ok
+test fingerprint::tests::homologous_alcohols_are_more_similar_than_unrelated_molecules ... ok
+test mol::conformer_tests::conformer_with_matching_atom_count_is_accepted ... ok
+test mol::conformer_tests::conformer_with_wrong_atom_count_is_rejected ... ok
+test mol::conformer_tests::vec3_distance_is_euclidean ... ok
+test smiles::tests::acetic_acid_branch_and_double_bond ... ok
+test smiles::tests::bracket_atom_charge_and_explicit_h ... ok
+test fingerprint::tests::identical_molecules_are_perfectly_similar ... ok
+test smiles::tests::ethanol ... ok
+test smiles::tests::ring_closure_with_two_digit_number ... ok
+test smiles::tests::overvalent_carbon_fails_validation ... ok
+test smiles::tests::unbalanced_branch_is_an_error ... ok
+test smiles::tests::unclosed_ring_is_an_error ... ok
+test aromaticity::tests::indole_fused_pyrrole_and_benzo_rings ... ok
+test smiles::tests::benzene_aromaticity_gives_one_hydrogen_per_carbon ... ok
+test canonical::tests::benzene_rotations_match ... ok
+test smiles::tests::aspirin_matches_known_formula ... ok
+test canonical::tests::canonical_output_reparses_to_the_same_molecule ... ok
+test canonical::tests::aspirin_two_spellings_match ... ok
+test canonical::tests::idempotent_on_its_own_output ... ok
+test canonical::tests::naphthalene_fused_rings_two_spellings_match ... ok
+
+test result: ok. 33 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\stereochemistry.rs (target\debug\deps\stereochemistry-8813fd4f7455cc6d.exe)
+
+running 5 tests
+test malformed_stereo_is_diagnosed ... ok
+test bracket_radicals_and_hydrogen_expansion ... ok
+test enantiomers_are_distinct_and_neighbor_permutation_preserves_configuration ... ok
+test root_hydrogen_and_ring_order_roundtrip ... ok
+test geometric_isomers_and_conjugated_directions ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\deps\docking-c4dc3dab9a99b208.exe)
+
+running 26 tests
+test grid::tests::contains_checks_half_extents ... ok
+test scoring::tests::gauss1_peaks_at_one_when_surfaces_touch ... ok
+test atom_type::tests::plain_aliphatic_carbon_is_hydrophobic ... ok
+test atom_type::tests::thiol_sulfur_is_neither_donor_nor_acceptor_nor_hydrophobic ... ok
+test atom_type::tests::carbon_adjacent_to_oxygen_is_not_hydrophobic ... ok
+test scoring::tests::hbond_slope_step_matches_source_breakpoints ... ok
+test scoring::tests::clashing_pose_scores_worse_than_well_packed_pose ... ok
+test atom_type::tests::ether_oxygen_is_acceptor_only ... ok
+test pose::tests::identity_pose_leaves_points_unchanged ... ok
+test pose::tests::translation_only_pose_shifts_points_by_exactly_that_amount ... ok
+test atom_type::tests::ethanol_oxygen_is_donor_and_acceptor ... ok
+test scoring::tests::hbond_pair_scores_better_than_two_hydrophobic_atoms_at_the_same_distance ... ok
+test pose::tests::rotation_preserves_pairwise_distances ... ok
+test grid::tests::sample_always_lands_inside ... ok
+test scoring::tests::hydrophobic_slope_step_matches_source_breakpoints ... ok
+test scoring::tests::nrot_correction_is_a_no_op_for_a_rigid_ligand ... ok
+test scoring::tests::nrot_correction_matches_source_formula_at_a_known_point ... ok
+test scoring::tests::nrot_correction_shrinks_toward_zero_as_tors_grows ... ok
+test scoring::tests::repulsion_term_matches_source_formula ... ok
+test scoring::tests::sulfur_never_gets_the_hydrophobic_bonus ... ok
+test torsion::tests::ethane_rotation_moves_only_the_far_side_methyl ... ok
+test torsion::tests::biphenyl_has_exactly_one_rotatable_bond_matching_the_descriptor ... ok
+test torsion::tests::nested_rotatable_bonds_carry_their_downstream_subtree ... ok
+test torsion::tests::rotation_preserves_bond_lengths_within_the_moving_fragment ... ok
+test search::tests::search_finds_a_favorable_contact ... ok
+test search::tests::flexible_search_beats_rigid_only_search_when_the_base_conformer_is_bent ... ok
+
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 9.14s
+
+     Running tests\diagnostics.rs (target\debug\deps\diagnostics-ce1c640e0491c96d.exe)
+
+running 2 tests
+test unsupported_elements_and_bad_coordinates_are_reported ... ok
+test explicit_hydrogens_preserve_donor_status_and_do_not_get_carbon_radii ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\pose_metrics.rs (target\debug\deps\pose_metrics-5bc6e3fa57681921.exe)
+
+running 4 tests
+test rotation_does_not_move_far_away_pocket_center ... ok
+test symmetry_corrects_labels_but_never_aligns_pose ... ok
+test prepared_docking_finishes_local_refinement_for_rigid_and_flexible_contacts ... ok
+test an_infeasible_initial_orientation_does_not_abort_other_restarts ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.31s
+
+     Running unittests src\lib.rs (target\debug\deps\force_field-111c662700ed9ada.exe)
+
+running 41 tests
+test angle_bend::tests::cos_angle_of_a_right_angle_is_zero ... ok
+test angle_bend::tests::energy_increases_away_from_generic_minimum ... ok
+test angle_bend::tests::energy_is_zero_at_the_pinned_minimum_for_linear ... ok
+test angle_bend::tests::energy_is_zero_at_the_pinned_minimum_for_trigonal_planar ... ok
+test angle_bend::tests::generic_shape_is_zero_exactly_at_its_own_theta0 ... ok
+test angle_bend::tests::linear_center_force_constant_is_hand_computable_for_identical_atoms ... ok
+test atom_type::tests::uncovered_element_returns_none ... ok
+test bond_stretch::tests::carbon_carbon_single_bond_force_constant_is_hand_computable ... ok
+test atom_type::tests::hydrogen_has_params ... ok
+test atom_type::tests::ether_oxygen_is_sp3 ... ok
+test atom_type::tests::alkyne_carbon_is_sp ... ok
+test atom_type::tests::alkene_carbon_is_sp2 ... ok
+test atom_type::tests::carbonyl_oxygen_is_sp2 ... ok
+test atom_type::tests::aliphatic_carbon_is_sp3 ... ok
+test atom_type::tests::aromatic_carbon_is_c_r ... ok
+test bond_stretch::tests::energy_is_zero_exactly_at_rest_length_and_grows_quadratically ... ok
+test bond_stretch::tests::higher_bond_order_gives_a_shorter_rest_length ... ok
+test bond_stretch::tests::rest_length_of_identical_atoms_has_no_electronegativity_correction ... ok
+test electrostatics::tests::coulomb_constant_matches_cited_value ... ok
+test params::tests::carbon_sp3_matches_transcribed_source_row ... ok
+test params::tests::theta0_radians_converts_correctly ... ok
+test params::tests::unknown_type_name_returns_none ... ok
+test tests::diatomic_bond_stretch_matches_hand_computed_energy ... ok
+test tests::isolated_pair_intramolecular_energy_is_exactly_the_bond_term ... ok
+test tests::triatomic_angle_bend_matches_hand_computed_energy ... ok
+test tests::vdw_term_only_counts_pairs_beyond_1_3 ... ok
+test torsion::tests::dihedral_cos_of_a_planar_cis_arrangement_is_one ... ok
+test tests::energy_is_near_zero_for_a_relaxed_ethanol_like_geometry_and_rises_on_compression ... ok
+test torsion::tests::dihedral_cos_of_a_trans_arrangement_is_minus_one ... ok
+test torsion::tests::divide_by_count_scales_barrier_down ... ok
+test torsion::tests::ethane_like_torsion_has_minima_at_60_degree_offsets ... ok
+test torsion::tests::group6_sp3_sp3_single_bond_oxygen_oxygen_uses_special_twofold_case ... ok
+test torsion::tests::sp2_sp2_bond_is_twofold_with_planar_minimum ... ok
+test torsion::tests::sp2_sp3_default_case_is_sixfold_and_type_independent ... ok
+test torsion::tests::sp3_sp3_single_bond_uses_threefold_periodicity_and_geometric_mean_barrier ... ok
+test vdw::tests::dist_zero_is_guarded_to_zero_not_infinity ... ok
+test vdw::tests::energy_blows_up_at_short_distance_and_vanishes_at_long_distance ... ok
+test vdw::tests::energy_is_exactly_minus_well_depth_at_the_minimum ... ok
+test vdw::tests::hand_computed_energy_at_twice_the_minimum_distance ... ok
+test electrostatics::tests::opposite_charges_attract_same_charges_repel ... ok
+test tests::benzene_torsion_term_is_zero_for_a_coplanar_ring ... ok
+
+test result: ok. 41 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\coverage_v1.rs (target\debug\deps\coverage_v1-e01bbfc27032b61e.exe)
+
+running 3 tests
+test five_isolated_ions_have_explicit_rows_and_stable_vdw_minima ... ok
+test charged_and_sulfur_fragments_match_independent_rdkit_bond_parameters ... ok
+test term_local_forces_match_whole_energy_difference_and_minimize_reference_fragments ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\diagnostics.rs (target\debug\deps\diagnostics-63ba4b1c11ec62ba.exe)
+
+running 2 tests
+test wrong_shape_and_nonfinite_coordinates_are_errors ... ok
+test unknown_types_cannot_silently_remove_energy_terms ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\optimization.rs (target\debug\deps\optimization-015e44e2e623a9b3.exe)
+
+running 3 tests
+test classical_charge_field_has_correct_units_direction_and_singularities ... ok
+test diatomic_force_matches_energy_and_translation_invariance ... ok
+test minimize_converges_with_fixed_atom_and_reports_exhaustion ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\deps\quantum_chem-01cfb3eeded01e98.exe)
+
+running 32 tests
+test basis::tests::contracted_gaussian_is_self_normalized ... ok
+test basis::tests::d_z2_and_d_x2_y2_are_orthogonal ... ok
+test basis::tests::oxygen_2p_components_are_mutually_orthogonal ... ok
+test basis::tests::d_shell_components_are_self_normalized ... ok
+test basis::tests::d_shell_components_are_mutually_orthogonal ... ok
+test integrals::tests::boys_f0_series_matches_direct_formula_near_the_switchover ... ok
+test integrals::tests::boys_f0_is_positive_and_decreasing ... ok
+test basis::tests::oxygen_shells_are_self_normalized ... ok
+test basis::tests::g631gstar_basis_function_counts_match_the_published_shell_structure ... ok
+test integrals::tests::boys_f0_at_zero_is_one ... ok
+test basis::tests::f_shell_components_are_self_normalized ... ok
+test integrals::tests::boys_values_agrees_with_series_branch_near_switchover ... ok
+test basis::tests::f_shell_components_are_mutually_orthogonal ... ok
+test integrals::tests::boys_values_n0_matches_boys_f0_across_small_and_large_x ... ok
+test integrals::tests::d_shell_diagonal_components_cross_overlap_is_one_third ... ok
+test integrals::tests::d_shell_off_diagonal_components_are_orthogonal_to_everything_by_parity ... ok
+test integrals::tests::d_shell_primitive_is_self_normalized ... ok
+test integrals::tests::general_primitive_norm_matches_s_only_norm_at_zero_angular_momentum ... ok
+test integrals::tests::p_orbital_primitive_is_self_normalized ... ok
+test integrals::tests::px_and_py_primitives_are_orthogonal_at_the_same_center ... ok
+test single_point::tests::invalid_spin_geometry_and_nonconvergence ... ok
+test scf::tests::heh_plus_scf_matches_reference_energy ... ok
+test scf::tests::h2_scf_matches_reference_energy ... ok
+test single_point::tests::units_and_reference ... ok
+test integrals::tests::boys_values_matches_numerical_quadrature_at_higher_order ... ok
+test integrals::tests::boys_values_matches_numerical_quadrature ... ok
+test single_point::tests::uhf_hydrogen_reference ... ok
+test single_point::tests::independent_hartree_rhf_agrees ... ok
+test scf::tests::water_scf_matches_reference_energy ... ok
+test single_point::tests::solvent_is_explicit_and_vacuum_limit_is_consistent ... ok
+test scf::tests::water_6_31gstar_6d_cartesian_matches_cccbdb_reference ... ok
+test scf::tests::water_6_31gstar_5d_spherical_is_variationally_consistent ... ok
+
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.48s
+
+     Running tests\fields.rs (target\debug\deps\fields-9fb7fb689347a7f2.exe)
+
+running 1 test
+test density_integrates_electrons_and_mos_are_orthonormal ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
+
+     Running tests\live_psi4_reference.rs (target\debug\deps\live_psi4_reference-afc645656c744ffa.exe)
+
+running 1 test
+test water_matches_saved_live_psi4_runs ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.51s
+
+   Doc-tests chem_conformers
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests chem_descriptors
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests chem_io
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests chem_scoring
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests chem_viz
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests chem_workflow
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests core_chem
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests docking
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests force_field
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests quantum_chem
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

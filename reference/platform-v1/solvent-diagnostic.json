@@ -1,0 +1,67 @@
+{
+  "schema": "comp-chem.solvent-diagnostic.v1",
+  "method": "RHF/STO-3G",
+  "geometry": "same water geometry as qm-comparison.json",
+  "vacuum_energy_hartree": -74.96301841341378,
+  "hartree_cpcm": {
+    "basis": "sto-3g",
+    "basis_convention": "spherical",
+    "cavity_grid_points_per_atom": 302,
+    "converged": true,
+    "electrons": 10,
+    "energy_hartree": -74.96914098437009,
+    "iterations": 8,
+    "method": "rhf",
+    "orbital_energies_alpha_hartree": [
+      -20.22739273523238,
+      -1.259845262187487,
+      -0.6091087409794088,
+      -0.450619154342039,
+      -0.38663095471870995,
+      0.6200868723692948,
+      0.7536114778443465
+    ],
+    "orbital_energies_beta_hartree": [
+      -20.22739273523238,
+      -1.259845262187487,
+      -0.6091087409794088,
+      -0.450619154342039,
+      -0.38663095471870995,
+      0.6200868723692948,
+      0.7536114778443465
+    ],
+    "provider": "hartree",
+    "provider_version": "0.2.3",
+    "solvation_energy_hartree": -0.006421619367675371,
+    "solvent": {
+      "dielectric": 78.3553,
+      "model": "cpcm"
+    }
+  },
+  "psi4_cpcm": {
+    "version": "1.11",
+    "energy": -74.96847973455729,
+    "alpha": [
+      -20.231213917087956,
+      -1.2629422016311658,
+      -0.6123639365643696,
+      -0.4533870616633679,
+      -0.38941220682574085,
+      0.6162271872458697,
+      0.7499587070035084
+    ],
+    "beta": [
+      -20.231213917087956,
+      -1.2629422016311658,
+      -0.6123639365643696,
+      -0.4533870616633679,
+      -0.38941220682574085,
+      0.6162271872458697,
+      0.7499587070035084
+    ]
+  },
+  "absolute_cross_model_difference_hartree": 0.0006612498127935851,
+  "hartree_shift_from_vacuum_hartree": -0.006122570956307527,
+  "psi4_shift_from_vacuum_hartree": -0.005461321143513942,
+  "scope": "Qualitative solvent response and independent diagnostic; not equal-cavity numerical equivalence. Hartree modified Bondi*1.2 / smoothed 302 Lebedev vs Psi4 Bondi*1.2 / GePol area 0.3 Angstrom^2. No non-electrostatic solvation free energy."
+}

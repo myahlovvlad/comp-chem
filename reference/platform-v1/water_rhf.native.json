@@ -1,0 +1,91 @@
+{
+  "error": null,
+  "operation": "qm.single_point",
+  "provenance": {
+    "engine_sha256": "3f6fa62ee5654e14111212d38d4dabf7c8317cf8e514de8819816e5ec855068a",
+    "engine_version": "0.1.0",
+    "input_files": [],
+    "method": "Rhf/sto-3g",
+    "parameters": {
+      "input": {
+        "atoms": [
+          {
+            "atomic_number": 8,
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "atomic_number": 1,
+            "position": [
+              0.0,
+              1.43233673,
+              1.10715266
+            ]
+          },
+          {
+            "atomic_number": 1,
+            "position": [
+              0.0,
+              -1.43233673,
+              1.10715266
+            ]
+          }
+        ],
+        "basis": "sto-3g",
+        "charge": 0,
+        "coordinate_unit": "bohr",
+        "energy_tolerance_hartree": 1e-11,
+        "max_iterations": 256,
+        "method": "rhf",
+        "multiplicity": 1,
+        "provider": "hartree",
+        "solvent": {
+          "model": "vacuum"
+        }
+      },
+      "operation": "qm.single_point"
+    },
+    "provider": "hartree",
+    "request_sha256": "dc3cc2dbc7029c920e1e51da157f325a39e592e7358fb2ed1170bca762be992d"
+  },
+  "request_id": "cli",
+  "result": {
+    "basis": "sto-3g",
+    "basis_convention": "spherical",
+    "cavity_grid_points_per_atom": null,
+    "converged": true,
+    "electrons": 10,
+    "energy_hartree": -74.96301841341378,
+    "iterations": 8,
+    "method": "rhf",
+    "orbital_energies_alpha_hartree": [
+      -20.241729011874643,
+      -1.2679089864858168,
+      -0.6176328832817427,
+      -0.45271868987279845,
+      -0.39113433872460385,
+      0.6047433000469636,
+      0.7416677865000485
+    ],
+    "orbital_energies_beta_hartree": [
+      -20.241729011874643,
+      -1.2679089864858168,
+      -0.6176328832817427,
+      -0.45271868987279845,
+      -0.39113433872460385,
+      0.6047433000469636,
+      0.7416677865000485
+    ],
+    "provider": "hartree",
+    "provider_version": "0.2.3",
+    "solvation_energy_hartree": null,
+    "solvent": {
+      "model": "vacuum"
+    }
+  },
+  "schema": "comp-chem.result.v1",
+  "status": "ok"
+}

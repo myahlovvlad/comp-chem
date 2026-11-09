@@ -1,0 +1,21 @@
+{
+  "pubchem": {
+    "status": "ok",
+    "error": null,
+    "provider_identity": {
+      "cid": 2244,
+      "query": "2244",
+      "namespace": "cid"
+    },
+    "response_sha256": "8ff747527d00fbdc6de33dc28f08767ea4da70b4ddbfda7399d74e5df84e547e"
+  },
+  "chembl": {
+    "status": "error",
+    "error": {
+      "code": "invalid_request",
+      "message": "HTTP Error 500: Internal Server Error"
+    },
+    "provider_identity": null,
+    "response_sha256": "34070b38b3e98aff301a7e8e937e3d055d27943222958c281d1c05643ff5536b"
+  }
+}

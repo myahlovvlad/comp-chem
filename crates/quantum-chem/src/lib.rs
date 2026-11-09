@@ -1,7 +1,11 @@
 //! Minimal ab initio quantum chemistry: restricted (closed-shell)
 //! Hartree-Fock over s-, p-, d- and f-type Gaussian basis functions.
 //!
-//! **Scope**:
+//! The scope below describes the original native RHF path. The unit-explicit
+//! [`single_point`] interface also offers optional Hartree RHF/UHF/PBE and
+//! CPCM (`hartree-backend`), with bounded domains and separate provenance.
+//!
+//! **Default native RHF scope**:
 //! - s-type and p-type (Cartesian: px/py/pz, not spherical harmonics) basis
 //!   functions. This covers H/He's STO-3G 1s shell *and* O/N/C/F's STO-3G
 //!   1s/2s/2p shells, so H2O (and in principle any first-/second-row-element
@@ -102,6 +106,7 @@ pub mod basis;
 pub mod integrals;
 pub mod scf;
 pub mod fields;
+pub mod single_point;
 
 pub use basis::{g631gstar, spherical, sto3g, ContractedGaussian, Primitive};
 pub use scf::{rhf, QmAtom, ScfResult};

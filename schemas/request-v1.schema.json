@@ -1,0 +1,545 @@
+{
+  "$defs": {
+    "AtomInput": {
+      "additionalProperties": false,
+      "properties": {
+        "atomic_number": {
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "position": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        }
+      },
+      "required": [
+        "atomic_number",
+        "position"
+      ],
+      "type": "object"
+    },
+    "ConvertInput": {
+      "additionalProperties": false,
+      "properties": {
+        "allow_loss": {
+          "default": false,
+          "type": "boolean"
+        },
+        "destination": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "template": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "source",
+        "destination"
+      ],
+      "type": "object"
+    },
+    "CoordinateUnit": {
+      "enum": [
+        "bohr",
+        "angstrom"
+      ],
+      "type": "string"
+    },
+    "DatabaseInput": {
+      "additionalProperties": false,
+      "properties": {
+        "allow_network": {
+          "default": false,
+          "type": "boolean"
+        },
+        "cache": {
+          "default": "target/property-cache",
+          "type": "string"
+        },
+        "identifier": {
+          "type": "string"
+        },
+        "namespace": {
+          "default": "cid",
+          "type": "string"
+        },
+        "provider": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "identifier",
+        "provider"
+      ],
+      "type": "object"
+    },
+    "DescriptorInput": {
+      "additionalProperties": false,
+      "properties": {
+        "descriptors": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "probe_radius": {
+          "default": 1.4,
+          "format": "double",
+          "type": "number"
+        },
+        "records": {
+          "items": true,
+          "type": "array"
+        },
+        "sasa_samples": {
+          "default": 960,
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "workers": {
+          "default": 1,
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "records"
+      ],
+      "type": "object"
+    },
+    "Method": {
+      "enum": [
+        "rhf",
+        "uhf",
+        "pbe"
+      ],
+      "type": "string"
+    },
+    "MoleculeInput": {
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "smiles": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "PrepareInput": {
+      "additionalProperties": false,
+      "properties": {
+        "candidates": {
+          "default": 3,
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "seed": {
+          "default": 42,
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "smiles": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "smiles"
+      ],
+      "type": "object"
+    },
+    "Provider": {
+      "enum": [
+        "native",
+        "hartree"
+      ],
+      "type": "string"
+    },
+    "RequestVersion": {
+      "enum": [
+        "comp-chem.request.v1"
+      ],
+      "type": "string"
+    },
+    "SinglePointRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "atoms": {
+          "items": {
+            "$ref": "#/$defs/AtomInput"
+          },
+          "type": "array"
+        },
+        "basis": {
+          "type": "string"
+        },
+        "charge": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "coordinate_unit": {
+          "$ref": "#/$defs/CoordinateUnit"
+        },
+        "energy_tolerance_hartree": {
+          "default": 1e-10,
+          "format": "double",
+          "type": "number"
+        },
+        "max_iterations": {
+          "default": 256,
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "method": {
+          "$ref": "#/$defs/Method"
+        },
+        "multiplicity": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "provider": {
+          "$ref": "#/$defs/Provider"
+        },
+        "solvent": {
+          "$ref": "#/$defs/Solvent",
+          "default": {
+            "model": "vacuum"
+          }
+        }
+      },
+      "required": [
+        "atoms",
+        "coordinate_unit",
+        "charge",
+        "multiplicity",
+        "provider",
+        "method",
+        "basis"
+      ],
+      "type": "object"
+    },
+    "Solvent": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "model": {
+              "const": "vacuum",
+              "type": "string"
+            }
+          },
+          "required": [
+            "model"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "dielectric": {
+              "format": "double",
+              "type": "number"
+            },
+            "model": {
+              "const": "cpcm",
+              "type": "string"
+            }
+          },
+          "required": [
+            "model",
+            "dielectric"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "SpectrumInput": {
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "x_unit": {
+          "type": "string"
+        },
+        "y_unit": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "file",
+        "kind",
+        "x_unit",
+        "y_unit"
+      ],
+      "type": "object"
+    },
+    "Task": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "operation": {
+              "const": "rdkit.catalog",
+              "type": "string"
+            }
+          },
+          "required": [
+            "operation"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "operation": {
+              "const": "descriptors.catalog",
+              "type": "string"
+            }
+          },
+          "required": [
+            "operation"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "input": {
+              "$ref": "#/$defs/DescriptorInput"
+            },
+            "operation": {
+              "const": "descriptors.compute",
+              "type": "string"
+            }
+          },
+          "required": [
+            "operation",
+            "input"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "input": {
+              "$ref": "#/$defs/SinglePointRequest"
+            },
+            "operation": {
+              "const": "qm.single_point",
+              "type": "string"
+            }
+          },
+          "required": [
+            "operation",
+            "input"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "input": {
+              "$ref": "#/$defs/PrepareInput"
+            },
+            "operation": {
+              "const": "workflow.prepare",
+              "type": "string"
+            }
+          },
+          "required": [
+            "operation",
+            "input"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "input": {
+              "$ref": "#/$defs/DescriptorInput"
+            },
+            "operation": {
+              "const": "rdkit.descriptors",
+              "type": "string"
+            }
+          },
+          "required": [
+            "operation",
+            "input"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "input": {
+              "$ref": "#/$defs/MoleculeInput"
+            },
+            "operation": {
+              "const": "admet.profile",
+              "type": "string"
+            }
+          },
+          "required": [
+            "operation",
+            "input"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "input": {
+              "$ref": "#/$defs/ConvertInput"
+            },
+            "operation": {
+              "const": "convert",
+              "type": "string"
+            }
+          },
+          "required": [
+            "operation",
+            "input"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "input": {
+              "$ref": "#/$defs/DatabaseInput"
+            },
+            "operation": {
+              "const": "db.properties",
+              "type": "string"
+            }
+          },
+          "required": [
+            "operation",
+            "input"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "input": {
+              "$ref": "#/$defs/ViewerInput"
+            },
+            "operation": {
+              "const": "visualize",
+              "type": "string"
+            }
+          },
+          "required": [
+            "operation",
+            "input"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "ViewerInput": {
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "generate_3d": {
+          "default": false,
+          "type": "boolean"
+        },
+        "language": {
+          "default": "ru",
+          "type": "string"
+        },
+        "output": {
+          "type": "string"
+        },
+        "seed": {
+          "default": 42,
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "smiles": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "spectra": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/SpectrumInput"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "output"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "request_id": {
+      "type": "string"
+    },
+    "schema": {
+      "$ref": "#/$defs/RequestVersion"
+    },
+    "task": {
+      "$ref": "#/$defs/Task"
+    }
+  },
+  "required": [
+    "schema",
+    "request_id",
+    "task"
+  ],
+  "title": "Request",
+  "type": "object"
+}

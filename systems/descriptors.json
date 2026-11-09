@@ -4,10 +4,57 @@
   "version": 1,
   "stage": "implemented",
   "scope": "Typed molecular descriptor registry, native ring/topology/geometry variants, optional RDKit families, and local durable CPU scheduling. Broad SRD requirements remain partially covered.",
-  "requirements": ["FR-DESC-01", "FR-DESC-02", "FR-DESC-03", "NFR-REL-01", "NFR-OBS-01"],
-  "source_documents": ["descriptor-examples", "descriptor-families", "technical-srd", "production-gaps"],
-  "implementations": ["crates/chem-descriptors/src/typed.rs", "crates/chem-workflow/src/bin/descriptor-bridge.rs", "crates/chem-descriptors/Cargo.toml", "Cargo.lock", "comp_chem/api.py", "comp_chem/providers.py", "comp_chem/compute.py", "comp_chem/contracts.py", "comp_chem/descriptors.py", "benchmarks/descriptors.py", "benchmarks/preparation.py", "benchmarks/properties.py", "tools/descriptors.py", "schemas/descriptor-result.schema.json", "tests/test_descriptors.py", "tests/test_compute.py", "tests/test_intake.py", "crates/chem-descriptors/tests/typed.rs"],
-  "gates": ["native-build", "native-unit", "provider-reference", "parallel-state", "contracts"],
+  "requirements": [
+    "FR-DESC-01",
+    "FR-DESC-02",
+    "FR-DESC-03",
+    "NFR-REL-01",
+    "NFR-OBS-01"
+  ],
+  "source_documents": [
+    "descriptor-examples",
+    "descriptor-families",
+    "technical-srd",
+    "production-gaps"
+  ],
+  "implementations": [
+    "crates/chem-descriptors/src/typed.rs",
+    "crates/chem-workflow/src/bin/descriptor-bridge.rs",
+    "crates/chem-descriptors/Cargo.toml",
+    "Cargo.lock",
+    "comp_chem/api.py",
+    "comp_chem/providers.py",
+    "comp_chem/compute.py",
+    "comp_chem/contracts.py",
+    "comp_chem/descriptors.py",
+    "benchmarks/descriptors.py",
+    "benchmarks/preparation.py",
+    "benchmarks/properties.py",
+    "tools/descriptors.py",
+    "schemas/descriptor-result.schema.json",
+    "tests/test_descriptors.py",
+    "tests/test_compute.py",
+    "tests/test_intake.py",
+    "crates/chem-descriptors/tests/typed.rs",
+    "crates/chem-workflow/src/descriptor_service.rs"
+  ],
+  "gates": [
+    "native-build",
+    "native-unit",
+    "provider-reference",
+    "parallel-state",
+    "contracts"
+  ],
   "reference_plan": "reference/descriptors/validation-plan.json",
-  "not_implemented": ["General DFT/TDDFT", "Fukui/dual descriptors", "pKa and LogD prediction", "IR/NMR/MS generation", "Reaction prediction and full retrosynthesis", "MD/PES/reactor engine", "Tauri/WASM delivery", "PyO3 ABI bindings", "Distributed cluster management"]
+  "not_implemented": [
+    "General DFT/TDDFT",
+    "Fukui/dual descriptors",
+    "pKa and LogD prediction",
+    "IR/NMR/MS generation",
+    "Reaction prediction and full retrosynthesis",
+    "MD/PES/reactor engine",
+    "Tauri/WASM delivery",
+    "PyO3 ABI bindings",
+    "Distributed cluster management"
+  ]
 }

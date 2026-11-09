@@ -872,6 +872,78 @@
       "validation": null
     },
     {
+      "id": "FR-SPEC-IR-01",
+      "source": "technical-srd",
+      "line": 255,
+      "text": "| FR-SPEC-IR-01 | Rule-based IR по SMARTS + таблица частот | M | Known groups |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-SPEC-IR-02",
+      "source": "technical-srd",
+      "line": 256,
+      "text": "| FR-SPEC-IR-02 | IR из Hessian force-field | S | Scaling factors |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-SPEC-NMR-01",
+      "source": "technical-srd",
+      "line": 257,
+      "text": "| FR-SPEC-NMR-01 | 13C additive, 1H rule-based/Hose codes | S | MAE threshold |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-SPEC-NMR-02",
+      "source": "technical-srd",
+      "line": 258,
+      "text": "| FR-SPEC-NMR-02 | GIAO через QC | C | Post-MVP |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-SPEC-MS-01",
+      "source": "technical-srd",
+      "line": 259,
+      "text": "| FR-SPEC-MS-01 | ML fragmentation | C | Dataset |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-SPEC-UV-01",
+      "source": "technical-srd",
+      "line": 260,
+      "text": "| FR-SPEC-UV-01 | Woodward-Fisher empirical | S | λmax fixtures |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-SPEC-UV-02",
+      "source": "technical-srd",
+      "line": 261,
+      "text": "| FR-SPEC-UV-02 | sTDA simplified; TD-DFT later | C | RFC |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
+      "id": "FR-SPEC-VIZ-01",
+      "source": "technical-srd",
+      "line": 262,
+      "text": "| FR-SPEC-VIZ-01 | Peaks → SVG/PNG/JSON, interactive frontend | M | `plotters` |",
+      "status": "proposed",
+      "implementation": null,
+      "validation": null
+    },
+    {
       "id": "FR-MIG-01",
       "source": "technical-srd",
       "line": 268,

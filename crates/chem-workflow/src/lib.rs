@@ -61,3 +61,6 @@ impl PreparedLigand {
         self.molecule.conformers().last().unwrap()
     }
 }
+
+pub mod descriptor_service;
+pub mod contracts;

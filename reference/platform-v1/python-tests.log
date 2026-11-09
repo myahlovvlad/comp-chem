@@ -1,0 +1,70 @@
+target/reference-env/Scripts/python.exe : test_nested_threads_cannot_exceed_cpu_budget (test_compute.Scheduling.test_ne
+sted_threads_cannot_exceed_cpu_budget) ... ok
+строка:4 знак:1
++ target/reference-env/Scripts/python.exe -m unittest discover -s tests ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_nested_thr..._budget) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_parallel_order_resume_and_failed_records_are_preserved (test_compute.Scheduling.test_parallel_order_resume_and_fai
+led_records_are_preserved) ... ok
+test_stale_running_job_restarts_after_parent_interruption (test_compute.Scheduling.test_stale_running_job_restarts_afte
+r_parent_interruption) ... ok
+test_state_has_only_one_controller (test_compute.Scheduling.test_state_has_only_one_controller) ... ok
+test_timeout_terminates_worker_and_retains_denominator (test_compute.Scheduling.test_timeout_terminates_worker_and_reta
+ins_denominator) ... ok
+test_geometry_is_not_generated_from_smiles (test_descriptors.Native.test_geometry_is_not_generated_from_smiles) ... ok
+test_native_ring_definition_is_explicit (test_descriptors.Native.test_native_ring_definition_is_explicit) ... ok
+test_typed_native_values_and_failure_isolation (test_descriptors.Native.test_typed_native_values_and_failure_isolation)
+ ... ok
+test_2d_file_is_not_treated_as_3d_by_native (test_descriptors.Reference.test_2d_file_is_not_treated_as_3d_by_native) ..
+. ok
+test_all_vector_families_on_supplied_3d_and_indexed_access (test_descriptors.Reference.test_all_vector_families_on_supp
+lied_3d_and_indexed_access) ... ok
+test_cube_ring_difference_is_a_definition_difference (test_descriptors.Reference.test_cube_ring_difference_is_a_definit
+ion_difference) ... ok
+test_database_access_is_offline_by_default (test_descriptors.Reference.test_database_access_is_offline_by_default) ... 
+ok
+test_inchi_is_text_not_an_exception_and_components_have_ids (test_descriptors.Reference.test_inchi_is_text_not_an_excep
+tion_and_components_have_ids) ... ok
+test_scalar_parity_on_independent_rdkit_definitions (test_descriptors.Reference.test_scalar_parity_on_independent_rdkit
+_definitions) ... ok
+test_all_srd_definitions_are_indexed_once (test_intake.Intake.test_all_srd_definitions_are_indexed_once) ... ok
+test_four_supplied_documents_are_indexed (test_intake.Intake.test_four_supplied_documents_are_indexed) ... ok
+test_import_preserves_source_and_never_executes_examples (test_intake.Intake.test_import_preserves_source_and_never_exe
+cutes_examples) ... ok
+test_multisegment_definitions_ignore_references_and_fences (test_intake.Intake.test_multisegment_definitions_ignore_ref
+erences_and_fences) ... ok
+test_nonfinite_and_unavailable_sentinels_are_rejected (test_intake.Intake.test_nonfinite_and_unavailable_sentinels_are_
+rejected) ... ok
+test_refresh_preserves_original_evidence_metadata (test_intake.Intake.test_refresh_preserves_original_evidence_metadata
+) ... ok
+test_source_names_cannot_traverse_outside_intake (test_intake.Intake.test_source_names_cannot_traverse_outside_intake) 
+... ok
+test_aspirin_profile_independent_values_and_charge (test_platform.DrugDesignAndViewer.test_aspirin_profile_independent_
+values_and_charge) ... [15:17:54] SMILES Parse Error: syntax error while parsing: invalid(
+[15:17:54] SMILES Parse Error: check for mistakes around position 1:
+[15:17:54] invalid(
+[15:17:54] ^
+[15:17:54] SMILES Parse Error: Failed parsing SMILES 'invalid(' for input: 'invalid('
+ok
+test_converter_uses_existing_adapter_and_reports_losses (test_platform.DrugDesignAndViewer.test_converter_uses_existing
+_adapter_and_reports_losses) ... ok
+test_database_unicode_atomic_cache_and_offline_replay (test_platform.DrugDesignAndViewer.test_database_unicode_atomic_c
+ache_and_offline_replay) ... ok
+test_optional_request_and_cli_emit_one_valid_result (test_platform.DrugDesignAndViewer.test_optional_request_and_cli_em
+it_one_valid_result) ... ok
+test_units_missing_geometry_and_script_escaping (test_platform.DrugDesignAndViewer.test_units_missing_geometry_and_scri
+pt_escaping) ... ok
+test_generated_schemas_match_checked_in_files (test_platform.NativeBoundary.test_generated_schemas_match_checked_in_fil
+es) ... ok
+test_nonconvergence_is_not_a_success (test_platform.NativeBoundary.test_nonconvergence_is_not_a_success) ... ok
+test_partial_batch_preserves_ids_and_invalid_units_fail (test_platform.NativeBoundary.test_partial_batch_preserves_ids_
+and_invalid_units_fail) ... ok
+test_python_cli_reports_unimplemented_without_traceback (test_platform.NativeBoundary.test_python_cli_reports_unimpleme
+nted_without_traceback) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 5.000s
+
+OK

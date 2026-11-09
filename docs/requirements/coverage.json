@@ -403,6 +403,70 @@
       "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
     },
     {
+      "id": "FR-SPEC-IR-01",
+      "source": "technical-srd",
+      "line": 255,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-SPEC-IR-02",
+      "source": "technical-srd",
+      "line": 256,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-SPEC-NMR-01",
+      "source": "technical-srd",
+      "line": 257,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-SPEC-NMR-02",
+      "source": "technical-srd",
+      "line": 258,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-SPEC-MS-01",
+      "source": "technical-srd",
+      "line": 259,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-SPEC-UV-01",
+      "source": "technical-srd",
+      "line": 260,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-SPEC-UV-02",
+      "source": "technical-srd",
+      "line": 261,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
+      "id": "FR-SPEC-VIZ-01",
+      "source": "technical-srd",
+      "line": 262,
+      "status": "not_evaluated_in_this_increment",
+      "evidence": [],
+      "scope": "Imported proposal; this iteration does not establish implementation or acceptance"
+    },
+    {
       "id": "FR-MIG-01",
       "source": "technical-srd",
       "line": 268,

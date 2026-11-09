@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "date": "2026-11-02",
+  "date": "2026-11-09",
   "scope": "Executable workflows and explicit future scenarios; execute by ID via tools/run_scenario.py. Commands are structured argv, never shell strings.",
   "scenarios": [
     {
@@ -490,12 +490,31 @@
     {
       "id": "qm.dft",
       "area": "qm",
-      "title": "DFT/post-HF для органики",
-      "status": "needs_implementation",
+      "title": "Optional Hartree PBE single point (bounded molecular adapter)",
+      "status": "executable",
       "inputs": {},
-      "outputs": [],
-      "steps": [],
-      "limitations": "Нужен дополнительный QM backend и проверенный импорт результатов."
+      "outputs": [
+        "stdout JSON"
+      ],
+      "steps": [
+        [
+          "cargo",
+          "run",
+          "--release",
+          "--locked",
+          "-p",
+          "chem-workflow",
+          "--features",
+          "hartree-backend",
+          "--bin",
+          "comp-chem",
+          "--",
+          "qm",
+          "--request",
+          "{repo}/examples/platform/water-pbe.json"
+        ]
+      ],
+      "limitations": "Closed-shell PBE; bounded molecular basis/atom domain; Hartree optional. No claim of general DFT/post-HF or spectrum prediction."
     },
     {
       "id": "spectra.predict",
@@ -655,6 +674,57 @@
       "outputs": [],
       "steps": [],
       "limitations": "Есть отдельные PubChem/ChEMBL-запросы; общего federated resolver с разрешением конфликтов нет."
+    },
+    {
+      "id": "descriptor.admet",
+      "area": "descriptors",
+      "title": "RDKit drug-design physicochemical profile",
+      "status": "executable",
+      "inputs": {
+        "smiles": "CC(=O)Oc1ccccc1C(=O)O"
+      },
+      "outputs": [
+        "stdout JSON"
+      ],
+      "steps": [
+        [
+          "{python}",
+          "-m",
+          "comp_chem",
+          "admet",
+          "--smiles",
+          "{smiles}"
+        ]
+      ],
+      "limitations": "Requires optional RDKit/jsonschema. 26 descriptors and explicit Lipinski/Veber heuristics, not biological ADMET prediction."
+    },
+    {
+      "id": "visualize.structures-spectra",
+      "area": "visualization",
+      "title": "Offline RU/EN 2D/3D and supplied IR/mass/UV-Vis viewer",
+      "status": "executable",
+      "inputs": {
+        "smiles": "CC(=O)Oc1ccccc1C(=O)O"
+      },
+      "outputs": [
+        "viewer.html"
+      ],
+      "steps": [
+        [
+          "{python}",
+          "-m",
+          "comp_chem",
+          "visualize",
+          "--smiles",
+          "{smiles}",
+          "--generate-3d",
+          "--spectra-manifest",
+          "{repo}/examples/platform/spectra.json",
+          "--out",
+          "{out}/viewer.html"
+        ]
+      ],
+      "limitations": "Optional RDKit/Plotly/jsonschema. Example spectra are synthetic UI fixtures; no spectrum prediction. 3D generation explicit."
     }
   ]
 }

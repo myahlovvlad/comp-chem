@@ -1,0 +1,527 @@
+{
+  "schema": "comp-chem.qm-provider-validation.v1",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "engine_sha256": "3f6fa62ee5654e14111212d38d4dabf7c8317cf8e514de8819816e5ec855068a",
+  "reference": "Psi4 live independent process; PK; 99 radial/590 spherical DFT grid; puream=True",
+  "energy_tolerance_hartree": 1e-06,
+  "orbital_tolerance_hartree": 1e-05,
+  "cases": [
+    {
+      "id": "h2_rhf",
+      "input": {
+        "atoms": [
+          {
+            "atomic_number": 1,
+            "position": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "atomic_number": 1,
+            "position": [
+              0,
+              0,
+              1.4
+            ]
+          }
+        ],
+        "coordinate_unit": "bohr",
+        "charge": 0,
+        "multiplicity": 1,
+        "provider": "hartree",
+        "method": "rhf",
+        "basis": "sto-3g",
+        "max_iterations": 256,
+        "energy_tolerance_hartree": 1e-11
+      },
+      "reference": {
+        "version": "1.11",
+        "energy": -1.1167143250625702,
+        "alpha": [
+          -0.5782029775124583,
+          0.6702677682736676
+        ],
+        "beta": [
+          -0.5782029775124583,
+          0.6702677682736676
+        ]
+      },
+      "result": {
+        "basis": "sto-3g",
+        "basis_convention": "spherical",
+        "cavity_grid_points_per_atom": null,
+        "converged": true,
+        "electrons": 2,
+        "energy_hartree": -1.1167143251757699,
+        "iterations": 2,
+        "method": "rhf",
+        "orbital_energies_alpha_hartree": [
+          -0.578202976853293,
+          0.6702677605933016
+        ],
+        "orbital_energies_beta_hartree": [
+          -0.578202976853293,
+          0.6702677605933016
+        ],
+        "provider": "hartree",
+        "provider_version": "0.2.3",
+        "solvation_energy_hartree": null,
+        "solvent": {
+          "model": "vacuum"
+        }
+      },
+      "absolute_energy_error_hartree": 1.1319967185841051e-10,
+      "max_orbital_error_hartree": 7.680366009843453e-09,
+      "passed": true
+    },
+    {
+      "id": "h2_pbe",
+      "input": {
+        "atoms": [
+          {
+            "atomic_number": 1,
+            "position": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "atomic_number": 1,
+            "position": [
+              0,
+              0,
+              1.4
+            ]
+          }
+        ],
+        "coordinate_unit": "bohr",
+        "charge": 0,
+        "multiplicity": 1,
+        "provider": "hartree",
+        "method": "pbe",
+        "basis": "sto-3g",
+        "max_iterations": 256,
+        "energy_tolerance_hartree": 1e-11
+      },
+      "reference": {
+        "version": "1.11",
+        "energy": -1.1520643731244191,
+        "alpha": [
+          -0.3594400606858733,
+          0.3829518820354464
+        ],
+        "beta": [
+          -0.3594400606858733,
+          0.3829518820354464
+        ]
+      },
+      "result": {
+        "basis": "sto-3g",
+        "basis_convention": "spherical",
+        "cavity_grid_points_per_atom": null,
+        "converged": true,
+        "electrons": 2,
+        "energy_hartree": -1.1520643627308087,
+        "iterations": 2,
+        "method": "pbe",
+        "orbital_energies_alpha_hartree": [
+          -0.3594400527115468,
+          0.38295189080050174
+        ],
+        "orbital_energies_beta_hartree": [
+          -0.3594400527115468,
+          0.38295189080050174
+        ],
+        "provider": "hartree",
+        "provider_version": "0.2.3",
+        "solvation_energy_hartree": null,
+        "solvent": {
+          "model": "vacuum"
+        }
+      },
+      "absolute_energy_error_hartree": 1.0393610416770116e-08,
+      "max_orbital_error_hartree": 8.765055348192163e-09,
+      "passed": true
+    },
+    {
+      "id": "h_uhf",
+      "input": {
+        "atoms": [
+          {
+            "atomic_number": 1,
+            "position": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "coordinate_unit": "bohr",
+        "charge": 0,
+        "multiplicity": 2,
+        "provider": "hartree",
+        "method": "uhf",
+        "basis": "sto-3g",
+        "max_iterations": 256,
+        "energy_tolerance_hartree": 1e-11
+      },
+      "reference": {
+        "version": "1.11",
+        "energy": -0.46658184955727544,
+        "alpha": [
+          -0.46658184955727533
+        ],
+        "beta": [
+          0.3080240943626224
+        ]
+      },
+      "result": {
+        "basis": "sto-3g",
+        "basis_convention": "spherical",
+        "cavity_grid_points_per_atom": null,
+        "converged": true,
+        "electrons": 1,
+        "energy_hartree": -0.4665818503784861,
+        "iterations": 2,
+        "method": "uhf",
+        "orbital_energies_alpha_hartree": [
+          -0.4665818503784861
+        ],
+        "orbital_energies_beta_hartree": [
+          0.3080240938330022
+        ],
+        "provider": "hartree",
+        "provider_version": "0.2.3",
+        "solvation_energy_hartree": null,
+        "solvent": {
+          "model": "vacuum"
+        }
+      },
+      "absolute_energy_error_hartree": 8.212106550331555e-10,
+      "max_orbital_error_hartree": 8.21210766055458e-10,
+      "passed": true
+    },
+    {
+      "id": "water_rhf",
+      "input": {
+        "atoms": [
+          {
+            "atomic_number": 8,
+            "position": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "atomic_number": 1,
+            "position": [
+              0,
+              1.43233673,
+              1.10715266
+            ]
+          },
+          {
+            "atomic_number": 1,
+            "position": [
+              0,
+              -1.43233673,
+              1.10715266
+            ]
+          }
+        ],
+        "coordinate_unit": "bohr",
+        "charge": 0,
+        "multiplicity": 1,
+        "provider": "hartree",
+        "method": "rhf",
+        "basis": "sto-3g",
+        "max_iterations": 256,
+        "energy_tolerance_hartree": 1e-11
+      },
+      "reference": {
+        "version": "1.11",
+        "energy": -74.96301838901505,
+        "alpha": [
+          -20.24172920658299,
+          -1.2679089839256137,
+          -0.617632866557129,
+          -0.4527186654392506,
+          -0.3911343111627624,
+          0.604743300902326,
+          0.7416677931545151
+        ],
+        "beta": [
+          -20.24172920658299,
+          -1.2679089839256137,
+          -0.617632866557129,
+          -0.4527186654392506,
+          -0.3911343111627624,
+          0.604743300902326,
+          0.7416677931545151
+        ]
+      },
+      "result": {
+        "basis": "sto-3g",
+        "basis_convention": "spherical",
+        "cavity_grid_points_per_atom": null,
+        "converged": true,
+        "electrons": 10,
+        "energy_hartree": -74.96301841341378,
+        "iterations": 8,
+        "method": "rhf",
+        "orbital_energies_alpha_hartree": [
+          -20.241729011874643,
+          -1.2679089864858168,
+          -0.6176328832817427,
+          -0.45271868987279845,
+          -0.39113433872460385,
+          0.6047433000469636,
+          0.7416677865000485
+        ],
+        "orbital_energies_beta_hartree": [
+          -20.241729011874643,
+          -1.2679089864858168,
+          -0.6176328832817427,
+          -0.45271868987279845,
+          -0.39113433872460385,
+          0.6047433000469636,
+          0.7416677865000485
+        ],
+        "provider": "hartree",
+        "provider_version": "0.2.3",
+        "solvation_energy_hartree": null,
+        "solvent": {
+          "model": "vacuum"
+        }
+      },
+      "absolute_energy_error_hartree": 2.4398730147368042e-08,
+      "max_orbital_error_hartree": 1.9470834544677018e-07,
+      "passed": true
+    },
+    {
+      "id": "water_pbe",
+      "input": {
+        "atoms": [
+          {
+            "atomic_number": 8,
+            "position": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "atomic_number": 1,
+            "position": [
+              0,
+              1.43233673,
+              1.10715266
+            ]
+          },
+          {
+            "atomic_number": 1,
+            "position": [
+              0,
+              -1.43233673,
+              1.10715266
+            ]
+          }
+        ],
+        "coordinate_unit": "bohr",
+        "charge": 0,
+        "multiplicity": 1,
+        "provider": "hartree",
+        "method": "pbe",
+        "basis": "sto-3g",
+        "max_iterations": 256,
+        "energy_tolerance_hartree": 1e-11
+      },
+      "reference": {
+        "version": "1.11",
+        "energy": -75.22557690325934,
+        "alpha": [
+          -18.443777808266244,
+          -0.8424931426520924,
+          -0.3888138066611683,
+          -0.16101268133866267,
+          -0.06547113114984016,
+          0.30965476273457765,
+          0.41996460309240874
+        ],
+        "beta": [
+          -18.443777808266244,
+          -0.8424931426520924,
+          -0.3888138066611683,
+          -0.16101268133866267,
+          -0.06547113114984016,
+          0.30965476273457765,
+          0.41996460309240874
+        ]
+      },
+      "result": {
+        "basis": "sto-3g",
+        "basis_convention": "spherical",
+        "cavity_grid_points_per_atom": null,
+        "converged": true,
+        "electrons": 10,
+        "energy_hartree": -75.22557708543819,
+        "iterations": 8,
+        "method": "pbe",
+        "orbital_energies_alpha_hartree": [
+          -18.443777191138814,
+          -0.8424932020434986,
+          -0.3888137837477194,
+          -0.16101265114381988,
+          -0.06547113050645718,
+          0.30965481042812665,
+          0.41996471285127435
+        ],
+        "orbital_energies_beta_hartree": [
+          -18.443777191138814,
+          -0.8424932020434986,
+          -0.3888137837477194,
+          -0.16101265114381988,
+          -0.06547113050645718,
+          0.30965481042812665,
+          0.41996471285127435
+        ],
+        "provider": "hartree",
+        "provider_version": "0.2.3",
+        "solvation_energy_hartree": null,
+        "solvent": {
+          "model": "vacuum"
+        }
+      },
+      "absolute_energy_error_hartree": 1.8217885155991098e-07,
+      "max_orbital_error_hartree": 6.171274300470486e-07,
+      "passed": true
+    },
+    {
+      "id": "methane_rhf",
+      "input": {
+        "atoms": [
+          {
+            "atomic_number": 6,
+            "position": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "atomic_number": 1,
+            "position": [
+              1.185,
+              1.185,
+              1.185
+            ]
+          },
+          {
+            "atomic_number": 1,
+            "position": [
+              -1.185,
+              -1.185,
+              1.185
+            ]
+          },
+          {
+            "atomic_number": 1,
+            "position": [
+              -1.185,
+              1.185,
+              -1.185
+            ]
+          },
+          {
+            "atomic_number": 1,
+            "position": [
+              1.185,
+              -1.185,
+              -1.185
+            ]
+          }
+        ],
+        "coordinate_unit": "bohr",
+        "charge": 0,
+        "multiplicity": 1,
+        "provider": "hartree",
+        "method": "rhf",
+        "basis": "sto-3g",
+        "max_iterations": 256,
+        "energy_tolerance_hartree": 1e-11
+      },
+      "reference": {
+        "version": "1.11",
+        "energy": -39.72683097254341,
+        "alpha": [
+          -11.02995472048644,
+          -0.9104815661865552,
+          -0.5192631760343039,
+          -0.5192631760343027,
+          -0.5192631760343018,
+          0.7164504743657737,
+          0.7164504743657757,
+          0.7164504743657788,
+          0.7563328645355603
+        ],
+        "beta": [
+          -11.02995472048644,
+          -0.9104815661865552,
+          -0.5192631760343039,
+          -0.5192631760343027,
+          -0.5192631760343018,
+          0.7164504743657737,
+          0.7164504743657757,
+          0.7164504743657788,
+          0.7563328645355603
+        ]
+      },
+      "result": {
+        "basis": "sto-3g",
+        "basis_convention": "spherical",
+        "cavity_grid_points_per_atom": null,
+        "converged": true,
+        "electrons": 10,
+        "energy_hartree": -39.726830970058245,
+        "iterations": 7,
+        "method": "rhf",
+        "orbital_energies_alpha_hartree": [
+          -11.029954704840895,
+          -0.9104815619867579,
+          -0.5192631693127504,
+          -0.5192631693127496,
+          -0.5192631693127489,
+          0.7164504715144986,
+          0.7164504715145039,
+          0.7164504715145061,
+          0.7563328478894232
+        ],
+        "orbital_energies_beta_hartree": [
+          -11.029954704840895,
+          -0.9104815619867579,
+          -0.5192631693127504,
+          -0.5192631693127496,
+          -0.5192631693127489,
+          0.7164504715144986,
+          0.7164504715145039,
+          0.7164504715145061,
+          0.7563328478894232
+        ],
+        "provider": "hartree",
+        "provider_version": "0.2.3",
+        "solvation_energy_hartree": null,
+        "solvent": {
+          "model": "vacuum"
+        }
+      },
+      "absolute_energy_error_hartree": 2.485165850885096e-09,
+      "max_orbital_error_hartree": 1.6646137024345364e-08,
+      "passed": true
+    }
+  ],
+  "passed": true
+}

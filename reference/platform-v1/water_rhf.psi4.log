@@ -1,0 +1,195 @@
+
+Scratch directory: C:\Users\Miakhlov\AppData\Local\Temp/
+   => Libint2 <=
+
+    Primary   basis highest AM E, G, H:  7, 6, -
+    Auxiliary basis highest AM E, G, H:  7, 7, -
+    Onebody   basis highest AM E, G, H:  -, -, -
+    Solid Harmonics ordering:            Gaussian
+
+*** tstart() called on miakhlov
+*** at Mon Nov  9 15:14:28 2026
+
+   => Loading Basis Set <=
+
+    Name: STO-3G
+    Role: ORBITAL
+    Keyword: BASIS
+    atoms 1   entry O          line    81 file C:\Users\Miakhlov\Documents\GitHub\comp-chem\target\psi4-env\Library\share\psi4\basis\sto-3g.gbs 
+    atoms 2-3 entry H          line    19 file C:\Users\Miakhlov\Documents\GitHub\comp-chem\target\psi4-env\Library\share\psi4\basis\sto-3g.gbs 
+
+
+         ---------------------------------------------------------
+                                   SCF
+               by Justin Turney, Rob Parrish, Andy Simmonett
+                          and Daniel G. A. Smith
+                              RHF Reference
+                        1 Threads,    488 MiB Core
+         ---------------------------------------------------------
+
+  ==> Geometry <==
+
+    Molecular point group: c1
+    Full point group: C2v
+
+    Geometry (in Bohr), charge = 0, multiplicity = 1:
+
+       Center              X                  Y                   Z               Mass       
+    ------------   -----------------  -----------------  -----------------  -----------------
+         O            0.000000000000     0.000000000000     0.000000000000    15.994914619570
+         H            0.000000000000     1.432336730000     1.107152660000     1.007825032230
+         H            0.000000000000    -1.432336730000     1.107152660000     1.007825032230
+
+  Running in c1 symmetry.
+
+  Rotational constants: A =     24.36487  B =     14.55757  C =      9.11282 [cm^-1]
+  Rotational constants: A = 730440.39293  B = 436424.91833  C = 273195.53144 [MHz]
+  Nuclear repulsion =    9.187138589046231
+
+  Charge       = 0
+  Multiplicity = 1
+  Electrons    = 10
+  Nalpha       = 5
+  Nbeta        = 5
+
+  ==> Algorithm <==
+
+  SCF Algorithm Type is PK.
+  DIIS enabled.
+  MOM disabled.
+  Fractional occupation disabled.
+  Guess Type is SAD.
+  Energy threshold   = 1.00e-12
+  Density threshold  = 1.00e-12
+  Integral threshold = 1.00e-12
+
+  ==> Primary Basis <==
+
+  Basis Set: STO-3G
+    Blend: STO-3G
+    Number of shells: 5
+    Number of basis functions: 7
+    Number of Cartesian functions: 7
+    Spherical Harmonics?: true
+    Max angular momentum: 1
+
+  ==> Integral Setup <==
+
+  Using in-core PK algorithm.
+   Calculation information:
+      Number of atoms:                   3
+      Number of AO shells:               5
+      Number of primitives:             15
+      Number of atomic orbitals:         7
+      Number of basis functions:         7
+
+      Integral cutoff                 1.00e-12
+      Number of threads:                 1
+
+  Performing in-core PK
+  Using 812 doubles for integral storage.
+  We computed 120 shell quartets total.
+  Whereas there are 120 unique shell quartets.
+
+  ==> DiskJK: Disk-Based J/K Matrices <==
+
+    J tasked:                  Yes
+    K tasked:                  Yes
+    wK tasked:                  No
+    Memory [MiB]:              366
+    Schwarz Cutoff:          1E-12
+
+    OpenMP threads:              1
+
+  Minimum eigenvalue in the overlap matrix is 3.4274471784E-01.
+  Reciprocal condition number of the overlap matrix is 1.7762928056E-01.
+    Using symmetric orthogonalization.
+
+  ==> Pre-Iterations <==
+
+  SCF Guess: Superposition of Atomic Densities via on-the-fly atomic UHF (no occupation information).
+
+   -------------------------
+    Irrep   Nso     Nmo    
+   -------------------------
+     A          7       7 
+   -------------------------
+    Total       7       7
+   -------------------------
+
+  ==> Iterations <==
+
+                        Total Energy        Delta E     RMS |[F,P]|
+
+   @RHF iter SAD:   -74.22023239765510   -7.42202e+01   0.00000e+00 
+   @RHF iter   1:   -74.91364208678979   -6.93410e-01   3.54798e-02 ADIIS/DIIS
+   @RHF iter   2:   -74.96209459278109   -4.84525e-02   5.35702e-03 ADIIS/DIIS
+   @RHF iter   3:   -74.96294925615562   -8.54663e-04   1.25963e-03 ADIIS/DIIS
+   @RHF iter   4:   -74.96301721838594   -6.79622e-05   1.25380e-04 ADIIS/DIIS
+   @RHF iter   5:   -74.96301838501201   -1.16663e-06   8.33987e-06 DIIS
+   @RHF iter   6:   -74.96301838900065   -3.98865e-09   5.03097e-07 DIIS
+   @RHF iter   7:   -74.96301838901502   -1.43672e-11   1.63602e-09 DIIS
+   @RHF iter   8:   -74.96301838901505   -2.84217e-14   4.54364e-13 DIIS
+  Energy and wave function converged.
+
+
+  ==> Post-Iterations <==
+
+    Orbital Energies [Eh]
+    ---------------------
+
+    Doubly Occupied:                                                      
+
+       1A    -20.241729     2A     -1.267909     3A     -0.617633  
+       4A     -0.452719     5A     -0.391134  
+
+    Virtual:                                                              
+
+       6A      0.604743     7A      0.741668  
+
+    Final Occupation by Irrep:
+              A 
+    DOCC [     5 ]
+    NA   [     5 ]
+    NB   [     5 ]
+
+  @RHF Final Energy:   -74.96301838901505
+
+   => Energetics <=
+
+    Nuclear Repulsion Energy =              9.1871385890462314
+    One-Electron Energy =                -122.3580658887722308
+    Two-Electron Energy =                  38.2079089107109553
+    Total Energy =                        -74.9630183890150477
+
+Computation Completed
+
+
+Properties will be evaluated at   0.000000,   0.000000,   0.000000 [a0]
+
+Properties computed using the SCF density matrix
+
+
+ Multipole Moments:
+
+ ------------------------------------------------------------------------------------
+     Multipole            Electronic (a.u.)      Nuclear  (a.u.)        Total (a.u.)
+ ------------------------------------------------------------------------------------
+
+ L = 1.  Multiply by 2.5417464519 to convert [e a0] to [Debye]
+ Dipole X            :         -0.0000000            0.0000000           -0.0000000
+ Dipole Y            :          0.0000000            0.0000000            0.0000000
+ Dipole Z            :         -1.5359251            2.2143053            0.6783803
+ Magnitude           :                                                    0.6783803
+
+ ------------------------------------------------------------------------------------
+
+*** tstop() called on miakhlov at Mon Nov  9 15:14:29 2026
+Module time:
+	user time   =        nan seconds =        nan minutes
+	system time =        nan seconds =        nan minutes
+	total time  =          1 seconds =       0.02 minutes
+Total time:
+	user time   =        nan seconds =        nan minutes
+	system time =        nan seconds =        nan minutes
+	total time  =          1 seconds =       0.02 minutes

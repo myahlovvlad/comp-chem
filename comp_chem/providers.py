@@ -18,7 +18,10 @@ def rdkit_catalog():
     entries=[dict(id=name,family='rdkit_2d',unit='Da' if name in ['MolWt','ExactMolWt','HeavyAtomMolWt'] else '',requires_3d=False,value_type='number',method='RDKit '+rdBase.rdkitVersion) for name,_ in Descriptors._descList]
     for family,n in [('WHIM',114),('GETAWAY',273),('RDF',210),('MORSE',224),('AUTOCORR2D',192),('AUTOCORR3D',80),('BCUT2D',8)]:entries.append(dict(id=family,family='vector',requires_3d=family not in ['AUTOCORR2D','BCUT2D'],value_type='vector',components=[f'{family}_{i}' for i in range(n)],method='RDKit '+rdBase.rdkitVersion))
     for name in ['PMI1','PMI2','PMI3','NPR1','NPR2','RadiusOfGyration','Asphericity','Eccentricity','InertialShapeFactor','SpherocityIndex','SASA']:entries.append(dict(id=name,family='geometry',requires_3d=True,value_type='number',method='RDKit '+rdBase.rdkitVersion))
-    for name in ['InChI','InChIKey','MolecularFormula','BRICS_fragments','RECAP_fragments','functional_groups','pharmacophore_features','RHF_frontier_orbitals']:entries.append(dict(id=name,family='identity/fragments/import',requires_3d=name=='RHF_frontier_orbitals',method='Explicit RDKit or imported-data provider'))
+    for name in ['FormalCharge','InChI','InChIKey','MolecularFormula','BRICS_fragments','RECAP_fragments','functional_groups','pharmacophore_features','RHF_frontier_orbitals']:entries.append(dict(id=name,family='identity/fragments/import',requires_3d=name=='RHF_frontier_orbitals',method='Explicit RDKit or imported-data provider'))
+    units={'MolWt':'Da','ExactMolWt':'Da','HeavyAtomMolWt':'Da','TPSA':'angstrom^2','LabuteASA':'angstrom^2','MolMR':'cm^3/mol','FormalCharge':'e','MaxPartialCharge':'e','MinPartialCharge':'e','MaxAbsPartialCharge':'e','MinAbsPartialCharge':'e'}
+    for entry in entries:
+        if entry['id'] in units:entry['unit']=units[entry['id']]
     unique={x['id']:x for x in entries};return dict(schema='comp-chem.descriptor-catalog.v1',provider='rdkit',version=rdBase.rdkitVersion,descriptors=list(unique.values()))
 
 def rdkit_record(record,selected,seed=42,qm_report=None,**parameters):
@@ -30,7 +33,7 @@ def rdkit_record(record,selected,seed=42,qm_report=None,**parameters):
     identifier=record.get('id','molecule')
     try:
         mol=read_molecule(record['file']) if 'file' in record else Chem.MolFromSmiles(record['smiles'])
-        if mol is None:raise ValueError('Invalid molecule')
+        if mol is None or mol.GetNumAtoms()==0:raise ValueError('Invalid or empty molecule')
         if mol.GetNumHeavyAtoms()>512:raise ValueError('512 heavy-atom budget exceeded')
         Chem.SanitizeMol(mol);heavy=Chem.RemoveHs(mol);methods=dict(Descriptors._descList)
         requested=selected or [x['id'] for x in rdkit_catalog()['descriptors']]
@@ -46,7 +49,8 @@ def rdkit_record(record,selected,seed=42,qm_report=None,**parameters):
                     needs3d=base not in ['AUTOCORR2D','BCUT2D'];entry=checked(lambda:vectors[base](explicit if needs3d else heavy),method='RDKit '+rdBase.rdkitVersion) if geom or not needs3d else missing('Requires supplied 3D conformer; no coordinates generated')
                     if entry['status']=='available' and len(entry['value'])!=dims[base]:entry=missing(f'Provider component count changed: expected {dims[base]}, got {len(entry["value"])}')
                 elif base in geometry:entry=checked(lambda:geometry[base](explicit),method='RDKit supplied 3D conformer') if geom else missing('Requires supplied 3D conformer')
-                elif base in methods:entry=checked(lambda:methods[base](heavy),unit='Da' if base in ['MolWt','ExactMolWt','HeavyAtomMolWt'] else 'angstrom^2' if base=='TPSA' else 'cm^3/mol' if base=='MolMR' else 'e' if base in ['MaxPartialCharge','MinPartialCharge','MaxAbsPartialCharge','MinAbsPartialCharge'] else '',method='RDKit '+rdBase.rdkitVersion)
+                elif base in methods:entry=checked(lambda:methods[base](heavy),unit='Da' if base in ['MolWt','ExactMolWt','HeavyAtomMolWt'] else 'angstrom^2' if base in ['TPSA','LabuteASA'] else 'cm^3/mol' if base=='MolMR' else 'e' if base in ['MaxPartialCharge','MinPartialCharge','MaxAbsPartialCharge','MinAbsPartialCharge'] else '',method='RDKit '+rdBase.rdkitVersion)
+                elif base=='FormalCharge':entry=checked(lambda:Chem.GetFormalCharge(heavy),unit='e',method='RDKit '+rdBase.rdkitVersion)
                 elif base=='InChI':entry=checked(lambda:Chem.MolToInchi(heavy),method='RDKit/InChI')
                 elif base=='InChIKey':entry=checked(lambda:Chem.MolToInchiKey(heavy),method='RDKit/InChI')
                 elif base=='MolecularFormula':entry=checked(lambda:RD.CalcMolFormula(heavy),method='RDKit Hill formula')

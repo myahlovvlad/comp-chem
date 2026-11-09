@@ -1,0 +1,5 @@
+[
+  {"file":"ir.csv","kind":"ir","x_unit":"cm^-1","y_unit":"relative intensity","label":"Synthetic UI fixture: IR"},
+  {"file":"mass.csv","kind":"mass","x_unit":"m/z","y_unit":"relative intensity","label":"Synthetic UI fixture: mass"},
+  {"file":"uvvis.csv","kind":"uvvis","x_unit":"nm","y_unit":"absorbance","label":"Synthetic UI fixture: UV-Vis"}
+]

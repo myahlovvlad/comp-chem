@@ -1,0 +1,63 @@
+target/reference-env/Scripts/python.exe : test_failed_archive_verification_never_removes_sources (test_case_archives.Ca
+seArchives.test_failed_archive_verification_never_removes_sources) ... ok
+строка:2 знак:1
++ target/reference-env/Scripts/python.exe -m unittest discover -s bench ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_failed_arc...sources) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_roots_and_unrecognized_leaves_are_rejected (test_case_archives.CaseArchives.test_roots_and_unrecognized_leaves_are
+_rejected) ... ok
+test_roundtrip_and_overwrite_protection (test_case_archives.CaseArchives.test_roundtrip_and_overwrite_protection) ... o
+k
+test_dudez_removes_ions_even_with_atom_record (test_integration.Contracts.test_dudez_removes_ions_even_with_atom_record
+) ... ok
+test_observation_identity_and_conditions (test_integration.Contracts.test_observation_identity_and_conditions) ... ok
+test_query_sdf_is_not_silently_treated_as_concrete (test_integration.Contracts.test_query_sdf_is_not_silently_treated_a
+s_concrete) ... ok
+test_scenario_and_descriptor_registries (test_integration.Contracts.test_scenario_and_descriptor_registries) ... ok
+test_cml_entities_rejected (test_integration.Conversions.test_cml_entities_rejected) ... ok
+test_loss_requires_explicit_flag_and_xyz_needs_3d (test_integration.Conversions.test_loss_requires_explicit_flag_and_xy
+z_needs_3d) ... ok
+test_native_pdbqt_template_mapping (test_integration.Conversions.test_native_pdbqt_template_mapping) ... ok
+test_stereo_isotope_and_properties_roundtrip (test_integration.Conversions.test_stereo_isotope_and_properties_roundtrip
+) ... ok
+test_arrhenius_known_barrier (test_integration.Derived.test_arrhenius_known_barrier) ... ok
+test_stoichiometric_energy_conversion (test_integration.Derived.test_stoichiometric_energy_conversion) ... ok
+test_turnover_units_and_zero_sites_rejected (test_integration.Derived.test_turnover_units_and_zero_sites_rejected) ... 
+ok
+test_gaussian_spectrum (test_integration.Descriptors.test_gaussian_spectrum) ... ok
+test_mapped_reaction_and_missing_energetics (test_integration.Descriptors.test_mapped_reaction_and_missing_energetics) 
+... [15:20:51] reactant atom-mapping number 1 found multiple times.
+[15:20:51] product atom-mapping number 2 not found in reactants.
+[15:20:51] initialization failed
+ok
+test_molecule_known_formula_topology (test_integration.Descriptors.test_molecule_known_formula_topology) ... ok
+test_qm_mismatch_rejected (test_integration.Descriptors.test_qm_mismatch_rejected) ... ok
+test_sasa_single_sphere_uses_nonzero_atomic_radius (test_integration.Descriptors.test_sasa_single_sphere_uses_nonzero_a
+tomic_radius) ... ok
+test_archive_traversal (test_integration.Metrics.test_archive_traversal) ... ok
+test_fixed_308_ids_including_missing_inputs (test_integration.Metrics.test_fixed_308_ids_including_missing_inputs) ... 
+ok
+test_heavy_rmsd_excludes_deuterium (test_integration.Metrics.test_heavy_rmsd_excludes_deuterium) ... ok
+test_rmsd_never_aligns (test_integration.Metrics.test_rmsd_never_aligns) ... ok
+test_roc_and_enrichment_ties (test_integration.Metrics.test_roc_and_enrichment_ties) ... ok
+test_unicode_cache_and_unavailable_annotations (test_integration.Provenance.test_unicode_cache_and_unavailable_annotati
+ons) ... ok
+test_polymer_protonation_preserves_metal_and_removes_water (test_integration.Receptor.test_polymer_protonation_preserve
+s_metal_and_removes_water) ... ok
+test_chemical_parameter_failure_and_structure_parse_failure_remain_distinct (test_iteration.IterationEvidence.test_chem
+ical_parameter_failure_and_structure_parse_failure_remain_distinct) ... ok
+test_frozen_baseline_checksums_are_unchanged (test_iteration.IterationEvidence.test_frozen_baseline_checksums_are_uncha
+nged) ... ok
+test_twenty_real_complexes_have_identical_native_poses (test_native_reproducibility.NativeReproducibility.test_twenty_r
+eal_complexes_have_identical_native_poses) ... ok
+test_historical_run_and_descendants_are_protected_before_any_read (test_run_preservation.Preservation.test_historical_r
+un_and_descendants_are_protected_before_any_read) ... ok
+test_resume_preserves_archive_and_refuses_changed_engine_or_sealed_run (test_run_preservation.Preservation.test_resume_
+preserves_archive_and_refuses_changed_engine_or_sealed_run) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 37.618s
+
+OK

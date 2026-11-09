@@ -1,8 +1,8 @@
-# Keep vendored reference bytes stable for the recorded SHA-256 checks.
-reference/rdkit/* -text
-reference/docking/*.pdb -text
-reference/qm/fields-*.json -text
-# Published hashes describe exact artifact bytes on every platform.
-reference/** -text -whitespace
-benchmarks/results/** -text -whitespace
-docs/requirements/** -text -whitespace
+# Vendored assets are verified byte-for-byte against their npm package hashes.
+comp_chem/assets/3Dmol-2.5.5.min.js -text -whitespace
+comp_chem/assets/3Dmol-LICENSE.txt -text -whitespace
+# Preserve generated scientific logs verbatim, including formatted whitespace.
+reference/platform-v1/*.log -text -whitespace
+# These pre-existing provenance indexes retain their original CRLF storage.
+docs/requirements/intake.json whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+docs/requirements/coverage.json whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

@@ -1,6 +1,37 @@
 """Runtime invariants paired with schemas/descriptor-result.schema.json."""
 import math
 
+def validate_response(value):
+    """Cross-language envelope invariants; JSON Schemas are generated from Rust."""
+    import re
+    keys={'schema','request_id','operation','status','result','error','provenance'}
+    if not isinstance(value,dict) or set(value)!=keys:raise ValueError('Invalid response fields')
+    if value['schema']!='comp-chem.result.v1':raise ValueError('Unknown result schema')
+    if any(not isinstance(value[k],str) or not value[k].strip() for k in ['request_id','operation']):raise ValueError('Result requires identity and operation')
+    status=value['status']
+    if status not in ['ok','partial','error','unavailable']:raise ValueError('Unknown result status')
+    if status in ['ok','partial']:
+        if value['result'] is None or value['error'] is not None:raise ValueError('Successful response requires result and null error')
+    else:
+        error=value['error']
+        if value['result'] is not None or not isinstance(error,dict) or set(error)!={'code','message'}:raise ValueError('Failed response requires null result and a typed error')
+        if error['code'] not in ['invalid_request','unsupported','nonconverged','io','provider']:raise ValueError('Unknown error code')
+        if not isinstance(error['message'],str) or not error['message']:raise ValueError('Error reason required')
+    p=value['provenance']
+    if not isinstance(p,dict) or set(p)!={'engine_version','engine_sha256','request_sha256','provider','method','parameters','input_files'}:raise ValueError('Invalid provenance fields')
+    for k in ['engine_sha256','request_sha256']:
+        if not isinstance(p[k],str) or not re.fullmatch('[0-9a-f]{64}',p[k]):raise ValueError('Invalid provenance hash')
+    if not isinstance(p['parameters'],dict) or not isinstance(p['input_files'],list):raise ValueError('Invalid parameters or input files')
+    for item in p['input_files']:
+        if set(item)!={'path','sha256'} or not isinstance(item['path'],str) or not re.fullmatch('[0-9a-f]{64}',item['sha256']):raise ValueError('Invalid input file provenance')
+    def finite(v):
+        if isinstance(v,float) and not math.isfinite(v):raise ValueError('Nonfinite response')
+        if isinstance(v,dict):
+            for x in v.values():finite(x)
+        elif isinstance(v,list):
+            for x in v:finite(x)
+    finite(value)
+
 def validate_result(value):
     required={'id','status','value','value_type','unit','provider','method','reason'}
     if required-set(value):raise ValueError('Missing descriptor fields: '+str(sorted(required-set(value))))

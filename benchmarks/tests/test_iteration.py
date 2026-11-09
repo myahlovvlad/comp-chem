@@ -18,5 +18,8 @@ class IterationEvidence(unittest.TestCase):
         malformed={'stage':'receptor_types','reason':'Receptor chemistry/sanitization failed: Explicit valence C, 5'}
         self.assertEqual(stage(missing),'uff_param');self.assertEqual(unsupported(missing),['O:degree=1:charge=-1']);self.assertEqual(stage(malformed),'parse')
         registry=json.loads((ROOT/'docs/force-field-registry.json').read_text(encoding='utf-8'));native=next(r for r in registry['fields'] if r['id']=='native-uff');self.assertEqual(len(native['coverage_v1']),10)
-        scenarios=json.loads((ROOT/'docs/user-scenarios.json').read_text(encoding='utf-8'));self.assertEqual(sum(r['status']=='executable' for r in scenarios['scenarios']),21)
+        scenarios=json.loads((ROOT/'docs/user-scenarios.json').read_text(encoding='utf-8'));self.assertEqual(sum(r['status']=='executable' for r in scenarios['scenarios']),24)
+        status={r['id']:r['status'] for r in scenarios['scenarios']}
+        for identifier in ['qm.dft','descriptor.admet','visualize.structures-spectra']:self.assertEqual(status[identifier],'executable')
+        self.assertEqual(status['spectra.predict'],'needs_implementation')
 if __name__=='__main__':unittest.main()
