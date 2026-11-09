@@ -23,10 +23,13 @@ def main(argv=None):
     desc=sub.add_parser('descriptors');desc.add_argument('--catalog',action='store_true');desc.add_argument('--smiles');desc.add_argument('--file');desc.add_argument('--ids',nargs='+');desc.add_argument('--backend',choices=['native','rdkit'],default='native')
     admet=sub.add_parser('admet');group=admet.add_mutually_exclusive_group(required=True);group.add_argument('--smiles');group.add_argument('--file')
     qm=sub.add_parser('qm');qm.add_argument('--request',required=True);qm.add_argument('--timeout',type=float,default=300)
+    for name in ['electronic','qsar-train','qsar-predict','qsar-validate','admet-predict','photophysics']:
+        command=sub.add_parser(name);command.add_argument('--request',required=True);command.add_argument('--timeout',type=float,default=1800)
     workflow=sub.add_parser('workflow');workflow.add_argument('--request',required=True);workflow.add_argument('--timeout',type=float,default=300)
     convert=sub.add_parser('convert');convert.add_argument('source');convert.add_argument('destination');convert.add_argument('--allow-loss',action='store_true');convert.add_argument('--template')
     db=sub.add_parser('db');db.add_argument('identifier');db.add_argument('--provider',choices=['pubchem','chembl'],default='pubchem');db.add_argument('--namespace',default='cid');db.add_argument('--allow-network',action='store_true');db.add_argument('--cache',default='target/property-cache')
     visual=sub.add_parser('visualize');visual.add_argument('--smiles');visual.add_argument('--file');visual.add_argument('--out',required=True);visual.add_argument('--generate-3d',action='store_true');visual.add_argument('--seed',type=int,default=42);visual.add_argument('--language',choices=['ru','en'],default='ru');visual.add_argument('--spectra-manifest',help='JSON array of {file,kind,x_unit,y_unit,label?}')
+    visual.add_argument('--electronic-file');visual.add_argument('--photophysics-file')
     sub.add_parser('report',help='Not implemented; visualize exports interactive HTML')
     sub.add_parser('migrate',help='Not implemented')
     args=parser.parse_args(argv)
@@ -39,10 +42,11 @@ def main(argv=None):
             return subprocess.run([str(engine_path()),'schema']).returncode
         if operation=='capabilities':
             import importlib.util
-            return _emit(request,{'python_adapters':['descriptors','admet','convert','db','visualize'],'native_via_request':['qm.single_point','workflow.prepare'],'optional_installed':{name:bool(importlib.util.find_spec(name)) for name in ['rdkit','plotly','openbabel']},'unavailable':['report','migrate']},provider='python-adapter')
+            return _emit(request,{'python_adapters':['descriptors','admet.profile','admet.predict','qsar.train','qsar.predict','qsar.validate','photophysics.network','convert','db','visualize'],'native_via_request':['qm.single_point','qm.electronic_structure','workflow.prepare'],'optional_installed':{name:bool(importlib.util.find_spec(name)) for name in ['rdkit','plotly','openbabel']},'unavailable':['report','migrate']},provider='python-adapter')
         if operation=='run':request=_json_file(args.request)
-        elif operation in ['qm','workflow']:
-            request['task']={'operation':'qm.single_point' if operation=='qm' else 'workflow.prepare','input':_json_file(args.request)}
+        elif operation in ['qm','workflow','electronic','qsar-train','qsar-predict','qsar-validate','admet-predict','photophysics']:
+            mapping={'qm':'qm.single_point','workflow':'workflow.prepare','electronic':'qm.electronic_structure','photophysics':'photophysics.network'}
+            request['task']={'operation':mapping.get(operation,operation.replace('-','.')),'input':_json_file(args.request)}
         elif operation=='descriptors':
             if args.catalog:
                 if args.backend=='rdkit':
@@ -63,7 +67,7 @@ def main(argv=None):
                 entries=_json_file(manifest_path)
                 if not isinstance(entries,list) or len(entries)>12:raise ValueError('Spectrum manifest must contain at most 12 entries')
                 entries=[dict(entry,file=str(Path(entry['file']) if Path(entry['file']).is_absolute() else manifest_path.parent/entry['file'])) for entry in entries]
-            request['task']={'operation':'visualize','input':{'output':args.out,'smiles':args.smiles,'file':args.file,'generate_3d':args.generate_3d,'seed':args.seed,'spectra':entries,'language':args.language}}
+            request['task']={'operation':'visualize','input':{'output':args.out,'smiles':args.smiles,'file':args.file,'generate_3d':args.generate_3d,'seed':args.seed,'spectra':entries,'language':args.language,'electronic_file':args.electronic_file,'photophysics_file':args.photophysics_file}}
         else:raise NotImplementedError('Operation is not implemented: '+operation)
         result=run_request(request,timeout=getattr(args,'timeout',300))
         print(json.dumps(result,ensure_ascii=False,allow_nan=False))

@@ -1,0 +1,138 @@
+{
+  "$defs": {
+    "Method": {
+      "enum": [
+        "rhf",
+        "uhf",
+        "pbe"
+      ],
+      "type": "string"
+    },
+    "Provider": {
+      "enum": [
+        "native",
+        "hartree"
+      ],
+      "type": "string"
+    },
+    "Solvent": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "model": {
+              "const": "vacuum",
+              "type": "string"
+            }
+          },
+          "required": [
+            "model"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "dielectric": {
+              "format": "double",
+              "type": "number"
+            },
+            "model": {
+              "const": "cpcm",
+              "type": "string"
+            }
+          },
+          "required": [
+            "model",
+            "dielectric"
+          ],
+          "type": "object"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "basis": {
+      "type": "string"
+    },
+    "basis_convention": {
+      "type": "string"
+    },
+    "cavity_grid_points_per_atom": {
+      "format": "uint",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "converged": {
+      "type": "boolean"
+    },
+    "electrons": {
+      "format": "uint",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "energy_hartree": {
+      "format": "double",
+      "type": "number"
+    },
+    "iterations": {
+      "format": "uint",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "method": {
+      "$ref": "#/$defs/Method"
+    },
+    "orbital_energies_alpha_hartree": {
+      "items": {
+        "format": "double",
+        "type": "number"
+      },
+      "type": "array"
+    },
+    "orbital_energies_beta_hartree": {
+      "items": {
+        "format": "double",
+        "type": "number"
+      },
+      "type": "array"
+    },
+    "provider": {
+      "$ref": "#/$defs/Provider"
+    },
+    "provider_version": {
+      "type": "string"
+    },
+    "solvation_energy_hartree": {
+      "format": "double",
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "solvent": {
+      "$ref": "#/$defs/Solvent"
+    }
+  },
+  "required": [
+    "provider",
+    "provider_version",
+    "method",
+    "basis",
+    "basis_convention",
+    "energy_hartree",
+    "orbital_energies_alpha_hartree",
+    "orbital_energies_beta_hartree",
+    "electrons",
+    "iterations",
+    "converged",
+    "solvent"
+  ],
+  "title": "SinglePointResult",
+  "type": "object"
+}

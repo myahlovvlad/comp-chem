@@ -1,0 +1,7 @@
+{
+  "model_dir": "target/admet-validation/lipophilicity-model",
+  "smiles": [
+    "CCO",
+    "CC(=O)Oc1ccccc1C(=O)O"
+  ]
+}

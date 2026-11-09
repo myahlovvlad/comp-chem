@@ -1,0 +1,54 @@
+[
+  {
+    "name": "lipophilicity",
+    "url": "https://deepchemdata.s3-us-west-1.amazonaws.com/datasets/Lipophilicity.csv",
+    "sha256": "aed41590cb30609d51d8e08ad3ff06495a76e80e211358801f596b10da69bacd",
+    "smiles_column": "smiles",
+    "target_column": "exp",
+    "task": "regression",
+    "endpoint": "experimental LogD pH7.4 AstraZeneca",
+    "unit": "log10 ratio",
+    "exclude_conflicting_labels": false,
+    "duplicate_policy": "aggregate",
+    "license_status": "Original AstraZeneca/MoleculeNet source terms; not blanket TDC MIT"
+  },
+  {
+    "name": "caco2_wang",
+    "url": "https://dataverse.harvard.edu/api/access/datafile/4259569?format=original",
+    "sha256": "9955e66886120a30e89830e9c510942df6bf6d3dd4fd8e383560b3a88bf8fcc6",
+    "smiles_column": "Drug",
+    "target_column": "Y",
+    "task": "regression",
+    "endpoint": "Caco2_Wang log10 Papp (cm/s)",
+    "unit": "log10(cm/s)",
+    "exclude_conflicting_labels": false,
+    "duplicate_policy": "aggregate",
+    "license_status": "TDC source page: Not Specified"
+  },
+  {
+    "name": "herg",
+    "url": "https://dataverse.harvard.edu/api/access/datafile/4259588?format=original",
+    "sha256": "f2b00c05f12763c9da91d46246800e30925a626d5038e15eec366d633bdffe54",
+    "smiles_column": "Drug",
+    "target_column": "Y",
+    "task": "classification",
+    "endpoint": "hERG Wang blocker",
+    "unit": "probability",
+    "exclude_conflicting_labels": true,
+    "duplicate_policy": "reject",
+    "license_status": "TDC source page: Not Specified"
+  },
+  {
+    "name": "solubility_aqsoldb",
+    "url": "https://dataverse.harvard.edu/api/access/datafile/4259610?format=original",
+    "sha256": "78c175496f315fae3228e5315125e4ce8b79cc1a33eccd31902d4fe7e4c5ee84",
+    "smiles_column": "Drug",
+    "target_column": "Y",
+    "task": "regression",
+    "endpoint": "AqSolDB aqueous solubility",
+    "unit": "log10(mol/L)",
+    "exclude_conflicting_labels": false,
+    "duplicate_policy": "aggregate",
+    "license_status": "CC BY 4.0; TDC source page"
+  }
+]

@@ -1,5 +1,26 @@
 {
   "$defs": {
+    "AdmetPredictInput": {
+      "additionalProperties": false,
+      "properties": {
+        "python_executable": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "smiles": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "smiles"
+      ],
+      "type": "object"
+    },
     "AtomInput": {
       "additionalProperties": false,
       "properties": {
@@ -123,6 +144,43 @@
       ],
       "type": "object"
     },
+    "ElectronicRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "calculation": {
+          "$ref": "#/$defs/SinglePointRequest"
+        },
+        "excited_roots": {
+          "default": 5,
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "orbitals": {
+          "default": [],
+          "items": {
+            "format": "uint",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "padding_bohr": {
+          "default": 6.0,
+          "format": "double",
+          "type": "number"
+        },
+        "spacing_bohr": {
+          "default": 0.4,
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "calculation"
+      ],
+      "type": "object"
+    },
     "Method": {
       "enum": [
         "rhf",
@@ -147,6 +205,153 @@
           ]
         }
       },
+      "type": "object"
+    },
+    "PhotophysicalState": {
+      "additionalProperties": false,
+      "properties": {
+        "electronic_state": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "energy_ev": {
+          "format": "double",
+          "type": "number"
+        },
+        "id": {
+          "type": "string"
+        },
+        "multiplicity": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "vibrational_level": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "energy_ev",
+        "multiplicity"
+      ],
+      "type": "object"
+    },
+    "PhotophysicalTransition": {
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "type": "string"
+        },
+        "oscillator_strength": {
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "process": {
+          "type": "string"
+        },
+        "rate_s_inverse": {
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "rate_source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "to": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "from",
+        "to",
+        "process"
+      ],
+      "type": "object"
+    },
+    "PhotophysicsInput": {
+      "additionalProperties": false,
+      "properties": {
+        "simulation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PopulationSimulation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "type": "string"
+        },
+        "states": {
+          "items": {
+            "$ref": "#/$defs/PhotophysicalState"
+          },
+          "type": "array"
+        },
+        "transitions": {
+          "items": {
+            "$ref": "#/$defs/PhotophysicalTransition"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "states",
+        "transitions",
+        "source"
+      ],
+      "type": "object"
+    },
+    "PopulationSimulation": {
+      "additionalProperties": false,
+      "properties": {
+        "closed_network_confirmed": {
+          "type": "boolean"
+        },
+        "initial_populations": {
+          "additionalProperties": {
+            "format": "double",
+            "type": "number"
+          },
+          "type": "object"
+        },
+        "times_s": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "initial_populations",
+        "times_s",
+        "closed_network_confirmed"
+      ],
       "type": "object"
     },
     "PrepareInput": {
@@ -179,6 +384,133 @@
         "hartree"
       ],
       "type": "string"
+    },
+    "QsarPredictInput": {
+      "additionalProperties": false,
+      "properties": {
+        "allow_extrapolation": {
+          "default": false,
+          "type": "boolean"
+        },
+        "allow_unvalidated": {
+          "default": false,
+          "type": "boolean"
+        },
+        "model_dir": {
+          "type": "string"
+        },
+        "smiles": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "model_dir",
+        "smiles"
+      ],
+      "type": "object"
+    },
+    "QsarTrainInput": {
+      "additionalProperties": false,
+      "properties": {
+        "ad_min_similarity": {
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "alpha": {
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "dataset": {
+          "type": "string"
+        },
+        "dataset_license": {
+          "type": "string"
+        },
+        "dataset_source": {
+          "type": "string"
+        },
+        "duplicate_policy": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "endpoint": {
+          "type": "string"
+        },
+        "output": {
+          "type": "string"
+        },
+        "seed": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "smiles_column": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "target_column": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "task": {
+          "type": "string"
+        },
+        "unit": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "dataset",
+        "output",
+        "task",
+        "endpoint",
+        "unit",
+        "dataset_source",
+        "dataset_license"
+      ],
+      "type": "object"
+    },
+    "QsarValidateInput": {
+      "additionalProperties": false,
+      "properties": {
+        "dataset": {
+          "type": "string"
+        },
+        "dataset_license": {
+          "type": "string"
+        },
+        "dataset_source": {
+          "type": "string"
+        },
+        "model_dir": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "model_dir",
+        "dataset",
+        "dataset_source",
+        "dataset_license"
+      ],
+      "type": "object"
     },
     "RequestVersion": {
       "enum": [
@@ -376,6 +708,108 @@
           "additionalProperties": false,
           "properties": {
             "input": {
+              "$ref": "#/$defs/ElectronicRequest"
+            },
+            "operation": {
+              "const": "qm.electronic_structure",
+              "type": "string"
+            }
+          },
+          "required": [
+            "operation",
+            "input"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "input": {
+              "$ref": "#/$defs/QsarTrainInput"
+            },
+            "operation": {
+              "const": "qsar.train",
+              "type": "string"
+            }
+          },
+          "required": [
+            "operation",
+            "input"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "input": {
+              "$ref": "#/$defs/QsarPredictInput"
+            },
+            "operation": {
+              "const": "qsar.predict",
+              "type": "string"
+            }
+          },
+          "required": [
+            "operation",
+            "input"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "input": {
+              "$ref": "#/$defs/QsarValidateInput"
+            },
+            "operation": {
+              "const": "qsar.validate",
+              "type": "string"
+            }
+          },
+          "required": [
+            "operation",
+            "input"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "input": {
+              "$ref": "#/$defs/AdmetPredictInput"
+            },
+            "operation": {
+              "const": "admet.predict",
+              "type": "string"
+            }
+          },
+          "required": [
+            "operation",
+            "input"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "input": {
+              "$ref": "#/$defs/PhotophysicsInput"
+            },
+            "operation": {
+              "const": "photophysics.network",
+              "type": "string"
+            }
+          },
+          "required": [
+            "operation",
+            "input"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "input": {
               "$ref": "#/$defs/PrepareInput"
             },
             "operation": {
@@ -479,6 +913,12 @@
     "ViewerInput": {
       "additionalProperties": false,
       "properties": {
+        "electronic_file": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "file": {
           "type": [
             "string",
@@ -495,6 +935,12 @@
         },
         "output": {
           "type": "string"
+        },
+        "photophysics_file": {
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "seed": {
           "default": 42,

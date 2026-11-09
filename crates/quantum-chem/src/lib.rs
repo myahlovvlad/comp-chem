@@ -103,9 +103,10 @@
 //! of matching all of them.
 
 pub mod basis;
+pub mod electronic;
+pub mod fields;
 pub mod integrals;
 pub mod scf;
-pub mod fields;
 pub mod single_point;
 
 pub use basis::{g631gstar, spherical, sto3g, ContractedGaussian, Primitive};

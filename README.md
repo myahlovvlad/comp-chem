@@ -29,6 +29,8 @@ Public datasets → reproducible benchmark runs → RMSD / PoseBusters / AUC / E
 - Optional RDKit/PDBFixer/OpenMM/PoseBusters integrations, PubChem/ChEMBL data access, mapped reaction bond-change analysis and analysis of supplied spectrum CSV files.
 - Ordered Rayon batches and a local multiprocess queue with CPU budgets, timeouts, SQLite state and resume.
 
+See the [electronic structure / Jablonski / ADMET-QSAR increment](docs/scientific-workflows.md) for commands, acceptance criteria, independent CIS references and four real endpoint validation receipts.
+
 ## Project map and work remaining
 
 The workspace contains **10 Rust crates**. The table describes delivered scope and remaining work for each subsystem, rather than assigning an unsupported completion percentage.
@@ -42,13 +44,13 @@ The workspace contains **10 Rust crates**. The table describes delivered scope a
 | [`chem-conformers`](crates/chem-conformers) | DG candidates, ring constraints, quality and stereo checks | More robust fused rings/macrocycles, ensemble quality and broader coverage; not ETKDG |
 | [`force-field`](crates/force-field) | Five UFF terms, common conjugation, numerical forces, safeguarded L-BFGS and explicit convergence states | Remaining convergence failures, analytic derivatives and broader parameterization; no full bonded-metal model |
 | [`docking`](crates/docking) | Flexible-ligand search, fixed receptor, Vina-like scoring, torsional/mesh refinement and restart diagnostics | Remaining paired-set regressions, search uncertainty, receptor relaxation/induced fit and better physical coverage |
-| [`quantum-chem`](crates/quantum-chem) | RHF, s/p/d/f infrastructure, small-system reference checks and wavefunction fields | Broader elements/bases, open-shell methods, DFT/post-HF, Fukui and excited-state methods |
+| [`quantum-chem`](crates/quantum-chem) | Native RHF/fields; optional Hartree RHF/UHF/PBE/CPCM, sampled density/MO and bounded vacuum RHF/CIS | Broader domain validation, post-HF/Fukui, TDDFT, excited-state solvation/SOC/relaxed-state rates |
 | [`chem-viz`](crates/chem-viz) | Offline HTML/WebGL field and orbital viewer with energy diagrams | Larger-system performance and additional trajectory/spectrum workflows |
 | [`chem-workflow`](crates/chem-workflow) | End-to-end preparation, fields/docking CLI and JSON bridges | Stable public interfaces and broader workflow acceptance tests |
-| [`comp_chem`](comp_chem), [`tools`](tools) | Python facade over native JSON CLI, optional providers, durable local scheduling and system validation | PyO3/maturin wheels, Linux validation, distributed workers and OS memory limits |
+| [`comp_chem`](comp_chem), [`tools`](tools) | Python facade over native JSON CLI, optional providers, durable local scheduling and system validation | Optional ADMET-AI and scaffold-isolated QSAR training/validation are delivered; PyO3/maturin wheels, Linux validation, distributed workers and OS memory limits |
 | [`benchmarks`](benchmarks) | PoseBusters/CASF self-docking, DUDE-Z screening, metrics, provenance and frozen run evidence | Improve successful processing and pose accuracy; publish new runs after engine changes |
 | Data, reactions and spectra | Attributed PubChem/ChEMBL queries; mapped bond changes; peaks/FWHM/integrals from supplied spectra | Rate limiter/ETag/bulk streaming, federated search, reaction prediction/retrosynthesis and spectrum generation |
-| Future systems | Requirements are indexed with explicit scope and deferred items | MD/trajectories, PES, reactor/kinetics engines, trained ML, Tauri/WASM, MCP and migration tooling |
+| Future systems | Requirements are indexed with explicit scope and deferred items | MD/trajectories, PES, reactor engines, broader externally validated ML, Tauri/WASM, MCP and migration tooling |
 
 ## Validation and present limitations
 

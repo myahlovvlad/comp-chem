@@ -1,0 +1,13 @@
+{
+  "dataset": "target/admet-validation/lipophilicity-curated.csv",
+  "output": "target/my-logd-model",
+  "task": "regression",
+  "endpoint": "experimental LogD pH7.4 AstraZeneca",
+  "unit": "log10 ratio",
+  "dataset_source": "MoleculeNet/DeepChem; companion curation/source receipts required",
+  "dataset_license": "Verify original source terms",
+  "duplicate_policy": "aggregate",
+  "seed": 42,
+  "alpha": 0.1,
+  "ad_min_similarity": 0.3
+}

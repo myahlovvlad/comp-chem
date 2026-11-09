@@ -1,0 +1,125 @@
+{
+  "schema": "comp-chem.qsar-model.v1",
+  "endpoint": "Caco2_Wang log10 Papp (cm/s)",
+  "unit": "log10(cm/s)",
+  "task": "regression",
+  "status": "validated",
+  "acceptance_rule": "paired bootstrap 95% improvement CI lower > 0 and R2>0 (regression), or AUROC>0.5 and AP>test prevalence (classification); fixed before test",
+  "dataset": {
+    "sha256": "dc04ad2ae8a9236c7883e7465a757ea7e399c74a5d08b849b812411f1729c0af",
+    "source": "TDC Harvard Dataverse raw caco2_wang; companion .curation.json",
+    "license_status": "TDC states Not Specified; source license review required",
+    "smiles_column": "smiles",
+    "target_column": "target",
+    "curation": {
+      "source_rows": 901,
+      "unique_molecules": 897,
+      "duplicate_rows": [
+        218,
+        229,
+        379,
+        782
+      ],
+      "policy": "aggregate"
+    }
+  },
+  "seed": 42,
+  "features": {
+    "recipe": "morgan2-2048+rdkit12.v1",
+    "radius": 2,
+    "bits": 2048,
+    "descriptors": [
+      "MolWt",
+      "MolLogP",
+      "TPSA",
+      "NumHDonors",
+      "NumHAcceptors",
+      "NumRotatableBonds",
+      "FractionCSP3",
+      "RingCount",
+      "HeavyAtomCount",
+      "NumHeteroatoms",
+      "LabuteASA",
+      "qed"
+    ]
+  },
+  "versions": {
+    "scikit-learn": "1.9.1",
+    "rdkit": "2026.9.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "skops": "0.16.0"
+  },
+  "implementation_sha256": "961b6e3fe6118b4e2837fa646cb5b2c778c62433f69a1d06b38a664d1d389731",
+  "model_type": "RandomForestRegressor",
+  "split": {
+    "method": "scaffold-disjoint; acyclic group kept intact",
+    "counts": {
+      "train": 527,
+      "calibration": 152,
+      "test": 218
+    },
+    "scaffold_overlap": false
+  },
+  "selection": {
+    "cv_folds": 3,
+    "candidate_count": 6,
+    "best_cv_score": -0.41555489723786215,
+    "best_parameters": {
+      "model": "RandomForestRegressor(n_estimators=128, n_jobs=1, random_state=42)",
+      "model__max_features": "0.5",
+      "model__min_samples_leaf": "1"
+    },
+    "test_used_for_selection": false
+  },
+  "test_metrics": {
+    "mae": 0.3301919990372092,
+    "rmse": 0.40944622728882757,
+    "r2": 0.6962389150233379
+  },
+  "dummy_test_metrics": {
+    "mae": 0.6151530600917432,
+    "rmse": 0.7435748998695205,
+    "r2": -0.0018156927675441192
+  },
+  "bootstrap": {
+    "method": "paired molecule bootstrap; descriptive under scaffold shift, not universal coverage",
+    "replicates": 400,
+    "improvement_95ci": [
+      0.23138367347629582,
+      0.3348574771986295
+    ]
+  },
+  "y_scrambling": {
+    "training_cv_scores": [
+      -0.666908244272519,
+      -0.696233717391012,
+      -0.6287260624088756
+    ],
+    "scope": "negative control; not an independent test"
+  },
+  "uncertainty": {
+    "method": "split conformal residual interval or class set",
+    "alpha": 0.1,
+    "quantile": 0.6984697914062528,
+    "test_empirical_coverage": 0.9357798165137615,
+    "coverage_guarantee": "No guarantee under scaffold or assay distribution shift"
+  },
+  "applicability": {
+    "method": "maximum Morgan Tanimoto to training molecules",
+    "minimum_similarity": 0.3,
+    "reference": "training partition only"
+  },
+  "limitations": [
+    "One endpoint/assay definition per model",
+    "Predictions are model estimates, not experimental observations",
+    "Scaffold-disjoint test is not prospective experimental validation",
+    "Probability calibration is assessed by Brier; conformal class sets are not calibrated event probabilities"
+  ],
+  "artifact_scope": "Evidence summary only; detailed identities/splits/labels/weights remain local. Not a loadable model artifact.",
+  "persisted_prediction_passed": true,
+  "invalid_row_isolation_passed": true,
+  "overlapping_external_validation_rejected": true,
+  "tamper_rejected": true,
+  "full_model_card_sha256": "dc77a996dc18e584cf888702d2eba14b503505765790c72bfe36b02497080460"
+}

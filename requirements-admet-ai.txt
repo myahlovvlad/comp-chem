@@ -1,0 +1,4 @@
+# Install in an isolated Python environment (Chemprop may constrain RDKit).
+# For CPU-only Torch, install torch==2.8.0 from the official CPU wheel index first.
+torch==2.8.0
+admet-ai==2.0.1

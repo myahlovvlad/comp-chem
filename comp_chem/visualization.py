@@ -92,16 +92,18 @@ def _molecule(smiles, file, generate_3d, seed):
                 raise ValueError('Nonfinite molecular coordinates')
     return mol, model, state
 
-def render(output, *, smiles=None, file=None, spectra=(), generate_3d=False, seed=42, title='Molecular structure and spectra', language='ru'):
+def render(output, *, smiles=None, file=None, spectra=(), generate_3d=False, seed=42, title='Molecular structure and spectra', language='ru', electronic_file=None, photophysics_file=None):
     if language not in ['ru','en']:
         raise ValueError('Interface language must be ru or en')
     from rdkit import Chem, rdBase
     from rdkit.Chem import rdDepictor
     from rdkit.Chem.Draw import rdMolDraw2D
     mol, model, state = _molecule(smiles, file, generate_3d, seed)
-    if mol is None and not spectra:
+    if mol is None and not spectra and not electronic_file and not photophysics_file:
         raise ValueError('Supply a molecule or at least one spectrum')
     output = Path(output)
+    for input_file in [electronic_file,photophysics_file]:
+        if input_file and output.resolve()==Path(input_file).resolve():raise ValueError("Viewer cannot overwrite scientific input")
     if file is not None and output.resolve() == Path(file).resolve():
         raise ValueError('Viewer output cannot overwrite the input molecule')
     for spec in spectra:
@@ -117,7 +119,7 @@ def render(output, *, smiles=None, file=None, spectra=(), generate_3d=False, see
         sections.append('<section><h2>2D structure</h2><p>Wheel to zoom; drag to pan; atom indices match the input.</p><div id="depiction">' + svg + '</div><button id="reset2d">Reset 2D</button></section>')
     assets = []
     scripts = []
-    if model is not None:
+    if model is not None or electronic_file:
         root = Path(__file__).with_name('assets')
         manifest = json.loads((root / 'sources.json').read_text(encoding='utf-8'))
         source = root / '3Dmol-2.5.5.min.js'
@@ -125,12 +127,16 @@ def render(output, *, smiles=None, file=None, spectra=(), generate_3d=False, see
         if hashlib.sha256(data).hexdigest() != manifest['files'][source.name]:
             raise ValueError('3Dmol.js asset hash mismatch')
         assets.append(data.decode('utf-8').replace('</script', '<\\/script'))
+    if model is not None:
         sections.append('<section><h2>3D structure</h2><p>' + html.escape(state) + '</p><div id="molecule3d"></div><label>Style <select id="style3d"><option value="stick">stick</option><option value="sphere">sphere</option><option value="line">line</option></select></label> <button id="reset3d">Reset 3D</button><p id="atom-info">Click an atom for its index and element.</p></section>')
-        scripts.append('const viewer=$3Dmol.createViewer("molecule3d",{backgroundColor:"white"});viewer.addModel(' + _json(Chem.MolToMolBlock(model)) + ',"sdf");viewer.setStyle({},{stick:{}});viewer.setClickable({},true,function(atom){document.getElementById("atom-info").textContent=(document.documentElement.lang==="ru"?"???? ":"Atom ")+atom.index+": "+atom.elem;});viewer.zoomTo();viewer.render();document.getElementById("style3d").onchange=function(){let s={};s[this.value]={};viewer.setStyle({},s);viewer.render();};document.getElementById("reset3d").onclick=()=>{viewer.zoomTo();viewer.render();};window.addEventListener("resize",()=>{viewer.resize();viewer.render();});')
+        scripts.append('const viewer=$3Dmol.createViewer("molecule3d",{backgroundColor:"white"});viewer.addModel(' + _json(Chem.MolToMolBlock(model)) + ',"sdf");viewer.setStyle({},{stick:{}});viewer.setClickable({},true,function(atom){document.getElementById("atom-info").textContent=(document.documentElement.lang==="ru"?"Атом ":"Atom ")+atom.index+": "+atom.elem;});viewer.zoomTo();viewer.render();document.getElementById("style3d").onchange=function(){let s={};s[this.value]={};viewer.setStyle({},s);viewer.render();};document.getElementById("reset3d").onclick=()=>{viewer.zoomTo();viewer.render();};window.addEventListener("resize",()=>{viewer.resize();viewer.render();});')
     elif mol is not None:
         sections.append('<section><h2>3D structure</h2><p>No supplied 3D geometry. Explicit generation is available with --generate-3d.</p></section>')
     spectrum_manifest = []
-    if spectra:
+    from .electronic_viewer import panels
+    extra_sections,extra_scripts,electronic_meta,has_diagram=panels(electronic_file,photophysics_file)
+    sections.extend(extra_sections)
+    if spectra or has_diagram:
         import plotly.graph_objects as go
         from plotly.offline import get_plotlyjs
         assets.append(get_plotlyjs().replace('</script', '<\\/script'))
@@ -155,9 +161,11 @@ def render(output, *, smiles=None, file=None, spectra=(), generate_3d=False, see
             scripts.append(f'Plotly.newPlot("spectrum-{i}",' + _json(figure['data']) + ',' + _json(figure['layout']) + ',{responsive:true,scrollZoom:true,displaylogo:false});')
             spectrum_manifest.append({k: v for k, v in spec.items() if k not in ['x', 'y']})
     scripts.append('const svg=document.querySelector("#depiction svg");if(svg){let scale=1,x=0,y=0,last=null;const draw=()=>{svg.style.transform=`translate(${x}px,${y}px) scale(${scale})`;};const pane=document.getElementById("depiction");pane.addEventListener("wheel",e=>{e.preventDefault();scale=Math.min(8,Math.max(.25,scale*(e.deltaY<0?1.1:.9)));draw();},{passive:false});pane.onpointerdown=e=>{last=[e.clientX,e.clientY];pane.setPointerCapture(e.pointerId);};pane.onpointermove=e=>{if(last){x+=e.clientX-last[0];y+=e.clientY-last[1];last=[e.clientX,e.clientY];draw();}};pane.onpointerup=()=>last=null;pane.onpointercancel=()=>last=null;document.getElementById("reset2d").onclick=()=>{scale=1;x=y=0;draw();};}')
+    scripts.extend(extra_scripts)
     provenance = dict(schema='comp-chem.viewer.v1', rdkit_version=rdBase.rdkitVersion, geometry=state, interface_language=language,
                       input_sha256=hashlib.sha256(Path(file).read_bytes() if file is not None else (smiles or '').encode()).hexdigest(),
                       spectra=spectrum_manifest, external_network_required=False, generated_3d=bool(generate_3d and model is not None and state.startswith('generated')))
+    provenance.update(electronic_meta)
     page = '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>' + html.escape(title) + '</title><style>body{font:16px system-ui;margin:24px;background:#f4f6f8;color:#192635}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:18px}section{background:white;border-radius:12px;padding:20px;min-width:0}h1{font-size:26px}h2{font-size:20px}button,select{font:inherit;padding:6px}#molecule3d{height:400px;position:relative}#depiction{height:400px;overflow:hidden;touch-action:none}#depiction svg{width:100%;height:100%}.spectrum{height:420px}pre{white-space:pre-wrap}</style><h1>' + html.escape(title) + '</h1><main>' + ''.join(sections) + '</main><details><summary>Provenance</summary><pre>' + html.escape(json.dumps(provenance, indent=2)) + '</pre></details>'
     page += ''.join('<script>' + asset + '</script>' for asset in assets)
     page += '<script>' + '\n'.join(scripts) + '</script></html>'

@@ -1,0 +1,56 @@
+[
+  {
+    "name": "lipophilicity",
+    "source_sha256": "aed41590cb30609d51d8e08ad3ff06495a76e80e211358801f596b10da69bacd",
+    "curated_sha256": "11d628af8535f0e7036a8c1c58231732597ec69be648516de1ef5035012bc9d7",
+    "kept_before_duplicate_aggregation": 4199,
+    "excluded": 1,
+    "exclusion_reasons": {
+      "Disconnected structures require an explicit salt/mixture curation step": 1
+    },
+    "policy": "Reject disconnected salts/mixtures and invalid structures; no neutralization, largest-fragment substitution or target correction",
+    "exclude_invalid_explicit": true,
+    "exclude_conflicting_labels_explicit": false
+  },
+  {
+    "name": "caco2_wang",
+    "source_sha256": "9955e66886120a30e89830e9c510942df6bf6d3dd4fd8e383560b3a88bf8fcc6",
+    "curated_sha256": "dc04ad2ae8a9236c7883e7465a757ea7e399c74a5d08b849b812411f1729c0af",
+    "kept_before_duplicate_aggregation": 901,
+    "excluded": 9,
+    "exclusion_reasons": {
+      "Disconnected structures require an explicit salt/mixture curation step": 9
+    },
+    "policy": "Reject disconnected salts/mixtures and invalid structures; no neutralization, largest-fragment substitution or target correction",
+    "exclude_invalid_explicit": true,
+    "exclude_conflicting_labels_explicit": false
+  },
+  {
+    "name": "herg",
+    "source_sha256": "f2b00c05f12763c9da91d46246800e30925a626d5038e15eec366d633bdffe54",
+    "curated_sha256": "5d0ec70de351ac19c34346cfb8b85e07ccaf42a73efa176bc1d8a0496bb9957f",
+    "kept_before_duplicate_aggregation": 637,
+    "excluded": 18,
+    "exclusion_reasons": {
+      "Disconnected structures require an explicit salt/mixture curation step": 12,
+      "Conflicting labels: all rows for this canonical identity excluded by explicit policy": 6
+    },
+    "policy": "Reject disconnected salts/mixtures and invalid structures; no neutralization, largest-fragment substitution or target correction",
+    "exclude_invalid_explicit": true,
+    "exclude_conflicting_labels_explicit": true
+  },
+  {
+    "name": "solubility_aqsoldb",
+    "source_sha256": "78c175496f315fae3228e5315125e4ce8b79cc1a33eccd31902d4fe7e4c5ee84",
+    "curated_sha256": "dec225cdd98b30c6340aac1226875e2e59458bd8d56e704a05fb8fc68ccc985f",
+    "kept_before_duplicate_aggregation": 8882,
+    "excluded": 1100,
+    "exclusion_reasons": {
+      "Disconnected structures require an explicit salt/mixture curation step": 1097,
+      "Invalid/empty molecule or >256 heavy atoms": 3
+    },
+    "policy": "Reject disconnected salts/mixtures and invalid structures; no neutralization, largest-fragment substitution or target correction",
+    "exclude_invalid_explicit": true,
+    "exclude_conflicting_labels_explicit": false
+  }
+]

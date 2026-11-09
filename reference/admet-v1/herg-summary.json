@@ -1,0 +1,127 @@
+{
+  "schema": "comp-chem.qsar-model.v1",
+  "endpoint": "hERG Wang blocker",
+  "unit": "probability",
+  "task": "classification",
+  "status": "validated",
+  "acceptance_rule": "paired bootstrap 95% improvement CI lower > 0 and R2>0 (regression), or AUROC>0.5 and AP>test prevalence (classification); fixed before test",
+  "dataset": {
+    "sha256": "5d0ec70de351ac19c34346cfb8b85e07ccaf42a73efa176bc1d8a0496bb9957f",
+    "source": "TDC Harvard Dataverse 4259588; herg-unambiguous.csv.curation.json excludes invalid and conflicting-label identities",
+    "license_status": "TDC: Not Specified; source license review required",
+    "smiles_column": "smiles",
+    "target_column": "target",
+    "curation": {
+      "source_rows": 637,
+      "unique_molecules": 633,
+      "duplicate_rows": [
+        137,
+        263,
+        395,
+        432
+      ],
+      "policy": "reject"
+    }
+  },
+  "seed": 42,
+  "features": {
+    "recipe": "morgan2-2048+rdkit12.v1",
+    "radius": 2,
+    "bits": 2048,
+    "descriptors": [
+      "MolWt",
+      "MolLogP",
+      "TPSA",
+      "NumHDonors",
+      "NumHAcceptors",
+      "NumRotatableBonds",
+      "FractionCSP3",
+      "RingCount",
+      "HeavyAtomCount",
+      "NumHeteroatoms",
+      "LabuteASA",
+      "qed"
+    ]
+  },
+  "versions": {
+    "scikit-learn": "1.9.1",
+    "rdkit": "2026.9.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "skops": "0.16.0"
+  },
+  "implementation_sha256": "961b6e3fe6118b4e2837fa646cb5b2c778c62433f69a1d06b38a664d1d389731",
+  "model_type": "RandomForestClassifier",
+  "split": {
+    "method": "scaffold-disjoint; acyclic group kept intact",
+    "counts": {
+      "train": 378,
+      "calibration": 128,
+      "test": 127
+    },
+    "scaffold_overlap": false
+  },
+  "selection": {
+    "cv_folds": 3,
+    "candidate_count": 6,
+    "best_cv_score": 0.8581884271539444,
+    "best_parameters": {
+      "model": "RandomForestClassifier(class_weight='balanced', n_estimators=128, n_jobs=1,\n                       random_state=42)",
+      "model__max_features": "sqrt",
+      "model__min_samples_leaf": "1"
+    },
+    "test_used_for_selection": false
+  },
+  "test_metrics": {
+    "auroc": 0.87004662004662,
+    "average_precision": 0.9327270903076283,
+    "brier": 0.1237078403911059,
+    "balanced_accuracy": 0.8021561771561772
+  },
+  "dummy_test_metrics": {
+    "auroc": 0.5,
+    "average_precision": 0.6929133858267716,
+    "brier": 0.21279036549002803,
+    "balanced_accuracy": 0.5
+  },
+  "bootstrap": {
+    "method": "paired molecule bootstrap; descriptive under scaffold shift, not universal coverage",
+    "replicates": 400,
+    "improvement_95ci": [
+      0.29292744252873565,
+      0.43687276851646406
+    ]
+  },
+  "y_scrambling": {
+    "training_cv_scores": [
+      0.49839743589743585,
+      0.49189507810197464,
+      0.39669051878354206
+    ],
+    "scope": "negative control; not an independent test"
+  },
+  "uncertainty": {
+    "method": "split conformal residual interval or class set",
+    "alpha": 0.1,
+    "quantile": 0.6875,
+    "test_empirical_coverage": 0.937007874015748,
+    "coverage_guarantee": "No guarantee under scaffold or assay distribution shift"
+  },
+  "applicability": {
+    "method": "maximum Morgan Tanimoto to training molecules",
+    "minimum_similarity": 0.3,
+    "reference": "training partition only"
+  },
+  "limitations": [
+    "One endpoint/assay definition per model",
+    "Predictions are model estimates, not experimental observations",
+    "Scaffold-disjoint test is not prospective experimental validation",
+    "Probability calibration is assessed by Brier; conformal class sets are not calibrated event probabilities"
+  ],
+  "artifact_scope": "Evidence summary only; detailed identities/splits/labels/weights remain local. Not a loadable model artifact.",
+  "persisted_prediction_passed": true,
+  "invalid_row_isolation_passed": true,
+  "overlapping_external_validation_rejected": true,
+  "tamper_rejected": true,
+  "full_model_card_sha256": "d09a1f021d20c0090c71ca19112f835013a66655e838b732961b910d0620ce8e"
+}

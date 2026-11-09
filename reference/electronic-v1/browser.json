@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "offline": true,
+  "mo_selection": true,
+  "isovalue_control": true,
+  "rotation": true,
+  "jablonski_details": true,
+  "mobile_fits": true,
+  "kinetics_slider": true,
+  "page_errors": [],
+  "external_requests": [],
+  "tool": "tools/verify_electronic_browser.js",
+  "tool_sha256": "b329cf52a5e1a2c33e06f6b77e3d2ef8b31c71d14fdbc006d4c22c8ff2a9979c",
+  "browser": "Microsoft Edge, Playwright CLI"
+}

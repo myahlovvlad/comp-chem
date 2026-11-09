@@ -28,6 +28,18 @@ pub enum Task {
     Descriptors(DescriptorInput),
     #[serde(rename = "qm.single_point")]
     Quantum(quantum_chem::single_point::SinglePointRequest),
+    #[serde(rename = "qm.electronic_structure")]
+    Electronic(quantum_chem::electronic::ElectronicRequest),
+    #[serde(rename = "qsar.train")]
+    QsarTrain(QsarTrainInput),
+    #[serde(rename = "qsar.predict")]
+    QsarPredict(QsarPredictInput),
+    #[serde(rename = "qsar.validate")]
+    QsarValidate(QsarValidateInput),
+    #[serde(rename = "admet.predict")]
+    AdmetPredict(AdmetPredictInput),
+    #[serde(rename = "photophysics.network")]
+    Photophysics(PhotophysicsInput),
     #[serde(rename = "workflow.prepare")]
     Prepare(PrepareInput),
     #[serde(rename = "rdkit.descriptors")]
@@ -89,6 +101,8 @@ pub struct ViewerInput {
     pub output: String,
     pub smiles: Option<String>,
     pub file: Option<String>,
+    pub electronic_file: Option<String>,
+    pub photophysics_file: Option<String>,
     #[serde(default)]
     pub spectra: Vec<SpectrumInput>,
     #[serde(default)]
@@ -97,6 +111,84 @@ pub struct ViewerInput {
     pub seed: u64,
     #[serde(default = "language")]
     pub language: String,
+}
+#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct QsarTrainInput {
+    pub dataset: String,
+    pub output: String,
+    pub task: String,
+    pub endpoint: String,
+    pub unit: String,
+    pub dataset_source: String,
+    pub dataset_license: String,
+    pub smiles_column: Option<String>,
+    pub target_column: Option<String>,
+    pub seed: Option<u64>,
+    pub duplicate_policy: Option<String>,
+    pub ad_min_similarity: Option<f64>,
+    pub alpha: Option<f64>,
+}
+#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct QsarPredictInput {
+    pub model_dir: String,
+    pub smiles: Vec<String>,
+    #[serde(default)]
+    pub allow_extrapolation: bool,
+    #[serde(default)]
+    pub allow_unvalidated: bool,
+}
+#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct QsarValidateInput {
+    pub model_dir: String,
+    pub dataset: String,
+    pub dataset_source: String,
+    pub dataset_license: String,
+}
+#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct AdmetPredictInput {
+    pub smiles: Vec<String>,
+    pub python_executable: Option<String>,
+}
+#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct PhotophysicsInput {
+    pub states: Vec<PhotophysicalState>,
+    pub transitions: Vec<PhotophysicalTransition>,
+    pub source: String,
+    pub simulation: Option<PopulationSimulation>,
+}
+#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct PhotophysicalState {
+    pub id: String,
+    pub energy_ev: f64,
+    pub multiplicity: u32,
+    pub electronic_state: Option<String>,
+    pub vibrational_level: Option<u32>,
+}
+#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct PhotophysicalTransition {
+    #[serde(rename = "from")]
+    pub source: String,
+    #[serde(rename = "to")]
+    pub target: String,
+    pub process: String,
+    pub rate_s_inverse: Option<f64>,
+    pub rate_source: Option<String>,
+    pub oscillator_strength: Option<f64>,
+    pub status: Option<String>,
+}
+#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct PopulationSimulation {
+    pub initial_populations: std::collections::BTreeMap<String, f64>,
+    pub times_s: Vec<f64>,
+    pub closed_network_confirmed: bool,
 }
 fn language() -> String {
     "ru".into()
@@ -217,6 +309,12 @@ impl Task {
             Self::Catalog => "descriptors.catalog",
             Self::Descriptors(_) => "descriptors.compute",
             Self::Quantum(_) => "qm.single_point",
+            Self::Electronic(_) => "qm.electronic_structure",
+            Self::QsarTrain(_) => "qsar.train",
+            Self::QsarPredict(_) => "qsar.predict",
+            Self::QsarValidate(_) => "qsar.validate",
+            Self::AdmetPredict(_) => "admet.predict",
+            Self::Photophysics(_) => "photophysics.network",
             Self::Prepare(_) => "workflow.prepare",
             Self::RdkitDescriptors(_) => "rdkit.descriptors",
             Self::RdkitCatalog => "rdkit.catalog",
@@ -233,12 +331,21 @@ impl Task {
                 format!("{:?}/{}", r.method, r.basis),
             ),
             Self::Prepare(_) => ("native".into(), "DG/UFF/PDBQT".into()),
+            Self::Electronic(r) => (
+                format!("{:?}", r.calculation.provider).to_lowercase(),
+                "SCF electronic fields and CIS/TDA".into(),
+            ),
             Self::RdkitCatalog | Self::RdkitDescriptors(_) | Self::Admet(_) => {
                 ("rdkit".into(), "optional Python RDKit adapter".into())
             }
-            Self::Convert(_) | Self::Database(_) | Self::Visualize(_) => {
-                ("python-adapter".into(), "optional Python adapter".into())
-            }
+            Self::Convert(_)
+            | Self::Database(_)
+            | Self::Visualize(_)
+            | Self::QsarTrain(_)
+            | Self::QsarPredict(_)
+            | Self::QsarValidate(_)
+            | Self::AdmetPredict(_)
+            | Self::Photophysics(_) => ("python-adapter".into(), "optional Python adapter".into()),
             _ => ("native".into(), "typed descriptor registry".into()),
         }
     }
@@ -280,7 +387,7 @@ pub fn execute(request: Request) -> Response {
             ));
         }
         match &request.task {
-            Task::RdkitCatalog | Task::RdkitDescriptors(_) | Task::Admet(_) | Task::Convert(_) | Task::Database(_) | Task::Visualize(_) => Err(failure(ErrorCode::Unsupported,"This operation needs the optional Python adapter: python -m comp_chem run REQUEST.json")),
+            Task::RdkitCatalog | Task::RdkitDescriptors(_) | Task::Admet(_) | Task::Convert(_) | Task::Database(_) | Task::Visualize(_) | Task::QsarTrain(_) | Task::QsarPredict(_) | Task::QsarValidate(_) | Task::AdmetPredict(_) | Task::Photophysics(_) => Err(failure(ErrorCode::Unsupported,"This operation needs the optional Python adapter: python -m comp_chem run REQUEST.json")),
             Task::Catalog => crate::descriptor_service::compute(&json!({"operation":"catalog"}))
                 .map_err(|e| failure(ErrorCode::Provider, e)),
             Task::Descriptors(input) => {
@@ -336,6 +443,10 @@ pub fn execute(request: Request) -> Response {
                     };
                     failure(code, e)
                 }),
+            Task::Electronic(input) => quantum_chem::electronic::calculate(input).and_then(|v|serde_json::to_value(v).map_err(|e|quantum_chem::single_point::SinglePointError::Provider(e.to_string()))).map_err(|e|{
+                use quantum_chem::single_point::SinglePointError::*;
+                let code=match &e {Invalid(_)=>ErrorCode::InvalidRequest,Unsupported(_)=>ErrorCode::Unsupported,NotConverged(_)=>ErrorCode::Nonconverged,Provider(_)=>ErrorCode::Provider};failure(code,e)
+            }),
             Task::Prepare(input) => {
                 if input.smiles.len() > 16384 || !(1..=32).contains(&input.candidates) {
                     return Err(failure(
@@ -353,9 +464,11 @@ pub fn execute(request: Request) -> Response {
     })();
     match result {
         Ok(value) => {
-            response.status = if value["records"]
-                .as_array()
-                .is_some_and(|rs| rs.iter().any(|r| r["status"] == "error"))
+            response.status = if value["excitation_status"] == "unavailable"
+                || value["converged"] == false
+                || value["records"]
+                    .as_array()
+                    .is_some_and(|rs| rs.iter().any(|r| r["status"] == "error"))
             {
                 Status::Partial
             } else {
@@ -394,7 +507,9 @@ pub fn schemas() -> Value {
         response["$defs"]["Provenance"]["properties"][key]["pattern"] = json!("^[0-9a-f]{64}$");
     }
     response["$defs"]["InputFile"]["properties"]["sha256"]["pattern"] = json!("^[0-9a-f]{64}$");
-    json!({"request":schemars::schema_for!(Request),"response":response})
+    json!({"request":schemars::schema_for!(Request),"response":response,
+           "electronic-result":schemars::schema_for!(quantum_chem::electronic::ElectronicResult),
+           "single-point-result":schemars::schema_for!(quantum_chem::single_point::SinglePointResult)})
 }
 
 #[cfg(test)]

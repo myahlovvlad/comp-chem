@@ -32,6 +32,11 @@ enum Command {
         #[arg(long)]
         request: PathBuf,
     },
+    /// Density, orbitals and bounded CIS excitations.
+    Electronic {
+        #[arg(long)]
+        request: PathBuf,
+    },
     /// Prepare a ligand: request contains smiles, optional candidates and seed.
     Workflow {
         #[arg(long)]
@@ -67,7 +72,7 @@ fn main() -> ExitCode {
             Command::Schema => return Ok((contracts::schemas(), 0)),
             Command::Capabilities => {
                 return Ok((
-                    json!({"schema":"comp-chem.capabilities.v1","native":["descriptors.catalog","descriptors.compute","qm.single_point","workflow.prepare"],"hartree_backend":cfg!(feature="hartree-backend"),"python_adapters":["convert","db","admet","visualize"],"unavailable":["report","migrate"]}),
+                    json!({"schema":"comp-chem.capabilities.v1","native":["descriptors.catalog","descriptors.compute","qm.single_point","qm.electronic_structure","workflow.prepare"],"hartree_backend":cfg!(feature="hartree-backend"),"python_adapters":["convert","db","admet.profile","admet.predict","qsar.train","qsar.predict","qsar.validate","photophysics.network","visualize"],"unavailable":["report","migrate"]}),
                     0,
                 ))
             }
@@ -105,6 +110,9 @@ fn main() -> ExitCode {
             Command::Qm { request } => {
                 Task::Quantum(serde_json::from_value(read(&request)?).map_err(|e| e.to_string())?)
             }
+            Command::Electronic { request } => Task::Electronic(
+                serde_json::from_value(read(&request)?).map_err(|e| e.to_string())?,
+            ),
             Command::Workflow { request } => {
                 Task::Prepare(serde_json::from_value(read(&request)?).map_err(|e| e.to_string())?)
             }

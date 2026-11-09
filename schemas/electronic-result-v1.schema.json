@@ -1,0 +1,356 @@
+{
+  "$defs": {
+    "AtomInput": {
+      "additionalProperties": false,
+      "properties": {
+        "atomic_number": {
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "position": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        }
+      },
+      "required": [
+        "atomic_number",
+        "position"
+      ],
+      "type": "object"
+    },
+    "CoordinateUnit": {
+      "enum": [
+        "bohr",
+        "angstrom"
+      ],
+      "type": "string"
+    },
+    "Excitation": {
+      "properties": {
+        "dominant_occupied": {
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "dominant_virtual": {
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "energy_ev": {
+          "format": "double",
+          "type": "number"
+        },
+        "id": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string"
+        },
+        "multiplicity": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "oscillator_strength": {
+          "format": "double",
+          "type": "number"
+        },
+        "transition_dipole_au": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "multiplicity",
+        "energy_ev",
+        "oscillator_strength",
+        "transition_dipole_au",
+        "dominant_occupied",
+        "dominant_virtual",
+        "method"
+      ],
+      "type": "object"
+    },
+    "GridField": {
+      "properties": {
+        "unit": {
+          "type": "string"
+        },
+        "values": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "unit",
+        "values"
+      ],
+      "type": "object"
+    },
+    "Method": {
+      "enum": [
+        "rhf",
+        "uhf",
+        "pbe"
+      ],
+      "type": "string"
+    },
+    "OrbitalField": {
+      "properties": {
+        "energy_hartree": {
+          "format": "double",
+          "type": "number"
+        },
+        "index": {
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "occupation": {
+          "format": "double",
+          "type": "number"
+        },
+        "spin": {
+          "type": "string"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "values": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "index",
+        "spin",
+        "occupation",
+        "energy_hartree",
+        "unit",
+        "values"
+      ],
+      "type": "object"
+    },
+    "Provider": {
+      "enum": [
+        "native",
+        "hartree"
+      ],
+      "type": "string"
+    },
+    "SinglePointRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "atoms": {
+          "items": {
+            "$ref": "#/$defs/AtomInput"
+          },
+          "type": "array"
+        },
+        "basis": {
+          "type": "string"
+        },
+        "charge": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "coordinate_unit": {
+          "$ref": "#/$defs/CoordinateUnit"
+        },
+        "energy_tolerance_hartree": {
+          "default": 1e-10,
+          "format": "double",
+          "type": "number"
+        },
+        "max_iterations": {
+          "default": 256,
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "method": {
+          "$ref": "#/$defs/Method"
+        },
+        "multiplicity": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "provider": {
+          "$ref": "#/$defs/Provider"
+        },
+        "solvent": {
+          "$ref": "#/$defs/Solvent",
+          "default": {
+            "model": "vacuum"
+          }
+        }
+      },
+      "required": [
+        "atoms",
+        "coordinate_unit",
+        "charge",
+        "multiplicity",
+        "provider",
+        "method",
+        "basis"
+      ],
+      "type": "object"
+    },
+    "Solvent": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "model": {
+              "const": "vacuum",
+              "type": "string"
+            }
+          },
+          "required": [
+            "model"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "dielectric": {
+              "format": "double",
+              "type": "number"
+            },
+            "model": {
+              "const": "cpcm",
+              "type": "string"
+            }
+          },
+          "required": [
+            "model",
+            "dielectric"
+          ],
+          "type": "object"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "atoms_bohr": {
+      "items": {
+        "$ref": "#/$defs/AtomInput"
+      },
+      "type": "array"
+    },
+    "calculation": {
+      "$ref": "#/$defs/SinglePointRequest"
+    },
+    "converged": {
+      "type": "boolean"
+    },
+    "density": {
+      "$ref": "#/$defs/GridField"
+    },
+    "energy_hartree": {
+      "format": "double",
+      "type": "number"
+    },
+    "excitation_reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "excitation_status": {
+      "type": "string"
+    },
+    "excitations": {
+      "items": {
+        "$ref": "#/$defs/Excitation"
+      },
+      "type": "array"
+    },
+    "expected_electrons": {
+      "format": "uint",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "orbitals": {
+      "items": {
+        "$ref": "#/$defs/OrbitalField"
+      },
+      "type": "array"
+    },
+    "ordering": {
+      "type": "string"
+    },
+    "origin_bohr": {
+      "items": {
+        "format": "double",
+        "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "type": "array"
+    },
+    "provider_version": {
+      "type": "string"
+    },
+    "sampled_electron_count": {
+      "format": "double",
+      "type": "number"
+    },
+    "shape": {
+      "items": {
+        "format": "uint",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "type": "array"
+    },
+    "spacing_bohr": {
+      "format": "double",
+      "type": "number"
+    }
+  },
+  "required": [
+    "calculation",
+    "provider_version",
+    "energy_hartree",
+    "converged",
+    "origin_bohr",
+    "spacing_bohr",
+    "shape",
+    "ordering",
+    "atoms_bohr",
+    "density",
+    "orbitals",
+    "sampled_electron_count",
+    "expected_electrons",
+    "excitations",
+    "excitation_status"
+  ],
+  "title": "ElectronicResult",
+  "type": "object"
+}

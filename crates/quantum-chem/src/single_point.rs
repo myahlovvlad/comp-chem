@@ -264,10 +264,44 @@ fn hartree_point(_: &SinglePointRequest, _: usize) -> Result<SinglePointResult, 
 }
 
 #[cfg(feature = "hartree-backend")]
+pub(crate) struct HartreeSolution {
+    pub mol: hartree::core::Molecule,
+    pub ao: hartree::basis::AoBasis,
+    pub scf: hartree::scf::ScfResult,
+}
+#[cfg(feature = "hartree-backend")]
 fn hartree_point(
     r: &SinglePointRequest,
     electrons: usize,
 ) -> Result<SinglePointResult, SinglePointError> {
+    let solved = hartree_solution(r, electrons)?;
+    let result = solved.scf;
+    Ok(SinglePointResult {
+        provider: Provider::Hartree,
+        provider_version: hartree::VERSION.into(),
+        method: r.method,
+        basis: r.basis.clone(),
+        basis_convention: "spherical".into(),
+        energy_hartree: result.energy,
+        orbital_energies_alpha_hartree: result.orbital_energies_alpha,
+        orbital_energies_beta_hartree: result.orbital_energies_beta,
+        electrons,
+        iterations: result.iterations,
+        converged: result.converged,
+        solvent: r.solvent.clone(),
+        solvation_energy_hartree: result.solvation_energy,
+        cavity_grid_points_per_atom: if matches!(r.solvent, Solvent::Cpcm { .. }) {
+            Some(hartree::solv::DEFAULT_GRID)
+        } else {
+            None
+        },
+    })
+}
+#[cfg(feature = "hartree-backend")]
+pub(crate) fn hartree_solution(
+    r: &SinglePointRequest,
+    electrons: usize,
+) -> Result<HartreeSolution, SinglePointError> {
     use hartree::{
         basis::BasisSet,
         core::{Atom, Element, Molecule},
@@ -276,7 +310,7 @@ fn hartree_point(
         scf::{run_scf_with_env, Reference, ScfOptions},
     };
     let error = |e: String| SinglePointError::Provider(e);
-    // Bounded initial integration: all-electron molecular RHF/UHF/RKS, no ECP/solvent.
+    // Bounded all-electron RHF/UHF/RKS integration; optional electrostatic CPCM.
     if !["sto-3g", "6-31g*", "def2-svp"].contains(&r.basis.as_str()) {
         return Err(SinglePointError::Unsupported(
             "Hartree adapter basis must be sto-3g, 6-31g* or def2-svp".into(),
@@ -354,26 +388,10 @@ fn hartree_point(
             .map(|x| x as &dyn hartree::scf::SolventModel),
     )
     .map_err(|e| error(e.to_string()))?;
-    Ok(SinglePointResult {
-        provider: Provider::Hartree,
-        provider_version: hartree::VERSION.into(),
-        method: r.method,
-        basis: r.basis.clone(),
-        basis_convention: if set.spherical {
-            "spherical"
-        } else {
-            "Cartesian"
-        }
-        .into(),
-        energy_hartree: result.energy,
-        orbital_energies_alpha_hartree: result.orbital_energies_alpha,
-        orbital_energies_beta_hartree: result.orbital_energies_beta,
-        electrons,
-        iterations: result.iterations,
-        converged: result.converged,
-        solvent: r.solvent.clone(),
-        solvation_energy_hartree: result.solvation_energy,
-        cavity_grid_points_per_atom: solvent.as_ref().map(|_| hartree::solv::DEFAULT_GRID),
+    Ok(HartreeSolution {
+        mol,
+        ao,
+        scf: result,
     })
 }
 

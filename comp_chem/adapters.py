@@ -5,7 +5,7 @@ import urllib.error
 from pathlib import Path
 from .contracts import validate_response
 
-OPERATIONS={'rdkit.catalog','rdkit.descriptors','admet.profile','convert','db.properties','visualize'}
+OPERATIONS={'rdkit.catalog','rdkit.descriptors','admet.profile','admet.predict','qsar.train','qsar.predict','qsar.validate','photophysics.network','convert','db.properties','visualize'}
 ROOT=Path(__file__).resolve().parents[1]
 
 def run_external(request):
@@ -14,18 +14,27 @@ def run_external(request):
     schema=json.loads((ROOT/'schemas/request-v1.schema.json').read_text(encoding='utf-8'))
     try:Draft202012Validator(schema).validate(request)
     except ValidationError as error:raise ValueError('Request schema validation: '+error.message) from error
-    op=request['task']['operation'];p=dict(request['task'].get('input',{}))
+    op=request['task']['operation'];p={k:v for k,v in request['task'].get('input',{}).items() if v is not None}
     if not request['request_id'].strip() or len(request['request_id'].encode())>128:raise ValueError('Invalid request_id')
     files=[]
-    for key in ['file','source']:
+    for key in ['file','dataset','electronic_file','photophysics_file']+(['source'] if op=='convert' else []):
         path=p.get(key)
         if path:
             source=Path(path)
-            if source.stat().st_size>16*1024*1024:raise ValueError('Input exceeds 16 MiB')
+            if source.stat().st_size>64*1024*1024:raise ValueError('Input exceeds 64 MiB')
             files.append({'path':path,'sha256':hashlib.sha256(source.read_bytes()).hexdigest()})
     error=None;data=None;status='ok'
     try:
-        if op=='rdkit.catalog':
+        if op.startswith('qsar.'):
+            from . import qsar
+            data=getattr(qsar,op.split('.')[1])(**p)
+        elif op=='photophysics.network':
+            from .photophysics import network
+            data=network(**p)
+        elif op=='admet.predict':
+            from .admet_predict import predict
+            data=predict(**p)
+        elif op=='rdkit.catalog':
             from .api import catalog
             data=catalog('rdkit')
         elif op=='admet.profile':
@@ -54,7 +63,7 @@ def run_external(request):
             status='error';error={'code':'provider','message':data.get('reason') or data.get('error') or 'Provider failed'};data=None
         elif isinstance(data,dict):
             records=data.get('records');descriptors=data.get('descriptors')
-            if data.get('status')=='partial' or (isinstance(records,list) and any(r.get('status')=='error' for r in records)) or (isinstance(descriptors,list) and any(r.get('status')=='unavailable' for r in descriptors)):status='partial'
+            if data.get('status')=='partial' or (isinstance(records,list) and any(r.get('status') in ['error','unavailable'] for r in records)) or (isinstance(descriptors,list) and any(r.get('status')=='unavailable' for r in descriptors)):status='partial'
     except (ImportError,NotImplementedError) as exc:status='unavailable';error={'code':'unsupported','message':str(exc)}
     except urllib.error.URLError as exc:status='error';error={'code':'provider','message':str(exc)}
     except (ValueError,RuntimeError,OSError,KeyError,TypeError) as exc:status='error';error={'code':'invalid_request','message':str(exc)}

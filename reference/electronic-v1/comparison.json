@@ -1,0 +1,69 @@
+{
+  "method": "Independent Psi4 vacuum RHF/TD-SCF TDA (CIS); STO-3G, identical Cartesian geometry",
+  "psi4_version": "1.11",
+  "energy_tolerance_ev": 2e-05,
+  "oscillator_tolerance": 2e-05,
+  "cases": [
+    {
+      "case": "h2",
+      "passed": true,
+      "energy_delta_hartree": -1.1319967185841051e-10,
+      "sampled_electron_count": 2.0000144735437777,
+      "expected_electrons": 2,
+      "transitions": [
+        {
+          "id": "T1",
+          "energy_ev": 15.91612341894993,
+          "psi4_energy_ev": 15.916123616367303,
+          "energy_delta_ev": -1.9741737311562702e-07,
+          "oscillator_delta": 0.0
+        },
+        {
+          "id": "S1",
+          "energy_ev": 25.780681642754132,
+          "psi4_energy_ev": 25.78068187552035,
+          "energy_delta_ev": -2.3276621874401826e-07,
+          "oscillator_delta": -1.0729288346666976e-08
+        }
+      ]
+    },
+    {
+      "case": "water",
+      "passed": true,
+      "energy_delta_hartree": -2.4398772779932187e-08,
+      "sampled_electron_count": 10.091326643336945,
+      "expected_electrons": 10,
+      "transitions": [
+        {
+          "id": "T1",
+          "energy_ev": 11.076414787477514,
+          "psi4_energy_ev": 11.07641415820139,
+          "energy_delta_ev": 6.292761245418887e-07,
+          "oscillator_delta": 0.0
+        },
+        {
+          "id": "S1",
+          "energy_ev": 13.176409049804246,
+          "psi4_energy_ev": 13.176408402861568,
+          "energy_delta_ev": 6.469426772071074e-07,
+          "oscillator_delta": 3.2329657614210694e-11
+        },
+        {
+          "id": "T2",
+          "energy_ev": 13.374331741626609,
+          "psi4_energy_ev": 13.374331200784521,
+          "energy_delta_ev": 5.408420875596676e-07,
+          "oscillator_delta": 0.0
+        },
+        {
+          "id": "S2",
+          "energy_ev": 15.142893433362023,
+          "psi4_energy_ev": 15.142892977469833,
+          "energy_delta_ev": 4.5589218977681867e-07,
+          "oscillator_delta": -6.666637078816533e-31
+        }
+      ]
+    }
+  ],
+  "passed": true
+}

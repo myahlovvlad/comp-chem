@@ -3,6 +3,7 @@ comp_chem/assets/3Dmol-2.5.5.min.js -text -whitespace
 comp_chem/assets/3Dmol-LICENSE.txt -text -whitespace
 # Preserve generated scientific logs verbatim, including formatted whitespace.
 reference/platform-v1/*.log -text -whitespace
+reference/electronic-v1/*.log -text -whitespace
 # These pre-existing provenance indexes retain their original CRLF storage.
 docs/requirements/intake.json whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 docs/requirements/coverage.json whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

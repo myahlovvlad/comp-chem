@@ -1,0 +1,32 @@
+{
+  "calculation": {
+    "atoms": [
+      {
+        "atomic_number": 1,
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "atomic_number": 1,
+        "position": [
+          0,
+          0,
+          1.4
+        ]
+      }
+    ],
+    "coordinate_unit": "bohr",
+    "charge": 0,
+    "multiplicity": 1,
+    "provider": "hartree",
+    "method": "rhf",
+    "basis": "sto-3g",
+    "energy_tolerance_hartree": 1e-12
+  },
+  "excited_roots": 1,
+  "spacing_bohr": 0.4,
+  "padding_bohr": 6
+}
